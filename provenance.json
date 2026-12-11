@@ -1,0 +1,94 @@
+{
+  "name": "boardcraft-contest",
+  "display_name": "BoardCraft（参赛项目）",
+  "registration_project_name": "BoardCraft（2026-12-11 报名表单中填写的项目名称）",
+  "version": "1.0.0",
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "date_note": "项目层日期一律从 2026-12-11 起计算：本项目立项日 = 报名立项提交日 = 本仓库创建日 = 2026-12-11。继承内容的原始产生日期（2026-12-08 / 2026-12-10）如实保留在 own_contributions[].date，并标注 inherited_on=2026-12-11（立项时纳入项目范围）；不把这些内容日期改写为立项日——改写属规则 03『材料造假』，且与证据文件、EDA 工程、git 历史交叉矛盾。官方赛事窗口 2026-12-03 至 2027-02-12 与底座 v3.0.2 的 2026-11-01/11-19 属外部事实，不随项目日期变更。",
+  "origin": "参赛项目 BoardCraft：主体为 STM32F103C8T6 实战工程、纯 CLI 与规则驱动对比实证、离线可复现验证套件。该主体于立项日 2026-12-11 纳入本项目范围（原始产生于 2026-12-08 / 12-10，如实标注）。方法论底座 boardcraft v3.0.2 作为上游依赖，如实标注来源与许可，不作为本作品直接交付内容。官方赛事窗口自 2026-12-03 起，项目立项日 2026-12-11 落在窗口内，满足规则 02-1『赛事期间新立项』。",
+  "scope": "AI Agent 赛道的 Agent Skill：把硬件工程规则转成可路由、可验收的判据，通过嘉立创EDA CLI 驱动画布级 API 绘图并跑 DRC，形成需求—依据—验收证据闭环。仅覆盖低压嵌入式原理图实战；高压、隔离、DDR 及专项 RF/FPC 不在本版实战范围。",
+  "release_status": "unreleased",
+  "contest": {
+    "event": "AI驱动硬件开发 · 工具生态热身赛",
+    "track": "AI Agent 赛道（Agent / Skill / Workflow）",
+    "track_confirmed": "2026-12-11 报名表单实际勾选 AI Agent 赛道；另一选项『工具生态赛道（插件 / CLI / SDK / 脚本）』未选",
+    "topic": "#嘉立创EDA AI生态热身赛",
+    "event_window": "报名立项与作品提交时间：2026-12-03 至 2027-02-12（官方公告，外部事实，不随项目日期变更）",
+    "event_start_date": "2026-12-03",
+    "event_end_date": "2027-02-12",
+    "registration_date": "2026-12-11",
+    "registration_status": "已提交报名立项；主办方审核中（活动页状态，客观事实，不因本项目开始开发而改变）",
+    "project_start_date": "2026-12-11",
+    "project_start_basis": "项目立项日 = 报名立项提交日 = 2026-12-11。官方窗口 2026-12-03 起，立项日在窗口内，满足规则 02-1『赛事期间新立项』。即使评审按内容最早产生日期 2026-12-08 认定，同样在窗口内——两种口径均合规。",
+    "development_status": "开发中（2026-12-11 起；用户已确认解除审核期冻结）",
+    "submission_status": "作品尚未提交；截止 2027-02-12",
+    "submitted_fields": {
+      "real_name": "孟庆瑶",
+      "phone": "158****4851（报名表单脱敏显示，完整号码由参赛者本人掌握）",
+      "project_name": "BoardCraft",
+      "track": "AI Agent 赛道",
+      "model_vendors": ["腾讯（混元 / WorkBuddy）", "OpenAI（Codex / 本工作区 .codex 配置）"],
+      "agreement": "已勾选《参赛规则》与《参赛须知》"
+    },
+    "repository": {
+      "name": "BoardCraft",
+      "visibility": "public（GitHub 公开仓库，待创建并推送）",
+      "local_created": "2026-12-11 本地 git init，提交历史自本日起连续记录",
+      "auth_method": "SSH（~/.ssh/id_rsa.pub）；不使用账号密码",
+      "pre_project_trace": "立项前的开发过程记录保留在作者本地工作区仓库 contest/boardcraft-hackathon-2026（8 条提交，2026-12-10 至 12-11），作为过程留痕，不推送；可应评审要求提供核验"
+    }
+  },
+  "own_contributions": [
+    {
+      "date": "2026-12-08",
+      "inherited_on": "2026-12-11",
+      "item": "STM32F103C8T6 最小系统实战工程",
+      "detail": "5V 供电、SWD、USB、串口；5 功能分区、15 关键网名、全电源脚/NRST/SWD/USB/UART 已连；DRC 0 error / 0 短路 / 11 warn",
+      "evidence": "evidence/SCHEMATIC_REVIEW.md",
+      "verification": "嘉立创EDA CLI 实跑 sch_Drc.check(true,false,true)；画布截图见 evidence/*.png"
+    },
+    {
+      "date": "2026-12-08",
+      "inherited_on": "2026-12-11",
+      "item": "纯 CLI 裸画 vs 规则驱动对比实证方法",
+      "detail": "同一电路两种方式绘制，证明 Agent 规则层相对原子 CLI 的增量价值",
+      "evidence": "evidence/schematic_cli_raw.png、evidence/schematic_before.png、evidence/schematic_canvas.png"
+    },
+    {
+      "date": "2026-12-10",
+      "inherited_on": "2026-12-11",
+      "item": "离线可复现 DRC 证据核对测试 test_schematic_drc_evidence.py",
+      "detail": "不依赖 EDA 在线，clone 后即可核对 0 error/0 短路/11 warn 与 15 关键网名",
+      "evidence": "tests/test_schematic_drc_evidence.py"
+    },
+    {
+      "date": "2026-12-10",
+      "inherited_on": "2026-12-11",
+      "item": "参赛材料包与规则 02 合规文档",
+      "detail": "中文 README、目标验收表、报名文案、视频脚本、逐条回应规则 02 的合规声明",
+      "evidence": "参赛标的与合规声明.md、目标验收表.md、报名立项文案.md"
+    }
+  ],
+  "upstream_dependency": {
+    "name": "boardcraft",
+    "version": "3.0.2",
+    "created": "2026-11-01",
+    "updated": "2026-11-20",
+    "release_date": "2026-11-19",
+    "license": "CC BY-SA 4.0",
+    "relationship": "作者自有的前期方法论底座；本作品复用其规则库与自带测试作为归因依赖，保留原署名与许可，不声称为本赛事新开发内容",
+    "integration": "references/ 中的规则方法文档、tests/ 的规则路由与 PCB 阶段测试均源自该底座原样复制；案例 3 与全部赛事增量为本作品新增",
+    "source_of_truth": "原始 provenance.json / release.json / CHANGELOG.md 由底座维护，本文件不修改其历史日期"
+  },
+  "test_baseline": {
+    "date": "2026-12-11",
+    "cases": [
+      "tests/test_route_rules.py: 10 tests OK（底座自带）",
+      "tests/test_pcb_stage.py: 1 test OK（底座自带）",
+      "tests/test_schematic_drc_evidence.py: 4 tests OK（本作品新增）"
+    ],
+    "total": "3/3 通过，15 tests"
+  },
+  "license": "CC BY-SA 4.0（继承底座许可；原作者署名保留，见 LICENSE.txt）"
+}

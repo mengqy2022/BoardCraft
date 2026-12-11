@@ -1,0 +1,127 @@
+# BoardCraft — 规则驱动的 AI 硬件设计
+
+> 参赛项目｜赛道：AI Agent 赛道（Agent / Skill / Workflow）
+> 统一参赛话题：#嘉立创EDA AI生态热身赛
+> **项目立项日：2026-12-11**（= 报名立项提交日 = 本仓库创建日）；项目层所有日期自本日起计算
+> 报名表单项目名：**BoardCraft**｜独立 skill 标识：`boardcraft-contest`（同一项目，见 `报名立项文案.md` 第二节）
+> **官方赛事窗口**：报名立项与作品提交时间 2026-12-03 至 2027-02-12（外部事实，不随项目日期变更）；报名状态 **主办方审核中**；**本项目自 2026-12-11 起开发中**
+> 入口 `SKILL.md`；合规说明见 `参赛标的与合规声明.md`；真实来源见 `provenance.json`；开发连续性见 `赛事开发时间线.md`
+
+BoardCraft 是一个面向嵌入式原理图 / PCB 设计的 Agent Skill。它把硬件工程规则固化成可路由、可验收的知识库，让 AI 在调用嘉立创EDA CLI 绘图时自动遵循这些规则，并把"需求—依据—验收"逐条留痕。
+
+**参赛作品主体**：STM32F103C8T6 最小系统实战工程（5V/SWD/USB/串口、5 功能分区、15 关键网名、DRC 0 error）、"纯 CLI 裸画 vs 规则驱动"对比实证方法、以及可运行的验证套件。该主体于立项日 2026-12-11 纳入本项目范围，**其原始产生日期（2026-12-08 / 12-10）如实保留、不改写**。规则库本身作为方法论底座依赖，来源与许可完整披露，不作为已有项目直接参赛。
+
+**本项目不修改嘉立创EDA 本身**：BoardCraft 不是 EDA 插件，不出现在 EDA 菜单里。它工作在 Agent 层，通过 CLI 驱动 EDA，规则与证据落在工作区文件中。
+
+## 它解决什么问题
+
+用纯 CLI 指令画图只能保证"连通"，无法保证"设计得好"：元件散落、导线交叉、网名压字、电源脚漏连。BoardCraft 补上规则层：
+
+- 布局规则（SCH-23～27）：功能分区、对齐避让、不遮挡、连续同网单标签；
+- 连接规则（HW-01～07 / SCH-28～34）：电源树、全电源脚、网名一致、DRC 门禁；
+- 验收规则（PCB-V07/V08/V09 等）：规则门禁与 EDA DRC 分别留证。
+
+## 安装与运行
+
+### 环境
+- Windows，Python 3.10+（本项目实测 3.13.14）；
+- 嘉立创EDA 专业版桌面客户端 v4.1.70+（本项目实测 v4.1.126），已安装 easyeda-cli skill；
+- 已打开一个 EDA 窗口（CLI 通过本地桥接驱动它）。
+
+### 安装 boardcraft skill
+把 `boardcraft/` 技能目录放到宿主 Agent 的 skills 目录之一：
+- WorkBuddy：`~/.workbuddy/skills/boardcraft`
+- Codex：`~/.codex/skills/boardcraft`
+
+（本项目里两者是指向同一实体的目录联接，实体位于 `E:\Software\WorkBuddy\skills\boardcraft`。）
+
+### 运行测试案例
+
+进入本目录（`cd contest/BoardCraft`）后执行：
+
+```bash
+python tests/test_route_rules.py
+python tests/test_pcb_stage.py
+python tests/test_schematic_drc_evidence.py
+```
+
+各案例的预期结果见下方"测试案例"和 `目标验收表.md`。
+
+## 测试案例（3 个，均可运行）
+
+| # | 案例 | 运行命令 | 预期结果 |
+|---|---|---|---|
+| 1 | 规则自动路由 | `python tests/test_route_rules.py` | 10 个用例全部 OK，退出码 0 |
+| 2 | PCB 阶段门槛校验 | `python tests/test_pcb_stage.py` | 1 个用例 OK，退出码 0；缺证据时正确判失败 |
+| 3 | 原理图 DRC 实证核对 | `python tests/test_schematic_drc_evidence.py` | 从 `SCHEMATIC_REVIEW.md` 解析 DRC 记录：0 error / 0 短路 / 11 warn，且 15 个关键网名齐全 |
+
+案例 1、2 直接复用 boardcraft v3.0.2 自带测试（位于 `<skill>/scripts/`），本项目以复制方式纳入并原样运行；案例 3 是本项目新增，核对真实 STM32 工程留下的 DRC 证据文件，无需 EDA 在线（如需在线重跑 DRC，见 `tests/test_schematic_drc_evidence.py` 顶部注释里的 CLI 命令）。
+
+## 实证作品：STM32F103C8T6 最小系统
+
+用 BoardCraft + CLI 在嘉立创EDA 里真实建的工程。证据副本随仓库一并交付，位于 `evidence/`（clone 后可直接查看，测试案例3 也读这里的副本）：
+
+- `evidence/DESIGN_EVIDENCE.md`：需求—依据—验收映射表（PWR/CLK/RST/BOOT/DBG/UART/USB/SCH）；
+- `evidence/SCHEMATIC_REVIEW.md`：两轮 DRC 记录与最终 0 error / 0 短路 / 11 warn；
+- `evidence/schematic_canvas.png`：5 功能分区最终画布；`evidence/schematic_before.png`：改造前对比；
+- `evidence/schematic_cli_raw.png`：纯 CLI 裸画效果（无规则约束）对比证据。
+
+原始工程位于作者工作区 `projects/STM32F103C8T6_MinSys_R1/`，本仓库 `evidence/` 为其真实副本。
+
+未验证项（不宣称通过）：无样机实测；USB 信号完整性、SI/PI、PCB 制造规则未做；ONENETNAME 警告未压到零；USB-C CC 下拉未实际放置。
+
+## 目录结构
+
+```
+BoardCraft/                          ← 本仓库即一个独立 skill 包 boardcraft-contest
+├── SKILL.md                      skill 入口（增量为主体，三段式 description）
+├── README.md                     本文件
+├── 目标验收表.md                  需求—依据—验收
+├── 报名立项文案.md                已提交定稿（2026-12-11）+ 名称一致性说明
+├── 视频脚本.md                    项目演示视频脚本
+├── 质检与触发边界.md               锻造台流程留痕（复用判定/许可/质检）
+├── 参赛标的与合规声明.md            回应规则 02：立项定义、逐条合规、待办
+├── 赛事开发时间线.md                立项前开发（原始日期）+ 立项后连续记录 + 推送命令
+├── LICENSE.txt                    CC BY-SA 4.0（底座原许可）
+├── provenance.json                项目真实来源：立项日 2026-12-11，继承内容标注 inherited_on
+├── profiles/catalog.json          案例1 依赖：规则路由目录（底座原样复制）
+├── references/                    规则参考
+│   ├── eda-cli-driving.md         本项目新增：CLI 画布级驱动经验
+│   ├── evidence-loop.md           本项目新增：需求—依据—验收闭环
+│   ├── task-routing-lite.md       本项目新增：精简规则路由
+│   ├── task-routing.md            底座归因（原样复制+来源标注）
+│   ├── schematic-style.md         底座归因
+│   ├── power-ground.md            底座归因
+│   ├── verification.md            底座归因
+│   └── sources.md                 底座归因
+├── assets/
+│   └── DESIGN_EVIDENCE.md         底座归因模板（原样复制+来源标注）
+├── scripts/README.md              脚本目录说明（测试脚本在 tests/）
+├── evidence/                      STM32 实证证据副本（clone 后可查看/复现）
+│   ├── DESIGN_EVIDENCE.md
+│   ├── SCHEMATIC_REVIEW.md
+│   ├── schematic_canvas.png
+│   ├── schematic_before.png
+│   └── schematic_cli_raw.png
+└── tests/
+    ├── test_route_rules.py         案例1：boardcraft 自带（归因依赖）
+    ├── test_pcb_stage.py           案例2：boardcraft 自带（归因依赖）
+    ├── check_pcb_stage.py          案例2 依赖：boardcraft 自带
+    ├── route_rules.py              案例1 依赖：boardcraft 自带
+    └── test_schematic_drc_evidence.py  案例3：本项目新增
+```
+
+> **日期口径**：项目层日期一律自 2026-12-11 起（立项日 = 报名提交日 = 仓库创建日）。继承内容的原始产生日期（2026-12-08 / 12-10）如实保留并在 `provenance.json` 标注 `inherited_on=2026-12-11`，**不改写为立项日**——改写属规则 03「材料造假」。`provenance.json` 同样如实保留底座 v3.0.2 的真实日期（2026-11-01 / 11-19）与官方赛事窗口（2026-12-03 至 2027-02-12）。
+
+## 许可与来源
+
+BoardCraft 及其文档、辅助代码采用 **CC BY-SA 4.0**（见 `LICENSE.txt`）。版权与来源归属见 `<skill>/references/sources.md` 与 `CHANGELOG.md`。本参赛材料包为 BoardCraft 的适配与演示，按同一许可共享，并保留原作者署名。厂商资料与外部插件不在许可范围内，其权利归各自作者。
+
+## 参赛信息与当前状态
+
+- **已提交（2026-12-11）**：姓名 孟庆瑶、电话 158\*\*\*\*4851（脱敏）、赛道 AI Agent 赛道、项目名 BoardCraft、模型厂商腾讯（混元/WorkBuddy）与 OpenAI（Codex）、已勾选同意条款。逐字段见 `报名立项文案.md` 第一节。
+- **官方赛事窗口**：2026-12-03 至 2027-02-12；本项目报名立项提交 2026-12-11，**作品尚未提交**（截止 2027-02-12）。
+- **报名状态**：主办方审核中（客观事实）。
+- **开发状态**：2026-12-11 起**开发中**（用户已确认解除冻结）。
+- **待办**：GitHub 新建公开仓库 `BoardCraft` 并用 SSH 推送（见 `赛事开发时间线.md` 第五节）、录制演示视频、提交作品。
+- **待本人核实**：非嘉立创集团员工自查、赛事社群入群。
