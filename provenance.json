@@ -43,6 +43,8 @@
       "name_note": "参赛仓库名与报名表单项目名一致，均为 BoardCraft。该仓库为赛事期内（2026-12-11）新建的公开仓库，不复用任何赛事前仓库。",
       "url": "https://github.com/mengqy2022/BoardCraft",
       "created": "2026-12-11",
+      "published": "2026-12-11 已发布并推送 3 条提交；GitHub API 核对 visibility=public、created_at=2026-12-11T07:32:43Z、default_branch=main",
+      "reproducibility_check": "2026-12-11 干净 clone 后运行三条测试命令，3/3 通过（10 + 1 + 4 = 15 tests，退出码均为 0）",
       "commit_identity": "mengqy2022 <mengqy2022@users.noreply.github.com>（已由手机号邮箱改为 noreply，避免公开仓库暴露个人信息）",
       "name_history": "2026-12-11 立项时原拟用 boardcraft-contest（因当时 mengqy2022/boardcraft 为底座 v3.0.2 的既有公开仓库、GitHub 仓库名大小写不敏感故无法新建）。同日作者删除该底座仓库后名字释放，仓库名改回与报名名一致的 BoardCraft。"
     }
@@ -96,7 +98,8 @@
       "tests/test_pcb_stage.py: 1 test OK（底座自带）",
       "tests/test_schematic_drc_evidence.py: 4 tests OK（本作品新增）"
     ],
-    "total": "3/3 通过，15 tests"
+    "total": "3/3 通过，15 tests",
+    "verified_on": "2026-12-11 本地实测 + 公开仓库干净 clone 复跑，退出码均为 0"
   },
   "license": "CC BY-SA 4.0（继承底座许可；原作者署名保留，见 LICENSE.txt）"
 }
