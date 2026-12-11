@@ -28,15 +28,22 @@
       "phone": "158****4851（报名表单脱敏显示，完整号码由参赛者本人掌握）",
       "project_name": "BoardCraft",
       "track": "AI Agent 赛道",
-      "model_vendors": ["腾讯（混元 / WorkBuddy）", "OpenAI（Codex / 本工作区 .codex 配置）"],
+      "model_vendors": [
+        "腾讯（混元 / WorkBuddy）",
+        "OpenAI（Codex / 本工作区 .codex 配置）"
+      ],
       "agreement": "已勾选《参赛规则》与《参赛须知》"
     },
     "repository": {
-      "name": "BoardCraft",
-      "visibility": "public（GitHub 公开仓库，待创建并推送）",
+      "name": "boardcraft-contest",
+      "visibility": "public",
       "local_created": "2026-12-11 本地 git init，提交历史自本日起连续记录",
-      "auth_method": "SSH（~/.ssh/id_rsa.pub）；不使用账号密码",
-      "pre_project_trace": "立项前的开发过程记录保留在作者本地工作区仓库 contest/boardcraft-hackathon-2026（8 条提交，2026-12-10 至 12-11），作为过程留痕，不推送；可应评审要求提供核验"
+      "auth_method": "GitHub Desktop 登录态推送（不落账号密码）；命令行备选走 SSH（~/.ssh/id_rsa.pub）",
+      "pre_project_trace": "立项前的开发过程记录保留在作者本地工作区仓库 contest/boardcraft-hackathon-2026（8 条提交，2026-12-10 至 12-11），作为过程留痕，不推送；可应评审要求提供核验",
+      "name_note": "GitHub 仓库名大小写不敏感；mengqy2022/boardcraft 是底座 v3.0.2 的既有公开仓库（最后更新 2026-11-20，早于赛事窗口 2026-12-03），故 BoardCraft 无法新建，参赛仓库定为 boardcraft-contest。该仓库为赛事期内新建，与报名项目名 BoardCraft 为同一项目、未拆分投稿。",
+      "url": "https://github.com/mengqy2022/boardcraft-contest",
+      "created": "2026-12-11",
+      "commit_identity": "mengqy2022 <mengqy2022@users.noreply.github.com>（已由手机号邮箱改为 noreply，避免公开仓库暴露个人信息）"
     }
   },
   "own_contributions": [
