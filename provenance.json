@@ -21,7 +21,7 @@
     "registration_status": "已提交报名立项；主办方审核中（活动页状态，客观事实，不因本项目开始开发而改变）",
     "project_start_date": "2026-12-11",
     "project_start_basis": "项目立项日 = 报名立项提交日 = 2026-12-11。官方窗口 2026-12-03 起，立项日在窗口内，满足规则 02-1『赛事期间新立项』。即使评审按内容最早产生日期 2026-12-08 认定，同样在窗口内——两种口径均合规。",
-    "development_status": "开发中（2026-12-11 起；2026-12-12 完成例子 A 缺陷重做与板框重定）",
+    "development_status": "开发中（2026-12-11 起；2026-12-12 完成例子 A 缺陷重做、PCB 板框/铺铜/布局三项修复与 GIF 重录）",
     "submission_status": "作品尚未提交；截止 2027-02-12",
     "submitted_fields": {
       "real_name": "孟庆瑶",
@@ -84,6 +84,12 @@
       "item": "例子 A（5V 按键控制 LED）缺陷重做与板框重定",
       "detail": "用户指出原理图 DRC、空分块、PCB DRC 三项缺陷后，在标准 A4 图页重画 Schematic2，按立创商城 C 编号重选 6 型号，重建 Board2/PCB2；按布局包围盒反推板框 1150×500mil（非预设 1200×800mil）；PCB DRC passed/0 violations，重录 9 帧真实 GIF",
       "evidence": "examples/A_Button_LED/evidence/、examples/A_Button_LED/全过程录制.gif、examples/A_Button_LED/录制工程快照/重做后_最终_20261212_1040/"
+    },
+    {
+      "date": "2026-12-12",
+      "item": "例子 A PCB 板框/铺铜/布局三项缺陷修复",
+      "detail": "用户复核重做版后指出板框未设置（旧线画在 layer 20 = 内层6）、铺铜尺寸错 10 倍（292.1×137.16mm）、布局无坐标体系；按用户处理逻辑先布局建坐标网格、再反推板框：layer 11 = BOARD_OUTLINE 闭合 Polyline 32.00×12.00mm、双面 GND 铺铜 31×11mm（内缩 20mil、实铜 2 个）、8 个 GND 过孔、VCC 20mil / LED·KEY 10mil、PCB-R07 转角数 0。PCB DRC passed / totalCount=0 / NoConnection=0，check_pcb_rule_gate.py 通过，网表 14 脚逐脚一致；重录 10 帧 GIF 使演示与最终工程一致。未验证：PCB-V07 装配空间逐项证据、SI/PI/EMC/热、Gerber 与制造核查、实物实测",
+      "evidence": "examples/A_Button_LED/evidence/板框修复_最终证据.json、板框修复_PCB_DRC.json、板框修复_PCB_2D预览.png；examples/A_Button_LED/全过程录制.gif；examples/A_Button_LED/录制工程快照/板框修复前_20261212_1110/ 与 板框修复后_20261212_1135/"
     }
   ],
   "upstream_dependency": {

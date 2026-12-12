@@ -6,7 +6,7 @@
 
 | 例子 | 复杂度 | 覆盖能力 | 复用工程 | 状态 |
 |---|---|---|---|---|
-| [A · 5V 按键控制 LED](A_Button_LED/README.md) | 6 器件 / 4 网络 / 两层板 | 电源回路、符号—焊盘映射、分区、DRC、基础布线与铺铜 | `projects/Skill_Demo_LED_R1` | 提示词就绪，待真实录制 |
+| [A · 5V 按键控制 LED](A_Button_LED/README.md) | 6 器件 / 4 网络 / 两层板 | 电源回路、符号—焊盘映射、分区、DRC、基础布线与铺铜 | `projects/Skill_Demo_LED_R1` | **已实施**：真实录制 10 帧 GIF、缺陷重做 + 板框修复后的最终工程快照、PCB DRC 0 violations；详见该目录 |
 | [B · STM32F103C8T6 最小系统](B_STM32_MinSys/README.md) | ~20 器件 / 15 网名 | 全电源脚、去耦、SWD、USB/串口、DRC 纠错 | `projects/STM32F103C8T6_MinSys_R1` | 提示词就绪，待真实录制 |
 | [C · GD32E230 四层对照](C_GD32_4Layer/README.md) | 完整开发板 | 叠层评估、差分/等长、"为何上四层"的证据链 | `projects/Skill_Demo_GD32E230_R1` | 提示词就绪，待真实录制 |
 
