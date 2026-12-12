@@ -2,6 +2,12 @@
 
 复用工程：`projects/Skill_Demo_LED_R1`（教学工程，功能与器件见其 TUTORIAL.md）。本例给出可直接复制的详细提示词与逐步录制清单。
 
+## 真实录制交付物（2026-12-12）
+
+- **`全过程录制.gif`**：在嘉立创 EDA 专业版 v4.1.126 中真实逐步操作、逐帧抓取画布合成的 17 步全过程 GIF（图纸信息 + 功能分区 + 放件 + 连线 + PCB 布线铺铜）。真实性口径与复现方式见 **`全过程录制说明.md`**。
+- **`录制工程快照/`**：GIF 对应的真实 `.eprj3` 工程快照（原理图 `.esch2` + PCB `.epcb2`），可直接打开核验。
+- 下述提示词是本例的**设计规范目标**；GIF 是**实际执行的记录**。二者差异（如 DRC 1 warning、未做样机/完整制造 DRC）在说明文档中如实标注。
+
 ## 详细提示词（可直接复制）
 
 ```
@@ -66,4 +72,6 @@
 
 ## 真实录制前置条件
 
-EDA 窗口需在屏幕1打开且 `lceda-pro doctor` 显示 `connected:true`。当前环境 CLI 拉窗口受沙箱 EPERM 限制，需用户手动打开客户端后接入。
+1. EDA 窗口需在屏幕1打开且 `lceda-pro doctor` 显示 `connected:true`。CLI 拉窗口受沙箱 EPERM 限制，需用户手动打开客户端后接入。
+2. **必须为半离线/全离线模式**（`lceda-pro mode query` 返回 `HALF_OFFLINE`/`OFFLINE`）：在线模式（ONLINE）会静默屏蔽 `createProject`/`getProjectsPaths`/`getCurrentProjectInfo` 等工程 API，无法新建工程或截图。切换方法：客户端设置 → 运行模式 → 选半离线 → 应用 → 自动重启。
+3. 截图前需 `lceda-pro activate` 把窗口提到前台，否则 `getCurrentRenderedAreaImage()` 返回纯黑画布（后台 WebGL 不渲染）。
