@@ -43,19 +43,27 @@ BoardCraft 是一个面向嵌入式原理图 / PCB 设计的 Agent Skill。它�
 python tests/test_route_rules.py
 python tests/test_pcb_stage.py
 python tests/test_schematic_drc_evidence.py
+python -m unittest tests.test_design_capabilities -v
 ```
 
 各案例的预期结果见下方"测试案例"和 `目标验收表.md`。
 
-## 测试案例（3 个，均可运行）
+## 测试案例（4 个，均可运行）
 
 | # | 案例 | 运行命令 | 预期结果 |
 |---|---|---|---|
 | 1 | 规则自动路由 | `python tests/test_route_rules.py` | 10 个用例全部 OK，退出码 0 |
 | 2 | PCB 阶段门槛校验 | `python tests/test_pcb_stage.py` | 1 个用例 OK，退出码 0；缺证据时正确判失败 |
 | 3 | 原理图 DRC 实证核对 | `python tests/test_schematic_drc_evidence.py` | 从 `SCHEMATIC_REVIEW.md` 解析 DRC 记录：0 error / 0 短路 / 11 warn，且 15 个关键网名齐全 |
+| 4 | 绘制能力工具自测 | `python -m unittest tests.test_design_capabilities -v` | 14 个用例 OK：封装引脚映射 / 端点转角规则 / PCB-V07-V08 证据 / step-capture 清单 |
 
-案例 1、2 直接复用 boardcraft v3.0.2 自带测试（位于 `<skill>/scripts/`），本项目以复制方式纳入并原样运行；案例 3 是本项目新增，核对真实 STM32 工程留下的 DRC 证据文件，无需 EDA 在线（如需在线重跑 DRC，见 `tests/test_schematic_drc_evidence.py` 顶部注释里的 CLI 命令）。
+案例 1、2 直接复用 boardcraft v3.0.2 自带测试（位于 `<skill>/scripts/`），本项目以复制方式纳入并原样运行；案例 3、4 是本项目新增：案例 3 核对真实 STM32 工程的 DRC 证据文件，案例 4 自测 `tools/design_checks.py` 的四项绘制能力。均无需 EDA 在线。
+
+## 提示词示例库与绘制能力工具
+
+- [`examples/`](examples/README.md)：三个递进例子的**详细提示词**（可直接复制）+ 需求—依据—验收映射 + 逐步操作清单 + 录制分镜——A 按键控制 LED（基础）、B STM32 最小系统（进阶）、C GD32 四层对照（叠层/差分）。
+- [`tools/`](tools/README.md)：四项绘制能力工具——封装/引脚映射回读校验、网名/端点/转角规则脚本化、PCB-V07/V08 证据自动化、step-capture 录制清单。针对的是现有教学/实战工程暴露过的真实短板，只做检查与留证，不修改工程。
+- **真实全过程 GIF（进行中）**：目标是把 EDA 里原理图+PCB 每一步真实操作抓成帧序列再合成 GIF，取代旧的 8~12 帧"逐段回放"。step-capture 工具与例子 A 分镜已就绪；当前环境 EDA 窗口未连接（`connected:false`，CLI 拉窗口受沙箱限制），需用户在屏幕1手动打开客户端后录制。状态见 `目标验收表.md` G-14。
 
 ## 实证作品：STM32F103C8T6 最小系统
 
@@ -86,6 +94,8 @@ BoardCraft/                          ← 本仓库即一个独立 skill 包 boar
 ├── 赛事开发时间线.md                立项前开发（原始日期）+ 立项后连续记录 + 推送命令
 ├── LICENSE.txt                    CC BY-SA 4.0（底座原许可）
 ├── provenance.json                项目真实来源：立项日 2026-12-11，继承内容标注 inherited_on
+├── examples/                      三个递进例子的详细提示词库（A/B/C）
+├── tools/                         四项绘制能力工具 + step-capture 录制清单
 ├── profiles/catalog.json          案例1 依赖：规则路由目录（底座原样复制）
 ├── references/                    规则参考
 │   ├── eda-cli-driving.md         本项目新增：CLI 画布级驱动经验
@@ -110,7 +120,8 @@ BoardCraft/                          ← 本仓库即一个独立 skill 包 boar
     ├── test_pcb_stage.py           案例2：boardcraft 自带（归因依赖）
     ├── check_pcb_stage.py          案例2 依赖：boardcraft 自带
     ├── route_rules.py              案例1 依赖：boardcraft 自带
-    └── test_schematic_drc_evidence.py  案例3：本项目新增
+    ├── test_schematic_drc_evidence.py  案例3：本项目新增
+    └── test_design_capabilities.py 案例4：本项目新增，四项能力自测
 ```
 
 > **日期口径**：项目层日期一律自 2026-12-11 起（立项日 = 报名提交日 = 仓库创建日）。继承内容的原始产生日期（2026-12-08 / 12-10）如实保留并在 `provenance.json` 标注 `inherited_on=2026-12-11`，**不改写为立项日**——改写属规则 03「材料造假」。`provenance.json` 同样如实保留底座 v3.0.2 的真实日期（2026-11-01 / 11-19）与官方赛事窗口（2026-12-03 至 2027-02-12）。
