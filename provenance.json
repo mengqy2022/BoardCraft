@@ -21,7 +21,7 @@
     "registration_status": "已提交报名立项；主办方审核中（活动页状态，客观事实，不因本项目开始开发而改变）",
     "project_start_date": "2026-12-11",
     "project_start_basis": "项目立项日 = 报名立项提交日 = 2026-12-11。官方窗口 2026-12-03 起，立项日在窗口内，满足规则 02-1『赛事期间新立项』。即使评审按内容最早产生日期 2026-12-08 认定，同样在窗口内——两种口径均合规。",
-    "development_status": "开发中（2026-12-11 起；2026-12-12 完成例子 A 缺陷重做、PCB 板框/铺铜/布局三项修复与 GIF 重录）",
+    "development_status": "开发中（2026-12-11 起；2026-12-12 完成例子 A 缺陷重做与板框修复；2026-12-13 完成例子 B 原理图全程真实录制：20 器件/15 网名/DRC 0 error，PCB 阶段待另起一轮）",
     "submission_status": "作品尚未提交；截止 2027-02-12",
     "submitted_fields": {
       "real_name": "孟庆瑶",
@@ -90,6 +90,12 @@
       "item": "例子 A PCB 板框/铺铜/布局三项缺陷修复",
       "detail": "用户复核重做版后指出板框未设置（旧线画在 layer 20 = 内层6）、铺铜尺寸错 10 倍（292.1×137.16mm）、布局无坐标体系；按用户处理逻辑先布局建坐标网格、再反推板框：layer 11 = BOARD_OUTLINE 闭合 Polyline 32.00×12.00mm、双面 GND 铺铜 31×11mm（内缩 20mil、实铜 2 个）、8 个 GND 过孔、VCC 20mil / LED·KEY 10mil、PCB-R07 转角数 0。PCB DRC passed / totalCount=0 / NoConnection=0，check_pcb_rule_gate.py 通过，网表 14 脚逐脚一致；重录 10 帧 GIF 使演示与最终工程一致。未验证：PCB-V07 装配空间逐项证据、SI/PI/EMC/热、Gerber 与制造核查、实物实测",
       "evidence": "examples/A_Button_LED/evidence/板框修复_最终证据.json、板框修复_PCB_DRC.json、板框修复_PCB_2D预览.png；examples/A_Button_LED/全过程录制.gif；examples/A_Button_LED/录制工程快照/板框修复前_20261212_1110/ 与 板框修复后_20261212_1135/"
+    },
+    {
+      "date": "2026-12-13",
+      "item": "例子 B（STM32F103C8T6 最小系统）原理图全程真实录制",
+      "detail": "半离线模式新建本地 eprj3 工程 BoardCraft_B_STM32_R1，标准 A4 图页 Board1/Schematic1/P1；按 C 编号精确命中 9 核心型号 + 辅助器件共 20 个，5 功能分区；网名即连接实现 15/15 关键网名，U1 全电源脚逐脚接齐；首轮 VSS_1/VSS_3 与相邻 VDD 短接（ONENETNAME=3）已定位重画消除，最终严格 DRC 0 error/0 fatal/0 短路/0 ONENETNAME，warn 逐条分类。10 帧 GIF + 工程快照 SHA256 + 网表/DRC/器件清单证据归档。标题栏写入 API 返回 true 但回读不变（EDA 缺陷）如实记录。PCB 阶段未执行，另起一轮；样机/纹波/SWD/HSE/USB 枚举等未测",
+      "evidence": "examples/B_STM32_MinSys/全过程录制.gif、全过程录制说明.md、evidence/原理图网表_JLCEDA.json、原理图DRC.json、器件清单.json、DESIGN_EVIDENCE_B.md、录制工程快照/最终_20261213_2035/SHA256SUMS.txt"
     }
   ],
   "upstream_dependency": {

@@ -1,0 +1,59 @@
+{
+  "project": "BoardCraft_B_STM32_R1",
+  "project_uuid": "4c95e34b289b4598b9b79f5cd59806ec8adba60f310227ddabf2f144ed8c203d",
+  "eda": "JLCEDA Pro 4.1.128",
+  "mode": "HALF_OFFLINE",
+  "date": "2026-12-13",
+  "page": {
+    "board": "Board1",
+    "schematic": "Schematic1",
+    "page": "P1",
+    "uuid": "ec4c81b7cfcbb1c3"
+  },
+  "frames": [
+    {
+      "file": "frames/S0_title.png",
+      "operation": "标题栏写入尝试（API缺陷如实记录）+ A4空白图页",
+      "time": "2026-12-13 20:30",
+      "sha256": "fadfa843307c2c8e36d74d8eeffb89eca68c6375521ce06f79a215f0f5b0aff9"
+    },
+    {
+      "file": "frames/S2_placement.png",
+      "operation": "按C编号放置20器件，5功能分区布局",
+      "time": "2026-12-13 20:31",
+      "sha256": "b5c18e4cdbff86a91031311aba0201e67742e5be32dd8d03572b9239a167761d"
+    },
+    {
+      "file": "frames/S3_wired.png",
+      "operation": "网名即连接：15网名连线完成",
+      "time": "2026-12-13 20:35",
+      "sha256": "1de39557d83719874b84438d5fb905a57ebd9e27cc0b0e62b69333310383744b"
+    },
+    {
+      "file": "frames/S4_drc.png",
+      "operation": "最终画布（DRC数据见 evidence/原理图DRC.json）",
+      "time": "2026-12-13 20:35",
+      "sha256": "1de39557d83719874b84438d5fb905a57ebd9e27cc0b0e62b69333310383744b"
+    }
+  ],
+  "gif": {
+    "file": "全过程录制.gif",
+    "frames": 10,
+    "size": [
+      960,
+      620
+    ],
+    "duration_ms": [
+      2400,
+      2600,
+      1800,
+      2600,
+      2000,
+      2600,
+      2000,
+      2300,
+      2400,
+      2400
+    ]
+  }
+}
