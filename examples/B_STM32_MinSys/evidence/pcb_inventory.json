@@ -1,0 +1,234 @@
+{
+  "project": "BoardCraft_B_STM32_R1",
+  "revision": "PCB1_R1",
+  "source": "examples/B_STM32_MinSys/evidence/原理图网表_JLCEDA.json",
+  "source_sha256": "d7314b215e064b706d3d6cd08871dafff07736aa3ef33ec917c32970f92997f7",
+  "layers": 2,
+  "components": [
+    {
+      "ref": "C1",
+      "role": "LDO_output_bulk",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "C2",
+      "role": "MCU_decoupling",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "C3",
+      "role": "MCU_decoupling",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "C4",
+      "role": "MCU_decoupling",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "C5",
+      "role": "crystal_load",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "C6",
+      "role": "crystal_load",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "C7",
+      "role": "NRST_filter",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "C8",
+      "role": "LDO_input_bulk",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "C9",
+      "role": "LDO_output_bulk",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "J1",
+      "role": "power_connector",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "J2",
+      "role": "SWD_connector",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "R1",
+      "role": "boot_pulldown",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "R2",
+      "role": "USB_DP_pullup",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "R3",
+      "role": "NRST_pullup",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "SW1",
+      "role": "tactile_switch",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "U1",
+      "role": "MCU",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "U2",
+      "role": "LDO_regulator",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "U3",
+      "role": "USB_UART_bridge",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "ref": "Y1",
+      "role": "crystal_HSE",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    }
+  ],
+  "nets": [
+    {
+      "name": "3V3",
+      "class": "power",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "5V",
+      "class": "power",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "GND",
+      "class": "ground",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "NRST",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "BOOT0",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "OSC_IN",
+      "class": "crystal",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "OSC_OUT",
+      "class": "crystal",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "SWDIO",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "SWCLK",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "UART1_TX",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "UART1_RX",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "USB_DP",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "USB_DM",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "USBFS_DP",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    },
+    {
+      "name": "USBFS_DM",
+      "class": "low_speed",
+      "evidence": "examples/B_STM32_MinSys/evidence/DESIGN_EVIDENCE_B.md"
+    }
+  ],
+  "features": {
+    "power": {
+      "state": "present",
+      "evidence": "DESIGN_EVIDENCE_B.md §PWR: 5V->AMS1117->3V3, U1 VBAT/VDDA/VDDx3"
+    },
+    "crystal": {
+      "state": "present",
+      "evidence": "DESIGN_EVIDENCE_B.md §CLK: Y1 8MHz + C5/C6 load"
+    },
+    "high_speed": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 无高速接口, USB全速预留且未布差分"
+    },
+    "differential": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: USBFS 网名预留, 无实际差分对布线"
+    },
+    "analog": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 无模拟前端"
+    },
+    "switching_power": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 仅LDO线性稳压, 无开关电源"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 无射频"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 无FPC"
+    }
+  },
+  "power_pins": [
+    "U1.1",
+    "U1.9",
+    "U1.24",
+    "U1.36",
+    "U1.48",
+    "U2.3",
+    "U3.16",
+    "J1.1"
+  ],
+  "gnd_pins": [
+    "U1.8",
+    "U1.23",
+    "U1.35",
+    "U1.47",
+    "U2.1",
+    "U3.1",
+    "J1.2"
+  ]
+}

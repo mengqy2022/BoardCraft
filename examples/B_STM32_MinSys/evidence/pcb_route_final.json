@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "skill_version": "3.0.2",
+  "project": "BoardCraft_B_STM32_R1",
+  "revision": "PCB1_R1",
+  "source_sha256": "d7314b215e064b706d3d6cd08871dafff07736aa3ef33ec917c32970f92997f7",
+  "stage": "final",
+  "modules": {
+    "common": {
+      "references": [
+        "references/design-workflow.md"
+      ],
+      "rules": [
+        "HW-01–07"
+      ],
+      "trigger": "all hardware tasks",
+      "evidence_required": true
+    },
+    "crystal": {
+      "references": [
+        "references/differential-crystal.md"
+      ],
+      "rules": [
+        "PCB-L18/L19"
+      ],
+      "trigger": "oscillator sensitive loop",
+      "evidence_required": true
+    },
+    "pcb": {
+      "references": [
+        "references/layout-manufacturing.md",
+        "references/pcb-stage-review.md",
+        "references/verification.md"
+      ],
+      "rules": [
+        "PCB-V07",
+        "PCB-V08",
+        "PCB-V09",
+        "PCB-P11",
+        "PCB-V04"
+      ],
+      "trigger": "PCB layout/routing/final",
+      "evidence_required": true
+    },
+    "power": {
+      "references": [
+        "references/power-ground.md"
+      ],
+      "rules": [
+        "PCB-L01/L17/L20/L22",
+        "PCB-G06/G08",
+        "PCB-R11/R12"
+      ],
+      "trigger": "PCB supply and complete return review",
+      "evidence_required": true
+    },
+    "silkscreen": {
+      "references": [
+        "references/pcb-silkscreen.md"
+      ],
+      "rules": [
+        "PCB-V02"
+      ],
+      "trigger": "PCB text and manufacturing output",
+      "evidence_required": true
+    }
+  },
+  "classification": {
+    "analog": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 无模拟前端"
+    },
+    "crystal": {
+      "state": "present",
+      "evidence": "DESIGN_EVIDENCE_B.md §CLK: Y1 8MHz + C5/C6 load"
+    },
+    "differential": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: USBFS 网名预留, 无实际差分对布线"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 无FPC"
+    },
+    "high_speed": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 无高速接口, USB全速预留且未布差分"
+    },
+    "power": {
+      "state": "present",
+      "evidence": "DESIGN_EVIDENCE_B.md §PWR: 5V->AMS1117->3V3, U1 VBAT/VDDA/VDDx3"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 无射频"
+    },
+    "switching_power": {
+      "state": "absent",
+      "evidence": "DESIGN_EVIDENCE_B.md: 仅LDO线性稳压, 无开关电源"
+    }
+  },
+  "unresolved": [],
+  "routing_status": "classified",
+  "evidence_status": "not_checked",
+  "note": "Classification is not electrical, DRC or stage approval."
+}
