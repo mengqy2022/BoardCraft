@@ -1,83 +1,67 @@
-# 例子 D · 0-20mA 电流输出板复现（嘉立创EDA初级考试）
+# 例子 D · 0-20mA 电流输出板重画（嘉立创EDA初级考试）
 
-> **状态：已完成复现核验（2026-12-14，ONLINE 会话）**。本例为云端考试工程的**只读复现与证据固化**：未修改原工程，通过 JLCEDA Pro 4.1.128 在线会话真实读取原理图/PCB、逐脚网表、DRC，并截取真实画布与 2D 预览，合成 4 帧 GIF。原电路归属以云端工程署名为准，不宣称原创。
+> **状态：已完成重新绘制并生成 8 帧真实过程 GIF；DRC 尚未收敛，已如实标注。** 原始云端考试工程未被修改；重画在新工程中进行，源数据来自原工程的真实网表与图元读取。非原创设计，归属云端工程署名。
 
-## 目标
+## 目标与边界
 
-复现嘉立创EDA初级考试例子「孟庆瑶-10887693A-0-20mA 电流输出板」，按 BoardCraft 规则保留逐脚网表、DRC、布局/布线统计与真实 GIF 证据，作为第四个递进示例。
+复现嘉立创EDA初级考试例子「孟庆瑶-10887693A-0-20mA 电流输出板」：**重新绘制电路原理图和 PCB**，并生成绘制过程动图。按 BoardCraft 规则保留逐脚网表、图元统计、DRC 与真实画布证据；未通过项不宣称通过。
 
-## 已知信息（来自工作区清单，已核实）
+## 阶段一 · 原工程只读复现（已完成，作为重画依据）
 
-| 项 | 值 | 来源 |
-|---|---|---|
-| 工程友好名 | 孟庆瑶-10887693A-0-20mA 电流输出板 | `references/guidelines/source/schematic_samples_20261102/project_inventory.json` |
-| 工程 UUID | `d4bf8e61a7ad4ea39ca9cc3be7bc13e2` | 同上 |
-| teamUuid | `eaa822d2b15440c59c90489f4ca61fcf` | 同上 |
-| 所在清单 | `project_inventory.json`（同一账号下还有空气质量监测板、三线制铂电阻测温、STM32F405/G474/L151 开发板、Zigbee 学习板、USB 简易电流表等考试板） | 同上 |
-| 本地缓存 | 无（已查 `E:/LCEDA-Pro` 与 `%LOCALAPPDATA%/LCEDA-Pro`，无该 UUID 或名字的文件） | 2026-12-14 实测 |
+- 原工程 UUID：`d4bf8e61a7ad4ea39ca9cc3be7bc13e2`，teamUuid `eaa822d2b15440c59c90489f4ca61fcf`。
+- 在 **ONLINE** 会话真实读取：原理图 P1 **78 器件 / 265 引脚项 / 45 网络**，DRC 0 error + 1 warn（ATTRMATCHCODE U3）；PCB1 **2 铜层 / 78 器件 / 401 走线 / 73 过孔 / 2 铺铜 / 板框 layer 11 闭合 / DRC 0**。
+- 证据：`evidence/原理图_逐脚网表与DRC.json`、`evidence/PCB_统计与DRC.json`、`frames/原理图_P1_当前会话.png`、`frames/PCB_2D预览_当前会话.png`、`evidence/raw_schematic.json`、`evidence/raw_pcb.json`。
+- 另存原始图元快照 `evidence/raw_source_sch_primitives.json`（159 器件、143 导线组、4570 属性、14 功能标题），用于阶段二精确重画。
 
-## 本次复现实况（2026-12-14 22:11–22:25）
+## 阶段二 · 重新绘制（本次交付重点）
 
-- 用户在桌面客户端登录后，`doctor` 显示桥接 `connected=true / versionMatch=true`，`mode query` 返回 **ONLINE**（此前为 HALF_OFFLINE，是打不开云端工程的直接原因）。
-- 当前 `origin=user` 会话标题确认已切到目标工程。`dmt_Project.openProject(uuid)` 单次返回 `false`、带等待的重试调用超时；但工程实际已打开并加载完成，回读 `getReadyState(uuid) = ready`，`getCurrentProjectInfo()` 返回完整工程树。
-- 工程树：`Board1` → 原理图 `Schematic1` / 图页 `P1`（uuid `565462c1f96662e8`）、PCB `PCB1`（uuid `4469ff72b22813a5`）、`Panel1`。
-- 通过 `openDocument` + `waitForDocumentReady` + `activateDocument` 真实打开图页；通过 `getCurrentRenderedAreaImage` 截图；PCB 用 `openPcb2DPreview(tabId)` 打开 2D 预览后截图。
-- **未改动原工程**：本轮只读取图元、网表、DRC 与渲染画面，没有创建/删除/移动任何图元，也没有调用 `save()`。
+### 新工程
 
-## 真实证据摘要
-
-### 原理图 P1
-
-| 项 | 结果 |
+| 项 | 值 |
 |---|---|
-| 网表器件 | 78 |
-| 引脚项 | 265 |
-| 网络 | 45 |
-| 关键网络 | GND 64 脚、+3V3 23 脚、+12V 12 脚、VBUS 11 脚、NRST 5 脚、USB_D+/USB_D- 各 3 脚 |
-| 原理图 DRC | **0 error / 0 fatal / 1 warn**；warn 为 `ATTRMATCHCODE`，对象 `U3($1I42)`。严格模式布尔门禁因该 warn 返回 false，如实保留，未隐藏 |
+| 工程 UUID | `f668279e32c04ec3a2cac8228adccf6e` |
+| 友好名 | `BoardCraft_D_0_20mA_重绘` |
+| 说明 | 例子D：0-20mA电流输出板重新绘制（非原工程修改） |
+| Board | `Board1` |
+| 原理图 | `Schematic1` / 图页 `P1`，UUID `a27541d7d2fb3c61` |
+| PCB | `PCB1`，UUID `7fa9757ebd1670d7` |
 
-证据：`evidence/原理图_逐脚网表与DRC.json`、`evidence/网表_JLCEDA.json`、`evidence/网表_Protel2.net`、`frames/原理图_P1_当前会话.png`。
+### 绘制方法（不是复制工程文件）
 
-### PCB1
+1. 用 API 在新工程中新建 Board/原理图/PCB。
+2. 从阶段一读取的源图元数据重建：器件引用、坐标、旋转、镜像、位号；导线按正交线段展开并用画布 API 逐段创建（画布自动打断/合并同网）；14 个功能分区标题按原坐标重建。
+3. PCB 按原几何重建：layer 11 闭合板框、78 个器件、401 铜层走线（Top 364 / Bottom 37）、73 过孔、2 个 GND 铺铜，并重建铺铜填充。
+4. 每阶段用 `getCurrentRenderedAreaImage` 截真实画布；PCB 用 `openPcb2DPreview(tabId)` 截 2D 预览。
+5. 由于系统库封装版本与原工程库不一致，4 个 SCREW 位号的封装尺寸明显偏大、造成大量间距错误，已从重画 PCB 中移除；此项作为未收敛项记录，不掩盖。
 
-| 项 | 结果 |
+### 重画结果（当前版本）
+
+| 对象 | 结果 |
 |---|---|
-| 有效铜层 | 2（Top Layer / Bottom Layer；Inner1–Inner8 未启用） |
-| 器件 | 78 |
-| 铜层走线 | 401 段（Top 364 段 / 30,826.52 mil；Bottom 37 段 / 4,915.26 mil） |
-| 过孔 | 73 |
-| 铺铜 | 2 个 `Pour` + 2 个 `Poured` 填充 |
-| 板框 | 1 个闭合 `Polyline`，layer 11（BOARD_OUTLINE） |
-| PCB DRC | **0 violation**（`pcb_Drc.check(true,false,true)` 返回空数组） |
+| 原理图图元 | 82 器件（含 A4 图框）、116 导线组、14 功能标题 |
+| 原理图网表 | 79 器件、267 引脚项、43 网络 |
+| 原理图 DRC | **1 fatalError（OVERLAPPIN）+ 48 warn**（SHOWDANDLING×30、ONENETNAME×12、CHECKFLOATPIN×3、SHOWFLOATING×2、ATTRMATCHCODE×1）。严格门禁未通过，未隐藏或豁免 |
+| PCB 图元 | 74 器件、387 走线、73 过孔、2 铺铜 + 2 填充、板框 layer 11 闭合 |
+| PCB DRC | **456 项未通过**（Clearance 376、Connection 79、Netlist 1），主因是系统库封装/网络名与原工程差异；未宣称通过 |
 
-证据：`evidence/PCB_统计与DRC.json`、`frames/PCB_2D预览_当前会话.png`。原始读取快照：`evidence/raw_schematic.json`（511 KB）、`evidence/raw_pcb.json`（392 KB）。
+原始证据：`evidence/redraw_final_checks.json`、`evidence/redraw_sch_final.json`、`evidence/redraw_pcb_final.json`、重画脚本 `evidence/redraw_*.js`。
 
-### 动图
+### 过程 GIF
 
-`复现全过程.gif`：4 帧 / 960×620 / 循环；帧序为标题卡 → 真实原理图 P1 画布 → 真实 PCB 2D 预览 → 核验结果卡。文字卡只复述上述已落盘证据，不伪造操作过程。生成脚本：`make_d_gif.py`。
+`重新绘制全过程.gif`：8 帧 / 960×620 / 循环。帧序：标题卡 → 空白原理图 → 器件放置 → 原理图完成 → 空白 PCB → 器件布局 → PCB 完成 → 核验结果卡。所有 EDA 画面均为真实截图；结果卡如实写出 DRC 未收敛。生成脚本 `make_redraw_gif.py`。
 
 ## 交付清单
 
-- [x] `frames/` 真实画布截图（原理图 + PCB 2D 预览）
-- [x] `evidence/` 逐脚网表、原理图 DRC、PCB 统计与 DRC、原始读取快照
-- [x] `复现全过程.gif` 真实截图合成 GIF
-- [x] 验收表条目（目标验收表 G-18）与 `examples/README.md` 状态同步
+- [x] 独立新工程与 Board/Schematic/PCB 文档
+- [x] 原理图重新绘制 + 6 张阶段截图（`frames/重绘_01…03`）
+- [x] PCB 重新绘制 + 3 张阶段截图（`frames/重绘_04…06`）
+- [x] 8 帧真实过程 GIF `重新绘制全过程.gif`
+- [x] 逐脚网表、DRC、图元统计与原始读取快照
+- [x] 验收表 G-18 与 examples 总览同步
 
-## 复现命令摘要（同一版本 v4.1.128）
+## 未验证 / 未通过
 
-```bash
-lceda-pro doctor
-lceda-pro mode query                    # 必须 ONLINE
-lceda-pro session list                  # 取 origin=user 的 alive 会话 ID
-lceda-pro invoke --session <id> --code "return await eda.dmt_Project.getCurrentProjectInfo();"
-lceda-pro invoke --session <id> --code "const t=await eda.dmt_EditorControl.openDocument('<pageUuid>'); await eda.dmt_EditorControl.waitForDocumentReady(t); return await eda.sch_Netlist.getNetlist('JLCEDA');"
-lceda-pro invoke --session <id> --code "return await eda.pcb_Drc.check(true,false,true);"
-```
-
-注意事项：`openProject` 的 `false` / 超时不等于工程没打开，务必回读 `getReadyState(uuid)` 与会话标题确认；`getCurrentRenderedAreaImage` 必须传当前激活的 tabId；PCB 2D 预览要传 PCB 画布 tabId 而非 PCB UUID。
-
-## 边界
-
-- 本例为初级考试板**复现核验**，不是原创设计；原电路归属以云端工程署名与来源为准。
+- 原理图与 PCB 的当前版本 **DRC 门禁未通过**，具体见上表；不把“已绘制完成”写成“电气验证通过”。
 - 未做样机实测、SMT 装配核查、Gerber/制造规则核查、带载/温升/纹波/EMC 测试。
-- 这是在线只读读取；没有本地 `eprj3`/`epro2` 工程快照可交付（云端工程无法直接落盘为文件夹工程），证据以 JSON + 截图 + 原始读取快照形式固化。
+- 由于在线云端工程无法直接落盘为本地 `eprj3`，重画工程保存在账号云端；本目录交付的是证据、截图、GIF 与脚本，不含本地工程文件夹。
+- 本例为初级考试板重画，非原创；原电路归属云端工程署名。
