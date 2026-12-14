@@ -1,0 +1,12 @@
+{
+  "tool": "layout-clearance",
+  "version": "1.0.0",
+  "components": 19,
+  "ok": true,
+  "overlap_count": 0,
+  "issue_count": 0,
+  "issues": [],
+  "source": "examples/B_STM32_MinSys/evidence/PCB迭代_布局v2_回读.json",
+  "eda_drc": "examples/B_STM32_MinSys/evidence/PCB迭代_布局v2_DRC.json",
+  "note": "布局 v2 经 EDA 回读坐标确认；DRC 57 violations 全为 No Connection，0 间距错误。"
+}

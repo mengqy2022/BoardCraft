@@ -96,6 +96,12 @@
       "item": "例子 B（STM32F103C8T6 最小系统）原理图全程真实录制",
       "detail": "半离线模式新建本地 eprj3 工程 BoardCraft_B_STM32_R1，标准 A4 图页 Board1/Schematic1/P1；按 C 编号精确命中 9 核心型号 + 辅助器件共 20 个，5 功能分区；网名即连接实现 15/15 关键网名，U1 全电源脚逐脚接齐；首轮 VSS_1/VSS_3 与相邻 VDD 短接（ONENETNAME=3）已定位重画消除，最终严格 DRC 0 error/0 fatal/0 短路/0 ONENETNAME，warn 逐条分类。10 帧 GIF + 工程快照 SHA256 + 网表/DRC/器件清单证据归档。标题栏写入 API 返回 true 但回读不变（EDA 缺陷）如实记录。PCB 阶段未执行，另起一轮；样机/纹波/SWD/HSE/USB 枚举等未测",
       "evidence": "examples/B_STM32_MinSys/全过程录制.gif、全过程录制说明.md、evidence/原理图网表_JLCEDA.json、原理图DRC.json、器件清单.json、DESIGN_EVIDENCE_B.md、录制工程快照/最终_20261213_2035/SHA256SUMS.txt"
+    },
+    {
+      "date": "2026-12-13",
+      "item": "例子 B PCB 布局阶段收敛 + 第 5 项绘制能力（布局间隙与最小通道）",
+      "detail": "按用户给出的 PCB 流程与『Y1/C5-C6 重叠、器件不得相互重叠、布局要按布线最小距离』反馈继续迭代：新增 layout_clearance() 能力，用封装实体盒检出首轮 9 项违规（C5/Y1、C6/Y1、C8/U2 实体重叠；J1/Y1/C5/R1/J2 超板框边距；R2/U3 通道仅 13mil），按『实体不重叠+通道≥40mil+板框内缩30mil』重排 19 器件，拉开 U1 与去耦电容、让出左侧逃线通道。检查器 0 项违规，EDA 回读坐标确认，布局 DRC 57 violations 全为 No Connection、0 间距错误。全仓 34 tests OK。连线与铺铜未收敛：布线器 v2 逐网门禁仅布通 3V3/5V 主干且产生 15 段悬空走线已如数回退；铺铜填充引擎与原生自动布线在半离线会话不可用。PCB 整体未通过验收、未合成 PCB GIF，如实记录于状态报告。",
+      "evidence": "examples/B_STM32_MinSys/PCB阶段状态报告.md、evidence/布局间隙检查_布局v2.json、evidence/PCB迭代_布局v2_回读.json、evidence/PCB迭代_最终状态_DRC.json、tools/design_checks.py、tests/test_design_capabilities.py、赛事开发时间线.md 第九节"
     }
   ],
   "upstream_dependency": {

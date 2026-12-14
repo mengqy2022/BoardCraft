@@ -2,11 +2,12 @@
 # -*- coding: utf-8 -*-
 """BoardCraft 绘制能力工具集（离线可运行，无需 EDA 在线）。
 
-四项能力，全部针对现有教学/实战工程暴露过的真实短板：
+五项能力，全部针对现有教学/实战工程暴露过的真实短板：
   1. footprint_pin_map  封装/引脚映射一致性校验（符号脚号 ↔ 封装焊盘 ↔ 网表）
   2. net_endpoint_check网名/端点/转角规则脚本化（10 网格、网名合并、90° 转角）
   3. pcb_stage_evidence PCB-V07/V08 证据自动化（装配/逐脚供电/回地/门禁+DRC分离）
   4. step_capture      录制帧清单工具（每步操作→真实画布截图→manifest→GIF 输入）
+  5. layout_clearance  布局实体碰撞 + 最小布线通道 + 板框边距校验（布局先行）
 
 设计原则：
 - 输入是结构化 JSON/CSV 或 EDA 导出的网表/坐标，不臆造工程状态。
@@ -294,3 +295,107 @@ def write_manifest(manifest: dict[str, Any], out_path: Path) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     return out_path
+
+
+# ---------------------------------------------------------------------------
+# 5. 布局实体碰撞 + 最小布线通道 + 板框边距
+# 背景：例子 B 首轮布局把 Y1 晶振与 C5/C6 负载电容实体叠在一起、C8 贴住 U2，
+#       且只按"焊盘能不能连上"布件，未给走线留通道，导致后续布线 155 处间距冲突。
+#       本能力把"布局先行、为布线预留最小距离"变成可机械判定的门禁。
+# ---------------------------------------------------------------------------
+@dataclass
+class ClearanceIssue:
+    kind: str             # OVERLAP / TIGHT / BOARD
+    a: str
+    b: str                # BOARD 类违规时 a == b
+    gap: float
+    detail: str
+
+@dataclass
+class ClearanceReport:
+    components: int = 0
+    issues: list[ClearanceIssue] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.issues
+
+    @property
+    def overlaps(self) -> list[ClearanceIssue]:
+        return [i for i in self.issues if i.kind == "OVERLAP"]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "tool": "layout-clearance",
+            "version": "1.0.0",
+            "components": self.components,
+            "ok": self.ok,
+            "overlap_count": len(self.overlaps),
+            "issue_count": len(self.issues),
+            "issues": [asdict(i) for i in self.issues],
+        }
+
+
+# 常见封装的实体半宽/半高（mil）。按封装本体尺寸取保守值，不含焊盘外伸。
+DEFAULT_BODY_HALF: dict[str, tuple[float, float]] = {
+    "C0603": (35.0, 18.0), "R0402": (22.0, 14.0), "R0603": (36.0, 18.0),
+    "HDR-TH_2P-P2.54-V-M-1": (65.0, 55.0),
+    "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5": (125.0, 82.0),
+    "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL": (180.0, 180.0),
+    "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR": (125.0, 100.0),
+    "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL": (185.0, 125.0),
+    "CRYSTAL-SMD_L11.4-W4.7-LS12.7": (225.0, 95.0),
+}
+
+
+def layout_clearance(
+    layout: dict[str, tuple[float, float, str] | list],
+    *,
+    body_half: dict[str, tuple[float, float]] | None = None,
+    channel: float = 40.0,
+    margin: float = 8.0,
+    board: tuple[float, float, float, float] = (100.0, 2300.0, -1500.0, -100.0),
+    board_margin: float = 30.0,
+) -> ClearanceReport:
+    """校验布局：实体不重叠、异件之间留出布线通道、器件在板框内并留边距。
+
+    layout: {参考位号: (x, y, 封装名)}，单位 mil。
+    channel: 两器件实体盒之间要求的最小间距（默认 40mil，可容纳 10mil 线宽+两侧间距）。
+    board:   (xmin, xmax, ymin, ymax)。
+    """
+    halves = dict(DEFAULT_BODY_HALF)
+    if body_half:
+        halves.update(body_half)
+    boxes: dict[str, tuple[float, float, float, float]] = {}
+    report = ClearanceReport(components=len(layout))
+    for ref, item in layout.items():
+        x, y, fp = item
+        if fp not in halves:
+            report.issues.append(ClearanceIssue("BOARD", ref, ref, 0.0,
+                                                f"未知封装实体尺寸: {fp}"))
+            continue
+        hw, hh = halves[fp]
+        boxes[ref] = (x - hw - margin, x + hw + margin, y - hh - margin, y + hh + margin)
+
+    for ref, (x1, x2, y1, y2) in boxes.items():
+        if (x1 < board[0] + board_margin or x2 > board[1] - board_margin
+                or y1 < board[2] + board_margin or y2 > board[3] - board_margin):
+            report.issues.append(ClearanceIssue(
+                "BOARD", ref, ref, 0.0,
+                f"实体盒超出板框边距 x[{x1:.1f},{x2:.1f}] y[{y1:.1f},{y2:.1f}]"))
+
+    refs = sorted(boxes)
+    for i, a in enumerate(refs):
+        ax1, ax2, ay1, ay2 = boxes[a]
+        for b in refs[i + 1:]:
+            bx1, bx2, by1, by2 = boxes[b]
+            dx = max(0.0, max(ax1 - bx2, bx1 - ax2))
+            dy = max(0.0, max(ay1 - by2, by1 - ay2))
+            overlap = ax1 < bx2 and bx1 < ax2 and ay1 < by2 and by1 < ay2
+            gap = math.hypot(dx, dy)
+            if overlap:
+                report.issues.append(ClearanceIssue("OVERLAP", a, b, -gap, "实体盒重叠"))
+            elif gap < channel:
+                report.issues.append(ClearanceIssue(
+                    "TIGHT", a, b, round(gap, 2), f"布线通道不足 {gap:.1f} < {channel:.0f}"))
+    return report

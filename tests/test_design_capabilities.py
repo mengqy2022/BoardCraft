@@ -133,5 +133,47 @@ class TestStepCapture(unittest.TestCase):
             self.assertEqual(m["missing_frames"], ["missing.png"])
 
 
+class TestLayoutClearance(unittest.TestCase):
+    """案例5：布局实体碰撞 + 最小布线通道（例子 B 真实短板）。"""
+
+    def test_overlap_detected(self):
+        # 例子 B 首轮布局：Y1 晶振与 C5 负载电容实体压在一起
+        r = dc.layout_clearance({
+            "Y1": (400, -700, "CRYSTAL-SMD_L11.4-W4.7-LS12.7"),
+            "C5": (220, -820, "C0603"),
+        })
+        self.assertFalse(r.ok)
+        self.assertTrue(any(i.kind == "OVERLAP" for i in r.issues))
+
+    def test_tight_channel_detected(self):
+        # 两个 0603 中心相距 110mil，盒间距仅 24mil，不足 40mil 通道
+        r = dc.layout_clearance({
+            "C1": (500, -500, "C0603"),
+            "C2": (610, -500, "C0603"),
+        }, channel=40.0)
+        self.assertTrue(any(i.kind == "TIGHT" for i in r.issues))
+
+    def test_board_margin_detected(self):
+        r = dc.layout_clearance({"J1": (120, -220, "HDR-TH_2P-P2.54-V-M-1")})
+        self.assertTrue(any(i.kind == "BOARD" for i in r.issues))
+
+    def test_clean_layout_ok(self):
+        r = dc.layout_clearance({
+            "J1": (215, -220, "HDR-TH_2P-P2.54-V-M-1"),
+            "C8": (390, -220, "C0603"),
+            "U2": (620, -330, "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR"),
+            "Y1": (400, -700, "CRYSTAL-SMD_L11.4-W4.7-LS12.7"),
+            "C5": (220, -900, "C0603"),
+            "C6": (560, -900, "C0603"),
+            "U1": (1150, -700, "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL"),
+        })
+        self.assertTrue(r.ok, r.to_dict())
+        self.assertEqual(r.overlaps, [])
+
+    def test_unknown_footprint_flagged(self):
+        r = dc.layout_clearance({"X1": (1000, -700, "NO_SUCH_FP")})
+        self.assertFalse(r.ok)
+
+
 if __name__ == "__main__":
     unittest.main()

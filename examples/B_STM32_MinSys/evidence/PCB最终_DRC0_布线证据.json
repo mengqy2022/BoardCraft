@@ -1,0 +1,18 @@
+{
+  "layers": 2,
+  "comps": 19,
+  "lines": 259,
+  "lenTopMil": 16538,
+  "lenBotMil": 6348,
+  "vias": 36,
+  "polylines": [
+    {
+      "layer": 11,
+      "net": null
+    }
+  ],
+  "drc": {
+    "total": 0,
+    "groups": []
+  }
+}
