@@ -1,0 +1,28 @@
+{
+  "project": "实例C_GD32四层对照重录",
+  "project_uuid": "d67cf5e896f2ea0240739d568faa7d354ec639cc04a53cd95b7b5fa057533a7e",
+  "pcb_uuid": "a4531257db454f83",
+  "eda": "JLCEDA Pro 4.1.128",
+  "mode": "HALF_OFFLINE",
+  "date": "2026-12-14",
+  "session_opened_from": "E:/LCEDA-Pro/projects/实例C_GD32四层对照重录/实例C_GD32四层对照重录.eprj3",
+  "source_project": "projects/Skill_Demo_GD32E230_R1",
+  "verification": {
+    "ready": "ready",
+    "copper_layers": 4,
+    "components": 36,
+    "traces": 540,
+    "vias": 60,
+    "pours": 4,
+    "drc_error_count": 0,
+    "drc_method": "eda.pcb_Drc.check(true,false,true)",
+    "open_document": "eda.dmt_EditorControl.openDocument('a4531257db454f83') + waitForDocumentReady + activateDocument",
+    "screenshot_2d_preview": "eda.dmt_EditorControl.openPcb2DPreview(tabId) -> waitForDocumentReady -> activateDocument -> getCurrentRenderedAreaImage(previewTabId); 410809 bytes"
+  },
+  "source_hashes": {
+    "PCB_BoardCraft_R1.epcb": "f02ffac7d4c97f01effe8894ab45d0a610d1f6091e65bd8b643b7e0bd9d121c5",
+    "P1_ORIGINAL.esch": "b8936ac60a48b372b92aa37d8ba65541f3ca1679948ab19e7c2291fe6015afa4",
+    "ORIGINAL.epcb": "b2f60933ceb641e45d8f6cbd3c57e2792337371167552757274b657dfaa7c3cb"
+  },
+  "note": "本文件为 2026-12-14 当前 EDA 会话对四层副本工程的真实回读；底层设计证据链（DRC、网表、装配、Gerber、规则门禁）见 PCB_STAGE_FINAL.json / replay_final_drc.json / ENGINEERING_REVIEW.md。原版两层与副本四层对照见 双四层对照.gif。"
+}

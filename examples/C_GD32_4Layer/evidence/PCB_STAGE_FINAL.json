@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "project": "Skill_Demo_GD32E230_R1",
+  "revision": "R1-four-layer-final",
+  "stage": "final",
+  "artifacts": {
+    "pcb": {
+      "path": "PCB_BoardCraft_R1.epcb",
+      "sha256": "f02ffac7d4c97f01effe8894ab45d0a610d1f6091e65bd8b643b7e0bd9d121c5"
+    },
+    "inventory": {
+      "path": "inventory.json",
+      "sha256": "80b0740c2e84c8605ae1de94bbac633ebd292b05757da1b798962652bb8647b1"
+    },
+    "review": {
+      "path": "ENGINEERING_REVIEW.md",
+      "sha256": "0227f95b673cd79f1e249c02a1bde4ce044bb32d0d7609f3a4a6d37e07f06c12"
+    },
+    "assembly": {
+      "path": "assembly_final.json",
+      "sha256": "06e77d75e92b263036c3156e4879bdfef2de79ec49a4663a45f994833436eb23"
+    },
+    "rule": {
+      "path": "rule_gate_final.txt",
+      "sha256": "fdf9a821dcfa9676d5f4b4a998faa87ab4ad23999f1b46d962456c825e51dc90"
+    },
+    "pad": {
+      "path": "pad_final_review.json",
+      "sha256": "550bf8f66e2c2afb9e1e0d96b2a062222cbee7428cdcd30d099546a8c21c770a"
+    },
+    "drc": {
+      "path": "replay_final_drc.json",
+      "sha256": "85c36e291e058631ed8da48752dd8199544b899e05c2787049b98c5f3781c2ce"
+    },
+    "verification": {
+      "path": "verification.json",
+      "sha256": "663ce0a6e34d1aee30d9e559ea63a65744b61e8a5957bfb8261cd91894196988"
+    },
+    "power": {
+      "path": "power_path_review.json",
+      "sha256": "1ad11a59dc984241c567231326e7ecbdb7ade2f1cbaba5ea212bb0a1cbc5dfd7"
+    },
+    "routing": {
+      "path": "routing_gate_final.txt",
+      "sha256": "5af235ef27a541ba1daf5e07b3cc703009ff984d53b5de9e1f2e4f530dd22ee2"
+    },
+    "pretear": {
+      "path": "replay_pretear_drc.json",
+      "sha256": "c9736ee8c02be4e3e66bf0e4713a92898c819135d7807d3a387c6a0ba3039778"
+    },
+    "angle": {
+      "path": "angle_plan.json",
+      "sha256": "9c379f14256d764110c7b9570b2d51baa4f1baab372375d84a8eab3116fbb75d"
+    }
+  },
+  "checks": {
+    "INVENTORY": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "verification"
+      ],
+      "rationale": "36 components, 178 pin-net entries/180 physical pads; supply-pin inventory checked against GD32E230 LQFP48 pinout."
+    },
+    "RULE_GATE": {
+      "status": "pass",
+      "evidence": [
+        "rule",
+        "routing"
+      ],
+      "rationale": "Workspace rule-ID gate and current source module routing separately passed."
+    },
+    "PCB-P01": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "assembly"
+      ],
+      "rationale": "Current layout/mechanical and object-specific supply/crystal/interface planning reviewed; limited to layout-stage scope described in report."
+    },
+    "PCB-P09": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "verification"
+      ],
+      "rationale": "Four physical SIGNAL copper layers; Inner1 mixed ordinary/power plus GND, Inner2 only GND copper. No native PLANE claim."
+    },
+    "PCB-P10": {
+      "status": "not_applicable",
+      "evidence": [
+        "review"
+      ],
+      "rationale": "No partitioned power region. Supplies use width-constrained traces; ordinary GND pours reviewed separately."
+    },
+    "PCB-P11": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "assembly"
+      ],
+      "rationale": "Current layout/mechanical and object-specific supply/crystal/interface planning reviewed; limited to layout-stage scope described in report."
+    },
+    "PCB-V04": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "assembly"
+      ],
+      "rationale": "Current layout/mechanical and object-specific supply/crystal/interface planning reviewed; limited to layout-stage scope described in report."
+    },
+    "PCB-L01/L17/L20": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "assembly"
+      ],
+      "rationale": "Current layout/mechanical and object-specific supply/crystal/interface planning reviewed; limited to layout-stage scope described in report."
+    },
+    "PCB-L18": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "assembly"
+      ],
+      "rationale": "Current layout/mechanical and object-specific supply/crystal/interface planning reviewed; limited to layout-stage scope described in report."
+    },
+    "PCB-R18": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "assembly"
+      ],
+      "rationale": "Current layout/mechanical and object-specific supply/crystal/interface planning reviewed; limited to layout-stage scope described in report."
+    },
+    "NETLIST": {
+      "status": "pass",
+      "evidence": [
+        "verification"
+      ],
+      "rationale": "P1 and PCB exact pin-net maps equal; original design records preserved apart from session header."
+    },
+    "CONNECTIVITY": {
+      "status": "pass",
+      "evidence": [
+        "drc",
+        "verification"
+      ],
+      "rationale": "Current complete native DRC has no unconnected expected network."
+    },
+    "DRC": {
+      "status": "pass",
+      "evidence": [
+        "drc"
+      ],
+      "rationale": "Actual final replay restore/repour full DRC [] and passed true."
+    },
+    "PCB-G06/G08": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "drc",
+        "power"
+      ],
+      "rationale": "Ground pours and near vias precede remaining short returns; final all expected GND connected."
+    },
+    "PCB-R07": {
+      "status": "pass",
+      "evidence": [
+        "angle",
+        "verification"
+      ],
+      "rationale": "All four copper layers audited, 12 local orthogonal junctions corrected; final 90-degree pairs zero."
+    },
+    "PCB-R11/R12": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "verification"
+      ],
+      "rationale": "All power/GND 20/10mil; real-node intervals reviewed without mixed widths; no claimed load-current certification."
+    },
+    "PCB-R14/R17": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "verification"
+      ],
+      "rationale": "USB actual route lengths/skew and continuous Inner2 geometric samples reviewed; exact manufacturing impedance/eye/TDR remain unverified and no 90-ohm claim made."
+    },
+    "PCB-L21": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "verification"
+      ],
+      "rationale": "Header and USB coordinate/rotation/layer/footprint baseline retained, functional labels preserved."
+    },
+    "PCB-V02": {
+      "status": "pass",
+      "evidence": [
+        "review"
+      ],
+      "rationale": "Arial visible text/attributes and pin functions reviewed; corrected PCB VBAT text to actual3V3; compact-label/1:1 physical readability limits retained."
+    },
+    "PCB-V06": {
+      "status": "pass",
+      "evidence": [
+        "pretear",
+        "drc",
+        "verification"
+      ],
+      "rationale": "Current complete pre-teardrop DRC passed; 53 applicable teardrops, four-layer repour and full final DRC passed."
+    },
+    "FAB": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "verification"
+      ],
+      "rationale": "Native/4-layer Gerber ZIPs intact, G1/G2 and drill layers present; geometry record export comparison. Vendor stackup/CAM/assembly order release remains pending."
+    },
+    "PI": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power"
+      ],
+      "rationale": "Supply/bypass and complete copper-ground graph reviewed, width bottlenecks recorded; model not a PDN inductance/impedance simulation, unknown external loads unvalidated."
+    },
+    "SI": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "verification"
+      ],
+      "rationale": "Review scope covers actual interface topology, USB length difference/ground samples, crystal branches; actual impedance, timing margins and startup not claimed."
+    },
+    "EMC": {
+      "status": "pass",
+      "evidence": [
+        "review"
+      ],
+      "rationale": "Clock/interface return and lack of added protection explicitly reviewed; no compliance or prototype tests."
+    },
+    "THERMAL": {
+      "status": "pass",
+      "evidence": [
+        "review"
+      ],
+      "rationale": "LDO dissipated power relation and unknown external current/environment documented; no thermal acceptance claimed."
+    }
+  },
+  "components": {
+    "C1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C10": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C11": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C12": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C13": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C14": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C15": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C16": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C2": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C3": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C4": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C5": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C6": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C7": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C8": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "C9": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "H1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "H2": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "H3": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "H4": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "LDO1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "LED1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "LED2": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "R1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "R2": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "R3": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "R4": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "R5": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "R6": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "R7": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "SW1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "U1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "U2": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "USB1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "X1": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    },
+    "X2": {
+      "status": "pass",
+      "evidence": [
+        "assembly",
+        "pad",
+        "review"
+      ],
+      "rationale": "Actual footprint body geometry and nearest neighbor clearance reviewed; solder/tool/physical tolerance limits recorded."
+    }
+  },
+  "power_pins": {
+    "U1.1": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association C10.2; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    },
+    "U1.9": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association C11.2; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    },
+    "U1.24": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association C9.2; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    },
+    "U1.48": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association C12.2; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    },
+    "U2.5": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association C7.2; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    },
+    "U2.8": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association C6.1; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    },
+    "LDO1.1": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association C1/C2 input bypass; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    },
+    "LDO1.3": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association Tied to +5V enable, review shared VIN supply; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    },
+    "LDO1.5": {
+      "status": "pass",
+      "evidence": [
+        "review",
+        "power",
+        "verification"
+      ],
+      "rationale": "Actual supply/bypass association and GND connectivity checked; current DRC, derived copper/pour paths and explicit unmeasured performance limits. Layout supply/bypass association C3/C4 output bypass; reserved same-side local supply and short return-to-GND-plane access, final routed copper still requires review."
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "skill_version": "3.0.1",
+  "project": "Skill_Demo_GD32E230_R1",
+  "revision": "R1-four-layer-final",
+  "source_sha256": "f02ffac7d4c97f01effe8894ab45d0a610d1f6091e65bd8b643b7e0bd9d121c5",
+  "stage": "final",
+  "modules": {
+    "analog": {
+      "references": [
+        "references/power-ground.md",
+        "references/verification.md"
+      ],
+      "rules": [
+        "PCB-V09"
+      ],
+      "trigger": "sensitive analog signal path",
+      "evidence_required": true
+    },
+    "common": {
+      "references": [
+        "references/design-workflow.md"
+      ],
+      "rules": [
+        "HW-01–07"
+      ],
+      "trigger": "all hardware tasks",
+      "evidence_required": true
+    },
+    "crystal": {
+      "references": [
+        "references/differential-crystal.md"
+      ],
+      "rules": [
+        "PCB-L18/L19"
+      ],
+      "trigger": "oscillator sensitive loop",
+      "evidence_required": true
+    },
+    "high-speed": {
+      "references": [
+        "references/differential-crystal.md"
+      ],
+      "rules": [
+        "PCB-R14/R17"
+      ],
+      "trigger": "edge/timing/interface-qualified high speed",
+      "evidence_required": true
+    },
+    "multilayer": {
+      "references": [
+        "references/layout-manufacturing.md",
+        "references/power-ground.md"
+      ],
+      "rules": [
+        "PCB-P09/P10"
+      ],
+      "trigger": "more than two actual copper layers",
+      "evidence_required": true
+    },
+    "pcb": {
+      "references": [
+        "references/layout-manufacturing.md",
+        "references/pcb-stage-review.md",
+        "references/verification.md"
+      ],
+      "rules": [
+        "PCB-V07",
+        "PCB-V08",
+        "PCB-V09",
+        "PCB-P11",
+        "PCB-V04"
+      ],
+      "trigger": "PCB layout/routing/final",
+      "evidence_required": true
+    },
+    "power": {
+      "references": [
+        "references/power-ground.md"
+      ],
+      "rules": [
+        "PCB-L01/L17/L20/L22",
+        "PCB-G06/G08",
+        "PCB-R11/R12"
+      ],
+      "trigger": "PCB supply and complete return review",
+      "evidence_required": true
+    },
+    "silkscreen": {
+      "references": [
+        "references/pcb-silkscreen.md"
+      ],
+      "rules": [
+        "PCB-V02"
+      ],
+      "trigger": "PCB text and manufacturing output",
+      "evidence_required": true
+    }
+  },
+  "classification": {
+    "analog": {
+      "state": "present",
+      "evidence": "P1_ORIGINAL.enet / LAYOUT_REVIEW.md: GD32E230+CH340N+LDO+USB+two crystals; rigid two-layer PCB"
+    },
+    "crystal": {
+      "state": "present",
+      "evidence": "P1_ORIGINAL.enet / LAYOUT_REVIEW.md: GD32E230+CH340N+LDO+USB+two crystals; rigid two-layer PCB"
+    },
+    "differential": {
+      "state": "present",
+      "evidence": "P1_ORIGINAL.enet / LAYOUT_REVIEW.md: GD32E230+CH340N+LDO+USB+two crystals; rigid two-layer PCB"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "P1_ORIGINAL.enet / LAYOUT_REVIEW.md: GD32E230+CH340N+LDO+USB+two crystals; rigid two-layer PCB"
+    },
+    "high_speed": {
+      "state": "present",
+      "evidence": "P1_ORIGINAL.enet / LAYOUT_REVIEW.md: GD32E230+CH340N+LDO+USB+two crystals; rigid two-layer PCB"
+    },
+    "power": {
+      "state": "present",
+      "evidence": "P1_ORIGINAL.enet / LAYOUT_REVIEW.md: GD32E230+CH340N+LDO+USB+two crystals; rigid two-layer PCB"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "P1_ORIGINAL.enet / LAYOUT_REVIEW.md: GD32E230+CH340N+LDO+USB+two crystals; rigid two-layer PCB"
+    },
+    "switching_power": {
+      "state": "absent",
+      "evidence": "P1_ORIGINAL.enet / LAYOUT_REVIEW.md: GD32E230+CH340N+LDO+USB+two crystals; rigid two-layer PCB"
+    }
+  },
+  "unresolved": [],
+  "routing_status": "classified",
+  "evidence_status": "not_checked",
+  "note": "Classification is not electrical, DRC or stage approval."
+}

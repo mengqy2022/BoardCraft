@@ -1,0 +1,33 @@
+{
+  "task": "GD32E230 PCB comparison and BoardCraft v3.0.1 migration",
+  "project": "63e3564e1900448a8e9e4127a0f4e66c",
+  "variant": "a4531257db454f83",
+  "drc": {
+    "errors": 0,
+    "strict_passed": true,
+    "evidence": "replay_final_drc.json"
+  },
+  "schematic_and_original_pcb": "Unchanged design records; DOCHEAD session metadata excluded",
+  "delivery": [
+    "GD32E230_BoardCraft_R1.epro2",
+    "GD32E230_BoardCraft_R1_Gerber.zip",
+    "PCB_BoardCraft_R1.epcb",
+    "PCB_BoardCraft_R1.enet",
+    "verification.json",
+    "PCB_STAGE_FINAL.json",
+    "ENGINEERING_REVIEW.md"
+  ],
+  "source_commit": "6634e32b904c436169b7bb195605a0d4e700b7d9",
+  "github": "https://github.com/mengqy2022/boardcraft",
+  "release": "https://github.com/mengqy2022/boardcraft/releases/tag/v3.0.0",
+  "shutdown": "User explicitly requested shutdown after task completion; execute only after remote attachment verification.",
+  "sha256": {
+    "GD32E230_BoardCraft_R1.epro2": "2137544e1198f5496a22a2a8d2c19ee5cfa8bbac528133dad6cb5cfa25766796",
+    "GD32E230_BoardCraft_R1_Gerber.zip": "8488ab53f79549c70d8d8ce915035f656748e2747aaa68c40b073ba79800f10d",
+    "PCB_BoardCraft_R1.epcb": "f02ffac7d4c97f01effe8894ab45d0a610d1f6091e65bd8b643b7e0bd9d121c5",
+    "PCB_BoardCraft_R1.enet": "cda39519e2af8e5d1fe15788b54f9a5f3325fc95bad6c814af1b12de4912d871",
+    "verification.json": "663ce0a6e34d1aee30d9e559ea63a65744b61e8a5957bfb8261cd91894196988",
+    "PCB_STAGE_FINAL.json": "397bb6a03a59cc8da5a0b5f9a227dd9a16fe71d6d7b40972b7ce9058476f8e13",
+    "ENGINEERING_REVIEW.md": "0227f95b673cd79f1e249c02a1bde4ce044bb32d0d7609f3a4a6d37e07f06c12"
+  }
+}
