@@ -1,0 +1,86 @@
+{
+  "source": "JLCEDA Pro 4.1.128 ONLINE 会话实时读取（未修改原工程）",
+  "project": {
+    "uuid": "d4bf8e61a7ad4ea39ca9cc3be7bc13e2",
+    "friendlyName": "孟庆瑶-10887693A-0-20mA 电流输出板"
+  },
+  "pcb": {
+    "uuid": "4469ff72b22813a5",
+    "name": "PCB1",
+    "boardName": "Board1"
+  },
+  "summary": {
+    "activeCopperLayers": 2,
+    "components": 78,
+    "copperTracks": 401,
+    "vias": 73,
+    "pours": 2,
+    "pouredFills": 2,
+    "boardOutlinePolylines": 1,
+    "drcViolationGroups": 0,
+    "drcErrors": 0
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer"
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer"
+    }
+  ],
+  "tracksByLayer": [
+    {
+      "layerId": 1,
+      "layerName": "Top Layer",
+      "segmentCount": 364,
+      "lengthMil": 30826.52
+    },
+    {
+      "layerId": 2,
+      "layerName": "Bottom Layer",
+      "segmentCount": 37,
+      "lengthMil": 4915.26
+    }
+  ],
+  "viasByNet": {
+    "GND": 40,
+    "VBUS": 6,
+    "+3V3": 7,
+    "+12V": 8,
+    "PA5": 2,
+    "$1N135": 2,
+    "$1N134": 2,
+    "$1N57": 2,
+    "$1N166": 2,
+    "$1N60": 2
+  },
+  "pours": [
+    {
+      "primitiveId": "a340f0d30be909a0",
+      "net": "GND",
+      "layer": 1,
+      "name": "POUR1",
+      "fillMethod": "solid"
+    },
+    {
+      "primitiveId": "6c0800f9dfadc202",
+      "net": "GND",
+      "layer": 2,
+      "name": "POUR2",
+      "fillMethod": "solid"
+    }
+  ],
+  "boardOutline": [
+    {
+      "primitiveId": "8eda55f7a11ffce6",
+      "layer": 11
+    }
+  ],
+  "drc": [],
+  "screenshots": [
+    "frames/原理图_P1_当前会话.png",
+    "frames/PCB_2D预览_当前会话.png"
+  ]
+}
