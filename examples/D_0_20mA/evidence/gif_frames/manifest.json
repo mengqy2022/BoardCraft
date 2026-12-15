@@ -84,21 +84,111 @@
     "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\13_sch_frames.png"
   },
   {
-    "frame": "14_pcb_placement",
-    "action": "PCB 器件布局（78 器件，未布线）",
-    "detail": "蓝色细线为未布线的飞线（ratline）",
-    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\14_pcb_placement.png"
+    "frame": "pcb_00_empty",
+    "action": "PCB 板框完成（空板待布局）",
+    "detail": "78 个器件待摆放；品红 = Board Outline 图层",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_00_empty.png"
   },
   {
-    "frame": "15_pcb_outline",
-    "action": "PCB 板框完成（器件布局 + 板框）",
-    "detail": "品红色为 Board Outline 图层",
-    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\15_pcb_outline.png"
+    "frame": "pcb_01_place1",
+    "action": "PCB 布局 1/8：摆放 10 个器件",
+    "detail": "接口/安装孔/连接器（C7 C8 R2 U2 C5 C6 等 10 个）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_01_place1.png"
   },
   {
-    "frame": "16_pcb_routing",
-    "action": "PCB 布线完成（DRC 0 / 0）",
-    "detail": "484 走线 / 75 过孔 / 2 层铺铜 / 45 网络全部连通 / 飞线 0",
-    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\16_pcb_routing.png"
+    "frame": "pcb_02_place2",
+    "action": "PCB 布局 2/8：摆放 10 个器件",
+    "detail": "USB1 接口与 Q2 输出级（R18 C9 U3 R17 C23 Q2 CN2 USB1 C22 R14）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_02_place2.png"
+  },
+  {
+    "frame": "pcb_03_place3",
+    "action": "PCB 布局 3/8：摆放 10 个器件",
+    "detail": "DC-DC 升压与 LDO 输入级（C10 C12 R4 U4 C24 R3 R6 C21 U1 R1）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_03_place3.png"
+  },
+  {
+    "frame": "pcb_04_place4",
+    "action": "PCB 布局 4/8：摆放 10 个器件",
+    "detail": "电流采样与运放级（C2 C1 R19 D1 R15 U7 C4 C3 R20 R16）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_04_place4.png"
+  },
+  {
+    "frame": "pcb_05_place5",
+    "action": "PCB 布局 5/8：摆放 10 个器件",
+    "detail": "主控 U6 与电感 L1（R12 D2 U6 C25 R13 C20 L1 R5 C11 C14）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_05_place5.png"
+  },
+  {
+    "frame": "pcb_06_place6",
+    "action": "PCB 布局 6/8：摆放 10 个器件",
+    "detail": "模拟前端与精密电阻（C16 R7 C17 U5 R8 C13 Q1 R11 R9 D3）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_06_place6.png"
+  },
+  {
+    "frame": "pcb_07_place7",
+    "action": "PCB 布局 7/8：摆放 10 个器件",
+    "detail": "电压采集 / 晶振 / 运放 U8（C27 C15 R21 C26 CN1 CN3 C19 U8 X1 C18）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_07_place7.png"
+  },
+  {
+    "frame": "pcb_08_place8",
+    "action": "PCB 布局 8/8：摆放 8 个器件",
+    "detail": "按键与剩余无源件（R10 D4 SW3 SW4 SW1 SW2 SCREW3 SCREW4）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_08_place8.png"
+  },
+  {
+    "frame": "pcb_01_route1",
+    "action": "PCB 布线 1/8：布 VBUS 电源主干",
+    "detail": "VBUS 电源主干：59 段走线 / 6 过孔",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_01_route1.png"
+  },
+  {
+    "frame": "pcb_02_route2",
+    "action": "PCB 布线 2/8：布 +3V3 电源主干",
+    "detail": "+3V3 电源主干：80 段走线 / 7 过孔",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_02_route2.png"
+  },
+  {
+    "frame": "pcb_03_route3",
+    "action": "PCB 布线 3/8：布 +12V 电源主干",
+    "detail": "+12V 电源主干：42 段走线 / 8 过孔",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_03_route3.png"
+  },
+  {
+    "frame": "pcb_04_route4",
+    "action": "PCB 布线 4/8：布 GND 地网络",
+    "detail": "GND 地网络：62 段走线 / 44 过孔（含底层换层过孔）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_04_route4.png"
+  },
+  {
+    "frame": "pcb_05_route5",
+    "action": "PCB 布线 5/8：布 电流输出与采样信号",
+    "detail": "电流输出与采样信号：60 段走线 / 6 过孔",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_05_route5.png"
+  },
+  {
+    "frame": "pcb_06_route6",
+    "action": "PCB 布线 6/8：布 传感器与模拟前端",
+    "detail": "传感器与模拟前端：58 段走线 / 2 过孔",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_06_route6.png"
+  },
+  {
+    "frame": "pcb_07_route7",
+    "action": "PCB 布线 7/8：布 主控 IO 信号",
+    "detail": "主控 IO 信号：60 段走线",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_07_route7.png"
+  },
+  {
+    "frame": "pcb_08_route8",
+    "action": "PCB 布线 8/8：布 剩余网络与 PA 口",
+    "detail": "剩余网络与 PA 口：71 段走线 / 2 过孔",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_08_route8.png"
+  },
+  {
+    "frame": "pcb_09_done",
+    "action": "PCB 布线完成（铺铜 + 覆铜，DRC 0/0）",
+    "detail": "484 走线 / 75 过孔 / 2 层铺铜 / 45 网络全连通 / 飞线 0",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\pcb_09_done.png"
   }
 ]
