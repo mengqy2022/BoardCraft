@@ -1,0 +1,1 @@
+{"ok":true,"value":[{"net":"GND","layer":1,"name":"POUR1","lw":0.2,"fill":"solid","prio":0,"silos":false,"complex":{"polygon":["R",240,2180,3670,2100,0,0]}},{"net":"GND","layer":2,"name":"POUR2","lw":0.2,"fill":"solid","prio":0,"silos":false,"complex":{"polygon":["R",230,2185,3645,2090,0,0]}}],"logs":[],"durationMs":1206}

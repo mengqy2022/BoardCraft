@@ -1,0 +1,13 @@
+const S=(await eda.dmt_Schematic.getAllSchematicPagesInfo())[0];
+const TAB=await eda.dmt_EditorControl.openDocument(S.uuid);
+await eda.dmt_EditorControl.activateDocument(TAB);
+await new Promise(r=>setTimeout(r,900));
+const out={};
+const b1=await eda.dmt_EditorControl.zoomToAllPrimitives(TAB);
+out.afterZoomAll=JSON.parse(JSON.stringify(b1));
+const z=await eda.dmt_EditorControl.zoomToRegion(7,1138,808,15,TAB);
+out.zr=z;
+await new Promise(r=>setTimeout(r,500));
+const b2=await eda.dmt_EditorControl.zoomToAllPrimitives(TAB);
+out.afterZoomRegionThenAll=JSON.parse(JSON.stringify(b2));
+return out;

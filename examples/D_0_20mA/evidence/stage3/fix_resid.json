@@ -1,0 +1,353 @@
+{
+ "del": [
+  "OK $1N19 4132ce7867329269",
+  "OK $1N17 e9e6da4614e42fa9"
+ ],
+ "linesBefore": 404,
+ "linesAfter": 402,
+ "drcGroups": 1,
+ "drcDetail": 31,
+ "detail": [
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "Via",
+   "o1": "(VBUS): e349",
+   "net": "VBUS",
+   "pos": {
+    "x": 60.013850000000005,
+    "y": 147.73112
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "Via",
+   "o1": "(VBUS): e348",
+   "net": "VBUS",
+   "pos": {
+    "x": 62.807500000000005,
+    "y": 147.73112
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "Via",
+   "o1": "(VBUS): e351",
+   "net": "VBUS",
+   "pos": {
+    "x": 59.79819,
+    "y": 166.69164
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "Via",
+   "o1": "(VBUS): e350",
+   "net": "VBUS",
+   "pos": {
+    "x": 62.69776,
+    "y": 166.69164
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "Via",
+   "o1": "(VBUS): e353",
+   "net": "VBUS",
+   "pos": {
+    "x": 75.49917,
+    "y": 116.98652999999999
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "Via",
+   "o1": "(VBUS): e352",
+   "net": "VBUS",
+   "pos": {
+    "x": 72.49985000000001,
+    "y": 116.98652999999999
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "SMD Pad",
+   "o1": "(VBUS): L1_1",
+   "net": "VBUS",
+   "pos": {
+    "x": 75.53200000000001,
+    "y": 109
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "SMD Pad",
+   "o1": "(VBUS): USB1_A4B9",
+   "net": "VBUS",
+   "pos": {
+    "x": 56.53441000000001,
+    "y": 166.67914999999994
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "SMD Pad",
+   "o1": "(VBUS): USB1_B4A9",
+   "net": "VBUS",
+   "pos": {
+    "x": 56.53441000000001,
+    "y": 147.78114999999997
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "VBUS",
+   "type": "SMD Pad",
+   "o1": "(VBUS): C2_2",
+   "net": "VBUS",
+   "pos": {
+    "x": 72.5,
+    "y": 136.256
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "SMD Pad",
+   "o1": "(+3V3): U6_5",
+   "net": "+3V3",
+   "pos": {
+    "x": 201.71235,
+    "y": 97.19319999999999
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "SMD Pad",
+   "o1": "(+3V3): U6_4",
+   "net": "+3V3",
+   "pos": {
+    "x": 199.74435,
+    "y": 97.19319999999999
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "SMD Pad",
+   "o1": "(+3V3): U6_6",
+   "net": "+3V3",
+   "pos": {
+    "x": 203.68134999999998,
+    "y": 97.19319999999999
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "SMD Pad",
+   "o1": "(+3V3): U6_7",
+   "net": "+3V3",
+   "pos": {
+    "x": 205.64935,
+    "y": 97.19319999999999
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "Via",
+   "o1": "(+3V3): e364",
+   "net": "+3V3",
+   "pos": {
+    "x": 204.66535,
+    "y": 102.5
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "Via",
+   "o1": "(+3V3): e363",
+   "net": "+3V3",
+   "pos": {
+    "x": 201.5,
+    "y": 102.5
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "Via",
+   "o1": "(+3V3): e380",
+   "net": "+3V3",
+   "pos": {
+    "x": 108.5,
+    "y": 150.5
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "SMD Pad",
+   "o1": "(+3V3): C10_2",
+   "net": "+3V3",
+   "pos": {
+    "x": 106.74400000000003,
+    "y": 154
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "Via",
+   "o1": "(+3V3): e354",
+   "net": "+3V3",
+   "pos": {
+    "x": 99.5,
+    "y": 93
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "Via",
+   "o1": "(+3V3): e355",
+   "net": "+3V3",
+   "pos": {
+    "x": 104,
+    "y": 93
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "SMD Pad",
+   "o1": "(+3V3): C9_2",
+   "net": "+3V3",
+   "pos": {
+    "x": 106.74400000000003,
+    "y": 169
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "Via",
+   "o1": "(+3V3): e379",
+   "net": "+3V3",
+   "pos": {
+    "x": 108,
+    "y": 173.5
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+3V3",
+   "type": "SMD Pad",
+   "o1": "(+3V3): C27_1",
+   "net": "+3V3",
+   "pos": {
+    "x": 100,
+    "y": 82.256
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+12V",
+   "type": "Via",
+   "o1": "(+12V): e372",
+   "net": "+12V",
+   "pos": {
+    "x": 285.5,
+    "y": 114.88949
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+12V",
+   "type": "Via",
+   "o1": "(+12V): e371",
+   "net": "+12V",
+   "pos": {
+    "x": 285.5,
+    "y": 117.5
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+12V",
+   "type": "Via",
+   "o1": "(+12V): e374",
+   "net": "+12V",
+   "pos": {
+    "x": 284.5,
+    "y": 144.93769
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+12V",
+   "type": "Via",
+   "o1": "(+12V): e373",
+   "net": "+12V",
+   "pos": {
+    "x": 284.5,
+    "y": 148
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+12V",
+   "type": "Via",
+   "o1": "(+12V): e358",
+   "net": "+12V",
+   "pos": {
+    "x": 221.73557,
+    "y": 157.5
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+12V",
+   "type": "Via",
+   "o1": "(+12V): e359",
+   "net": "+12V",
+   "pos": {
+    "x": 225.06538,
+    "y": 157.5
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+12V",
+   "type": "Via",
+   "o1": "(+12V): e357",
+   "net": "+12V",
+   "pos": {
+    "x": 228.5,
+    "y": 157.5
+   }
+  },
+  {
+   "grp": "Connection Error",
+   "sub": "+12V",
+   "type": "Via",
+   "o1": "(+12V): e356",
+   "net": "+12V",
+   "pos": {
+    "x": 138,
+    "y": 130
+   }
+  }
+ ]
+}

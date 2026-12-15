@@ -1,0 +1,4 @@
+
+[1215/213427.451:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+{"ok":false,"error":{"code":"EXECUTION_ERROR","message":"Cannot read properties of undefined (reading 'getAllSchematicsInfo')","cause":{"name":"TypeError"}}}
+EXECUTION_ERROR: Cannot read properties of undefined (reading 'getAllSchematicsInfo')

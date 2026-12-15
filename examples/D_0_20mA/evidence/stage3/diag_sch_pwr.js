@@ -1,0 +1,12 @@
+const S=(await eda.dmt_Schematic.getAllSchematicPagesInfo())[0];
+const TAB=await eda.dmt_EditorControl.openDocument(S.uuid);
+await eda.dmt_EditorControl.activateDocument(TAB);
+const cs=await eda.sch_PrimitiveComponent.getAll();
+const flags=cs.filter(c=>c.componentType==='netflag');
+const parts=cs.filter(c=>c.componentType==='part');
+const targetDes=['C7','C8','C14','R12','R13','U2','U5','C3','C4','C13','D1','Q1','R3','C6','C18','C19','X1','U1'];
+const tp=parts.filter(p=>targetDes.includes(p.designator)).map(p=>({des:p.designator,uid:p.uniqueId,x:p.x,y:p.y}));
+const fl=flags.map(f=>({name:f.name,des:f.designator,uid:f.uniqueId,x:f.x,y:f.y,sub:f.subPartName}));
+const wires=await eda.sch_PrimitiveWire.getAll();
+const wn=wires.map(w=>({net:w.net,line:w.line}));
+return {partsCount:parts.length,flagsCount:flags.length,flags:fl,targets:tp,wireNets:wn};

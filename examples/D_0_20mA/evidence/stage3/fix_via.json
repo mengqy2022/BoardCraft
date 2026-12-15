@@ -1,0 +1,23 @@
+{
+ "log": [
+  "via (790,1590) => ok",
+  "via (815,1795) => ok"
+ ],
+ "lines": 492,
+ "vias": 75,
+ "drcGroups": 1,
+ "drcItems": 1,
+ "det": [
+  {
+   "g": "Clearance Error",
+   "t": "Track to Via",
+   "o1": "(VBUS): e2490",
+   "o2": "(GND): e409",
+   "pos": {
+    "x": 80.85,
+    "y": 159
+   }
+  }
+ ],
+ "rats": []
+}

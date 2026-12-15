@@ -1,0 +1,3 @@
+
+[1215/205830.891:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+{"ok":true,"value":{"flaggedCount":4,"flagged":{"GND":{"t":"netflag","net":"GND","x":525,"y":260},"VBUS":{"t":"netflag","net":"VBUS","x":265,"y":630},"+3V3":{"t":"netflag","net":"+3V3","x":615,"y":515},"+12V":{"t":"netflag","net":"+12V","x":1045,"y":775}},"ncCount":0,"ncParts":{},"Q1R8R9":{"Q1":{"net":"","pins":[{"n":"2","nc":false,"op":"{}"},{"n":"1","nc":false,"op":"{}"},{"n":"3","nc":false,"op":"{}"}]},"R8":{"net":"","pins":[{"n":"2","nc":false,"op":"{}"},{"n":"1","nc":false,"op":"{}"}]},"R9":{"net":"","pins":[{"n":"2","nc":false,"op":"{}"},{"n":"1","nc":false,"op":"{}"}]}}},"logs":[],"durationMs":849}

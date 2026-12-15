@@ -1,0 +1,104 @@
+[
+  {
+    "frame": "00_blank",
+    "action": "新建空白图页（含图框/标题栏）",
+    "detail": "嘉立创EDA 专业版 · 原理图 Sheet P1",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\00_blank.png"
+  },
+  {
+    "frame": "01_texts",
+    "action": "绘制 14 个功能分区标题",
+    "detail": "TYPE-C / DC-DC / LDO / USB转串口 / OLED / 主控 / 电流输出 等",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\01_texts.png"
+  },
+  {
+    "frame": "02_parts_B",
+    "action": "放置 TYPE-C 接口电路",
+    "detail": "USB1 + CC 电阻 + ESD 阵列 + 滤波电容",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\02_parts_B.png"
+  },
+  {
+    "frame": "03_parts_C",
+    "action": "放置 DC-DC 升压 / LDO 降压电源电路",
+    "detail": "MT3608 升压 + XC6209 降压 + 电感/二极管/肖特基",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\03_parts_C.png"
+  },
+  {
+    "frame": "04_parts_D",
+    "action": "放置功能按键与晶振电路",
+    "detail": "KEY1 按键 + X1 8MHz 晶振 + 负载电容",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\04_parts_D.png"
+  },
+  {
+    "frame": "05_parts_E",
+    "action": "放置 USB 转串口 / OLED 显示电路",
+    "detail": "CH340N + 2.54-4P 接口 + 0.96寸 I2C OLED",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\05_parts_E.png"
+  },
+  {
+    "frame": "06_parts_G",
+    "action": "放置分立器件电流输出电路",
+    "detail": "运放 + 双运放 + 精密电阻 + 采样电阻网络",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\06_parts_G.png"
+  },
+  {
+    "frame": "07_parts_F",
+    "action": "放置集成芯片电流输出电路",
+    "detail": "U6 主控 + U7 电流输出 + U5/U8 运放 + U2 LDO",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\07_parts_F.png"
+  },
+  {
+    "frame": "08_parts_A",
+    "action": "放置电压采集 / ADC / M3 螺丝孔",
+    "detail": "C15/C17 分压 + U3 运放 + M3 定位孔",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\08_parts_A.png"
+  },
+  {
+    "frame": "09_wires_1",
+    "action": "绘制导线（前半：电源与主控）",
+    "detail": "175 条导线中的第 1 批",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\09_wires_1.png"
+  },
+  {
+    "frame": "10_wires_2",
+    "action": "绘制导线（后半：电流输出与采样）",
+    "detail": "175 条导线中的第 2 批",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\10_wires_2.png"
+  },
+  {
+    "frame": "11_flags",
+    "action": "放置电源与地网络符号并修复网名",
+    "detail": "VCC / GND / VBUS / +3V3 / +12V 等网络标志",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\11_flags.png"
+  },
+  {
+    "frame": "12_final",
+    "action": "原理图连线完成（SCH-26 分框前）",
+    "detail": "78 器件 / 175 导线 / 45 网络 / 37 NC 引脚",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\12_final.png"
+  },
+  {
+    "frame": "13_sch_frames",
+    "action": "SCH-26 功能分框（14 个模块框）",
+    "detail": "按功能分框：主控 / 电源 / 接口 / 电流输出 / 采样 / 螺丝孔",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\13_sch_frames.png"
+  },
+  {
+    "frame": "14_pcb_placement",
+    "action": "PCB 器件布局（78 器件，未布线）",
+    "detail": "蓝色细线为未布线的飞线（ratline）",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\14_pcb_placement.png"
+  },
+  {
+    "frame": "15_pcb_outline",
+    "action": "PCB 板框完成（器件布局 + 板框）",
+    "detail": "品红色为 Board Outline 图层",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\15_pcb_outline.png"
+  },
+  {
+    "frame": "16_pcb_routing",
+    "action": "PCB 布线完成（DRC 0 / 0）",
+    "detail": "484 走线 / 75 过孔 / 2 层铺铜 / 45 网络全部连通 / 飞线 0",
+    "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\D_0_20mA\\evidence\\gif_frames\\16_pcb_routing.png"
+  }
+]

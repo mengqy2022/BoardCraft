@@ -1,0 +1,10 @@
+{
+ "drcGroups": 1,
+ "drcItems": 0,
+ "detail": [],
+ "schNets": 45,
+ "schPins": 228,
+ "components": 78,
+ "wires": 175,
+ "ncPins": 37
+}

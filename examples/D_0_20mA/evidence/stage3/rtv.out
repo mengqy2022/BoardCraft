@@ -1,0 +1,1 @@
+{"ok":true,"value":{"pcb":{"drcFullGroups":0,"drcFullItems":0,"drcNoConnGroups":0,"drcNoConnItems":0,"ratlines":0,"components":78,"pads":269,"padsWithNet":232,"distinctNets":45,"lines":484,"vias":75,"pours":2,"poured":2,"linesByLayer":{"L1":424,"L2":60},"saveMsg":"saved","netlistLen":162931}},"logs":[],"durationMs":36099}

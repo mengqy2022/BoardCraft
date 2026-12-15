@@ -1,0 +1,35 @@
+{
+ "verify": {
+  "drcFullGroups": 0,
+  "drcFullItems": 0,
+  "drcNoConnGroups": 0,
+  "drcNoConnItems": 0,
+  "ratlines": 0,
+  "components": 78,
+  "pads": 269,
+  "padsWithNet": 232,
+  "distinctNets": 45,
+  "lines": 484,
+  "vias": 75,
+  "pours": 2,
+  "poured": 2,
+  "linesByLayer": {
+   "L1": 424,
+   "L2": 60
+  },
+  "saveMsg": "saved",
+  "netlistLen": 162931
+ },
+ "copperLength": {
+  "backupSegs": 492,
+  "nowSegs": 484,
+  "backupTotalLen": 39962.1102,
+  "nowTotalLen": 39962.1102,
+  "perNetLenDiff": {}
+ },
+ "frames": {
+  "16_pcb_routing": "0c408125c013680940277982d1553b36",
+  "14_pcb_placement": "d25337b0dac6fdfb9d4960250ce9f8b7",
+  "15_pcb_outline": "b30e2ee78e0b9e95b18b03aa683f01af"
+ }
+}

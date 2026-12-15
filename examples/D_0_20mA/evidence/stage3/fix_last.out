@@ -1,0 +1,3 @@
+
+[1215/213327.569:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+{"ok":true,"value":{"log":["DEL via (790,1590)","DEL line (759.4,1590)->(790,1590)","DEL line (790,1590)->(790,1795)","ADD GND L1 (759.4,1590)->(729,1590)","ADD GND L2 (729,1590)->(729,1795)","ADD via (729,1590)"],"lines":492,"vias":75,"drcGroups":0,"drcItems":0,"det":[],"rats":[]},"logs":[],"durationMs":14715}

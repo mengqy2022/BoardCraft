@@ -1,0 +1,95 @@
+{
+ "生成时间": "2026-12-15（三次返工收尾）",
+ "工程": "E:/LCEDA-Pro/projects/BoardCraft_D_0_20mA_重制/BoardCraft_D_0_20mA_重制.eprj3",
+ "原理图": {
+  "drcGroups": 1,
+  "drcItems": 0,
+  "detail": [],
+  "schNets": 45,
+  "schPins": 228,
+  "components": 78,
+  "wires": 175,
+  "ncPins": 37,
+  "功能分框": 14,
+  "功能分框说明": "SCH-26 按功能分框：TYPE-C接口 / DC-DC升压 / LDO降压 / USB转串口 / OLED显示 / 分立器件电流输出 / 主控 / 功能按键 / 晶振 / 集成芯片电流输出 / 集成芯片 / 电压采集 / ADC / M3螺丝孔；矩形重叠对 0"
+ },
+ "PCB": {
+  "drcFullGroups": 0,
+  "drcFullItems": 0,
+  "drcNoConnGroups": 0,
+  "drcNoConnItems": 0,
+  "ratlines": 0,
+  "components": 78,
+  "pads": 269,
+  "padsWithNet": 232,
+  "distinctNets": 45,
+  "lines": 484,
+  "linesNote": "备份源为 492 段；EDA 重建时自动合并 8 段共线走线（几何等价，总铜长与逐网络长度零差异）",
+  "vias": 75,
+  "pours": 2,
+  "poured": 2,
+  "boardOutline": 1,
+  "linesByLayer": {
+   "L1": 424,
+   "L2": 60
+  },
+  "copperTotalLength": 39962.1102,
+  "saveMsg": "saved",
+  "netlistLen": 162931
+ },
+ "原理图_PCB网表比对": {
+  "结论": "完全一致（去重后网络成员逐脚相同）",
+  "原理图网络数": 46,
+  "PCB网络数": 46,
+  "NC引脚": 37,
+  "差异归因": "Q1.2/Q2.2 为 SOT-89 大电流双焊盘，USB1.13/USB1.14 为 USB-C 外壳双焊盘，均为同编号多物理焊盘，非网络差异"
+ },
+ "DRC修复历程": [
+  {
+   "阶段": "初始",
+   "PCB_DRC": "205 项",
+   "说明": "铜层网名用旧映射，$1N69 被误映射为 GND"
+  },
+  {
+   "阶段": "重建铜层",
+   "PCB_DRC": "3 项",
+   "说明": "401 走线/73 过孔/265 焊盘赋网按新映射重建，Netlist Error 消除"
+  },
+  {
+   "阶段": "清除残留",
+   "PCB_DRC": "2 项",
+   "说明": "删除 2 条旧自动布线残留走线($1N17/$1N19)，Clearance Error 整组消除"
+  },
+  {
+   "阶段": "补线连通",
+   "PCB_DRC": "4 项",
+   "说明": "按飞线清单补 23 条走线；飞线 31→1"
+  },
+  {
+   "阶段": "修正U6簇/GND",
+   "PCB_DRC": "0 项",
+   "说明": "U6 簇改 10mil 宽 + GND 底层绕行补线；飞线归零"
+  },
+  {
+   "阶段": "最终",
+   "PCB_DRC": "0 组 0 条（含连通性检查）",
+   "说明": "剩余飞线 0，45 网络全部连通"
+  }
+ ],
+ "分步GIF": {
+  "文件": "evidence/D_分步绘制全过程.gif",
+  "帧数": 17,
+  "画布": "1600x1000",
+  "帧序": "00 空白图页 → 01 功能标题 → 02-08 逐模块放置器件（TYPE-C / 电源 / 按键晶振 / USB转串口+OLED / 分立电流输出 / 集成电流输出 / 采样+ADC+螺丝孔）→ 09-10 绘制导线 → 11 网络符号与网名 → 12 连线完成 → 13 SCH-26 功能分框 → 14 PCB 器件布局（未布线，含飞线）→ 15 PCB 板框 → 16 PCB 布线完成（DRC 0/0）",
+  "全部为EDA真实画布截图": true
+ },
+ "口径说明": "原工程 PCB_统计与DRC.json 记录 drcErrors=0，但该口径未开启连通性检查（check 第三参数=false）。本工程在完整口径 check(true,false,true) 下同样为 0，并额外闭合了原工程漏布的 VBUS/+3V3/+12V 焊盘与悬空过孔。",
+ "录制工程化要点": [
+  "PCB 分步帧用「删除铜层 → 截图 → 完整还原」制造真实递进，还原后校验 DRC 0/0 + 铜长守恒 + 逐网络长度零差异",
+  "PCB 画布在 API 驱动下会返回陈旧位图，抓帧需缩放抖动并以内容断言（红铜占比/品红板框占比）收敛",
+  "非激活图层只画半透明暗色，板框需 setLayerVisible(11)+selectLayer(11) 才可见",
+  "原理图画布 zoomToRegion / zoomToAllPrimitives 不触发重绘；「保存 → 关闭标签页 → 重新打开」可恢复默认视图",
+  "zoomToRegion 正确签名是 5 个位置参数 (left, right, top, bottom, tabId)，传对象是空操作",
+  "同一脚本内还原铜层后须先 startCalculatingRatline() 再做 DRC，否则连接树陈旧会误报 Connection Error"
+ ]
+}
