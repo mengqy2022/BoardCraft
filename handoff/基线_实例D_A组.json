@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "文档用途": "例子 D 复现对照实验的 A 组（已完成）基线快照。B 组由 Codex 使用 BoardCraft 在同等条件下重新复现，逐项回填 对照结果_模板.json。只记录可复核的文件状态与判据，不记录会话上下文。",
+  "生成时间": "2026-12-16",
+  "实验定义": {
+    "名称": "例子 D 同等条件复现对照实验",
+    "A组_已完成": {
+      "执行宿主": "WorkBuddy",
+      "模型_用户原话": "Hy4 glash",
+      "模型_标注说明": "用户原话为 'Hy4 glash'（疑为 Hy4 Flash / 混元快速版笔误）。此处如实保留用户表述，不擅自改名；B 组填表前请与用户确认确切模型名。",
+      "使用的规则体系": "boardcraft-contest v1.0.0（参赛项目仓库 contest/BoardCraft），底座 boardcraft v3.0.2（CC BY-SA 4.0）",
+      "完成时间窗": "2026-12-14 22:21 至 2026-12-15 23:45（四次返工收尾）"
+    },
+    "B组_待执行": {
+      "执行宿主": "Codex",
+      "要求": "使用 BoardCraft，在同等条件下再次重新复现实例 D",
+      "自变量": "仅执行宿主/模型与 Agent 实现不同；输入资料、任务要求、验收口径、工具链版本、规则版本须与 A 组一致"
+    }
+  },
+  "实例身份": {
+    "确认结论": "当前实例 = 例子 D（D_0_20mA，0-20mA 电流输出板重画）",
+    "确认依据": [
+      "用户本轮明确表述『再次重新复现实例 D』，点名 D",
+      "D 是仓库内唯一完整闭环的复现实例：原理图+PCB 重画、DRC 门禁全过、32 帧含布局/布线过程的分步 GIF，对应验收项 G-18 已完成",
+      "例子 E 是另一道考证练习题（STM32G474RET6），且 PCB 完整口径 DRC 未清零，不作为对照标的"
+    ],
+    "目录": "examples/D_0_20mA/",
+    "验收项": "G-18",
+    "任务定位": "重新绘制电路原理图和 PCB，并生成一步一步绘制过程的 GIF（PCB GIF 必须含布局与布线过程）"
+  },
+  "原始输入资料_只读": {
+    "原云端工程名": "孟庆瑶-10887693A-0-20mA 电流输出板",
+    "原工程UUID": "d4bf8e61a7ad4ea39ca9cc3be7bc13e2",
+    "teamUuid": "eaa822d2b15440c59c90489f4ca61fcf",
+    "读取方式": "ONLINE 会话真实读取，原工程未修改",
+    "阶段一证据": [
+      "examples/D_0_20mA/evidence/原理图_逐脚网表与DRC.json",
+      "examples/D_0_20mA/evidence/PCB_统计与DRC.json",
+      "examples/D_0_20mA/evidence/raw_schematic.json",
+      "examples/D_0_20mA/evidence/raw_pcb.json",
+      "examples/D_0_20mA/evidence/raw_source_sch_primitives.json",
+      "examples/D_0_20mA/evidence/网表_JLCEDA.json",
+      "examples/D_0_20mA/evidence/网表_Protel2.net"
+    ],
+    "阶段一读取基线": {
+      "原理图": "78 器件 / 265 引脚项 / 45 网络 / DRC 0 error + 1 warn",
+      "PCB": "2 铜层 / 78 器件 / 401 走线 / 73 过孔 / 2 铺铜 / 板框 layer 11 闭合 / DRC 0"
+    }
+  },
+  "A组重画工程": {
+    "工程名": "BoardCraft_D_0_20mA_重制",
+    "工程文件": "E:/LCEDA-Pro/projects/BoardCraft_D_0_20mA_重制/BoardCraft_D_0_20mA_重制.eprj3",
+    "uuid": "f7a1e9c0ffbc195c1682e2424cb9c5b5b41acc019e5ff5b6b9f7d1a9af9afd12",
+    "演示工程": "BoardCraft_D_0_20mA_演示（用于逐阶段真实绘制与截图）",
+    "本地工程目录": [
+      "E:/LCEDA-Pro/projects/BoardCraft_D_0_20mA_重制",
+      "E:/LCEDA-Pro/projects/BoardCraft_D_0_20mA_演示",
+      "E:/LCEDA-Pro/projects/BoardCraft_D_0_20mA_重制_backup"
+    ]
+  },
+  "工具链版本_同等条件": {
+    "EDA客户端": "嘉立创EDA 专业版 JLCEDA Pro 4.1.128.eafc08c8（国内版）",
+    "CLI": "lceda-pro，绝对路径 E:/Software/lceda-pro/lceda-pro.exe",
+    "CLI驱动skill": "easyeda-cli（实体 E:/Software/WorkBuddy/skills/easyeda-cli）",
+    "EDA配置目录": "E:/LCEDA-Pro（单 L）",
+    "运行模式": "ONLINE 只读原工程；半离线本地工程执行重画与录制",
+    "BoardCraft": {
+      "参赛项目": "boardcraft-contest v1.0.0，入口 contest/BoardCraft/SKILL.md",
+      "底座": "boardcraft v3.0.2，Codex 侧源 ~/.codex/skills/boardcraft，WorkBuddy 侧为目录联接",
+      "规则文档": "references/（schematic-style SCH-01~34 / cert-exam-rules CERT-* / task-routing-lite / eda-cli-driving / evidence-loop / power-ground / verification）"
+    }
+  },
+  "验收口径_同等条件": {
+    "原理图DRC": "0 error / 0 fatal（warn 逐条分类说明，不宣称 0 warning）",
+    "原理图功能分框": "SCH-26 按功能分框 14 个矩形，模块框重叠对 0",
+    "PCB_DRC签名": "pcb_Drc.check(true,false,true) —— 第三参数为连通性开关，必须为 true",
+    "PCB_DRC判据": "完整口径 0 组 0 条",
+    "飞线": "startCalculatingRatline() 后 getRatlines() 的 total 必须为 0",
+    "网络连通": "45 网络全部连通；逐脚网表与原理图一致（去重后）",
+    "板框": "layer 11 (BOARD_OUTLINE) 闭合，用 pcb_PrimitivePolyline",
+    "分步GIF": "真实 EDA 画布截图（非静态拼贴），帧哈希全部唯一；须含原理图绘制过程 + PCB 布局过程 + PCB 布线过程",
+    "诚实边界": "DRC 通过仅代表设计规则层面；样机/SMT/Gerber/制造/带载/温升/纹波/EMC 一律未验证；原云端工程未修改、电路归属云端署名"
+  },
+  "A组最终量化结果": {
+    "来源": "examples/D_0_20mA/evidence/例子D_最终验收证据.json",
+    "原理图": {
+      "器件": 78, "引脚项": 265, "有网引脚": 228, "NC引脚": 37,
+      "导线组": 175, "网络": 45, "功能分框": 14,
+      "DRC": "0 error / 0 fatal（1 组 0 条，为 ATTRMATCHCODE 警告组）"
+    },
+    "PCB": {
+      "器件": 78, "焊盘": 269, "有网焊盘": 232, "网络": 45,
+      "走线": 484, "走线分层": {"L1": 424, "L2": 60},
+      "过孔": 75, "铺铜": 2, "覆铜填充": 2, "板框": 1,
+      "铜长": 39962.1102,
+      "DRC完整口径": "0 组 0 条", "飞线": 0
+    },
+    "分步GIF": {
+      "文件": "examples/D_0_20mA/evidence/D_分步绘制全过程.gif",
+      "帧数": 32, "画布": "1600x1000", "体积MB": 16.2,
+      "构成": "原理图 14 帧 + PCB 布局 9 帧 + PCB 布线 9 帧",
+      "帧唯一性": "32 帧哈希全部唯一",
+      "帧清单": "examples/D_0_20mA/evidence/gif_frames/manifest.json"
+    },
+    "录制后还原校验": "PCB DRC 0/0、飞线 0、器件 78、走线 484、过孔 75、铺铜 2+填充 2，与录制前成品一致",
+    "录制后校验证据": "examples/D_0_20mA/evidence/stage3/final_verify_after_process.json"
+  },
+  "A组关键证据路径": [
+    "examples/D_0_20mA/README.md",
+    "examples/D_0_20mA/evidence/例子D_最终验收证据.json",
+    "examples/D_0_20mA/evidence/D_分步绘制全过程.gif",
+    "examples/D_0_20mA/evidence/gif_frames/manifest.json",
+    "examples/D_0_20mA/evidence/stage3/final_verify_after_process.json",
+    "examples/D_0_20mA/evidence/stage3/final_verify_after_recapture.json",
+    "examples/D_0_20mA/evidence/原理图_逐脚网表与DRC.json",
+    "examples/D_0_20mA/evidence/PCB_统计与DRC.json",
+    "examples/D_0_20mA/evidence/redraw_final_checks.json"
+  ],
+  "A组录制工程化要点_可复用知识": [
+    "PCB 分步帧用『删除铜层 → 抓帧 → 完整还原』制造真实递进，还原后校验 DRC 0/0 + 铜长守恒 + 逐网络长度零差异",
+    "PCB 画布在 CLI 驱动下只对『关闭并重开标签页』重绘；切换激活图层与缩放抖动均无效",
+    "重开标签页渲染的是『上次保存』版本，故每帧前必须先 pcb_Document.save()",
+    "EDA 删除走线延迟生效，清场须多轮循环直到 lines/vias/pours/poured 全为 0",
+    "非激活图层只画半透明暗色，板框需 setLayerVisible(11)+selectLayer(11) 才可见",
+    "zoomToRegion 正确签名是 5 个位置参数 (left,right,top,bottom,tabId)，传对象是空操作",
+    "同一脚本内还原铜层后须先 startCalculatingRatline() 再做 DRC，否则连接树陈旧误报 Connection Error",
+    "PCB 内部坐标单位为 mil；板框标定 x∈[275,3818.3], y∈[155,2123.5]",
+    "EDA 连通性判定基于内部连接树而非纯几何；pcb_Net.setNetlist() 与 importChanges() 均无法修复，必须按飞线清单实补走线",
+    "8 段共线走线被 EDA 自动合并（492→484），铜箔覆盖与逐网络长度完全等价"
+  ],
+  "A组已知口径陷阱": [
+    "原工程 PCB_统计与DRC.json 的 drcErrors:0 是第三参数=false 得到的，未开连通性检查，不可直接当作通过",
+    "PDF/表格分隔符易误读（见例子 E：'|' 为列分隔符，30mm 误读为 3|0mm）",
+    "原理图严格布尔门禁 check(true,false,false) 会把 warning 计入 false，须按分类说明口径"
+  ],
+  "git基线": {
+    "仓库": "https://github.com/mengqy2022/BoardCraft.git",
+    "分支": "main",
+    "A组成果提交链": [
+      "0be0ad5 feat: 例子D重新绘制原理图与PCB——8帧真实过程GIF+DRC未收敛如实标注(G-18)",
+      "6923d69 feat: 例子D PCB DRC 归零 + SCH-26 功能分框 + 17 帧真实分步 GIF(G-18)",
+      "dcee5c8 feat: 补齐 PCB 布局与布线过程帧，GIF 升级为 32 帧(G-18)"
+    ],
+    "本次交接前HEAD": "ca1e195 docs: 补例子E原理图16功能模块画布截图并嵌入中英README"
+  },
+  "未验证项_沿用工程记录": [
+    "样机实测、SMT 装配核查、Gerber/制造规则核查、带载/温升/纹波/EMC 测试",
+    "在线云端工程无法直接落盘为本地 eprj3，重画工程保存在账号云端；仓库交付的是证据/截图/GIF/脚本",
+    "本例为初级考试板重画，非原创，原电路归属云端工程署名"
+  ]
+}
