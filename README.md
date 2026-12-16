@@ -176,7 +176,7 @@ PCB 全过程（5 帧，259 线 / 36 孔 / DRC 0）：
 
 ![例子 E 分步制作全过程](examples/E_STM32G474RET6/evidence/E_分步制作全过程.gif)
 
-> 例子 E 为离线复现学习用途，非考试提交（考试规定网页端）。原理图按 16 个功能模块分框 + 中文标题；规则缺口已补入 `references/cert-exam-rules.md`（CERT-*）并修订 `SKILL.md`。PCB 飞线 0；完整口径 DRC 剩 5 条 USB 安装槽间距 + 1 条 Import Changes 网表标记，如实记录于 `evidence/DRC残留处置记录.md`。
+> 例子 E 为离线复现学习用途，非考试提交（考试规定网页端）。原理图按 16 个功能模块分框 + 中文标题（[画布截图](examples/E_STM32G474RET6/evidence/原理图_16功能模块.png)）；规则缺口已补入 `references/cert-exam-rules.md`（CERT-*）并修订 `SKILL.md`。PCB 飞线 0；完整口径 DRC 剩 5 条 USB 安装槽间距 + 1 条 Import Changes 网表标记，如实记录于 `evidence/DRC残留处置记录.md`。
 
 **项目演示动画**（约 15.5 秒循环）
 

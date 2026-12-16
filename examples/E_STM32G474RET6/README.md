@@ -27,6 +27,10 @@
 
 按 SCH-26 / CERT-SCH-02 绘制 **16 个功能分框**，每框配中文功能标题；另加 4 处 M3 螺丝孔文字标注。分框脚本：`evidence/tmp/draw_sch_frames.js`。
 
+![原理图 16 功能模块与中文标题](evidence/原理图_16功能模块.png)
+
+> 上图为 `Schematic2/P1` 当前画布可视区域截图，可直接看到「USB-TYPE-C接口 / LDO降压模块 / FLASH / USB转串口电路 / 主控电路」等中文功能标题与分框；部分分框在缩放视图下有交叠，分框数量与标题以 `evidence/原理图阶段验收.json`（16/16）和 `evidence/tmp/draw_sch_frames.js` 的坐标表为准。
+
 | # | 功能分框 | # | 功能分框 |
 |---|---|---|---|
 | 1 | USB-TYPE-C接口 | 9 | LED指示灯 |

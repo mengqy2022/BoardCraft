@@ -178,7 +178,7 @@ PCB full process (5 frames, 259 tracks / 36 vias / DRC 0):
 
 ![Example E step-by-step](examples/E_STM32G474RET6/evidence/E_分步制作全过程.gif)
 
-> Example E is an offline reproduction for learning, not an exam submission (the exam requires the web editor). The schematic uses 16 functional-block frames with Chinese captions; rule gaps were closed via `references/cert-exam-rules.md` (CERT-*) and `SKILL.md` updates. PCB ratlines 0; full-scope DRC still has 5 USB mounting-slot clearance items + 1 Import Changes netlist flag, documented in `evidence/DRC残留处置记录.md`.
+> Example E is an offline reproduction for learning, not an exam submission (the exam requires the web editor). The schematic uses 16 functional-block frames with Chinese captions ([canvas capture](examples/E_STM32G474RET6/evidence/原理图_16功能模块.png)); rule gaps were closed via `references/cert-exam-rules.md` (CERT-*) and `SKILL.md` updates. PCB ratlines 0; full-scope DRC still has 5 USB mounting-slot clearance items + 1 Import Changes netlist flag, documented in `evidence/DRC残留处置记录.md`.
 
 **Project demo animation** (~15.5 s loop)
 
