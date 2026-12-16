@@ -7,7 +7,7 @@
 ![license](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue.svg)
 ![status](https://img.shields.io/badge/status-%E5%BC%80%E5%8F%91%E4%B8%AD-orange.svg)
 ![contest](https://img.shields.io/badge/contest-%23%E5%98%89%E7%AB%8B%E5%88%9BEDA%20AI%E7%94%9F%E6%80%81%E7%83%AD%E8%BA%AB%E8%B5%9B-red.svg)
-![commits](https://img.shields.io/badge/commits-28%2B-brightgreen.svg)
+![commits](https://img.shields.io/badge/commits-30%2B-brightgreen.svg)
 ![eda](https://img.shields.io/badge/EDA-JLCEDA%20Pro%20v4.1.128-blueviolet.svg)
 
 > 把硬件工程规则固化成可路由、可验收的知识库，让 AI 用嘉立创EDA CLI 画图时自动遵循规则，并把「需求—依据—验收」逐条留痕。
@@ -56,9 +56,9 @@ BoardCraft 是一个面向嵌入式原理图 / PCB 设计的 Agent Skill。它�
 
 ![开发活跃度曲线](assets/commit-activity.svg)
 
-### 验收状态总览（G-00 ～ G-18）
+### 验收状态总览（G-00 ～ G-19）
 
-19 项验收全部「通过 / 已完成」；箭头标注各阶段的代表性交付。原始逐条结论见 [`目标验收表.md`](目标验收表.md)。
+20 项验收中，19 项「通过 / 已完成」，第 20 项 G-19（例子 E 考证复现）为「已实施（含如实未关闭项）」——其未清零的 DRC 与 warn 见 `目标验收表.md`。箭头标注各阶段的代表性交付，原始逐条结论见 [`目标验收表.md`](目标验收表.md)。
 
 ```mermaid
 flowchart LR
@@ -257,7 +257,7 @@ BoardCraft 及其文档、辅助代码采用 **CC BY-SA 4.0**（见 `LICENSE.txt
 - **官方赛事窗口**：2026-12-03 至 2027-02-12；本项目报名立项提交 2026-12-11，**作品尚未提交**（截止 2027-02-12）。
 - **报名状态**：主办方审核中（客观事实）。
 - **开发状态**：2026-12-11 起**开发中**（用户已确认解除冻结）。
-- **公开仓库**：<https://github.com/mengqy2022/BoardCraft>（Public，2026-12-11 赛事期内新建；截至 2026-12-16 共 28 条提交，与 `origin/main` 同步；干净 clone 后三条测试命令复跑 3/3 通过）。
+- **公开仓库**：<https://github.com/mengqy2022/BoardCraft>（Public，2026-12-11 赛事期内新建；截至 2026-12-16 30+ 条提交，与 `origin/main` 同步；干净 clone 后三条测试命令复跑 3/3 通过）。
 - **演示动画**：主交付 `demo.gif`（960×540，约 15.5 秒循环动态图，413 KB，含标题淡入/擦除揭示/打字机/逐条点亮动画，无声音）；备选 `demo.mp4`（约 105 秒，H.264/AAC 1280×720，带中文配音）。脚本见 `视频脚本.md`、素材来源与制作口径见 `视频说明.md`；发布时简介须含 `#嘉立创EDA AI生态热身赛`。
 - **待办**：发布演示动画、在 2027-02-12 前提交作品（若赛事明确要求视频文件格式，用 `demo.mp4`）。
 - **待本人核实**：非嘉立创集团员工自查、赛事社群入群。

@@ -7,7 +7,7 @@
 ![license](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue.svg)
 ![status](https://img.shields.io/badge/status-in%20development-orange.svg)
 ![contest](https://img.shields.io/badge/contest-JLCEDA%20AI%20Ecosystem%20Heat-up-red.svg)
-![commits](https://img.shields.io/badge/commits-28%2B-brightgreen.svg)
+![commits](https://img.shields.io/badge/commits-30%2B-brightgreen.svg)
 ![eda](https://img.shields.io/badge/EDA-JLCEDA%20Pro%20v4.1.128-blueviolet.svg)
 
 > Hardware engineering rules, captured as a routable and verifiable knowledge base — so an AI driving JLCEDA through its CLI follows the rules automatically, leaving a requirement → evidence → acceptance trail for every step.
@@ -58,9 +58,9 @@ Commits per day since project start (2026-12-11), counted from `git log`. Reprod
 
 ![Development activity](assets/commit-activity.svg)
 
-### Acceptance overview (G-00 – G-18)
+### Acceptance overview (G-00 – G-19)
 
-All 19 acceptance items are **passed / completed**; arrows group representative deliverables by phase. Full per-item conclusions are in [`目标验收表.md`](目标验收表.md) (Chinese).
+Of 20 acceptance items, 19 are **passed / completed**; the 20th, G-19 (example E exam reproduction), is **implemented with explicitly listed open items** (uncleared DRC / warnings in `目标验收表.md`). Arrows group representative deliverables by phase. Full per-item conclusions are in [`目标验收表.md`](目标验收表.md) (Chinese).
 
 ```mermaid
 flowchart LR
@@ -259,7 +259,7 @@ BoardCraft and its documents and helper code are licensed under **CC BY-SA 4.0**
 - **Official contest window**: 2026-12-03 to 2027-02-12; registration submitted 2026-12-11; **entry not yet submitted** (deadline 2027-02-12).
 - **Registration status**: under organizer review (objective fact).
 - **Development status**: **in development** since 2026-12-11 (freeze lifted, user confirmed).
-- **Public repository**: <https://github.com/mengqy2022/BoardCraft> (Public, created in-contest 2026-12-11; 28 commits as of 2026-12-16, in sync with `origin/main`; clean-clone rerun of the three test commands 3/3 passed).
+- **Public repository**: <https://github.com/mengqy2022/BoardCraft> (Public, created in-contest 2026-12-11; 30+ commits as of 2026-12-16, in sync with `origin/main`; clean-clone rerun of the three test commands 3/3 passed).
 - **Demo animation**: primary `demo.gif` (960×540, ~15.5 s loop, 413 KB, title fade-in / wipe reveal / typewriter / sequential highlight, silent); alternative `demo.mp4` (~105 s, H.264/AAC 1280×720, Chinese voiceover). Script in `视频脚本.md`, sources and method in `视频说明.md`; the published description must include `#嘉立创EDA AI生态热身赛`.
 - **To do**: publish the demo animation; submit the entry before 2027-02-12 (use `demo.mp4` if the contest explicitly requires a video file).
 - **To verify personally**: non-JLCEDA-employee self-check; join the contest community.
