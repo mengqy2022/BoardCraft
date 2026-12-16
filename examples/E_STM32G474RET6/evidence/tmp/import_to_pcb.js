@@ -1,0 +1,10 @@
+const P=(await eda.dmt_Pcb.getAllPcbsInfo()).find(p=>p.name==='PCB2')||(await eda.dmt_Pcb.getAllPcbsInfo())[0];
+const TAB=await eda.dmt_EditorControl.openDocument(P.uuid);
+await eda.dmt_EditorControl.waitForDocumentReady(TAB);
+await eda.dmt_EditorControl.activateDocument(TAB);
+const ok=await eda.pcb_Document.importChanges(undefined,true);
+await new Promise(r=>setTimeout(r,2000));
+await eda.pcb_Document.save();
+const comps=await eda.pcb_PrimitiveComponent.getAll();
+const nets=await eda.pcb_Net.getAllNetsName();
+return {importOk:ok,pcbName:P.name,components:comps?comps.length:0,nets:nets?nets.length:0,netSample:(nets||[]).slice(0,12)};

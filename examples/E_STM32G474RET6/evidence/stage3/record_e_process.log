@@ -1,0 +1,55 @@
+备份: {'components': 57, 'lines': 1729, 'vias': 208, 'pours': 2, 'polylines': 1, 'pads': 287}
+TAB = 00c562fbbb6d3c77@854a3cb86c0de82f8ac01d7852dc8262f70eb9a6106261e3b8fd7162524dbb7e
+
+[1] 清空铜层（保留板框与器件）
+    left = {"lines": 0, "vias": 0, "pours": 0, "poured": 0, "comps": 57, "polylines": 1}
+
+[2] 器件全部暂存到料架区
+    ok=57 fail=[]
+    saved pcb_00_empty               142083 B  md5=d1285bb2a8  空板：45×70mm 圆角板框
+
+[3] 分批摆放元器件（8 批）
+    批1: 8 个 [SW2,SW3,SW1,P1,C14,C11,C13,U7] ok=8
+    saved pcb_01_place1              252015 B  md5=388cf7ffdf  布局 1/8：摆放 8 个元器件
+    批2: 8 个 [C12,C10,C15,C4,C3,C16,C5,R5] ok=8
+    saved pcb_02_place2              278558 B  md5=93e6ce3ed3  布局 2/8：摆放 8 个元器件
+    批3: 8 个 [C7,LED2,R6,R13,LED1,R7,R14,R15] ok=8
+    saved pcb_03_place3              313933 B  md5=f2600a8b51  布局 3/8：摆放 8 个元器件
+    批4: 8 个 [U4,U6,R9,C8,R1,R3,R11,C1] ok=8
+    saved pcb_04_place4              402990 B  md5=b9983b3794  布局 4/8：摆放 8 个元器件
+    批5: 8 个 [R2,R8,H1,U5,C18,C6,D2,R10] ok=8
+    saved pcb_05_place5              593703 B  md5=439c141f37  布局 5/8：摆放 8 个元器件
+    批6: 8 个 [C17,C9,R12,R4,C19,C20,X2,U3] ok=8
+    saved pcb_06_place6              613027 B  md5=261e5ec48b  布局 6/8：摆放 8 个元器件
+    批7: 8 个 [U1,C2,X1,U2,BUZZER1,Q1,USB2,USB1] ok=8
+    saved pcb_07_place7              635567 B  md5=e8313d5e03  布局 7/8：摆放 8 个元器件
+    批8: 1 个 [D1] ok=1
+    saved pcb_08_place8              641730 B  md5=10b72ec977  布局 8/8：摆放 1 个元器件
+
+[4] 分批布线（8 批）
+    批1: 187 线 / 5 过孔 +3V3 -> {"lineOk": 187, "lineFail": 0, "viaOk": 5, "viaFail": 0, "pourOk": 0, "pourFail": 0, "err": []}
+    saved pcb_09_route1              648691 B  md5=917c7fc000  布线 1/8：187 段走线
+    批2: 177 线 / 11 过孔 +5V,A3V3,VBAT,VBUS1… -> {"lineOk": 177, "lineFail": 0, "viaOk": 11, "viaFail": 0, "pourOk": 0, "pourFail": 0, "err": []}
+    saved pcb_10_route2              654252 B  md5=8085090092  布线 2/8：177 段走线
+    批3: 308 线 / 40 过孔 GND -> {"lineOk": 308, "lineFail": 0, "viaOk": 40, "viaFail": 0, "pourOk": 0, "pourFail": 0, "err": []}
+    saved pcb_11_route3              654425 B  md5=e5aac62b4e  布线 3/8：308 段走线
+    批4: 204 线 / 37 过孔 AGND,BOOT0,BUZZER,CC1… -> {"lineOk": 204, "lineFail": 0, "viaOk": 37, "viaFail": 0, "pourOk": 0, "pourFail": 0, "err": []}
+    saved pcb_12_route4              652419 B  md5=3803761cfb  布线 4/8：204 段走线
+    批5: 217 线 / 33 过孔 EC_B,EC_S,EXT_BAT,LED… -> {"lineOk": 217, "lineFail": 0, "viaOk": 33, "viaFail": 0, "pourOk": 0, "pourFail": 0, "err": []}
+    saved pcb_13_route5              643872 B  md5=ddf539264c  布线 5/8：217 段走线
+    批6: 208 线 / 31 过孔 OSC_IN,OSC_OUT,PA0,PA1… -> {"lineOk": 208, "lineFail": 0, "viaOk": 31, "viaFail": 0, "pourOk": 0, "pourFail": 0, "err": []}
+    saved pcb_14_route6              640061 B  md5=26c5bbdb3a  布线 6/8：208 段走线
+    批7: 189 线 / 27 过孔 PA4,PA6,SPI_CLK,SPI_CS… -> {"lineOk": 189, "lineFail": 0, "viaOk": 27, "viaFail": 0, "pourOk": 0, "pourFail": 0, "err": []}
+    saved pcb_15_route7              632135 B  md5=59b44f631a  布线 7/8：189 段走线
+    批8: 239 线 / 24 过孔 TFT_RES,TFT_SCL,UART_RXD,UART_TXD… -> {"lineOk": 239, "lineFail": 0, "viaOk": 24, "viaFail": 0, "pourOk": 0, "pourFail": 0, "err": []}
+    saved pcb_16_route8              628629 B  md5=9cf9d7f6a8  布线 8/8：239 段走线
+
+[5] 全量还原（含 2 块 GND 铺铜 + 覆铜重算）
+    st = {"lineOk": 1729, "lineFail": 0, "viaOk": 208, "viaFail": 0, "pourOk": 2, "pourFail": 0, "err": []}  left = {"lines": 1722, "vias": 208, "pours": 2, "comps": 57}
+    saved pcb_17_done                668572 B  md5=12c35441c2  布线完成：双面 GND 铺铜 + 覆铜重算
+
+[6] 器件锁状态与最终校验
+    {"counts": {"comps": 57, "lines": 1724, "vias": 208, "pours": 2, "poured": 0, "polylines": 1, "pads": 287}, "ratTotal": 0, "drcGroups": [{"name": "Clearance Error", "count": 5}, {"name": "Netlist Error", "count": 1}]}
+
+帧数 = 18 -> D:\workplace\workplace_Embedded\contest\BoardCraft\examples\E_STM32G474RET6\evidence\gif_frames\manifest.json
+PROCESS_OK = False

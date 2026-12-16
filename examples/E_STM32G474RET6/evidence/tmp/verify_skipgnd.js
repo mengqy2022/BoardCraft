@@ -1,0 +1,11 @@
+await eda.pcb_Document.save();
+await eda.pcb_Document.startCalculatingRatline();
+await new Promise(r=>setTimeout(r,2500));
+const rat=await eda.pcb_Document.getRatlines({limit:500});
+const drc=await eda.pcb_Drc.check(true,false,true);
+const arr=Array.isArray(drc)?drc:[];
+const groups=arr.map(g=>({name:g.name,count:(g.list||[]).reduce((a,s)=>a+(s.list||[]).length,0)}));
+const conn=[];
+for(const g of arr) if(g.name==='Connection Error') for(const s of (g.list||[])) for(const e of (s.list||[])) conn.push(s.name+'|'+(e.obj1&&e.obj1.suffix||''));
+const lines=await eda.pcb_PrimitiveLine.getAll(); const vias=await eda.pcb_PrimitiveVia.getAll();
+return {ratTotal:rat.total,ratNets:[...new Set(JSON.parse(JSON.stringify(rat.items)).map(r=>r.net))],groups,connSample:conn.slice(0,15),lines:lines.length,vias:vias.length};

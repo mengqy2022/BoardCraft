@@ -1,0 +1,8 @@
+// 端口v4批次1 - 边界避让
+const S=(await eda.dmt_Schematic.getAllSchematicPagesInfo()).find(p=>p.parentSchematicUuid==='d78f37623881d384');
+const T=await eda.dmt_EditorControl.openDocument(S.uuid);
+await eda.dmt_EditorControl.activateDocument(T);
+const A=[[70.0, 645, "GND"], [140, 645, "GND"], [70.0, 720, "GND"], [140, 720, "GND"], [240, 645, "GND"], [360, 645, "GND"], [240, 720, "GND"], [360, 720, "GND"], [515, 720, "GND"], [770, 685, "GND"], [635, 470, "GND"], [60, 465, "GND"], [60, 305, "GND"], [300, 435, "GND"], [300, 595, "GND"], [1005, 620, "GND"], [580, 700, "GND"], [700, 700, "GND"], [165, 320, "GND"], [265, 320, "GND"], [165, 600, "GND"], [265, 600, "GND"], [105, 400, "GND"], [105, 520, "GND"], [705, 420, "GND"], [705, 520, "GND"], [405, 400, "GND"], [465, 240, "GND"], [925, 400, "GND"], [995, 400, "GND"], [1055, 400, "GND"], [80, 120, "GND"], [160, 120, "GND"], [310, 120, "GND"], [370, 120, "GND"], [485, 560, "GND"], [655, 220, "GND"], [825, 320, "GND"], [885, 320, "GND"], [755, 570, "GND"], [835, 570, "GND"], [915, 570, "GND"], [845, 160, "GND"], [685, 220, "GND"], [775, 335, "GND"], [975, 500, "GND"], [825, 500, "GND"], [825, 490, "GND"], [515, 720, "+3V3"], [675, 720, "+3V3"], [1030, 715, "+3V3"], [60, 455, "+3V3"], [60, 295, "+3V3"], [300, 445, "+3V3"], [300, 605, "+3V3"], [765, 490, "+3V3"], [765, 460, "+3V3"], [915, 620, "+3V3"], [75, 320, "+3V3"], [175, 320, "+3V3"]];
+let ok=0;
+for(const [x,y,n] of A){try{await eda.sch_PrimitiveComponent.createNetPort('BI',n,x,y,0,false);ok++;}catch(e){}}
+return {requested:A.length,ok};

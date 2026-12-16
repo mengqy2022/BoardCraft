@@ -1,0 +1,110 @@
+[
+ {
+  "frame": "pcb_00_empty",
+  "action": "空板：45×70mm 圆角板框",
+  "detail": "嘉立创EDA 专业版 · STM32G474RET6 开发板 · 57 个器件待摆放",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_00_empty.png"
+ },
+ {
+  "frame": "pcb_01_place1",
+  "action": "布局 1/8：摆放 8 个元器件",
+  "detail": "SW2,SW3,SW1,P1,C14,C11,C13,U7",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_01_place1.png"
+ },
+ {
+  "frame": "pcb_02_place2",
+  "action": "布局 2/8：摆放 8 个元器件",
+  "detail": "C12,C10,C15,C4,C3,C16,C5,R5",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_02_place2.png"
+ },
+ {
+  "frame": "pcb_03_place3",
+  "action": "布局 3/8：摆放 8 个元器件",
+  "detail": "C7,LED2,R6,R13,LED1,R7,R14,R15",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_03_place3.png"
+ },
+ {
+  "frame": "pcb_04_place4",
+  "action": "布局 4/8：摆放 8 个元器件",
+  "detail": "U4,U6,R9,C8,R1,R3,R11,C1",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_04_place4.png"
+ },
+ {
+  "frame": "pcb_05_place5",
+  "action": "布局 5/8：摆放 8 个元器件",
+  "detail": "R2,R8,H1,U5,C18,C6,D2,R10",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_05_place5.png"
+ },
+ {
+  "frame": "pcb_06_place6",
+  "action": "布局 6/8：摆放 8 个元器件",
+  "detail": "C17,C9,R12,R4,C19,C20,X2,U3",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_06_place6.png"
+ },
+ {
+  "frame": "pcb_07_place7",
+  "action": "布局 7/8：摆放 8 个元器件",
+  "detail": "U1,C2,X1,U2,BUZZER1,Q1,USB2,USB1",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_07_place7.png"
+ },
+ {
+  "frame": "pcb_08_place8",
+  "action": "布局 8/8：摆放 1 个元器件",
+  "detail": "D1",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_08_place8.png"
+ },
+ {
+  "frame": "pcb_09_route1",
+  "action": "布线 1/8：187 段走线",
+  "detail": "网络：+3V3",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_09_route1.png"
+ },
+ {
+  "frame": "pcb_10_route2",
+  "action": "布线 2/8：177 段走线",
+  "detail": "网络：+5V,A3V3,VBAT,VBUS1,VBUS2",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_10_route2.png"
+ },
+ {
+  "frame": "pcb_11_route3",
+  "action": "布线 3/8：308 段走线",
+  "detail": "网络：GND",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_11_route3.png"
+ },
+ {
+  "frame": "pcb_12_route4",
+  "action": "布线 4/8：204 段走线",
+  "detail": "网络：AGND,BOOT0,BUZZER,CC1,CC2,EC_A",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_12_route4.png"
+ },
+ {
+  "frame": "pcb_13_route5",
+  "action": "布线 5/8：217 段走线",
+  "detail": "网络：EC_B,EC_S,EXT_BAT,LED,NRST,OSC32_IN…",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_13_route5.png"
+ },
+ {
+  "frame": "pcb_14_route6",
+  "action": "布线 6/8：208 段走线",
+  "detail": "网络：OSC_IN,OSC_OUT,PA0,PA1,PA2,PA3",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_14_route6.png"
+ },
+ {
+  "frame": "pcb_15_route7",
+  "action": "布线 7/8：189 段走线",
+  "detail": "网络：PA4,PA6,SPI_CLK,SPI_CS,SPI_MISO,SPI_MOSI…",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_15_route7.png"
+ },
+ {
+  "frame": "pcb_16_route8",
+  "action": "布线 8/8：239 段走线",
+  "detail": "网络：TFT_RES,TFT_SCL,UART_RXD,UART_TXD,USB_D+,USB_D-…",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_16_route8.png"
+ },
+ {
+  "frame": "pcb_17_done",
+  "action": "布线完成：双面 GND 铺铜 + 覆铜重算",
+  "detail": "1729 段走线 / 208 过孔 / 2 块铺铜 · 飞线 0",
+  "file": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\E_STM32G474RET6\\evidence\\gif_frames\\pcb_17_done.png"
+ }
+]

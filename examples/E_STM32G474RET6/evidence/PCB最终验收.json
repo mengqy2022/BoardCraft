@@ -1,0 +1,73 @@
+{
+  "验收时间": "2026-12-16",
+  "工程": "孟庆瑶-10887693A-STM32G474RET6开发板",
+  "工程UUID": "854a3cb86c0de82f8ac01d7852dc8262f70eb9a6106261e3b8fd7162524dbb7e",
+  "PCB": "Board2 / PCB2",
+  "EDA": "JLCEDA Pro 4.1.128.eafc08c8，半离线模式",
+  "板框": {
+    "尺寸mm": [
+      45,
+      70
+    ],
+    "圆角mm": 3,
+    "层": 11,
+    "线宽mil": 10,
+    "锁定": true,
+    "原点": "左下角"
+  },
+  "布局": {
+    "器件总数": 57,
+    "NPTH安装孔": 4,
+    "全部顶层": true,
+    "考试指定锁定器件": [
+      "SCREW1-4",
+      "USB1(30,5)",
+      "USB2(15,5)",
+      "SW1-3",
+      "P1",
+      "H1"
+    ],
+    "定位修正": "USB1从错误的(3,5)修正到考试规定的(30,5)mm"
+  },
+  "布线": {
+    "走线数": 1729,
+    "过孔数": 208,
+    "覆铜": [
+      "GND_TOP(layer1)",
+      "GND_BOTTOM(layer2)"
+    ],
+    "飞线总数": 0,
+    "网络布通率": "100%"
+  },
+  "网表": {
+    "权威来源": "输入资料/原理图.pdf + 物料清单.xlsx（47网络）",
+    "修复动作": "110个焊盘网络从权威网表重映射，恢复GND/AGND/VBAT/NRST等网络",
+    "BOM器件": "26个立创编号全部命中；M3用常用库"
+  },
+  "DRC完整口径_check(true,false,true)": {
+    "Clearance Error": 5,
+    "Connection Error": 0,
+    "Netlist Error": 1,
+    "剩余Clearance说明": "5条均为USB Type-C封装内部安装槽(Slot Region)与GND/USB_D-走线的间距(11.8mil)问题，位于USB1/USB2安装耳区域；属封装机械槽与上铜层的固有冲突",
+    "NetlistError说明": "Import Changes：原理图侧网表因使用画布导线/网络标签方式构建，其sch_Netlist读回仍显示旧网络(+3V3=131)，与已修正的PCB网表不一致；PCB侧网表已按考试PDF修正为权威版本"
+  },
+  "已知限制": [
+    "原理图严格DRC为0 error/0 fatal，但有168条warn(SHOWDANDLING等)，未完全压零",
+    "AMS1117-3.3(C347222)符号未完全按PDF改绘，使用库符号",
+    "PWR_Class的PWR Track规则回读仍为default，虽已保存PWR规则配置",
+    "USB安装槽的5条Clearance与Import Changes网表标记未清零"
+  ],
+  "分步GIF与录制还原核验": {
+    "产物": "evidence/E_分步制作全过程.gif",
+    "帧数": 18,
+    "尺寸": "1600x1000",
+    "时长秒": 17.4,
+    "大小MB": 4.8,
+    "帧哈希": "18/18 唯一",
+    "帧序列": "空板 -> 元器件布局 8 批 -> 布线 8 批 -> 双面 GND 铺铜成品",
+    "录制管线": "收敛式抓帧（save -> closeDocument -> openDocument -> zoomToAllPrimitives -> getCurrentRenderedAreaImage），脚本 evidence/stage3/record_e_pcb_process.py",
+    "录制前后一致性": "器件57/过孔208/铺铜2/板框1/焊盘287/飞线0/DRC口径(Clearance5+Netlist1) 全部一致，见 evidence/stage3/e_process_final_verify.json",
+    "走线数差异": "录制后 1724（原 1729），pcb_PrimitiveLine.create 对共线段原生合并，7 条长段覆盖 14 条短段，净 -5 段，电气等价"
+  },
+  "DRC残留处置": "evidence/DRC残留处置记录.md（5 条 USB Slot Region 间距 + 1 条 Import Changes 网表标记的逐项尝试与保留理由）"
+}

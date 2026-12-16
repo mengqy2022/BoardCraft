@@ -75,13 +75,14 @@ flowchart LR
         B2["G-03/G-04 路由与 PCB 门禁"]:::pass
         B3["G-13 提示词库 + 5 项绘制能力"]:::pass
     end
-    subgraph C["实证与交付 · G-05~G-06, G-14~G-18"]
+    subgraph C["实证与交付 · G-05~G-06, G-14~G-19"]
         direction TB
         C1["G-05/G-06 原理图实证与 DRC"]:::pass
         C2["G-14 例子A 全过程 GIF"]:::pass
         C3["G-15/G-16 例子B 原理图和 PCB"]:::pass
         C4["G-17 例子C 四层对照"]:::pass
         C5["G-18 例子D 重画 32 帧"]:::pass
+        C6["G-19 例子E 考证复现 + CERT 规则"]:::pass
     end
     A --> B --> C
     classDef pass fill:#1a7f37,stroke:#116329,color:#fff,font-size:12px;
@@ -135,13 +136,13 @@ python -m unittest tests.test_design_capabilities -v
 
 ## 提示词示例库与绘制能力工具
 
-- [`examples/`](examples/README.md)：四个递进例子的**详细提示词**（可直接复制）+ 需求—依据—验收映射 + 逐步操作清单 + 录制分镜——A 按键控制 LED（基础）、B STM32 最小系统（进阶）、C GD32 四层对照（叠层/差分）、D 0-20mA 电流输出板重画（考试板复现，32 帧分步 GIF）。
+- [`examples/`](examples/README.md)：五个递进例子的**详细提示词**（可直接复制）+ 需求—依据—验收映射 + 逐步操作清单 + 录制分镜——A 按键控制 LED（基础）、B STM32 最小系统（进阶）、C GD32 四层对照（叠层/差分）、D 0-20mA 电流输出板重画（考试板复现，32 帧分步 GIF）、E STM32G474RET6 开发板（初级考证练习题二复现，16 功能模块分框 + 规则补充）。
 - [`tools/`](tools/README.md)：四项绘制能力工具——封装/引脚映射回读校验、网名/端点/转角规则脚本化、PCB-V07/V08 证据自动化、step-capture 录制清单。针对的是现有教学/实战工程暴露过的真实短板，只做检查与留证，不修改工程。
-- **真实全过程 GIF（四例全部完成）**：A/B/C/D 四例均已把 EDA 里原理图+PCB 每一步真实操作抓成帧序列再合成 GIF，取代旧的 8~12 帧"逐段回放"。A 为 10 帧；B 为原理图 10 帧 + PCB 5 帧；C 为双/四层对照 + 四层布线；D 为 **32 帧**（原理图 14 + PCB 布局 9 + PCB 布线 9，1600×1000，含布局/布线过程帧）。每帧均为真实画布/2D 预览截图，帧哈希唯一。状态见 `目标验收表.md` G-14～G-18。
+- **真实全过程 GIF（五例全部完成）**：A/B/C/D/E 五例均已把 EDA 里原理图+PCB 每一步真实操作抓成帧序列再合成 GIF，取代旧的 8~12 帧"逐段回放"。A 为 10 帧；B 为原理图 10 帧 + PCB 5 帧；C 为双/四层对照 + 四层布线；D 为 **32 帧**（原理图 14 + PCB 布局 9 + PCB 布线 9，1600×1000）；E 为 **18 帧**（PCB 空板 → 布局 8 批 → 布线 8 批 → 铺铜成品，1600×1000）。每帧均为真实画布/2D 预览截图，帧哈希唯一。状态见 `目标验收表.md` G-14～G-19。
 
 ## 实例全过程 GIF（本页直接预览）
 
-四例全过程 GIF 随仓库交付，以下动图可在本页直接预览；每帧均为真实 EDA 画布 / 2D 预览截图，非静态拼贴。
+五例全过程 GIF 随仓库交付，以下动图可在本页直接预览；每帧均为真实 EDA 画布 / 2D 预览截图，非静态拼贴。
 
 **例子 A · 5V 按键控制 LED**（10 帧，PCB DRC 0）
 
@@ -170,6 +171,12 @@ PCB 全过程（5 帧，259 线 / 36 孔 / DRC 0）：
 **例子 D · 0-20mA 电流输出板重画**（32 帧分步：原理图 14 + PCB 布局 9 + PCB 布线 9，1600×1000）
 
 ![例子 D 分步绘制全过程](examples/D_0_20mA/evidence/D_分步绘制全过程.gif)
+
+**例子 E · STM32G474RET6 开发板（初级考证练习题二复现）**（18 帧分步：PCB 空板 → 布局 8 批 → 布线 8 批 → 铺铜成品，1600×1000）
+
+![例子 E 分步制作全过程](examples/E_STM32G474RET6/evidence/E_分步制作全过程.gif)
+
+> 例子 E 为离线复现学习用途，非考试提交（考试规定网页端）。原理图按 16 个功能模块分框 + 中文标题；规则缺口已补入 `references/cert-exam-rules.md`（CERT-*）并修订 `SKILL.md`。PCB 飞线 0；完整口径 DRC 剩 5 条 USB 安装槽间距 + 1 条 Import Changes 网表标记，如实记录于 `evidence/DRC残留处置记录.md`。
 
 **项目演示动画**（约 15.5 秒循环）
 
@@ -209,13 +216,14 @@ BoardCraft/                          ← 本仓库即一个独立 skill 包 boar
 │   ├── commit-activity.svg         开发活跃度曲线（脚本生成）
 │   ├── drc-convergence.svg         例子D DRC 收敛曲线（脚本生成）
 │   └── DESIGN_EVIDENCE.md         底座归因模板（原样复制+来源标注）
-├── examples/                      四个递进例子的提示词库与全过程证据（A/B/C/D）
+├── examples/                      五个递进例子的提示词库与全过程证据（A/B/C/D/E）
 ├── tools/                         四项绘制能力工具 + step-capture + 图表生成脚本
 ├── profiles/catalog.json          案例1 依赖：规则路由目录（底座原样复制）
 ├── references/                    规则参考
 │   ├── eda-cli-driving.md         本项目新增：CLI 画布级驱动经验
 │   ├── evidence-loop.md           本项目新增：需求—依据—验收闭环
 │   ├── task-routing-lite.md       本项目新增：精简规则路由
+│   ├── cert-exam-rules.md         本项目新增：考证复现实战增量规则（CERT-SCH/PCB/WORKFLOW）
 │   ├── task-routing.md            底座归因（原样复制+来源标注）
 │   ├── schematic-style.md         底座归因
 │   ├── power-ground.md            底座归因

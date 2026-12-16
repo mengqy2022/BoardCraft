@@ -1,0 +1,70 @@
+{
+ "录制前": {
+  "counts": {
+   "components": 57,
+   "lines": 1729,
+   "vias": 208,
+   "pours": 2,
+   "polylines": 1,
+   "pads": 287
+  },
+  "ratTotal": 0,
+  "drcGroups": [
+   {
+    "name": "Clearance Error",
+    "count": 5
+   },
+   {
+    "name": "Netlist Error",
+    "count": 1
+   }
+  ]
+ },
+ "录制后": {
+  "counts": {
+   "comps": 57,
+   "lines": 1724,
+   "vias": 208,
+   "pours": 2,
+   "poured": 0,
+   "polylines": 1,
+   "pads": 287
+  },
+  "ratTotal": 0,
+  "drcGroups": [
+   {
+    "name": "Clearance Error",
+    "count": 5
+   },
+   {
+    "name": "Netlist Error",
+    "count": 1
+   }
+  ]
+ },
+ "走线几何比对": {
+  "备份段数": 1729,
+  "当前段数": 1724,
+  "备份独有几何键": 14,
+  "当前独有几何键": 7,
+  "差异根因": "pcb_PrimitiveLine.create 与已有图元相交/共线时原生分割或合并；7 条新增长段覆盖 14 条原短段，净 -5 段，几何覆盖与电气连通等价"
+ },
+ "GIF": {
+  "帧数": 18,
+  "唯一帧哈希": 18,
+  "尺寸": "1600x1000",
+  "时长秒": 17.4,
+  "文件": "evidence/E_分步制作全过程.gif"
+ },
+ "结论": {
+  "器件": true,
+  "过孔": true,
+  "铺铜": true,
+  "板框": true,
+  "焊盘": true,
+  "飞线0": true,
+  "DRC口径一致": true,
+  "GIF帧唯一": true,
+  "验收": "录制后关键口径（器件/过孔/铺铜/板框/焊盘/飞线/DRC）与录制前完全一致；走线段数因原生共线合并相差 5 段，电气等价；18 帧全唯一"
+ }
+}

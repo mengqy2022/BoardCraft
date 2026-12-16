@@ -77,13 +77,14 @@ flowchart LR
         B2["G-03/G-04 routing & PCB gates"]:::pass
         B3["G-13 prompt library + 5 capabilities"]:::pass
     end
-    subgraph C["Artifacts & delivery · G-05~G-06, G-14~G-18"]
+    subgraph C["Artifacts & delivery · G-05~G-06, G-14~G-19"]
         direction TB
         C1["G-05/G-06 schematic evidence & DRC"]:::pass
         C2["G-14 example A full-process GIF"]:::pass
         C3["G-15/G-16 example B sch & PCB"]:::pass
         C4["G-17 example C 4-layer comparison"]:::pass
         C5["G-18 example D 32-frame rebuild"]:::pass
+        C6["G-19 example E exam rebuild + CERT rules"]:::pass
     end
     A --> B --> C
     classDef pass fill:#1a7f37,stroke:#116329,color:#fff,font-size:12px;
@@ -137,13 +138,13 @@ Cases 1–2 reuse tests bundled with boardcraft v3.0.2 (under `<skill>/scripts/`
 
 ## Prompt library & drawing-capability tools
 
-- [`examples/`](examples/README.md): **detailed, copy-paste prompts** for four progressive examples + requirement–evidence–acceptance mapping + step-by-step checklists + recording storyboards — A key-controlled LED (basic), B STM32 minimum system (intermediate), C GD32 4-layer comparison (stackup / differential), D 0-20mA current-output board rebuild (exam-board reproduction, 32-frame step GIF).
+- [`examples/`](examples/README.md): **detailed, copy-paste prompts** for five progressive examples + requirement–evidence–acceptance mapping + step-by-step checklists + recording storyboards — A key-controlled LED (basic), B STM32 minimum system (intermediate), C GD32 4-layer comparison (stackup / differential), D 0-20mA current-output board rebuild (exam-board reproduction, 32-frame step GIF), E STM32G474RET6 dev board (junior certification exercise #2 reproduction, 16 functional blocks + rule additions).
 - [`tools/`](tools/README.md): four drawing-capability tools — footprint/pin mapping read-back verification, net-name / endpoint / corner rule scripting, PCB-V07/V08 evidence automation, step-capture manifest. These target real weaknesses exposed by existing teaching / practical projects; they only check and record evidence, never modify a project.
-- **Full-process GIFs (all four complete)**: A/B/C/D each capture every real EDA operation into a frame sequence, replacing the old 8–12 frame "segment replay". A: 10 frames; B: schematic 10 + PCB 5; C: 2/4-layer comparison + 4-layer routing; D: **32 frames** (schematic 14 + PCB placement 9 + PCB routing 9, 1600×1000, including placement and routing process). Every frame is a real canvas / 2D-preview capture, with unique hashes. See `目标验收表.md` G-14–G-18.
+- **Full-process GIFs (all five complete)**: A/B/C/D/E each capture every real EDA operation into a frame sequence, replacing the old 8–12 frame "segment replay". A: 10 frames; B: schematic 10 + PCB 5; C: 2/4-layer comparison + 4-layer routing; D: **32 frames** (schematic 14 + PCB placement 9 + PCB routing 9); E: **18 frames** (bare PCB → 8 placement batches → 8 routing batches → copper pours, 1600×1000). Every frame is a real canvas / 2D-preview capture, with unique hashes. See `目标验收表.md` G-14–G-19.
 
 ## Full-process GIFs (preview inline)
 
-All four full-process GIFs ship with the repo and preview inline below; every frame is a real EDA canvas / 2D-preview capture, not a static collage.
+All five full-process GIFs ship with the repo and preview inline below; every frame is a real EDA canvas / 2D-preview capture, not a static collage.
 
 **Example A · 5V key-controlled LED** (10 frames, PCB DRC 0)
 
@@ -172,6 +173,12 @@ PCB full process (5 frames, 259 tracks / 36 vias / DRC 0):
 **Example D · 0-20mA current-output board rebuild** (32 frames: schematic 14 + PCB placement 9 + PCB routing 9, 1600×1000)
 
 ![Example D step-by-step](examples/D_0_20mA/evidence/D_分步绘制全过程.gif)
+
+**Example E · STM32G474RET6 dev board (junior certification exercise #2 reproduction)** (18 frames: bare PCB → 8 placement batches → 8 routing batches → copper pours, 1600×1000)
+
+![Example E step-by-step](examples/E_STM32G474RET6/evidence/E_分步制作全过程.gif)
+
+> Example E is an offline reproduction for learning, not an exam submission (the exam requires the web editor). The schematic uses 16 functional-block frames with Chinese captions; rule gaps were closed via `references/cert-exam-rules.md` (CERT-*) and `SKILL.md` updates. PCB ratlines 0; full-scope DRC still has 5 USB mounting-slot clearance items + 1 Import Changes netlist flag, documented in `evidence/DRC残留处置记录.md`.
 
 **Project demo animation** (~15.5 s loop)
 
@@ -211,13 +218,14 @@ BoardCraft/                          ← this repo is itself a standalone skill 
 │   ├── commit-activity.svg         development activity curve (generated)
 │   ├── drc-convergence.svg         example D DRC convergence curve (generated)
 │   └── DESIGN_EVIDENCE.md         upstream attribution template (verbatim copy)
-├── examples/                      four progressive examples: prompts + full evidence (A/B/C/D)
+├── examples/                      five progressive examples: prompts + full evidence (A/B/C/D/E)
 ├── tools/                         four drawing capabilities + step-capture + chart generator
 ├── profiles/catalog.json          case 1 dependency: rule routing catalog (upstream copy)
 ├── references/                    rule references
 │   ├── eda-cli-driving.md         added here: CLI canvas-level driving notes
 │   ├── evidence-loop.md           added here: requirement–evidence–acceptance loop
 │   ├── task-routing-lite.md       added here: lightweight rule routing
+│   ├── cert-exam-rules.md         added here: CERT-* exam-reproduction rules
 │   ├── task-routing.md            upstream attribution (verbatim + source)
 │   ├── schematic-style.md         upstream attribution
 │   ├── power-ground.md            upstream attribution

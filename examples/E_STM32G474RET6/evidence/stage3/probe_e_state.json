@@ -1,0 +1,185 @@
+{
+ "TAB": "00c562fbbb6d3c77@854a3cb86c0de82f8ac01d7852dc8262f70eb9a6106261e3b8fd7162524dbb7e",
+ "pcb": {
+  "itemType": "PCB",
+  "uuid": "00c562fbbb6d3c77",
+  "name": "PCB2",
+  "parentProjectUuid": "854a3cb86c0de82f8ac01d7852dc8262f70eb9a6106261e3b8fd7162524dbb7e",
+  "parentBoardName": "Board2"
+ },
+ "counts": {
+  "comps": 57,
+  "lines": 1729,
+  "vias": 208,
+  "pours": 2,
+  "poured": 0,
+  "polylines": 1,
+  "pads": 287
+ },
+ "ratTotal": 0,
+ "drcGroups": [
+  {
+   "name": "Clearance Error",
+   "count": 5
+  },
+  {
+   "name": "Netlist Error",
+   "count": 1
+  }
+ ],
+ "sampleComponent": {
+  "async": true,
+  "primitiveType": "Component",
+  "layer": 1,
+  "x": 1048.3195726700003,
+  "y": 817.4285724368775,
+  "rotation": 270,
+  "primitiveLock": false,
+  "addIntoBom": true,
+  "component": {
+   "libraryUuid": "854a3cb86c0de82f8ac01d7852dc8262f70eb9a6106261e3b8fd7162524dbb7e",
+   "uuid": {
+    "name": "MLT-5020",
+    "source": "",
+    "uuid": "f221c01efc3aaf0b"
+   }
+  },
+  "primitiveId": "a169a8461ca68d0d",
+  "footprint": {
+   "libraryUuid": "854a3cb86c0de82f8ac01d7852dc8262f70eb9a6106261e3b8fd7162524dbb7e",
+   "uuid": "d00d2dbb1f200729",
+   "name": "BUZ-SMD_L5.0-W5.5-P4.60"
+  },
+  "model3D": {
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "uuid": "0044e78390e14de39818311c3b0a8804|0819f05c4eef4c71ace90d822a990e87",
+   "name": "BUZ-SMD_3P-L5.2-W5.2-H2.0-P3.50"
+  },
+  "designator": "BUZZER1",
+  "pads": [
+   {
+    "primitiveId": "e16",
+    "net": "",
+    "padNumber": "2"
+   },
+   {
+    "primitiveId": "e17",
+    "net": "",
+    "padNumber": "1"
+   },
+   {
+    "primitiveId": "e18",
+    "net": "",
+    "padNumber": "3"
+   }
+  ],
+  "name": "={Value}",
+  "uniqueId": "gge14",
+  "manufacturer": "华能",
+  "manufacturerId": "MLT-5020",
+  "supplier": "LCSC",
+  "supplierId": "C94598",
+  "otherProperty": {
+   "Footprint": "BUZ-SMD_L5.0-W5.5-P4.60",
+   "LCSC Part Name": "无源(外部驱动) 电磁式 4kHz",
+   "Supplier Footprint": "SMD,5x5mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Datasheet": "https://item.szlcsc.com/datasheet/MLT-5020/95796.html",
+   "3D Model": "0044e78390e14de39818311c3b0a8804|0819f05c4eef4c71ace90d822a990e87",
+   "3D Model Title": "BUZ-SMD_3P-L5.2-W5.2-H2.0-P3.50",
+   "3D Model Transform": "207.31557,204.724,0,270,0,0,-0.001,0.003,0",
+   "Driver Circuitry": "无源(外部驱动)",
+   "Technology": "电磁式",
+   "Voltage Rating": "3V",
+   "Voltage - Supply": "2V~4V",
+   "Value": "4kHz",
+   "Current Consumption": "100mA",
+   "Sound Pressure Level(SPL)": "75dB",
+   "Diameter(φD)": "-",
+   "Length": "5.2mm",
+   "Width": "5.2mm",
+   "Height": "2.5mm",
+   "Operating Temperature": "-20℃~+70℃",
+   "Mounting Type": "-",
+   "Lead Pitch": "-",
+   "Continuous Operating Time": "-",
+   "Description": "驱动方式:无源(外部驱动);构造类型:电磁式;额定电压:3V;频率:4kHz;声压(SPL):75dB;",
+   "Reuse Block": "",
+   "Group ID": "",
+   "Channel ID": "$1I15"
+  }
+ },
+ "sampleLine": {
+  "async": true,
+  "primitiveType": "Line",
+  "net": "+3V3",
+  "layer": 1,
+  "startX": 375.7,
+  "startY": 896.3,
+  "endX": 375.968,
+  "endY": 895.645,
+  "lineWidth": 20,
+  "primitiveLock": false,
+  "primitiveId": "51fc769a67393bb7"
+ },
+ "sampleVia": {
+  "async": true,
+  "primitiveType": "Via",
+  "net": "+3V3",
+  "x": 616.125,
+  "y": 1228.3215,
+  "holeDiameter": 12,
+  "diameter": 24,
+  "viaType": 0,
+  "designRuleBlindViaName": "",
+  "solderMaskExpansion": null,
+  "primitiveLock": false,
+  "primitiveId": "ba9679ee4d9c4166"
+ },
+ "samplePour": {
+  "async": true,
+  "primitiveType": "Pour",
+  "net": "GND",
+  "layer": 1,
+  "complexPolygon": {
+   "polygon": [
+    "R",
+    19.6851,
+    19.6851,
+    1732.2844,
+    2716.5369,
+    0,
+    0
+   ]
+  },
+  "pourFillMethod": "solid",
+  "preserveSilos": false,
+  "pourName": "GND_TOP",
+  "pourPriority": 2,
+  "lineWidth": 0.2,
+  "primitiveLock": false,
+  "primitiveId": "9f42ee9841071481"
+ },
+ "polylines": [
+  {
+   "async": true,
+   "primitiveType": "Polyline",
+   "net": null,
+   "layer": 11,
+   "polygon": {
+    "polygon": [
+     "R",
+     0,
+     2755.907,
+     1771.6545,
+     2755.907,
+     0,
+     118.1103
+    ]
+   },
+   "lineWidth": 10,
+   "primitiveLock": true,
+   "primitiveId": "53e5ebbb76716836"
+  }
+ ]
+}

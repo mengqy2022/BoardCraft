@@ -1,0 +1,763 @@
+{
+  "project_uuid": "854a3cb86c0de82f8ac01d7852dc8262f70eb9a6106261e3b8fd7162524dbb7e",
+  "board": "Board2",
+  "schematic": "Schematic2",
+  "sch_page_uuid": "3466274dc7be43fd",
+  "pcb_uuid": "00c562fbbb6d3c77",
+  "devices": {
+    "C94598": {
+      "id": "C94598",
+      "name": "MLT-5020",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "eaa27ecc5f5f4d1a9a44614901f7d4c3",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "7333feefe83c4011ae9ea84826c0b771",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C7177": {
+      "id": "C7177",
+      "name": "TAJA106K010RNJ",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "f9e070eb39964cae971d6e69e903bee9",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "dec9c46740c34f6baac31eadae20d3d6",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C1591": {
+      "id": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "ac7072e4a0764739a31216c96ed3c9cc",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "76d6c29a47804db487f8a92b2621751b",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C1647": {
+      "id": "C1647",
+      "name": "CL10C180JB8NNNC",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "4b2c165d9f594f57bf63c4985105d701",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "76d6c29a47804db487f8a92b2621751b",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C77320": {
+      "id": "C77320",
+      "name": "BAT54CT",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "9f20c8fe67964d4cadbde890f3754b14",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "3dbbfda00bf7402b8704d8724e2c4987",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C191023": {
+      "id": "C191023",
+      "name": "1N5819WS_C191023",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "f6ddb4d1896c48fb93741cc428d25950",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "346e4bfebbd04c04a9f80bbf27c6dd6a",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C50980": {
+      "id": "C50980",
+      "name": "2.54mm 2*20P直排针",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "1e5c66ac745c4d85b8f12a2f86550e97",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "c8c3c69f0bc14b76b29f763bea9dc65f",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C84263": {
+      "id": "C84263",
+      "name": "NCD0603R1_C84263",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "7d938e3f05d04ef7abb058b22e337109",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "dbc9dd21ec144c16b38c127d4f56d0b8",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C84264": {
+      "id": "C84264",
+      "name": "NCD0603C1",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "ffec3f6d6d7645debd8e107be396b5f1",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "52397efb0c114c5ca131f1a452e65163",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C27438": {
+      "id": "C27438",
+      "name": "2.54-1*8P母环保",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "0a4d2569e740414d92321f53f6972245",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "b7c4b7552e0b4a3ea0ce0b3ecdec9181",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C431710": {
+      "id": "C431710",
+      "name": "SS8050_C431710",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "221cece08e22420d8887da6991e2e5a9",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "ecaa73f2519d4ef2a234dcb0b519ba21",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C23186": {
+      "id": "C23186",
+      "name": "0603WAF5101T5E",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "b5d09b57bc354a60b86d6a6308651647",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "50b4943912284dab97752312e589e9e2",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C25804": {
+      "id": "C25804",
+      "name": "0603WAF1002T5E",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "b948db94476e4027ac8953235755ec96",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "50b4943912284dab97752312e589e9e2",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C21190": {
+      "id": "C21190",
+      "name": "0603WAF1001T5E",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "50b4943912284dab97752312e589e9e2",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C21189": {
+      "id": "C21189",
+      "name": "0603WAF0000T5E",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "fc38f436091b49a696be03a7955956ed",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "50b4943912284dab97752312e589e9e2",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C23204": {
+      "id": "C23204",
+      "name": "0603WAF5600T5E",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "ce1219dadb7547899a17862f186fdf2a",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "50b4943912284dab97752312e589e9e2",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C918859": {
+      "id": "C918859",
+      "name": "PTS815SJK250SMTRLFS",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "4c30afbb01c64816939dd9b4a741b132",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "875e33a713de4f3384b4e4ebed1c1abc",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C5456874": {
+      "id": "C5456874",
+      "name": "CH213K",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "11b7ac3f768147c385e38e3b17254086",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "078e43bc93394f49815211c4fd533d19",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C347222": {
+      "id": "C347222",
+      "name": "AMS1117-3.3_C347222",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "714f35850cbf495ab636b53f32ca793c",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "ad4d89affdbe4c3ea53e7a6c4c6ed088",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C2613930": {
+      "id": "C2613930",
+      "name": "W25Q128JVSIM",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "9911fa9ee0ac41449a7e861eb377e648",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "0d15473af5c441b9860c3844e7332875",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C521608": {
+      "id": "C521608",
+      "name": "STM32G474RET6",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "1649f62e48644cf0a2967adb1911cf7b",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "90a2611289f34560adc652831e7b3901",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C2977777": {
+      "id": "C2977777",
+      "name": "CH340N",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "325695eb60964188af26323ab2a1a9ff",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "9a7a99f8efd1447bb8a97e5685d724e2",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C2925423": {
+      "id": "C2925423",
+      "name": "SIQ-02FVS3",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "9bdb4dbabdc245a082d241d517706a13",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "a6cb50c41e3346558a408351bf668a71",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C2765186": {
+      "id": "C2765186",
+      "name": "TYPE-C 16PIN 2MD(073)",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "45fb1c7fbc5b42ebbb9f47d092c4f3dc",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "ff959c18d0104523b877175ad4db4332",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C2682775": {
+      "id": "C2682775",
+      "name": "X32258MOB4SI",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "00de843983c34cd4b1b42d4790d88933",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "7ad2c95bfc5a4739a91ef8a01dcb9dc1",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    },
+    "C5213671": {
+      "id": "C5213671",
+      "name": "XKXGI-SUA-32.768K",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "4d2327230e2241389d3b857496ab205f",
+      "ref": null,
+      "footprint": {
+        "name": "",
+        "uuid": "fbe5e0149b4949b49b76c04487a01796",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+      },
+      "keys": [
+        "uuid",
+        "libraryUuid",
+        "classification",
+        "ordinal",
+        "name",
+        "symbolName",
+        "symbolUuid",
+        "symbol",
+        "footprintName",
+        "footprintUuid",
+        "footprint",
+        "model3DName",
+        "model3DUuid",
+        "model3D",
+        "imageUuid"
+      ]
+    }
+  }
+}

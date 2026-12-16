@@ -23,7 +23,7 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 2. **立需求—依据—验收**：新板、电气功能或接口变更先用 `references/evidence-loop.md` 的方法建立关键需求→依据/计算→验收映射。判据：每条需求有可核验依据与验收方法；未测项明确标注未验证。纯排版或局部修复只补受影响项。
 3. **路由规则**：按 `references/task-routing-lite.md` 从当前工程快照分类任务，生成规则清单。判据：未知项单列，不用网名或频率单值判定高速/RF/FPC；规则清单可逐条追溯。
 4. **CLI 驱动执行**：用 `references/eda-cli-driving.md` 的画布级 API 放置元件、连线、跑 DRC。判据：先 `openDocument` + `activateDocument` 打开目标图页再写入；端点严格落在 10 网格；连线后逐条核查网名清单。
-5. **DRC 门禁**：运行 `sch_Drc.check(strict)`，按 `references/evidence-loop.md` 分类 error / fatal / 短路 / warn。判据：0 error、0 fatal、0 短路；每条 warn 有分类说明，未压到零的如实记录，不用"零错误"代替电气正确性。
+5. **DRC 门禁**：运行 `sch_Drc.check(strict)`，按 `references/evidence-loop.md` 分类 error / fatal / 短路 / warn。判据：0 error、0 fatal、0 短路；每条 warn 有分类说明，未压到零的如实记录，不用"零错误"代替电气正确性。考证复现实战追加：按 `references/cert-exam-rules.md` 的 CERT-SCH-05 追求 0 warning，按 CERT-PCB-08 跑 `pcb_Drc.check(true,false,true)` + 飞线 0，按 CERT-WORKFLOW-02 录制含布局/布线过程帧的分步 GIF 并在录制后还原成品复核。
 6. **证据归档**：导出画布截图、更新审查记录、跑离线可复现测试。判据：证据文件与 commit 留痕；`tests/` 三条命令本地全绿；clone 后测试案例 3 仍能读到 `evidence/` 副本。
 
 ## 按任务读取
@@ -32,15 +32,16 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 - **任务规则分类**：读 `references/task-routing-lite.md`。
 - **嘉立创EDA 实时自动化**：读 `references/eda-cli-driving.md`，接口查当前已安装 CLI 文档；API 名不靠记忆，用 `doc api` 现查签名。
 - **原理图排版与分区**：读底座归因文档 `references/schematic-style.md`（SCH-01～27、SCH-28～34）。
+- **考证复现实战（例子 E 起）**：读增量规则 `references/cert-exam-rules.md`（CERT-SCH/PCB/WORKFLOW），并按 `examples/E_STM32G474RET6/规则对照报告.md` 核对考试规则与 BoardCraft 规则差异；冲突时采用 CERT 更严口径并在验收记录写明。
 - **电源、GND、去耦**：读底座归因文档 `references/power-ground.md`。
 - **核验与交付**：读 `references/evidence-loop.md`；DRC 结果、电气审查、未验证项分开记录。
 - **底座完整规则库**：`references/` 中标"底座归因"的文档来自 boardcraft v3.0.2 原样复制；需要 underside 规则编号全表时以底座 `CHANGELOG.md`、`provenance.json` 为准，本 skill 不复制其历史日期。
 
 ## 触发边界
 
-命中：用 AI 在嘉立创EDA 画/改原理图并要规则约束与可验收证据；复现或讲解 STM32 赛事实证作品；核对一张原理图的分区、网名、连接与 DRC。
+命中：用 AI 在嘉立创EDA 画/改原理图并要规则约束与可验收证据；复现或讲解 STM32 赛事实证作品；核对一张原理图的分区、网名、连接与 DRC；按考试说明做**考证复现实战**（原理图功能模块分框 + 中文标题、BOM 选型、PCB 规则/板框/布局/布线/铺铜/DRC 门禁、分步 GIF）。
 
-不命中（交给别处）：打开/关闭 EDA 窗口、CLI 会话管理交给 easyeda-cli；查准确器件参数与电气数值交给数据手册与原厂资料；PCB 布局布线、阻抗、制造规则本版实战不覆盖；高压/隔离/DDR/专项 RF/FPC 另查专项指南。不抢这些任务的活。
+不命中（交给别处）：打开/关闭 EDA 窗口、CLI 会话管理交给 easyeda-cli；查准确器件参数与电气数值交给数据手册与原厂资料；**考证复现扩展（CERT-PCB-*）之外的** PCB 阻抗、叠层、制造规则本版实战不覆盖；高压/隔离/DDR/专项 RF/FPC 另查专项指南。不抢这些任务的活。
 
 ## 红线与降级
 

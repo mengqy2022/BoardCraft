@@ -1,0 +1,8 @@
+// 引脚标签批次3
+const S=(await eda.dmt_Schematic.getAllSchematicPagesInfo()).find(p=>p.parentSchematicUuid==='d78f37623881d384');
+const T=await eda.dmt_EditorControl.openDocument(S.uuid);
+await eda.dmt_EditorControl.activateDocument(T);
+const A=[[85, 325, "A3V3"], [40, 400, "A3V3"], [460, 190, "A3V3"], [520, 190, "A3V3"], [1070, 515, "A3V3"], [1130, 515, "A3V3"], [85, 345, "AGND"], [80, 400, "AGND"], [500, 190, "AGND"], [620, 190, "AGND"], [1070, 495, "AGND"], [1130, 495, "AGND"], [85, 335, "VREF+"], [1130, 515, "VREF+"], [115, 705, "USB_D+"], [115, 695, "USB_D+"], [660, 490, "USB_D+"], [275, 425, "USB_D+"], [115, 705, "USB_D-"], [115, 675, "USB_D-"], [660, 480, "USB_D-"], [275, 415, "USB_D-"], [335, 705, "USB_D+_2"], [335, 695, "USB_D+_2"], [335, 705, "USB_D-_2"], [335, 675, "USB_D-_2"], [740, 470, "UART_TXD"], [275, 405, "UART_TXD"], [1070, 425, "UART_TXD"], [740, 480, "UART_RXD"], [275, 395, "UART_RXD"], [1130, 425, "UART_RXD"], [660, 490, "UD+"], [660, 480, "UD-"], [795, 715, "SPI_CS"], [275, 475, "SPI_CS"], [795, 705, "SPI_MISO"], [275, 485, "SPI_MISO"], [1005, 685, "SPI_MOSI"], [275, 505, "SPI_MOSI"], [1005, 695, "SPI_CLK"], [275, 495, "SPI_CLK"], [40, 170, "OSC_IN"], [85, 565, "OSC_IN"], [25, 120, "OSC_IN"], [100, 190, "OSC_OUT"], [85, 555, "OSC_OUT"], [105, 120, "OSC_OUT"], [280, 180, "OSC32_IN"], [85, 585, "OSC32_IN"]];
+let ok=0;
+for(const [x,y,n] of A){try{await eda.sch_PrimitiveAttribute.createNetLabel(x,y,n);ok++;}catch(e){}}
+return {requested:A.length,ok};

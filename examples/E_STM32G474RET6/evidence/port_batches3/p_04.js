@@ -1,0 +1,8 @@
+// 端口v3批次4 - 去重+安全区
+const S=(await eda.dmt_Schematic.getAllSchematicPagesInfo()).find(p=>p.parentSchematicUuid==='d78f37623881d384');
+const T=await eda.dmt_EditorControl.openDocument(S.uuid);
+await eda.dmt_EditorControl.activateDocument(T);
+const A=[[255, 120, "OSC32_IN"], [320, 180, "OSC32_OUT"], [85, 575, "OSC32_OUT"], [315, 120, "OSC32_OUT"], [85, 545, "NRST"], [830, 570, "NRST"], [400, 240, "NRST"], [520, 560, "NRST"], [275, 565, "BOOT0"], [460, 200, "BOOT0"], [420, 560, "BOOT0"], [275, 385, "LED"], [780, 320, "LED"], [760, 320, "LED"], [275, 545, "BUZZER"], [800, 180, "BUZZER"], [780, 220, "BUZZER"], [720, 220, "BUZZER"], [275, 555, "EC_A"], [950, 480, "EC_A"], [860, 400, "EC_A"], [275, 535, "EC_B"], [950, 490, "EC_B"], [930, 400, "EC_B"], [275, 575, "EC_S"], [850, 480, "EC_S"], [990, 400, "EC_S"], [85, 425, "TFT_SCL"], [800, 315, "TFT_SCL"], [85, 415, "TFT_SDA"], [800, 305, "TFT_SDA"], [85, 505, "TFT_RES"], [800, 295, "TFT_RES"], [85, 515, "TFT_DC"], [800, 285, "TFT_DC"], [85, 525, "TFT_CS"], [800, 275, "TFT_CS"], [85, 535, "TFT_BLK"], [800, 265, "TFT_BLK"], [85, 495, "PA0"], [750, 570, "PA0"], [1070, 575, "PA0"], [85, 485, "PA1"], [1070, 565, "PA1"], [85, 475, "PA2"], [1070, 555, "PA2"], [85, 445, "PA3"], [1070, 545, "PA3"], [85, 435, "PA4"], [1100, 545, "PA4"]];
+let ok=0;
+for(const [x,y,n] of A){try{await eda.sch_PrimitiveComponent.createNetPort('BI',n,x,y,0,false);ok++;}catch(e){}}
+return {requested:A.length,ok};

@@ -1,0 +1,8 @@
+// 端口批次3
+const S=(await eda.dmt_Schematic.getAllSchematicPagesInfo()).find(p=>p.parentSchematicUuid==='d78f37623881d384');
+const T=await eda.dmt_EditorControl.openDocument(S.uuid);
+await eda.dmt_EditorControl.activateDocument(T);
+const A=[[635, 480, "USB_D-"], [300, 415, "USB_D-"], [360, 705, "USB_D+_2"], [360, 695, "USB_D+_2"], [360, 705, "USB_D-_2"], [360, 675, "USB_D-_2"], [765, 470, "UART_TXD"], [300, 405, "UART_TXD"], [1045, 425, "UART_TXD"], [765, 480, "UART_RXD"], [300, 395, "UART_RXD"], [1155, 425, "UART_RXD"], [635, 490, "UD+"], [635, 480, "UD-"], [770, 715, "SPI_CS"], [300, 475, "SPI_CS"], [770, 705, "SPI_MISO"], [300, 485, "SPI_MISO"], [1030, 685, "SPI_MOSI"], [300, 505, "SPI_MOSI"], [1030, 695, "SPI_CLK"], [300, 495, "SPI_CLK"], [15, 170, "OSC_IN"], [60, 565, "OSC_IN"], [0, 120, "OSC_IN"], [125, 190, "OSC_OUT"], [60, 555, "OSC_OUT"], [80, 120, "OSC_OUT"], [255, 180, "OSC32_IN"], [60, 585, "OSC32_IN"], [230, 120, "OSC32_IN"], [345, 180, "OSC32_OUT"], [60, 575, "OSC32_OUT"], [290, 120, "OSC32_OUT"], [60, 545, "NRST"], [805, 570, "NRST"], [375, 240, "NRST"], [545, 560, "NRST"], [300, 565, "BOOT0"], [485, 200, "BOOT0"], [395, 560, "BOOT0"], [300, 385, "LED"], [805, 320, "LED"], [735, 320, "LED"], [300, 545, "BUZZER"], [775, 180, "BUZZER"], [805, 220, "BUZZER"], [745, 220, "BUZZER"], [300, 555, "EC_A"], [975, 480, "EC_A"], [835, 400, "EC_A"], [300, 535, "EC_B"], [975, 490, "EC_B"], [905, 400, "EC_B"], [300, 575, "EC_S"], [825, 480, "EC_S"], [965, 400, "EC_S"], [60, 425, "TFT_SCL"], [775, 315, "TFT_SCL"], [60, 415, "TFT_SDA"]];
+let ok=0;
+for(const [x,y,n] of A){try{await eda.sch_PrimitiveComponent.createNetPort('BI',n,x,y,0,false);ok++;}catch(e){}}
+return {requested:A.length,ok};
