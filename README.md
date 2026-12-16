@@ -1,11 +1,38 @@
+<div align="center">
+
 # BoardCraft — 规则驱动的 AI 硬件设计
 
+[English](README_EN.md) · **简体中文**
+
+![license](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue.svg)
+![status](https://img.shields.io/badge/status-%E5%BC%80%E5%8F%91%E4%B8%AD-orange.svg)
+![contest](https://img.shields.io/badge/contest-%23%E5%98%89%E7%AB%8B%E5%88%9BEDA%20AI%E7%94%9F%E6%80%81%E7%83%AD%E8%BA%AB%E8%B5%9B-red.svg)
+![commits](https://img.shields.io/badge/commits-28%2B-brightgreen.svg)
+![eda](https://img.shields.io/badge/EDA-JLCEDA%20Pro%20v4.1.128-blueviolet.svg)
+
+> 把硬件工程规则固化成可路由、可验收的知识库，让 AI 用嘉立创EDA CLI 画图时自动遵循规则，并把「需求—依据—验收」逐条留痕。
+
+</div>
+
 > 参赛项目｜赛道：AI Agent 赛道（Agent / Skill / Workflow）
-> 统一参赛话题：#嘉立创EDA AI生态热身赛
+> 统一参赛话题：`#嘉立创EDA AI生态热身赛`
 > **项目立项日：2026-12-11**（= 报名立项提交日 = 本仓库创建日）；项目层所有日期自本日起计算
 > 报名表单项目名：**BoardCraft**｜独立 skill 标识：`boardcraft-contest`（同一项目，见 `报名立项文案.md` 第二节）
 > **官方赛事窗口**：报名立项与作品提交时间 2026-12-03 至 2027-02-12（外部事实，不随项目日期变更）；报名状态 **主办方审核中**；**本项目自 2026-12-11 起开发中**
 > 入口 `SKILL.md`；合规说明见 `参赛标的与合规声明.md`；真实来源见 `provenance.json`；开发连续性见 `赛事开发时间线.md`
+
+## 目录
+
+- [它解决什么问题](#它解决什么问题)
+- [一图看懂项目](#一图看懂项目)
+- [安装与运行](#安装与运行)
+- [测试案例（4 个）](#测试案例4-个)
+- [提示词示例库与绘制能力工具](#提示词示例库与绘制能力工具)
+- [实例全过程 GIF（本页直接预览）](#实例全过程gif本页直接预览)
+- [实证作品：STM32F103C8T6 最小系统](#实证作品stm32f103c8t6-最小系统)
+- [目录结构](#目录结构)
+- [许可与来源](#许可与来源)
+- [参赛信息与当前状态](#参赛信息与当前状态)
 
 BoardCraft 是一个面向嵌入式原理图 / PCB 设计的 Agent Skill。它把硬件工程规则固化成可路由、可验收的知识库，让 AI 在调用嘉立创EDA CLI 绘图时自动遵循这些规则，并把"需求—依据—验收"逐条留痕。
 
@@ -21,11 +48,58 @@ BoardCraft 是一个面向嵌入式原理图 / PCB 设计的 Agent Skill。它�
 - 连接规则（HW-01～07 / SCH-28～34）：电源树、全电源脚、网名一致、DRC 门禁；
 - 验收规则（PCB-V07/V08/V09 等）：规则门禁与 EDA DRC 分别留证。
 
+## 一图看懂项目
+
+### 开发活跃度（真实 git 提交）
+
+下图按天统计本仓库自立项日（2026-12-11）起的提交数，数据取自 `git log`，可用 `python tools/generate_readme_charts.py` 复现。
+
+![开发活跃度曲线](assets/commit-activity.svg)
+
+### 验收状态总览（G-00 ～ G-18）
+
+19 项验收全部「通过 / 已完成」；箭头标注各阶段的代表性交付。原始逐条结论见 [`目标验收表.md`](目标验收表.md)。
+
+```mermaid
+flowchart LR
+    subgraph A["立项与合规 · G-00~G-02, G-07~G-12"]
+        direction TB
+        A1["G-00 赛事期新立项"]:::pass
+        A2["G-01 公开仓库可复现"]:::pass
+        A3["G-07/G-08 演示动画与话题"]:::pass
+        A4["G-09~G-12 许可/表单/接线/日期"]:::pass
+    end
+    subgraph B["能力与工具 · G-02~G-04, G-13"]
+        direction TB
+        B1["G-02 3 个可运行测试"]:::pass
+        B2["G-03/G-04 路由与 PCB 门禁"]:::pass
+        B3["G-13 提示词库 + 5 项绘制能力"]:::pass
+    end
+    subgraph C["实证与交付 · G-05~G-06, G-14~G-18"]
+        direction TB
+        C1["G-05/G-06 原理图实证与 DRC"]:::pass
+        C2["G-14 例子A 全过程 GIF"]:::pass
+        C3["G-15/G-16 例子B 原理图和 PCB"]:::pass
+        C4["G-17 例子C 四层对照"]:::pass
+        C5["G-18 例子D 重画 32 帧"]:::pass
+    end
+    A --> B --> C
+    classDef pass fill:#1a7f37,stroke:#116329,color:#fff,font-size:12px;
+```
+
+### 例子 D 的 PCB DRC 收敛（205 → 0）
+
+完整口径 `check(true, false, true)`（含连通性）下的真实收敛过程。中间「补线」阶段从 2 升到 4，是因为补齐飞线时暴露新的未连通项，随后一次修复归零——如实呈现、不修饰为单调下降。
+
+![DRC 收敛曲线](assets/drc-convergence.svg)
+
+> 图表数据均可核验：活跃度来自 `git log`；DRC 序列来自 [`例子 D README 第 4.1 节`](examples/D_0_20mA/README.md)；验收结论来自 [`目标验收表.md`](目标验收表.md)。
+
 ## 安装与运行
 
 ### 环境
 - Windows，Python 3.10+（本项目实测 3.13.14）；
-- 嘉立创EDA 专业版桌面客户端 v4.1.70+（本项目实测 v4.1.126），已安装 easyeda-cli skill；
+- 嘉立创EDA 专业版桌面客户端 v4.1.70+（本项目实测 v4.1.128），已安装 easyeda-cli skill；
 - 已打开一个 EDA 窗口（CLI 通过本地桥接驱动它）。
 
 ### 安装 boardcraft skill
@@ -119,7 +193,8 @@ PCB 全过程（5 帧，259 线 / 36 孔 / DRC 0）：
 ```
 BoardCraft/                          ← 本仓库即一个独立 skill 包 boardcraft-contest
 ├── SKILL.md                      skill 入口（增量为主体，三段式 description）
-├── README.md                     本文件
+├── README.md                     本文件（中文）
+├── README_EN.md                  英文版（与本文件互链）
 ├── 目标验收表.md                  需求—依据—验收
 ├── 报名立项文案.md                已提交定稿（2026-12-11）+ 名称一致性说明
 ├── 视频脚本.md                    项目演示脚本（GIF 动画 / MP4 通用）
@@ -130,8 +205,12 @@ BoardCraft/                          ← 本仓库即一个独立 skill 包 boar
 ├── 赛事开发时间线.md                立项前开发（原始日期）+ 立项后连续记录 + 推送命令
 ├── LICENSE.txt                    CC BY-SA 4.0（底座原许可）
 ├── provenance.json                项目真实来源：立项日 2026-12-11，继承内容标注 inherited_on
+├── assets/                        图表与底座模板
+│   ├── commit-activity.svg         开发活跃度曲线（脚本生成）
+│   ├── drc-convergence.svg         例子D DRC 收敛曲线（脚本生成）
+│   └── DESIGN_EVIDENCE.md         底座归因模板（原样复制+来源标注）
 ├── examples/                      四个递进例子的提示词库与全过程证据（A/B/C/D）
-├── tools/                         四项绘制能力工具 + step-capture 录制清单
+├── tools/                         四项绘制能力工具 + step-capture + 图表生成脚本
 ├── profiles/catalog.json          案例1 依赖：规则路由目录（底座原样复制）
 ├── references/                    规则参考
 │   ├── eda-cli-driving.md         本项目新增：CLI 画布级驱动经验
@@ -142,8 +221,6 @@ BoardCraft/                          ← 本仓库即一个独立 skill 包 boar
 │   ├── power-ground.md            底座归因
 │   ├── verification.md            底座归因
 │   └── sources.md                 底座归因
-├── assets/
-│   └── DESIGN_EVIDENCE.md         底座归因模板（原样复制+来源标注）
 ├── scripts/README.md              脚本目录说明（测试脚本在 tests/）
 ├── evidence/                      STM32 实证证据副本（clone 后可查看/复现）
 │   ├── DESIGN_EVIDENCE.md
@@ -172,7 +249,7 @@ BoardCraft 及其文档、辅助代码采用 **CC BY-SA 4.0**（见 `LICENSE.txt
 - **官方赛事窗口**：2026-12-03 至 2027-02-12；本项目报名立项提交 2026-12-11，**作品尚未提交**（截止 2027-02-12）。
 - **报名状态**：主办方审核中（客观事实）。
 - **开发状态**：2026-12-11 起**开发中**（用户已确认解除冻结）。
-- **公开仓库**：<https://github.com/mengqy2022/BoardCraft>（Public，2026-12-11 赛事期内新建；截至 2026-12-16 共 27 条提交，与 `origin/main` 同步；干净 clone 后三条测试命令复跑 3/3 通过）。
+- **公开仓库**：<https://github.com/mengqy2022/BoardCraft>（Public，2026-12-11 赛事期内新建；截至 2026-12-16 共 28 条提交，与 `origin/main` 同步；干净 clone 后三条测试命令复跑 3/3 通过）。
 - **演示动画**：主交付 `demo.gif`（960×540，约 15.5 秒循环动态图，413 KB，含标题淡入/擦除揭示/打字机/逐条点亮动画，无声音）；备选 `demo.mp4`（约 105 秒，H.264/AAC 1280×720，带中文配音）。脚本见 `视频脚本.md`、素材来源与制作口径见 `视频说明.md`；发布时简介须含 `#嘉立创EDA AI生态热身赛`。
 - **待办**：发布演示动画、在 2027-02-12 前提交作品（若赛事明确要求视频文件格式，用 `demo.mp4`）。
 - **待本人核实**：非嘉立创集团员工自查、赛事社群入群。
