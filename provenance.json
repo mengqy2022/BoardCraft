@@ -4,7 +4,7 @@
   "registration_project_name": "BoardCraft（2026-12-11 报名表单中填写的项目名称）",
   "version": "1.0.0",
   "created": "2026-12-11",
-  "updated": "2026-12-12",
+  "updated": "2026-12-16",
   "date_note": "项目层日期一律从 2026-12-11 起计算：本项目立项日 = 报名立项提交日 = 本仓库创建日 = 2026-12-11。继承内容的原始产生日期（2026-12-08 / 2026-12-10）如实保留在 own_contributions[].date，并标注 inherited_on=2026-12-11（立项时纳入项目范围）；不把这些内容日期改写为立项日——改写属规则 03『材料造假』，且与证据文件、EDA 工程、git 历史交叉矛盾。官方赛事窗口 2026-12-03 至 2027-02-12 与底座 v3.0.2 的 2026-11-01/11-19 属外部事实，不随项目日期变更。",
   "origin": "参赛项目 BoardCraft：主体为 STM32F103C8T6 实战工程、纯 CLI 与规则驱动对比实证、离线可复现验证套件。该主体于立项日 2026-12-11 纳入本项目范围（原始产生于 2026-12-08 / 12-10，如实标注）。方法论底座 boardcraft v3.0.2 作为上游依赖，如实标注来源与许可，不作为本作品直接交付内容。官方赛事窗口自 2026-12-03 起，项目立项日 2026-12-11 落在窗口内，满足规则 02-1『赛事期间新立项』。",
   "scope": "AI Agent 赛道的 Agent Skill：把硬件工程规则转成可路由、可验收的判据，通过嘉立创EDA CLI 驱动画布级 API 绘图并跑 DRC，形成需求—依据—验收证据闭环。仅覆盖低压嵌入式原理图实战；高压、隔离、DDR 及专项 RF/FPC 不在本版实战范围。",
@@ -21,7 +21,7 @@
     "registration_status": "已提交报名立项；主办方审核中（活动页状态，客观事实，不因本项目开始开发而改变）",
     "project_start_date": "2026-12-11",
     "project_start_basis": "项目立项日 = 报名立项提交日 = 2026-12-11。官方窗口 2026-12-03 起，立项日在窗口内，满足规则 02-1『赛事期间新立项』。即使评审按内容最早产生日期 2026-12-08 认定，同样在窗口内——两种口径均合规。",
-    "development_status": "开发中（2026-12-11 起；2026-12-12 完成例子 A 缺陷重做与板框修复；2026-12-13 完成例子 B 原理图全程真实录制：20 器件/15 网名/DRC 0 error，PCB 阶段待另起一轮）",
+    "development_status": "开发中（2026-12-11 起；12-12 完成例子 A 缺陷重做与板框修复；12-13 完成例子 B 原理图全程真实录制 20 器件/15 网名/DRC 0；12-14 完成例子 B PCB 布线收敛 DRC 0 与例子 C GD32 四层对照交付；12-15 完成例子 D 0-20mA 原理图与 PCB 重画并通过完整口径 DRC、32 帧分步 GIF；12-16 整理仓库文档并把实例 GIF 嵌入 README）",
     "submission_status": "作品尚未提交；截止 2027-02-12",
     "submitted_fields": {
       "real_name": "孟庆瑶",
@@ -102,6 +102,24 @@
       "item": "例子 B PCB 布局阶段收敛 + 第 5 项绘制能力（布局间隙与最小通道）",
       "detail": "按用户给出的 PCB 流程与『Y1/C5-C6 重叠、器件不得相互重叠、布局要按布线最小距离』反馈继续迭代：新增 layout_clearance() 能力，用封装实体盒检出首轮 9 项违规（C5/Y1、C6/Y1、C8/U2 实体重叠；J1/Y1/C5/R1/J2 超板框边距；R2/U3 通道仅 13mil），按『实体不重叠+通道≥40mil+板框内缩30mil』重排 19 器件，拉开 U1 与去耦电容、让出左侧逃线通道。检查器 0 项违规，EDA 回读坐标确认，布局 DRC 57 violations 全为 No Connection、0 间距错误。全仓 34 tests OK。连线与铺铜未收敛：布线器 v2 逐网门禁仅布通 3V3/5V 主干且产生 15 段悬空走线已如数回退；铺铜填充引擎与原生自动布线在半离线会话不可用。PCB 整体未通过验收、未合成 PCB GIF，如实记录于状态报告。",
       "evidence": "examples/B_STM32_MinSys/PCB阶段状态报告.md、evidence/布局间隙检查_布局v2.json、evidence/PCB迭代_布局v2_回读.json、evidence/PCB迭代_最终状态_DRC.json、tools/design_checks.py、tests/test_design_capabilities.py、赛事开发时间线.md 第九节"
+    },
+    {
+      "date": "2026-12-14",
+      "item": "例子 B PCB 布线收敛 DRC 0 与 5 帧 PCB GIF",
+      "detail": "定位昨天布线不收敛根因：板框误画在 layer 20（INNER6 停用层）且用 PrimitiveLine，自动布线引擎读不到闭合板框；改用 createPolygon + PrimitivePolyline.create('',11,...) 重建 layer 11 板框后，极速引擎完成 2 层板 19 器件 259 走线/36 过孔、DRC 0 error/0 warning；save 后销毁会话从磁盘重开复核一致。合成 5 帧真实 2D 预览 PCB GIF。",
+      "evidence": "examples/B_STM32_MinSys/evidence/PCB最终_DRC0_布线证据.json、PCB收敛报告_20261214.md、PCB全过程录制.gif、make_pcb_gif.py"
+    },
+    {
+      "date": "2026-12-14",
+      "item": "例子 C GD32E230 双/四层对照交付",
+      "detail": "复用完整 P1、只改独立 PCB 副本：EDA v4.1.128 半离线回读四层副本 4 铜层/36 器件/540 走线/60 过孔/4 铺铜/DRC 0；双/四层对照 GIF 为真实 EDA 状态切换，四层布线 GIF 为真实工程阶段回放；178 引脚项/52 网逐脚一致、四颗 MCU 电容逐脚供电回地、Inner2 GND 参考。层数结论为有代价的工程选择。原始电路归立创开发板团队（署名齐全，非原创）。",
+      "evidence": "examples/C_GD32_4Layer/README.md、双四层对照.gif、四层布线过程.gif、evidence/当前会话_四层副本回读.json、evidence/PCB_STAGE_FINAL.json"
+    },
+    {
+      "date": "2026-12-15",
+      "item": "例子 D 0-20mA 电流输出板原理图与 PCB 重画 + 32 帧分步 GIF",
+      "detail": "阶段一只读复现原云端工程（78 器件/265 引脚/45 网）；阶段二/三在本地半离线工程 BoardCraft_D_0_20mA_重制 按原始坐标与网名重画原理图（78 器件/175 导线/45 网络/37 NC）与 PCB（78 器件/269 焊盘/layer 11 闭合板框）。查明原工程 drcErrors:0 系 pcb_Drc.check 第三参数未开连通性，改用完整口径 check(true,false,true) 复核并实补漏布（23 条飞线补线 + U6 簇 10mil + GND 底层绕行 + 过孔避让），最终 PCB DRC 0 组 0 条、飞线 0、45 网络全连通；原理图按 SCH-26 补画 14 个功能分框，DRC 0 error。器件用 modify() 暂存/回位分 8 批布局、铜层分 8 批布线，GIF 为 32 帧真实画布截图（原理图 14 + PCB 布局 9 + 布线 9），帧哈希唯一，录制后 DRC 0/0 + 飞线 0 复核。原云端工程未修改、非原创。",
+      "evidence": "examples/D_0_20mA/README.md、evidence/D_分步绘制全过程.gif、evidence/gif_frames/manifest.json、evidence/例子D_最终验收证据.json、evidence/stage3/final_verify_after_process.json"
     }
   ],
   "upstream_dependency": {
