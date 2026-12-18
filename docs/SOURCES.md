@@ -2,6 +2,7 @@
 
 | 内容 | 署名和来源 | 本次贡献与范围 |
 | --- | --- | --- |
+| [Pulse R1](../examples/F_Pulse/README.md) | 参赛版自建电路、PCB、固件和交互评审视图。嘉立创器件库型号见 [BOM](../examples/F_Pulse/bom.json)。 | 使用嘉立创 CLI 生成画布回放与复核记录。器件库、厂商规格和工具不计入原创内容。参考资料见[设计输入](../examples/F_Pulse/DESIGN.md)。 |
 | BoardCraft 参赛版 | [mengqy2022/BoardCraft](https://github.com/mengqy2022/BoardCraft) | 将实际工程转换为规则清单、CLI 流程、正反例、离线检查器、证据报告和演示。原创说明指本项工作，电路及库另列。 |
 | 早期 boardcraft v3.0.2 | 作者已有作品，CC BY-SA 4.0。见 [原始时间和继承清单](../provenance.json) | 早期规则与测试保留署名，参赛版扩展了路由、证据和实例。两个版本独立运行。 |
 | A / B | 作者的按键 LED 教学板与 STM32F103 实战工程 | 在原模板上重新分区、布局、布线和录制。B 的 USB 预留不能当作可用传输链路。 |

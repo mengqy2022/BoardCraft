@@ -105,8 +105,10 @@ def track_class(spec, rules, board, inv):
     selectors = {tuple(json.loads(i)[1]): v["ruleKeyValue"].get("TRACK")
                  for i, v in records(board, "RULE_SELECTOR").items()
                  if json.loads(i)[1][0] in {"NET", "NET_CLASS"}}
-    require(selectors.get(("NET_CLASS", name)) == track and
-            all(selectors.get(("NET", n), track) == track for n in expected),
+    # Native streams may preserve a [rule, null] selector. Never discard an
+    # additional non-null override. CLI class and per-net readbacks above must agree.
+    require(selectors.get(("NET_CLASS", name)) in (track, [track, None]) and
+            all(selectors.get(("NET", n), track) in (track, [track, None]) for n in expected),
             f"{name} native Track override or missing class assignment")
     cfg = rules["cfg"]["config"]["Physics"]["Track"][track]
     native = next(v for k, v in records(board, "RULE").items()

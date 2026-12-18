@@ -5,7 +5,7 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 # BoardCraft 板匠 · 赛事实战版
 
-评审首次体验请先读 [评审指南](docs/评审指南.md)，运行 `python tools/judge_demo.py`。该入口只核对六套指定的历史工程。新项目使用下方的按阶段检查。
+评审可直接打开[离线评审页](review/index.html)。原创 [Pulse R1](examples/F_Pulse/README.md) 用 `python tools/project_gate.py --recompute` 重算双层几何和复核阶段证据。历史工程用 `python tools/judge_demo.py` 复核六套对照记录。新项目先按下文执行各阶段检查，独立保存布局、首次 DRC、泪滴及重开证据。F 的机械和引脚参数只适用于该板。
 
 本目录是独立的 `boardcraft-contest`。通过嘉立创专业版原生 `lceda-pro` CLI 操作图页与执行 DRC。离线工具只读本地证据。无需另装全局 boardcraft、easyeda-api 或 Bridge。
 

@@ -10,6 +10,26 @@
 
 </div>
 
+## 从原创案例 F 开始
+
+**Pulse R1** 是一块 55.88 × 45.72 mm 的双层温度交互板。USB-C 供电，STM32F103 读取热敏电阻，双键调节阈值，RGB 与串口反馈。原理图、PCB、示例固件和工程审查资料可在本仓库复核。
+
+[案例说明](examples/F_Pulse/README.md) · [评审页文件](review/index.html) · [原理图回放](examples/F_Pulse/F_SCH.gif) · [PCB 回放](examples/F_Pulse/F_PCB.gif) · [工程检查报告](examples/F_Pulse/evidence/project-gate.json)
+
+![BoardCraft 评审页面](review/preview.png)
+
+下载并完整解压仓库，双击 `review/index.html`。选择“体验”调整温度和阈值，或选择“器件”检索位号、查看邻近净距和定位网络。页面包含 F 和六套历史工程。GitHub 文件预览仅显示 HTML 源码。
+
+```sh
+python -m pip install Pillow "shapely>=2,<3"
+python tools/project_gate.py --recompute
+python tools/build_review.py --check
+```
+
+F 的 10 组设计检查已通过，CLI 重开后原理图与 PCB 的完整 DRC 均为空，飞线为零。复算命令使用随附文件，不会启动嘉立创 EDA。温度体验使用理想模型。固件已编译，样机尚未上电，制造文件仅供评审。
+
+## 用 D 案例检查错网
+
 **当原理图和 PCB 把同一个地脚接到正电源，DRC 还会报错吗？** D 例有 228 个有网引脚，逐脚比对完全一致，保存的 PCB DRC 为零。BoardCraft 读取 STM32 符号脚名和网络分类，发现 U6.7 的 VSS/VSSA 接到了 +3V3。修正版单独保留，方便用同一检查器验证两种结果。
 
 > **安全提示**　禁止给原样 D 投板或上电。六套副本均有工程审查未关闭项。当前公开版本用于学习和核验，尚未放行生产。
@@ -29,7 +49,7 @@ python tools/judge_demo.py
 
 [视频文件](assets/boardcraft-contest.mp4) · [视频来源与时间轴](视频说明.md) · [早期中文配音版](demo.mp4)
 
-## 五个案例，六套快照
+## 历史对照组 · 五个案例，六套快照
 
 | 工程与源文件 | 本例展示的能力 | 观察到的限制 |
 | --- | --- | --- |

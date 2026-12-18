@@ -1,0 +1,493 @@
+{
+  "project": "BoardCraft_F_Pulse",
+  "revision": "R1-layout",
+  "source_sha256": "b545a465463a3aa774d0bffb333b7e3d7fbb29973f2d786a33da3ae4fdf3616d",
+  "schematic_sha256": "361c9094d461ff7d539220eb0277a7c96ad5303631c4fc554f67b8724e467c00",
+  "layers": 2,
+  "features": {
+    "power": {
+      "state": "present",
+      "evidence": "USB1 VBUS > U1 > 3V3"
+    },
+    "analog": {
+      "state": "present",
+      "evidence": "RT1 R5 C13 PA0"
+    },
+    "differential": {
+      "state": "absent",
+      "evidence": "USB1 6P power only"
+    },
+    "crystal": {
+      "state": "absent",
+      "evidence": "HSI"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "no antenna or transceiver"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "rigid assembly"
+    },
+    "switching_power": {
+      "state": "absent",
+      "evidence": "AP2112 linear"
+    },
+    "high_speed": {
+      "state": "absent",
+      "evidence": "HSI internal, low-speed I/O, SWD 1 MHz with edge review"
+    }
+  },
+  "components": [
+    {
+      "ref": "USB1",
+      "role": "USB-C  5V",
+      "evidence": "C283540 / TYPE-C-31-M-17"
+    },
+    {
+      "ref": "R1",
+      "role": "5k1",
+      "evidence": "C23186 / 0603WAF5101T5E"
+    },
+    {
+      "ref": "R2",
+      "role": "5k1",
+      "evidence": "C23186 / 0603WAF5101T5E"
+    },
+    {
+      "ref": "D1",
+      "role": "TPESD5V0D5",
+      "evidence": "C970024 / TPESD5V0D5"
+    },
+    {
+      "ref": "D2",
+      "role": "TPESD5V0D5",
+      "evidence": "C970024 / TPESD5V0D5"
+    },
+    {
+      "ref": "U1",
+      "role": "AP2112K-3.3",
+      "evidence": "C51118 / AP2112K-3.3TRG1"
+    },
+    {
+      "ref": "C1",
+      "role": "4u7",
+      "evidence": "C1779 / CL21A475KAQNNNE"
+    },
+    {
+      "ref": "C2",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "C3",
+      "role": "10u",
+      "evidence": "C15850 / CL21A106KAYNNNE"
+    },
+    {
+      "ref": "C4",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "U2",
+      "role": "STM32F103C8T6",
+      "evidence": "C8734 / STM32F103C8T6"
+    },
+    {
+      "ref": "C5",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "C6",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "C7",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "C8",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "C9",
+      "role": "10n",
+      "evidence": "C57112 / 0603B103K500NT"
+    },
+    {
+      "ref": "C10",
+      "role": "1u",
+      "evidence": "C15849 / CL10A105KB8NNNC"
+    },
+    {
+      "ref": "C11",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "C12",
+      "role": "4u7",
+      "evidence": "C1779 / CL21A475KAQNNNE"
+    },
+    {
+      "ref": "C14",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "R3",
+      "role": "10k",
+      "evidence": "C25804 / 0603WAF1002T5E"
+    },
+    {
+      "ref": "R4",
+      "role": "10k",
+      "evidence": "C25804 / 0603WAF1002T5E"
+    },
+    {
+      "ref": "R5",
+      "role": "10k",
+      "evidence": "C25804 / 0603WAF1002T5E"
+    },
+    {
+      "ref": "RT1",
+      "role": "NTC 10k",
+      "evidence": "C13564 / NCP18XH103F03RB"
+    },
+    {
+      "ref": "C13",
+      "role": "100n",
+      "evidence": "C14663 / CC0603KRX7R9BB104"
+    },
+    {
+      "ref": "LED1",
+      "role": "XL-5050RGBC",
+      "evidence": "C2843868 / XL-5050RGBC"
+    },
+    {
+      "ref": "R6",
+      "role": "560",
+      "evidence": "C23204 / 0603WAF5600T5E"
+    },
+    {
+      "ref": "R7",
+      "role": "560",
+      "evidence": "C23204 / 0603WAF5600T5E"
+    },
+    {
+      "ref": "R8",
+      "role": "560",
+      "evidence": "C23204 / 0603WAF5600T5E"
+    },
+    {
+      "ref": "SW1",
+      "role": "UP",
+      "evidence": "C318884 / TS-1187A-B-A-B"
+    },
+    {
+      "ref": "SW2",
+      "role": "DOWN",
+      "evidence": "C318884 / TS-1187A-B-A-B"
+    },
+    {
+      "ref": "R9",
+      "role": "5k1",
+      "evidence": "C23186 / 0603WAF5101T5E"
+    },
+    {
+      "ref": "R10",
+      "role": "5k1",
+      "evidence": "C23186 / 0603WAF5101T5E"
+    },
+    {
+      "ref": "J1",
+      "role": "I2C1",
+      "evidence": "C124378 / B-2100S04P-A110"
+    },
+    {
+      "ref": "J2",
+      "role": "SWD",
+      "evidence": "C124378 / B-2100S04P-A110"
+    },
+    {
+      "ref": "J3",
+      "role": "USART2",
+      "evidence": "C124378 / B-2100S04P-A110"
+    }
+  ],
+  "nets": [
+    {
+      "name": "3V3",
+      "class": "power",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "C10.1",
+        "C12.1",
+        "C14.1",
+        "C3.1",
+        "C4.1",
+        "C5.1",
+        "C6.1",
+        "C7.1",
+        "C8.1",
+        "C9.1",
+        "J1.4",
+        "J2.4",
+        "J3.4",
+        "R10.1",
+        "R3.1",
+        "R5.1",
+        "R9.1",
+        "U1.5",
+        "U2.1",
+        "U2.24",
+        "U2.36",
+        "U2.48",
+        "U2.9"
+      ]
+    },
+    {
+      "name": "BLUE",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "R8.1",
+        "U2.30"
+      ]
+    },
+    {
+      "name": "BOOT0",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "R4.1",
+        "U2.44"
+      ]
+    },
+    {
+      "name": "B_LED",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "LED1.6",
+        "R8.2"
+      ]
+    },
+    {
+      "name": "CC1",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "D1.1",
+        "R1.1",
+        "USB1.3"
+      ]
+    },
+    {
+      "name": "CC2",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "D2.1",
+        "R2.1",
+        "USB1.4"
+      ]
+    },
+    {
+      "name": "DOWN",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "SW2.1",
+        "SW2.2",
+        "U2.16"
+      ]
+    },
+    {
+      "name": "GND",
+      "class": "ground",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "C1.2",
+        "C10.2",
+        "C11.2",
+        "C12.2",
+        "C13.2",
+        "C14.2",
+        "C2.2",
+        "C3.2",
+        "C4.2",
+        "C5.2",
+        "C6.2",
+        "C7.2",
+        "C8.2",
+        "C9.2",
+        "D1.2",
+        "D2.2",
+        "J1.1",
+        "J2.1",
+        "J3.1",
+        "LED1.1",
+        "LED1.2",
+        "LED1.3",
+        "R1.2",
+        "R2.2",
+        "R4.2",
+        "RT1.2",
+        "SW1.3",
+        "SW1.4",
+        "SW2.3",
+        "SW2.4",
+        "U1.2",
+        "U2.23",
+        "U2.35",
+        "U2.47",
+        "U2.8",
+        "USB1.0",
+        "USB1.1",
+        "USB1.6"
+      ]
+    },
+    {
+      "name": "GREEN",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "R6.1",
+        "U2.28"
+      ]
+    },
+    {
+      "name": "G_LED",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "LED1.4",
+        "R6.2"
+      ]
+    },
+    {
+      "name": "NRST",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "C11.1",
+        "R3.2",
+        "U2.7"
+      ]
+    },
+    {
+      "name": "RED",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "R7.1",
+        "U2.29"
+      ]
+    },
+    {
+      "name": "RX",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "J3.3",
+        "U2.13"
+      ]
+    },
+    {
+      "name": "R_LED",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "LED1.5",
+        "R7.2"
+      ]
+    },
+    {
+      "name": "SCL",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "J1.3",
+        "R9.2",
+        "U2.42"
+      ]
+    },
+    {
+      "name": "SDA",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "J1.2",
+        "R10.2",
+        "U2.43"
+      ]
+    },
+    {
+      "name": "SWCLK",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "J2.2",
+        "U2.37"
+      ]
+    },
+    {
+      "name": "SWDIO",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "J2.3",
+        "U2.34"
+      ]
+    },
+    {
+      "name": "TEMP",
+      "class": "analog",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "C13.1",
+        "R5.2",
+        "RT1.1",
+        "U2.10"
+      ]
+    },
+    {
+      "name": "TX",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "J3.2",
+        "U2.12"
+      ]
+    },
+    {
+      "name": "UP",
+      "class": "low_speed",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "SW1.1",
+        "SW1.2",
+        "U2.18"
+      ]
+    },
+    {
+      "name": "VBUS",
+      "class": "power",
+      "evidence": "intent.json + CLI layout readback",
+      "pins": [
+        "C1.1",
+        "C2.1",
+        "U1.1",
+        "U1.3",
+        "USB1.2",
+        "USB1.5"
+      ]
+    }
+  ]
+}

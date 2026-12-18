@@ -1,0 +1,313 @@
+{
+  "status": "ok",
+  "project": "BoardCraft_F_Pulse",
+  "revision": "R1-final",
+  "checks": {
+    "routing": {
+      "status": "ok",
+      "modules": [
+        "analog",
+        "common",
+        "pcb",
+        "power",
+        "silkscreen"
+      ],
+      "reference_sha256": {
+        "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+        "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+        "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+        "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+        "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+        "references/layout-manufacturing.md": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+        "references/pcb-stage-review.md": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+        "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+        "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+        "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
+      },
+      "inventory_sha256": "cdccd25a1a5db7ed9efd7c6e7cbf35176c8350ac9cc2c1d674727234b05f0742",
+      "review": []
+    },
+    "pin_roles": {
+      "status": "ok",
+      "errors": [],
+      "review": [],
+      "rail_pins": [
+        "U1.2 GND -> GND",
+        "U2.23 VSS_1 -> GND",
+        "U2.24 VDD_1 -> 3V3",
+        "U2.35 VSS_2 -> GND",
+        "U2.36 VDD_2 -> 3V3",
+        "U2.47 VSS_3 -> GND",
+        "U2.48 VDD_3 -> 3V3",
+        "U2.8 VSSA -> GND",
+        "U2.9 VDDA -> 3V3"
+      ],
+      "supply_pins": [
+        "U2.24",
+        "U2.36",
+        "U2.48",
+        "U2.9"
+      ],
+      "named_pins": 140,
+      "pins": 140,
+      "explicit_pins": 114,
+      "pairs": 0
+    },
+    "pin_parity": {
+      "status": "ok",
+      "connected_pins": 114,
+      "references": 36,
+      "unassigned_schematic_pins": 26
+    },
+    "reopened": {
+      "status": "ok",
+      "tool": "lceda-pro 4.1.128.eafc08c8",
+      "recorded": "2026-12-18T17:22:38.961491+08:00",
+      "layers": 2,
+      "schematic_warnings": [],
+      "pcb_drc": 0,
+      "ratlines": 0,
+      "wire_groups": 111,
+      "blank_net_attributes": 0,
+      "pcb_line_objects": 200,
+      "teardrops": 60,
+      "first_pass_record": "compared"
+    },
+    "track_classes": {
+      "status": "ok",
+      "checked": [
+        {
+          "class": "PWR",
+          "track": "PWR",
+          "nets": [
+            "3V3",
+            "VBUS"
+          ],
+          "unit": "mil",
+          "layers": {
+            "1": [
+              10,
+              20,
+              100
+            ]
+          }
+        },
+        {
+          "class": "RETURN",
+          "track": "RETURN",
+          "nets": [
+            "GND"
+          ],
+          "unit": "mil",
+          "layers": {
+            "1": [
+              10,
+              20,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    "gif": {
+      "status": "ok",
+      "SCH": 11,
+      "PCB": 12,
+      "ALL": 23
+    },
+    "rule_gate": {
+      "status": "ok",
+      "recorded": "2026-12-18T17:26:33.090863+08:00",
+      "scope": "archived rule gate only"
+    },
+    "layout": {
+      "status": "ok",
+      "issue_count": 0,
+      "issues": [],
+      "report_sha256": "686e4e7cc59f5bf2943c9a7fb54618412eebd763f044015586ef190c7cc5534d"
+    },
+    "final": {
+      "status": "ok",
+      "issue_count": 0,
+      "issues": [],
+      "report_sha256": "f110dd52f706f9aca932834b6f14bf0ae4ecc50e579dad0e7262cbf0537af9cc"
+    },
+    "engineering": {
+      "status": "ok",
+      "assembly_objects": 40,
+      "power_pins": 67,
+      "physical_paths": 117,
+      "loops": 7,
+      "layout_checks": 11,
+      "final_checks": 26,
+      "recomputed": true,
+      "cam": "Pulse_R1_Review.zip"
+    }
+  },
+  "sources": {
+    "BoardCraft_F_Pulse.eprj3": "308eda3ae675bc15b7e051dfce5473c8693074d52738a0528686b4f4ab80624d",
+    "P1.esch2": "361c9094d461ff7d539220eb0277a7c96ad5303631c4fc554f67b8724e467c00",
+    "PCB1.epcb2": "c322bb1a0946d7ae8be82153a350653db2f28f8702db486fe32f7a4c33c33b8e"
+  },
+  "policy": {
+    "basis": "Pulse R1 · pin assignment and power domains, see DESIGN.md",
+    "positive_rails": [
+      "3V3",
+      "VBUS"
+    ],
+    "expected_pins": {
+      "USB1.6": "GND",
+      "USB1.5": "VBUS",
+      "USB1.4": "CC2",
+      "USB1.3": "CC1",
+      "USB1.2": "VBUS",
+      "USB1.1": "GND",
+      "USB1.0": "GND",
+      "R1.2": "GND",
+      "R1.1": "CC1",
+      "R2.2": "GND",
+      "R2.1": "CC2",
+      "D1.2": "GND",
+      "D1.1": "CC1",
+      "D2.2": "GND",
+      "D2.1": "CC2",
+      "U1.5": "3V3",
+      "U1.1": "VBUS",
+      "U1.2": "GND",
+      "U1.3": "VBUS",
+      "C1.2": "GND",
+      "C1.1": "VBUS",
+      "C2.2": "GND",
+      "C2.1": "VBUS",
+      "C3.2": "GND",
+      "C3.1": "3V3",
+      "C4.2": "GND",
+      "C4.1": "3V3",
+      "U2.1": "3V3",
+      "U2.7": "NRST",
+      "U2.8": "GND",
+      "U2.9": "3V3",
+      "U2.10": "TEMP",
+      "U2.12": "TX",
+      "U2.13": "RX",
+      "U2.16": "DOWN",
+      "U2.18": "UP",
+      "U2.23": "GND",
+      "U2.24": "3V3",
+      "U2.28": "GREEN",
+      "U2.29": "RED",
+      "U2.30": "BLUE",
+      "U2.34": "SWDIO",
+      "U2.35": "GND",
+      "U2.36": "3V3",
+      "U2.37": "SWCLK",
+      "U2.42": "SCL",
+      "U2.43": "SDA",
+      "U2.44": "BOOT0",
+      "U2.47": "GND",
+      "U2.48": "3V3",
+      "C5.2": "GND",
+      "C5.1": "3V3",
+      "C6.2": "GND",
+      "C6.1": "3V3",
+      "C7.2": "GND",
+      "C7.1": "3V3",
+      "C8.2": "GND",
+      "C8.1": "3V3",
+      "C9.2": "GND",
+      "C9.1": "3V3",
+      "C10.2": "GND",
+      "C10.1": "3V3",
+      "C11.2": "GND",
+      "C11.1": "NRST",
+      "C12.2": "GND",
+      "C12.1": "3V3",
+      "C14.2": "GND",
+      "C14.1": "3V3",
+      "R3.2": "NRST",
+      "R3.1": "3V3",
+      "R4.2": "GND",
+      "R4.1": "BOOT0",
+      "R5.2": "TEMP",
+      "R5.1": "3V3",
+      "RT1.2": "GND",
+      "RT1.1": "TEMP",
+      "C13.2": "GND",
+      "C13.1": "TEMP",
+      "LED1.6": "B_LED",
+      "LED1.5": "R_LED",
+      "LED1.4": "G_LED",
+      "LED1.3": "GND",
+      "LED1.2": "GND",
+      "LED1.1": "GND",
+      "R6.2": "G_LED",
+      "R6.1": "GREEN",
+      "R7.2": "R_LED",
+      "R7.1": "RED",
+      "R8.2": "B_LED",
+      "R8.1": "BLUE",
+      "SW1.1": "UP",
+      "SW1.2": "UP",
+      "SW1.3": "GND",
+      "SW1.4": "GND",
+      "SW2.1": "DOWN",
+      "SW2.2": "DOWN",
+      "SW2.3": "GND",
+      "SW2.4": "GND",
+      "R9.2": "SCL",
+      "R9.1": "3V3",
+      "R10.2": "SDA",
+      "R10.1": "3V3",
+      "J1.1": "GND",
+      "J1.2": "SDA",
+      "J1.3": "SCL",
+      "J1.4": "3V3",
+      "J2.1": "GND",
+      "J2.2": "SWCLK",
+      "J2.3": "SWDIO",
+      "J2.4": "3V3",
+      "J3.1": "GND",
+      "J3.2": "TX",
+      "J3.3": "RX",
+      "J3.4": "3V3"
+    },
+    "track_classes": [
+      {
+        "name": "PWR",
+        "nets": [
+          "VBUS",
+          "3V3"
+        ],
+        "track": "PWR",
+        "all_power": true,
+        "unit": "mil",
+        "layers": {
+          "1": [
+            10,
+            20,
+            100
+          ]
+        }
+      },
+      {
+        "name": "RETURN",
+        "nets": [
+          "GND"
+        ],
+        "track": "RETURN",
+        "all_power": false,
+        "unit": "mil",
+        "layers": {
+          "1": [
+            10,
+            20,
+            100
+          ]
+        }
+      }
+    ]
+  },
+  "scope": "offline evidence only",
+  "live_eda": false,
+  "production_release": false
+}

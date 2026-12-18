@@ -1,0 +1,34 @@
+{
+  "pcb_sha256": "c322bb1a0946d7ae8be82153a350653db2f28f8702db486fe32f7a4c33c33b8e",
+  "zip_sha256": "e9fab824dc618b9f528a32b979ed155c013df84fe8cffeebea6ade7a6f07c0f8",
+  "board_mm": [
+    55.88,
+    45.72
+  ],
+  "drills": {
+    "PTH_Through": 64,
+    "NPTH_Through": 4,
+    "PTH_Through_Via": 48
+  },
+  "teardrops": 60,
+  "text_regions": 219,
+  "text_to_opening_mm": 0.4189,
+  "text_objects": 58,
+  "hashes": {
+    "Gerber_TopLayer.GTL": "607168718f26cb342cfe84157fc9ca047b51928c0975cb22f07237a323d4b933",
+    "Gerber_BottomLayer.GBL": "0e02dbf3c06ec07ac630d54c04cc5901182bc373d1e4f8262d21281471151cdf",
+    "Gerber_TopSilkscreenLayer.GTO": "33901743d9aa01719eaec6e54b69a30f59ad0539290b31d8b85758cb1fcb90cd",
+    "Gerber_BottomSilkscreenLayer.GBO": "ac4ec7d3a91e66cc37bb1e664982eb884ea6dce168d361fb0c1598a441831c59",
+    "Gerber_TopSolderMaskLayer.GTS": "81e0b93f382dae781ddbadeb8cc8d0967e99bba4c7d915e69e820af548c8c0c3",
+    "Gerber_BottomSolderMaskLayer.GBS": "6dfd17e0bdad83726f9e2ed86bb834ff989356c20ca6f5758e72fbe55cdb275e",
+    "Gerber_TopPasteMaskLayer.GTP": "5652074ef8f33bcded24e2480770e33520464d50d2bb2f125215c141e8a6f3c6",
+    "Gerber_BoardOutlineLayer.GKO": "dc96b3d81792cd5478060b6499dfe6af765950991caef2195ea4788b7481a6e8",
+    "Gerber_DocumentLayer.GDL": "d4a30a5c8f1a5bc287cf4567f9b730fa2c1de7deb34f92cfd8b1572865d1ccc9",
+    "Gerber_DrillDrawingLayer.GDD": "9c156cfedf4ca40217597b2aed7ac1b743962ccc252aaaaedbe66421863b9849",
+    "Drill_PTH_Through.DRL": "2b4bcd7a498f2adf4cd6234e33343f440fd5fc7491ab24fb550d2af5a506e120",
+    "Drill_NPTH_Through.DRL": "eb7aca1ccd7de5449bba25f8647c57184e6ceb437fac24fd0d8999d9c5ceea60",
+    "Drill_PTH_Through_Via.DRL": "d15d2dfe2bef941e06e128b123ee536a07d263a5b35af3adb93fb28708fad472",
+    "FlyingProbeTesting.json": "2066f737a2e6da414fc9e6e27935fcc05f4259ccd054065dece6eafd5e111c56",
+    "PCB下单必读.txt": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59"
+  }
+}

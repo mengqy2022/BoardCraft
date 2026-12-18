@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "skill_version": "1.0.0",
+  "skill": "boardcraft-contest",
+  "reference_sha256": {
+    "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+    "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+    "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+    "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+    "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+    "references/layout-manufacturing.md": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+    "references/pcb-stage-review.md": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+    "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+    "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+    "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
+  },
+  "inventory_sha256": "cdccd25a1a5db7ed9efd7c6e7cbf35176c8350ac9cc2c1d674727234b05f0742",
+  "project": "BoardCraft_F_Pulse",
+  "revision": "R1-final",
+  "source_sha256": "c322bb1a0946d7ae8be82153a350653db2f28f8702db486fe32f7a4c33c33b8e",
+  "stage": "final",
+  "modules": {
+    "analog": {
+      "references": [
+        "references/power-ground.md",
+        "references/verification.md"
+      ],
+      "rules": [
+        "PCB-V09"
+      ],
+      "trigger": "sensitive analog signal path",
+      "evidence_required": true
+    },
+    "common": {
+      "references": [
+        "references/design-workflow.md",
+        "references/evidence-loop.md",
+        "references/task-routing-lite.md"
+      ],
+      "rules": [
+        "HW-01–07"
+      ],
+      "trigger": "all hardware tasks",
+      "evidence_required": true
+    },
+    "pcb": {
+      "references": [
+        "references/layout-manufacturing.md",
+        "references/pcb-stage-review.md",
+        "references/eda-cli-driving.md",
+        "references/cert-exam-rules.md",
+        "references/verification.md"
+      ],
+      "rules": [
+        "PCB-V07",
+        "PCB-V08",
+        "PCB-V09",
+        "PCB-P11",
+        "PCB-P12",
+        "PCB-V06",
+        "PCB-V04"
+      ],
+      "trigger": "PCB layout/routing/final",
+      "evidence_required": true
+    },
+    "power": {
+      "references": [
+        "references/power-ground.md"
+      ],
+      "rules": [
+        "PCB-L01/L17/L20/L22",
+        "PCB-G06/G08",
+        "PCB-R11/R12"
+      ],
+      "trigger": "PCB supply and complete return review",
+      "evidence_required": true
+    },
+    "silkscreen": {
+      "references": [
+        "references/pcb-silkscreen.md"
+      ],
+      "rules": [
+        "PCB-V02"
+      ],
+      "trigger": "PCB text and manufacturing output",
+      "evidence_required": true
+    }
+  },
+  "classification": {
+    "analog": {
+      "state": "present",
+      "evidence": "RT1 R5 C13 PA0"
+    },
+    "crystal": {
+      "state": "absent",
+      "evidence": "HSI"
+    },
+    "differential": {
+      "state": "absent",
+      "evidence": "USB1 6P power only"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "rigid assembly"
+    },
+    "high_speed": {
+      "state": "absent",
+      "evidence": "HSI internal, low-speed I/O, SWD 1 MHz with edge review"
+    },
+    "power": {
+      "state": "present",
+      "evidence": "USB1 VBUS > U1 > 3V3"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "no antenna or transceiver"
+    },
+    "switching_power": {
+      "state": "absent",
+      "evidence": "AP2112 linear"
+    }
+  },
+  "unresolved": [],
+  "routing_status": "classified",
+  "evidence_status": "not_checked",
+  "note": "Classification is not electrical, DRC or stage approval."
+}

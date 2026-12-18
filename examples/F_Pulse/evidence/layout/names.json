@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "wireCount": 111,
+  "nameCountDistribution": {
+    "1": 111
+  },
+  "badWires": [],
+  "drcTotal": 0,
+  "onenetname": 0,
+  "hint": "网名唯一性通过；继续按 CERT-SCH-05 处理其余 warn"
+}

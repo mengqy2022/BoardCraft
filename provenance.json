@@ -146,7 +146,10 @@
     "verification": "python tools/judge_demo.py",
     "sources": "docs/SOURCES.md",
     "video": "assets/boardcraft-contest.mp4",
-    "scope": "五个参赛复现案例及 D 独立修正版。使用归档 CLI 结果演示检查器，所有 PCB 阶段仍有阻断。"
+    "scope": "原创 F 与 A 至 E、D 修正版共七套快照。历史六套保留原有审查阻断。F 有独立布局及终检记录，限设计阶段。",
+    "original": "examples/F_Pulse/README.md",
+    "engineering_gate": "python tools/project_gate.py --recompute",
+    "viewer": "review/index.html"
   },
   "upstream_dependency": {
     "name": "boardcraft",

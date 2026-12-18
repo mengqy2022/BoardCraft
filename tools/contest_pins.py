@@ -18,7 +18,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def native(path, kind):
+def native(path, kind, library_kind="SYMBOL"):
     """Read the last state of each type/id, including deletions in the record stream."""
     docs = {}
     with path.open(encoding="utf-8-sig") as file:
@@ -40,7 +40,7 @@ def native(path, kind):
     matches = [(uid, obj) for (typ, uid), obj in docs.items() if typ == kind]
     require(len(matches) == 1, f"Expected one {kind} in {path.name}")
     uid, obj = matches[0]
-    return uid, obj, {i: d for (typ, i), d in docs.items() if typ == "SYMBOL"}
+    return uid, obj, {i: d for (typ, i), d in docs.items() if typ == library_kind}
 
 
 def records(doc, kind):
@@ -52,8 +52,15 @@ def attrs(doc, key):
             if t == "ATTR" and v["key"] == key}
 
 
-def native_names(page, symbols, refs):
+def native_names(page, symbols, refs, board=None):
     names, units = {}, {}
+    pad_counts = Counter()
+    if board is not None:
+        designators = attrs(board, "Designator")
+        for key in records(board, "PAD_NET"):
+            _, component, number, _ = json.loads(key)
+            pad_counts[f"{designators[component]}.{number}"] += 1
+        pad_nets(board)  # physical copies must share one net
     symbols_by_id = attrs(page, "Symbol")
     for ident, ref in attrs(page, "Designator").items():
         if ref not in refs:
@@ -68,9 +75,12 @@ def native_names(page, symbols, refs):
             continue
         lib = symbols[symbol]
         pins = attrs(lib, "Pin Name")
+        copies = Counter(attrs(lib, "Pin Number").values())
         for key, number in attrs(lib, "Pin Number").items():
             pin = f"{ref}.{number}"
-            require(pin not in names, f"Duplicate symbol pin {pin}")
+            if pin in names:
+                require(names[pin] and names[pin] == pins.get(key)
+                        and pad_counts[pin] == copies[number], f"Duplicate symbol pin {pin}")
             names[pin] = pins.get(key) or ""
     return names
 

@@ -1,0 +1,439 @@
+{
+  "ok": true,
+  "value": {
+    "ok": true,
+    "input": {
+      "kind": "file",
+      "bytes": 1079096,
+      "records": 2572,
+      "bom": false,
+      "crlf": false,
+      "path": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\examples\\F_Pulse\\BoardCraft_F_Pulse\\pcb\\PCB1.epcb2"
+    },
+    "docs": [
+      {
+        "index": 0,
+        "uuid": "0ea38785144746bf",
+        "docType": "SYMBOL",
+        "records": 18,
+        "atoms": 17,
+        "deleted": false,
+        "startLine": 1
+      },
+      {
+        "index": 1,
+        "uuid": "4cd4a2b0b0bee1d7",
+        "docType": "SYMBOL",
+        "records": 18,
+        "atoms": 17,
+        "deleted": false,
+        "startLine": 19
+      },
+      {
+        "index": 2,
+        "uuid": "b0da2cb9f1218b86",
+        "docType": "SYMBOL",
+        "records": 18,
+        "atoms": 17,
+        "deleted": false,
+        "startLine": 37
+      },
+      {
+        "index": 3,
+        "uuid": "1b6e43fc4d26fc8f",
+        "docType": "SYMBOL",
+        "records": 20,
+        "atoms": 19,
+        "deleted": false,
+        "startLine": 55
+      },
+      {
+        "index": 4,
+        "uuid": "9706f0168b89f33f",
+        "docType": "SYMBOL",
+        "records": 21,
+        "atoms": 20,
+        "deleted": false,
+        "startLine": 75
+      },
+      {
+        "index": 5,
+        "uuid": "38049debdffc59d4",
+        "docType": "SYMBOL",
+        "records": 22,
+        "atoms": 21,
+        "deleted": false,
+        "startLine": 96
+      },
+      {
+        "index": 6,
+        "uuid": "4cc5df94ab5f41c3",
+        "docType": "SYMBOL",
+        "records": 22,
+        "atoms": 21,
+        "deleted": false,
+        "startLine": 118
+      },
+      {
+        "index": 7,
+        "uuid": "f864ba9cd6f52c60",
+        "docType": "SYMBOL",
+        "records": 22,
+        "atoms": 21,
+        "deleted": false,
+        "startLine": 140
+      },
+      {
+        "index": 8,
+        "uuid": "3c690147a8455a77",
+        "docType": "SYMBOL",
+        "records": 23,
+        "atoms": 22,
+        "deleted": false,
+        "startLine": 162
+      },
+      {
+        "index": 9,
+        "uuid": "d52704a119c4d53a",
+        "docType": "SYMBOL",
+        "records": 23,
+        "atoms": 22,
+        "deleted": false,
+        "startLine": 185
+      },
+      {
+        "index": 10,
+        "uuid": "cf913b26ac988381",
+        "docType": "SYMBOL",
+        "records": 30,
+        "atoms": 29,
+        "deleted": false,
+        "startLine": 208
+      },
+      {
+        "index": 11,
+        "uuid": "35b1f28b560f5081",
+        "docType": "SYMBOL",
+        "records": 35,
+        "atoms": 34,
+        "deleted": false,
+        "startLine": 238
+      },
+      {
+        "index": 12,
+        "uuid": "775195141db6db8e",
+        "docType": "SYMBOL",
+        "records": 36,
+        "atoms": 35,
+        "deleted": false,
+        "startLine": 273
+      },
+      {
+        "index": 13,
+        "uuid": "e1d6ec3ec78404ed",
+        "docType": "SYMBOL",
+        "records": 60,
+        "atoms": 59,
+        "deleted": false,
+        "startLine": 309
+      },
+      {
+        "index": 14,
+        "uuid": "dd4de917f6099f20",
+        "docType": "SYMBOL",
+        "records": 63,
+        "atoms": 62,
+        "deleted": false,
+        "startLine": 369
+      },
+      {
+        "index": 15,
+        "uuid": "f8ea576cbf64d733",
+        "docType": "SYMBOL",
+        "records": 250,
+        "atoms": 249,
+        "deleted": false,
+        "startLine": 432
+      },
+      {
+        "index": 16,
+        "uuid": "42b50a4d43420efe",
+        "docType": "FOOTPRINT",
+        "records": 45,
+        "atoms": 44,
+        "deleted": false,
+        "startLine": 682
+      },
+      {
+        "index": 17,
+        "uuid": "f6e9036b382bd480",
+        "docType": "FOOTPRINT",
+        "records": 46,
+        "atoms": 45,
+        "deleted": false,
+        "startLine": 727
+      },
+      {
+        "index": 18,
+        "uuid": "62048e7b61b25f4c",
+        "docType": "FOOTPRINT",
+        "records": 48,
+        "atoms": 47,
+        "deleted": false,
+        "startLine": 773
+      },
+      {
+        "index": 19,
+        "uuid": "77c468edaae98353",
+        "docType": "FOOTPRINT",
+        "records": 48,
+        "atoms": 47,
+        "deleted": false,
+        "startLine": 821
+      },
+      {
+        "index": 20,
+        "uuid": "8e1f441e1406b78c",
+        "docType": "FOOTPRINT",
+        "records": 53,
+        "atoms": 52,
+        "deleted": false,
+        "startLine": 869
+      },
+      {
+        "index": 21,
+        "uuid": "bffc48261980a4a6",
+        "docType": "FOOTPRINT",
+        "records": 62,
+        "atoms": 61,
+        "deleted": false,
+        "startLine": 922
+      },
+      {
+        "index": 22,
+        "uuid": "96238b0fa6a2d2e5",
+        "docType": "FOOTPRINT",
+        "records": 70,
+        "atoms": 69,
+        "deleted": false,
+        "startLine": 984
+      },
+      {
+        "index": 23,
+        "uuid": "900dc95a2f43f376",
+        "docType": "FOOTPRINT",
+        "records": 121,
+        "atoms": 120,
+        "deleted": false,
+        "startLine": 1054
+      },
+      {
+        "index": 24,
+        "uuid": "2c871ce5dd3da1af",
+        "docType": "FOOTPRINT",
+        "records": 243,
+        "atoms": 242,
+        "deleted": false,
+        "startLine": 1175
+      },
+      {
+        "index": 25,
+        "uuid": "7a7189e8393043b7",
+        "docType": "FOOTPRINT",
+        "records": 260,
+        "atoms": 259,
+        "deleted": false,
+        "startLine": 1418
+      },
+      {
+        "index": 26,
+        "uuid": "2ef4900b42589115",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1678
+      },
+      {
+        "index": 27,
+        "uuid": "4f6c48bb27697ad9",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1680
+      },
+      {
+        "index": 28,
+        "uuid": "79e4e153d4a04289",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1682
+      },
+      {
+        "index": 29,
+        "uuid": "7a3c77f9f577cdf8",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1684
+      },
+      {
+        "index": 30,
+        "uuid": "7be05132a171b775",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1686
+      },
+      {
+        "index": 31,
+        "uuid": "7cdfe4e17d2293ce",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1688
+      },
+      {
+        "index": 32,
+        "uuid": "89165c0c85aff978",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1690
+      },
+      {
+        "index": 33,
+        "uuid": "9ae70822724d2d0d",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1692
+      },
+      {
+        "index": 34,
+        "uuid": "a1b2602c7216646a",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1694
+      },
+      {
+        "index": 35,
+        "uuid": "b006c72cd7a6d8e7",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1696
+      },
+      {
+        "index": 36,
+        "uuid": "c880b37234a7fed3",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1698
+      },
+      {
+        "index": 37,
+        "uuid": "e370ab35d3a26408",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1700
+      },
+      {
+        "index": 38,
+        "uuid": "eb33a09f2ed3405f",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1702
+      },
+      {
+        "index": 39,
+        "uuid": "f9c8602ed5427c1d",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1704
+      },
+      {
+        "index": 40,
+        "uuid": "fa0dc306f950b656",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1706
+      },
+      {
+        "index": 41,
+        "uuid": "ff44aecf7d3b9626",
+        "docType": "DEVICE",
+        "records": 2,
+        "atoms": 1,
+        "deleted": false,
+        "startLine": 1708
+      },
+      {
+        "index": 42,
+        "uuid": "FONT",
+        "docType": "FONT",
+        "records": 56,
+        "atoms": 55,
+        "deleted": false,
+        "startLine": 1710
+      },
+      {
+        "index": 43,
+        "uuid": "f0d94b46207aff86",
+        "docType": "PCB",
+        "records": 807,
+        "atoms": 806,
+        "deleted": false,
+        "startLine": 1766
+      }
+    ],
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.board=\"7aa0558680c0d58d\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "board",
+        "value": "7aa0558680c0d58d",
+        "docIndex": 43,
+        "docUuid": "f0d94b46207aff86",
+        "docType": "PCB",
+        "recordIndex": 2258,
+        "fileLine": 2259,
+        "offset": 947225,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "logs": [],
+  "durationMs": 143
+}

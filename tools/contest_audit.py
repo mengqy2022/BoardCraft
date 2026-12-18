@@ -115,7 +115,7 @@ def review(root, policy, gif):
     sch, pcb = load(ev / "schematic.json"), load(ev / "pcb.json")
 
     def pins():
-        return semantics(native_names(page, library, sch["pins"]), readback(sch), inv, policy)
+        return semantics(native_names(page, library, sch["pins"], board), readback(sch), inv, policy)
 
     roles = checked(pins)
     checks = {

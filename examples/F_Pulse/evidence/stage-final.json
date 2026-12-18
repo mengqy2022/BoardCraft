@@ -1,0 +1,1304 @@
+{
+  "schema_version": 1,
+  "stage": "final",
+  "project": "BoardCraft_F_Pulse",
+  "revision": "R1-final",
+  "time": "2026-12-18T17:26:33.554636+08:00",
+  "components": {
+    "USB1": {
+      "status": "pass",
+      "rationale": "邻近 NPTH1，本体含焊盘或螺钉包络净距 0.9212 mm，焊盘或安装包络至边 0.9616 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R1": {
+      "status": "pass",
+      "rationale": "邻近 D1，本体含焊盘或螺钉包络净距 1.1067 mm，焊盘或安装包络至边 7.3779 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R2": {
+      "status": "pass",
+      "rationale": "邻近 D2，本体含焊盘或螺钉包络净距 1.1067 mm，焊盘或安装包络至边 9.474 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "D1": {
+      "status": "pass",
+      "rationale": "邻近 USB1，本体含焊盘或螺钉包络净距 1.0075 mm，焊盘或安装包络至边 7.7956 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "D2": {
+      "status": "pass",
+      "rationale": "邻近 USB1，本体含焊盘或螺钉包络净距 1.0075 mm，焊盘或安装包络至边 7.7956 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "U1": {
+      "status": "pass",
+      "rationale": "邻近 C2，本体含焊盘或螺钉包络净距 0.7797 mm，焊盘或安装包络至边 11.3883 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C1": {
+      "status": "pass",
+      "rationale": "邻近 R1，本体含焊盘或螺钉包络净距 1.179 mm，焊盘或安装包络至边 9.6742 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C2": {
+      "status": "pass",
+      "rationale": "邻近 U1，本体含焊盘或螺钉包络净距 0.7797 mm，焊盘或安装包络至边 8.1965 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C3": {
+      "status": "pass",
+      "rationale": "邻近 R4，本体含焊盘或螺钉包络净距 1.812 mm，焊盘或安装包络至边 11.503 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C4": {
+      "status": "pass",
+      "rationale": "邻近 U1，本体含焊盘或螺钉包络净距 0.7797 mm，焊盘或安装包络至边 8.1965 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "U2": {
+      "status": "pass",
+      "rationale": "邻近 C8，本体含焊盘或螺钉包络净距 1.205 mm，焊盘或安装包络至边 16.0821 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C5": {
+      "status": "pass",
+      "rationale": "邻近 U2，本体含焊盘或螺钉包络净距 1.408 mm，焊盘或安装包络至边 16.8833 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C6": {
+      "status": "pass",
+      "rationale": "邻近 U2，本体含焊盘或螺钉包络净距 1.4082 mm，焊盘或安装包络至边 13.774 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C7": {
+      "status": "pass",
+      "rationale": "邻近 U2，本体含焊盘或螺钉包络净距 1.408 mm，焊盘或安装包络至边 20.3377 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C8": {
+      "status": "pass",
+      "rationale": "邻近 U2，本体含焊盘或螺钉包络净距 1.205 mm，焊盘或安装包络至边 17.5332 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C9": {
+      "status": "pass",
+      "rationale": "邻近 C13，本体含焊盘或螺钉包络净距 1.1022 mm，焊盘或安装包络至边 17.5332 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C10": {
+      "status": "pass",
+      "rationale": "邻近 C14，本体含焊盘或螺钉包络净距 1.5892 mm，焊盘或安装包络至边 12.4024 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C11": {
+      "status": "pass",
+      "rationale": "邻近 R3，本体含焊盘或螺钉包络净距 1.9628 mm，焊盘或安装包络至边 17.3808 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C12": {
+      "status": "pass",
+      "rationale": "邻近 R4，本体含焊盘或螺钉包络净距 1.1667 mm，焊盘或安装包络至边 17.2942 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C14": {
+      "status": "pass",
+      "rationale": "邻近 C10，本体含焊盘或螺钉包络净距 1.5892 mm，焊盘或安装包络至边 14.8916 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R3": {
+      "status": "pass",
+      "rationale": "邻近 C11，本体含焊盘或螺钉包络净距 1.9628 mm，焊盘或安装包络至边 14.554 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R4": {
+      "status": "pass",
+      "rationale": "邻近 C12，本体含焊盘或螺钉包络净距 1.1667 mm，焊盘或安装包络至边 16.4711 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R5": {
+      "status": "pass",
+      "rationale": "邻近 RT1，本体含焊盘或螺钉包络净距 2.946 mm，焊盘或安装包络至边 6.9848 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "RT1": {
+      "status": "pass",
+      "rationale": "邻近 R5，本体含焊盘或螺钉包络净距 2.946 mm，焊盘或安装包络至边 3.1748 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C13": {
+      "status": "pass",
+      "rationale": "邻近 C9，本体含焊盘或螺钉包络净距 1.1022 mm，焊盘或安装包络至边 17.076 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "LED1": {
+      "status": "pass",
+      "rationale": "邻近 NPTH4，本体含焊盘或螺钉包络净距 1.1904 mm，焊盘或安装包络至边 5.9872 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R6": {
+      "status": "pass",
+      "rationale": "邻近 R7，本体含焊盘或螺钉包络净距 0.8124 mm，焊盘或安装包络至边 6.0196 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R7": {
+      "status": "pass",
+      "rationale": "邻近 R6，本体含焊盘或螺钉包络净距 0.8124 mm，焊盘或安装包络至边 7.696 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R8": {
+      "status": "pass",
+      "rationale": "邻近 R7，本体含焊盘或螺钉包络净距 0.8124 mm，焊盘或安装包络至边 9.3724 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "SW1": {
+      "status": "pass",
+      "rationale": "邻近 SW2，本体含焊盘或螺钉包络净距 7.0104 mm，焊盘或安装包络至边 4.6788 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "SW2": {
+      "status": "pass",
+      "rationale": "邻近 NPTH2，本体含焊盘或螺钉包络净距 4.0386 mm，焊盘或安装包络至边 4.6788 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R9": {
+      "status": "pass",
+      "rationale": "邻近 R10，本体含焊盘或螺钉包络净距 1.93 mm，焊盘或安装包络至边 10.7307 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R10": {
+      "status": "pass",
+      "rationale": "邻近 R9，本体含焊盘或螺钉包络净距 1.93 mm，焊盘或安装包络至边 10.7307 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "J1": {
+      "status": "pass",
+      "rationale": "邻近 NPTH3，本体含焊盘或螺钉包络净距 0.9144 mm，焊盘或安装包络至边 1.436 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "J2": {
+      "status": "pass",
+      "rationale": "邻近 R6，本体含焊盘或螺钉包络净距 4.8498 mm，焊盘或安装包络至边 1.436 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "J3": {
+      "status": "pass",
+      "rationale": "邻近 RT1，本体含焊盘或螺钉包络净距 3.6187 mm，焊盘或安装包络至边 1.436 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "NPTH1": {
+      "status": "pass",
+      "rationale": "邻近 USB1，本体含焊盘或螺钉包络净距 0.9212 mm，焊盘或安装包络至边 0.5588 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "NPTH2": {
+      "status": "pass",
+      "rationale": "邻近 J3，本体含焊盘或螺钉包络净距 3.7592 mm，焊盘或安装包络至边 0.5588 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "NPTH3": {
+      "status": "pass",
+      "rationale": "邻近 J1，本体含焊盘或螺钉包络净距 0.9144 mm，焊盘或安装包络至边 0.5588 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "NPTH4": {
+      "status": "pass",
+      "rationale": "邻近 LED1，本体含焊盘或螺钉包络净距 1.1904 mm，焊盘或安装包络至边 0.5588 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    }
+  },
+  "power_pins": {
+    "USB1.6": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → USB1.6",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "USB1.5": {
+      "status": "pass",
+      "rationale": "USB1.2 → line:28d77e09b9eb59ec → line:d62beaa8e9f2534c → line:a86ac92c98aa1c9f → line:a44652825e6acdcc → line:d894a50f6a0a70fd → USB1.5",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "USB1.2": {
+      "status": "pass",
+      "rationale": "USB1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "USB1.1": {
+      "status": "pass",
+      "rationale": "USB1.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "USB1.0": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → USB1.0@e35。USB1.1 → fill:1.0 → USB1.0@e36。USB1.1 → fill:1.0 → USB1.0@e37。USB1.1 → fill:1.0 → USB1.0@e38",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "R1.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → R1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "R2.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → R2.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "D1.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → D1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "D2.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → D2.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U1.5": {
+      "status": "pass",
+      "rationale": "U1.5。局部旁路 C4.1 → line:41a80f21c1d30147 → U1.5。C4.2 → via:7e56ffa408f5b17e → fill:2.0 → via:bab5410a0bbfb1c4 → U1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U1.1": {
+      "status": "pass",
+      "rationale": "USB1.2 → line:28d77e09b9eb59ec → line:d62beaa8e9f2534c → line:a86ac92c98aa1c9f → via:7ac0d63bad69b8a1 → line:3b52d9d938fcbcf7 → via:5bf7b76581044b85 → line:0186a7ce31378b6e → line:23fff6c649a0e706 → line:93c073e4ef52f4bb → C2.1 → line:f91df732ae301799 → U1.1。局部旁路 C2.1 → line:f91df732ae301799 → U1.1。C2.2 → via:8a65ed29e1819f4f → fill:2.0 → via:bab5410a0bbfb1c4 → U1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U1.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → U1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U1.3": {
+      "status": "pass",
+      "rationale": "USB1.2 → line:28d77e09b9eb59ec → line:d62beaa8e9f2534c → line:a86ac92c98aa1c9f → via:7ac0d63bad69b8a1 → line:3b52d9d938fcbcf7 → via:5bf7b76581044b85 → line:0186a7ce31378b6e → line:a10e111dca13747a → line:2fdc40774512ae73 → U1.3",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C1.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C1.1": {
+      "status": "pass",
+      "rationale": "USB1.2 → line:28d77e09b9eb59ec → line:d62beaa8e9f2534c → line:a86ac92c98aa1c9f → via:7ac0d63bad69b8a1 → line:3b52d9d938fcbcf7 → via:5bf7b76581044b85 → line:0186a7ce31378b6e → C1.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C2.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C2.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C2.1": {
+      "status": "pass",
+      "rationale": "USB1.2 → line:28d77e09b9eb59ec → line:d62beaa8e9f2534c → line:a86ac92c98aa1c9f → via:7ac0d63bad69b8a1 → line:3b52d9d938fcbcf7 → via:5bf7b76581044b85 → line:0186a7ce31378b6e → line:23fff6c649a0e706 → line:93c073e4ef52f4bb → C2.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C3.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C3.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C3.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C4.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C4.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C4.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → C4.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → line:385e332f11bee89a → line:9662bbe6283387cd → line:4611cb67a060e7ef → line:12d6f86027c98023 → line:baa6c29a6de785a2 → U2.1。局部旁路 C8.1 → line:baa6c29a6de785a2 → U2.1。C8.2 → via:6b851f8b325e27dd → fill:2.0 → via:7ab34657a54e984a → U2.8",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.8": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → U2.8",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.9": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → line:10bd8a5c1371334c → line:85614ff4ae7dfc02 → line:6ab94886b2bce494 → line:b2017a5f692902ca → line:fc6a0c8a459b3dde → line:ee2bf6b2de8e31ba → C10.1 → line:5f5ad23056fdd397 → line:73f8e406c0d6836b → line:8342b573eea12c49 → U2.9。局部旁路 C9.1 → line:8342b573eea12c49 → U2.9。C9.2 → via:100e98f887b440d8 → fill:2.0 → via:7ab34657a54e984a → U2.8",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.23": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → U2.23",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.24": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → line:1a43902228b77452 → line:3c9e4b20e4377b01 → line:48265ca9c62dcc8d → line:dd2dae276802a15b → line:15ed80194bfcaca9 → line:198165e6cf339206 → line:ba82e45e43f89330 → line:c1bfd24abd56e1e8 → line:35f7f5a8634f95bb → via:99c135d5f54cc1eb → line:8071d7419359e468 → line:ea472713ed55538c → line:dc0218235b681daa → U2.24。局部旁路 C5.1 → line:ea472713ed55538c → line:dc0218235b681daa → U2.24。C5.2 → via:99e67b1b177904f6 → fill:2.0 → via:ec93c9d8b2d6bd98 → U2.23",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.35": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → U2.35",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.36": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → line:1a43902228b77452 → line:3c9e4b20e4377b01 → line:48265ca9c62dcc8d → line:dd2dae276802a15b → line:15ed80194bfcaca9 → via:7c6d9d6eda643c2b → line:70cdbb66c91db493 → line:992836d8d41053ed → line:fd76c016a4da063e → U2.36。局部旁路 C6.1 → line:992836d8d41053ed → line:fd76c016a4da063e → U2.36。C6.2 → via:35636d884e0dbed9 → fill:2.0 → via:f7726e11942ddc52 → U2.35",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.47": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → U2.47",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "U2.48": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → line:c0e7e44d245f1963 → line:7c1691eda3c2b453 → U2.48。局部旁路 C7.1 → line:c0e7e44d245f1963 → line:7c1691eda3c2b453 → U2.48。C7.2 → via:9da1b61646f866be → fill:2.0 → via:2611b66e02a81ab8 → U2.47",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C5.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C5.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C5.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → line:1a43902228b77452 → line:3c9e4b20e4377b01 → line:48265ca9c62dcc8d → line:dd2dae276802a15b → line:15ed80194bfcaca9 → line:198165e6cf339206 → line:ba82e45e43f89330 → line:c1bfd24abd56e1e8 → line:35f7f5a8634f95bb → via:99c135d5f54cc1eb → line:8071d7419359e468 → C5.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C6.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C6.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C6.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → line:1a43902228b77452 → line:3c9e4b20e4377b01 → line:48265ca9c62dcc8d → line:dd2dae276802a15b → line:15ed80194bfcaca9 → via:7c6d9d6eda643c2b → line:70cdbb66c91db493 → C6.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C7.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C7.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C7.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → C7.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C8.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C8.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C8.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → line:385e332f11bee89a → line:9662bbe6283387cd → line:4611cb67a060e7ef → line:12d6f86027c98023 → C8.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C9.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → J1.1 → fill:2.0 → via:100e98f887b440d8 → fill:1.2 → C9.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C9.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → line:10bd8a5c1371334c → line:85614ff4ae7dfc02 → line:6ab94886b2bce494 → line:b2017a5f692902ca → line:fc6a0c8a459b3dde → line:ee2bf6b2de8e31ba → C10.1 → line:5f5ad23056fdd397 → line:73f8e406c0d6836b → C9.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C10.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → J1.1 → fill:2.0 → via:100e98f887b440d8 → fill:1.2 → C10.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C10.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → line:10bd8a5c1371334c → line:85614ff4ae7dfc02 → line:6ab94886b2bce494 → line:b2017a5f692902ca → line:fc6a0c8a459b3dde → line:ee2bf6b2de8e31ba → C10.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C11.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C11.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C12.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → C12.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C12.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → via:488a7b086334a98c → line:5a08c91884f6109f → C12.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C14.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → J1.1 → fill:2.0 → via:100e98f887b440d8 → fill:1.2 → C14.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C14.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → line:10bd8a5c1371334c → line:85614ff4ae7dfc02 → line:6ab94886b2bce494 → line:b2017a5f692902ca → line:fc6a0c8a459b3dde → line:ee2bf6b2de8e31ba → C10.1 → line:5f5ad23056fdd397 → C14.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "R3.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → R3.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "R4.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → R4.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "R5.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → line:10bd8a5c1371334c → line:85614ff4ae7dfc02 → line:6ab94886b2bce494 → line:b2017a5f692902ca → line:fc6a0c8a459b3dde → R5.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "RT1.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → J1.1 → fill:2.0 → J3.1 → fill:1.1 → RT1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "C13.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → J1.1 → fill:2.0 → J3.1 → fill:1.1 → C13.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "LED1.3": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → LED1.3",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "LED1.2": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → LED1.2",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "LED1.1": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → LED1.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "SW1.3": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → SW1.3",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "SW1.4": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → SW1.4",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "SW2.3": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → SW2.3",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "SW2.4": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → SW2.4",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "R9.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → line:1a43902228b77452 → line:3c9e4b20e4377b01 → line:48265ca9c62dcc8d → line:dd2dae276802a15b → line:15ed80194bfcaca9 → line:8929f44b415448aa → line:889ebba1ddd7a895 → via:18691c301c9bbf81 → line:3102b57d25aa452d → R9.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "R10.1": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → line:1a43902228b77452 → line:3c9e4b20e4377b01 → line:48265ca9c62dcc8d → line:dd2dae276802a15b → line:15ed80194bfcaca9 → line:8929f44b415448aa → line:889ebba1ddd7a895 → line:559443b2cbef4c43 → via:e69798f4f4b4a185 → line:f34253b355de6660 → R10.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "J1.1": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → J1.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "J1.4": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → line:1a43902228b77452 → line:3c9e4b20e4377b01 → line:48265ca9c62dcc8d → line:dd2dae276802a15b → line:15ed80194bfcaca9 → line:79b06bf389c93c68 → line:3edd3331915667de → J1.4",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "J2.1": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → J2.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "J2.4": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:e9df5d8f192f7553 → line:427d6d48440fe74c → via:075de286cf88640b → line:141054bdc8a73c08 → line:1a43902228b77452 → line:3c9e4b20e4377b01 → line:48265ca9c62dcc8d → line:dd2dae276802a15b → line:15ed80194bfcaca9 → line:198165e6cf339206 → line:69b07e5cd040f4c1 → line:3e206e324facb95e → line:394defaf3d41243e → line:afca73232e10d97c → J2.4",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "J3.1": {
+      "status": "pass",
+      "rationale": "USB1.1 → fill:1.0 → J1.1 → fill:2.0 → J3.1",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    },
+    "J3.4": {
+      "status": "pass",
+      "rationale": "U1.5 → line:41a80f21c1d30147 → line:61798d6981d812e1 → line:b98882fa1dfddd59 → C3.1 → line:3dc5cd429f3f3791 → line:6440d895cdb45cd2 → line:0bc5329f53a91783 → line:d933b5423b07d457 → line:5234d79442ef5d02 → line:10bd8a5c1371334c → line:85614ff4ae7dfc02 → line:6ab94886b2bce494 → line:b2017a5f692902ca → line:fc6a0c8a459b3dde → line:3ba2b7ccc19badef → line:b02849fd507db6ed → line:22e73e8a53a40cba → line:953f2595ed7d0151 → J3.4",
+      "evidence": [
+        "copper",
+        "pins",
+        "engineering"
+      ]
+    }
+  },
+  "checks": {
+    "INVENTORY": {
+      "status": "pass",
+      "rationale": "40 个装配对象，22 个网络，67 个电源和地端点。",
+      "evidence": [
+        "classification",
+        "geometry",
+        "pins"
+      ]
+    },
+    "RULE_GATE": {
+      "status": "pass",
+      "rationale": "工作区规则文档检查退出码 0，独立参赛版分类未决项为零。",
+      "evidence": [
+        "gate",
+        "plan"
+      ]
+    },
+    "PCB-P01": {
+      "status": "pass",
+      "rationale": "55.88 × 45.72 mm，4 个 Ø3.2 非金属化孔，USB 朝下，排针沿边。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "PCB-P09": {
+      "status": "pass",
+      "rationale": "读回 TOP 和 BOTTOM，无内层。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "PCB-P10": {
+      "status": "not_applicable",
+      "rationale": "无分区电源平面，3V3 及 VBUS 采用导线。",
+      "evidence": [
+        "design",
+        "plan"
+      ]
+    },
+    "PCB-P11": {
+      "status": "pass",
+      "rationale": "板框、孔、USB 及 J1–J3 锁定，按原生坐标核对。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "PCB-P12": {
+      "status": "pass",
+      "rationale": "两层通道可用，最窄引脚直出仍有 ≥6 mil 净距。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "PCB-V04": {
+      "status": "pass",
+      "rationale": "实体及工具净空 ≥0.70 mm。逐对测同网焊盘，独立焊盘不接触。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "PCB-L01/L17/L20": {
+      "status": "pass",
+      "rationale": "七个就地支路同面无换层，电容和对应地脚各有短引线及共面底铜连接的回流孔。",
+      "evidence": [
+        "copper",
+        "engineering"
+      ]
+    },
+    "PCB-L18": {
+      "status": "not_applicable",
+      "rationale": "只用内部 HSI，无外部晶振。",
+      "evidence": [
+        "classification"
+      ]
+    },
+    "PCB-R18": {
+      "status": "not_applicable",
+      "rationale": "6P USB-C 仅取电，无差分对。",
+      "evidence": [
+        "classification"
+      ]
+    },
+    "NETLIST": {
+      "status": "pass",
+      "rationale": "原理图、PCB、原生焊盘与设计意图核对 114 个有网脚，26 个 NC。",
+      "evidence": [
+        "pins",
+        "diff",
+        "sch_drc",
+        "pcb_drc"
+      ]
+    },
+    "CONNECTIVITY": {
+      "status": "pass",
+      "rationale": "重开后零飞线。独立铜图遍历 117 个带网物理焊盘。",
+      "evidence": [
+        "pcb_drc",
+        "copper",
+        "reopened"
+      ]
+    },
+    "DRC": {
+      "status": "pass",
+      "rationale": "原理图与 PCB 完整 DRC 均为空。重开前后恒等，电源及回地独立 10/20 mil 规则。",
+      "evidence": [
+        "sch_drc",
+        "pcb_drc",
+        "native_rules",
+        "reopened"
+      ]
+    },
+    "PCB-G06/G08": {
+      "status": "pass",
+      "rationale": "非地网络先走，双面铺地后审查残余 GND，再用局部过孔接地并重铺。",
+      "evidence": [
+        "copper",
+        "pcb_drc"
+      ]
+    },
+    "PCB-R07": {
+      "status": "pass",
+      "rationale": "检查同层相接铜段，未发现直角折线。",
+      "evidence": [
+        "copper"
+      ]
+    },
+    "PCB-R11/R12": {
+      "status": "pass",
+      "rationale": "VBUS 全 20 mil，10 mil局部限宽仅 U2 引出。电流及压降见设计估算。",
+      "evidence": [
+        "copper",
+        "engineering",
+        "native_rules"
+      ]
+    },
+    "PCB-R14/R17": {
+      "status": "not_applicable",
+      "rationale": "无差分，无指定偏斜组。",
+      "evidence": [
+        "classification"
+      ]
+    },
+    "PCB-L21": {
+      "status": "pass",
+      "rationale": "三个 1×4 排针沿边，端子脚序与注释匹配。",
+      "evidence": [
+        "geometry",
+        "pcb_png",
+        "design"
+      ]
+    },
+    "PCB-V02": {
+      "status": "pass",
+      "rationale": "58 处可见文字均 Arial，Gerber 文字到开窗/孔避让估算最小 0.419 mm。",
+      "evidence": [
+        "cam",
+        "pcb_png",
+        "engineering"
+      ]
+    },
+    "PCB-V06": {
+      "status": "pass",
+      "rationale": "首检零错误与零飞线后添加 60 个泪滴，重铺、重开、完整复验。",
+      "evidence": [
+        "first",
+        "pre_tear",
+        "reopened",
+        "cam"
+      ]
+    },
+    "PI": {
+      "status": "pass",
+      "rationale": "低功耗 80 mA 工况，计算铜路压降，检查七支路去耦和实际回流。",
+      "evidence": [
+        "copper",
+        "engineering",
+        "design"
+      ]
+    },
+    "SI": {
+      "status": "pass",
+      "rationale": "无阻抗控制组，评估 SWD、I²C 和 ADC 的走线、边沿及负载限制。",
+      "evidence": [
+        "copper",
+        "engineering"
+      ]
+    },
+    "EMC": {
+      "status": "pass",
+      "rationale": "CC 保护先于下拉，线性电源，无 SW 或外部振荡器。保留接口测试项。",
+      "evidence": [
+        "engineering",
+        "copper",
+        "pcb_png"
+      ]
+    },
+    "THERMAL": {
+      "status": "pass",
+      "rationale": "U1 按 167 mW、184 °C/W 估算约 31 °C 温升，50 °C 环境粗估结温 81 °C。",
+      "evidence": [
+        "design",
+        "engineering"
+      ]
+    },
+    "FAB": {
+      "status": "pass",
+      "rationale": "检查 CAM 包完整性、铜层、开窗、钢网层、板框、钻孔、泪滴及文字区域。限设计资料审查。",
+      "evidence": [
+        "export",
+        "cam",
+        "engineering",
+        "geometry"
+      ]
+    }
+  },
+  "layer_decision": {
+    "baseline_layer_count": 2,
+    "selected_layer_count": 2,
+    "baseline_basis": "桌面低速双面刚板",
+    "selection_rationale": "供电试布、短 ADC 与内置时钟允许双面实现",
+    "cost_tradeoff": "四层增加成本，无需增加铜层",
+    "candidates": [
+      {
+        "layer_count": 2,
+        "status": "feasible",
+        "evidence": [
+          "geometry",
+          "design"
+        ]
+      },
+      {
+        "layer_count": 4,
+        "status": "feasible",
+        "evidence": [
+          "geometry",
+          "design"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "pcb": {
+      "path": "../BoardCraft_F_Pulse/pcb/PCB1.epcb2",
+      "sha256": "c322bb1a0946d7ae8be82153a350653db2f28f8702db486fe32f7a4c33c33b8e"
+    },
+    "inventory": {
+      "path": "stage-inventory.json",
+      "sha256": "e1f8dab637fb8b7034e8dd5525527437d87676c3ef0eb8a724c35e9a257f7884"
+    },
+    "geometry": {
+      "path": "geometry.json",
+      "sha256": "bb3385f97aa499a1dbea9b98a956e0c74c330fe96952fab2af98deb9814e33ad"
+    },
+    "design": {
+      "path": "../DESIGN.md",
+      "sha256": "a24b38e60835d7cd3c4942825f62593b93271983d264920483deca88b4b9ac41"
+    },
+    "schematic": {
+      "path": "../BoardCraft_F_Pulse/sch/Main/P1.esch2",
+      "sha256": "361c9094d461ff7d539220eb0277a7c96ad5303631c4fc554f67b8724e467c00"
+    },
+    "sch_drc": {
+      "path": "schematic.json",
+      "sha256": "d92b968ce95337ab23a79bbe83b26a96636a5b58871db115e6620a7532bbbcba"
+    },
+    "pcb_drc": {
+      "path": "pcb.json",
+      "sha256": "7f0f79682c2b2f509926a058088d8fc163ac23f88e91b6eff2223a3a227b32a8"
+    },
+    "gate": {
+      "path": "gate.json",
+      "sha256": "3c5e419bd77fd462a828c82388e1bd141fe7e89cbd6979d5390a7c7c7a09c025"
+    },
+    "plan": {
+      "path": "rules.json",
+      "sha256": "06b330706d318d28c5ca96d915c6140d7f9ca0eb5c3000decdcbb9bed787e941"
+    },
+    "classification": {
+      "path": "inventory.json",
+      "sha256": "bfa8e336af36abb4809990c18e2ddcbe977da7c4a6de452f6553e03e06f136d2"
+    },
+    "pins": {
+      "path": "pin-check.json",
+      "sha256": "25f52f38c98bef922e2cdbddaf892dd776f31925ba4a8317d3490e97bf719c3e"
+    },
+    "intent": {
+      "path": "../intent.json",
+      "sha256": "8b4fe63a78441e594c514665126ef34743eb59fdd8822f646a499fde403d7a7e"
+    },
+    "bom": {
+      "path": "../bom.json",
+      "sha256": "1ef2799d60a8d9518aa6078ace4d7d38342ec4438a5cfa303b0e0b02ed19d47e"
+    },
+    "names": {
+      "path": "names.json",
+      "sha256": "66966989bfc855d842200e422ca3c97e65d98f3bf417c9c95eb70c2cc209adc3"
+    },
+    "copper": {
+      "path": "copper.json",
+      "sha256": "04d2c97b5d6b86c7b86dad871f5b4c72c1ed3e85fcc9e50dd3e740180afcaf52"
+    },
+    "cam": {
+      "path": "cam.json",
+      "sha256": "41488bd703a248ef45c9cce1fa8fe094079565c9a44e00be445df50de5db84d0"
+    },
+    "export": {
+      "path": "../Pulse_R1_Review.zip",
+      "sha256": "e9fab824dc618b9f528a32b979ed155c013df84fe8cffeebea6ade7a6f07c0f8"
+    },
+    "native_rules": {
+      "path": "native-rules.json",
+      "sha256": "1f65ae7e031ab6be0e2966c5fe6c594096eed9a00d7b9092b4e891a55637ad47"
+    },
+    "first": {
+      "path": "first_pass.json",
+      "sha256": "10036f6039970b884dd8dc195052fa78a3fd7da6f952d8e475b44aa85f086aab"
+    },
+    "pre_tear": {
+      "path": "before-teardrops.epcb2",
+      "sha256": "04689dd41648171f0d8677d67370e5eb7932c0f1f39c7baef49a51fd724328fe"
+    },
+    "reopened": {
+      "path": "reopened.json",
+      "sha256": "d3bc92860218c95d20c8cecf3af4e0a7a48a5d7ff2dd02a8cf8e0c8906e3f421"
+    },
+    "diff": {
+      "path": "diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407"
+    },
+    "project": {
+      "path": "../BoardCraft_F_Pulse/BoardCraft_F_Pulse.eprj3",
+      "sha256": "308eda3ae675bc15b7e051dfce5473c8693074d52738a0528686b4f4ab80624d"
+    },
+    "manifest": {
+      "path": "../gif_frames/manifest.json",
+      "sha256": "f2398a3c8b96ab0b79291de5f838219daa572870941a4fa7657b5e2c26d395a3"
+    },
+    "gif": {
+      "path": "gif-check.json",
+      "sha256": "3e483e5cc35779f92a0120bea7fc9ebba5be2c091d0983a13dacdf8cfa822d06"
+    },
+    "layout": {
+      "path": "stage-layout.json",
+      "sha256": "686e4e7cc59f5bf2943c9a7fb54618412eebd763f044015586ef190c7cc5534d"
+    },
+    "format_sch": {
+      "path": "format0.json",
+      "sha256": "f34a5790711b102dee6bafdde8aa0a15bd06271d1085475205845d121e832c11"
+    },
+    "format_pcb": {
+      "path": "format1.json",
+      "sha256": "718365a9e63261c010ef2a224271168462931f8be3d4239376d41509a9949d3a"
+    },
+    "pcb_png": {
+      "path": "pcb.png",
+      "sha256": "8370e24dff807bfea1175f7ec53c243b44cced771fdc16e423254c40c20fd0bb"
+    },
+    "sch_png": {
+      "path": "schematic.png",
+      "sha256": "96571ae6687ab72043a3c011f5b5d3176fc5719a1d7642752958691b2c8fa3d4"
+    },
+    "engineering": {
+      "path": "../REVIEW.md",
+      "sha256": "689db1c22f99c90ab9e43f5546c0be3b303cb3884b5210d06a6802ea86304380"
+    }
+  }
+}

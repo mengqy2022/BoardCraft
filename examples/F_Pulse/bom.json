@@ -1,0 +1,326 @@
+{
+  "USB1": {
+    "value": "USB-C  5V",
+    "part": "TYPE-C-31-M-17",
+    "lcsc": "C283540",
+    "footprint": "SMD",
+    "x_mil": 590,
+    "y_mil": 254,
+    "angle": 0
+  },
+  "R1": {
+    "value": "5k1",
+    "part": "0603WAF5101T5E",
+    "lcsc": "C23186",
+    "footprint": "0603",
+    "x_mil": 436,
+    "y_mil": 490,
+    "angle": 180
+  },
+  "R2": {
+    "value": "5k1",
+    "part": "0603WAF5101T5E",
+    "lcsc": "C23186",
+    "footprint": "0603",
+    "x_mil": 744,
+    "y_mil": 490,
+    "angle": 0
+  },
+  "D1": {
+    "value": "TPESD5V0D5",
+    "part": "TPESD5V0D5",
+    "lcsc": "C970024",
+    "footprint": "SOD-523",
+    "x_mil": 526,
+    "y_mil": 414,
+    "angle": 180
+  },
+  "D2": {
+    "value": "TPESD5V0D5",
+    "part": "TPESD5V0D5",
+    "lcsc": "C970024",
+    "footprint": "SOD-523",
+    "x_mil": 654,
+    "y_mil": 414,
+    "angle": 0
+  },
+  "U1": {
+    "value": "AP2112K-3.3",
+    "part": "AP2112K-3.3TRG1",
+    "lcsc": "C51118",
+    "footprint": "SOT-25-5",
+    "x_mil": 598,
+    "y_mil": 795,
+    "angle": 0
+  },
+  "C1": {
+    "value": "4u7",
+    "part": "CL21A475KAQNNNE",
+    "lcsc": "C1779",
+    "footprint": "0805",
+    "x_mil": 548,
+    "y_mil": 580,
+    "angle": 180
+  },
+  "C2": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 466,
+    "y_mil": 738,
+    "angle": 180
+  },
+  "C3": {
+    "value": "10u",
+    "part": "CL21A106KAYNNNE",
+    "lcsc": "C15850",
+    "footprint": "0805",
+    "x_mil": 620,
+    "y_mil": 986,
+    "angle": 0
+  },
+  "C4": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 466,
+    "y_mil": 850,
+    "angle": 180
+  },
+  "U2": {
+    "value": "STM32F103C8T6",
+    "part": "STM32F103C8T6",
+    "lcsc": "C8734",
+    "footprint": "LQFP-48(7x7)",
+    "x_mil": 1190,
+    "y_mil": 1070,
+    "angle": 0
+  },
+  "C5": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 1460,
+    "y_mil": 1192,
+    "angle": 270
+  },
+  "C6": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 1060,
+    "y_mil": 1340,
+    "angle": 0
+  },
+  "C7": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 920,
+    "y_mil": 944,
+    "angle": 90
+  },
+  "C8": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 1050,
+    "y_mil": 808,
+    "angle": 180
+  },
+  "C9": {
+    "value": "10n",
+    "part": "0603B103K500NT",
+    "lcsc": "C57112",
+    "footprint": "0603",
+    "x_mil": 1212,
+    "y_mil": 808,
+    "angle": 180
+  },
+  "C10": {
+    "value": "1u",
+    "part": "CL10A105KB8NNNC",
+    "lcsc": "C15849",
+    "footprint": "0603",
+    "x_mil": 1212,
+    "y_mil": 606,
+    "angle": 180
+  },
+  "C11": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 840,
+    "y_mil": 802,
+    "angle": 180
+  },
+  "C12": {
+    "value": "4u7",
+    "part": "CL21A475KAQNNNE",
+    "lcsc": "C1779",
+    "footprint": "0805",
+    "x_mil": 912,
+    "y_mil": 1152,
+    "angle": 90
+  },
+  "C14": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 1212,
+    "y_mil": 704,
+    "angle": 180
+  },
+  "R3": {
+    "value": "10k",
+    "part": "0603WAF1002T5E",
+    "lcsc": "C25804",
+    "footprint": "0603",
+    "x_mil": 852,
+    "y_mil": 690,
+    "angle": 0
+  },
+  "R4": {
+    "value": "10k",
+    "part": "0603WAF1002T5E",
+    "lcsc": "C25804",
+    "footprint": "0603",
+    "x_mil": 794,
+    "y_mil": 1066,
+    "angle": 180
+  },
+  "R5": {
+    "value": "10k",
+    "part": "0603WAF1002T5E",
+    "lcsc": "C25804",
+    "footprint": "0603",
+    "x_mil": 1216,
+    "y_mil": 392,
+    "angle": 0
+  },
+  "RT1": {
+    "value": "NTC 10k",
+    "part": "NCP18XH103F03RB",
+    "lcsc": "C13564",
+    "footprint": "0603",
+    "x_mil": 1302,
+    "y_mil": 242,
+    "angle": 0
+  },
+  "C13": {
+    "value": "100n",
+    "part": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "footprint": "0603",
+    "x_mil": 1342,
+    "y_mil": 790,
+    "angle": 0
+  },
+  "LED1": {
+    "value": "XL-5050RGBC",
+    "part": "XL-5050RGBC",
+    "lcsc": "C2843868",
+    "footprint": "SMD5050-6P",
+    "x_mil": 1862,
+    "y_mil": 1582,
+    "angle": 180
+  },
+  "R6": {
+    "value": "560",
+    "part": "0603WAF5600T5E",
+    "lcsc": "C23204",
+    "footprint": "0603",
+    "x_mil": 1600,
+    "y_mil": 1646,
+    "angle": 0
+  },
+  "R7": {
+    "value": "560",
+    "part": "0603WAF5600T5E",
+    "lcsc": "C23204",
+    "footprint": "0603",
+    "x_mil": 1600,
+    "y_mil": 1580,
+    "angle": 0
+  },
+  "R8": {
+    "value": "560",
+    "part": "0603WAF5600T5E",
+    "lcsc": "C23204",
+    "footprint": "0603",
+    "x_mil": 1600,
+    "y_mil": 1514,
+    "angle": 0
+  },
+  "SW1": {
+    "value": "UP",
+    "part": "TS-1187A-B-A-B",
+    "lcsc": "C318884",
+    "footprint": "SMD-4P,5.1x5.1mm",
+    "x_mil": 1978,
+    "y_mil": 1100,
+    "angle": 0
+  },
+  "SW2": {
+    "value": "DOWN",
+    "part": "TS-1187A-B-A-B",
+    "lcsc": "C318884",
+    "footprint": "SMD-4P,5.1x5.1mm",
+    "x_mil": 1978,
+    "y_mil": 622,
+    "angle": 0
+  },
+  "R9": {
+    "value": "5k1",
+    "part": "0603WAF5101T5E",
+    "lcsc": "C23186",
+    "footprint": "0603",
+    "x_mil": 652,
+    "y_mil": 1432,
+    "angle": 270
+  },
+  "R10": {
+    "value": "5k1",
+    "part": "0603WAF5101T5E",
+    "lcsc": "C23186",
+    "footprint": "0603",
+    "x_mil": 542,
+    "y_mil": 1432,
+    "angle": 270
+  },
+  "J1": {
+    "value": "I2C1",
+    "part": "B-2100S04P-A110",
+    "lcsc": "C124378",
+    "footprint": "插件,P=2.54mm",
+    "x_mil": 598,
+    "y_mil": 1810,
+    "angle": 0
+  },
+  "J2": {
+    "value": "SWD",
+    "part": "B-2100S04P-A110",
+    "lcsc": "C124378",
+    "footprint": "插件,P=2.54mm",
+    "x_mil": 1190,
+    "y_mil": 1810,
+    "angle": 0
+  },
+  "J3": {
+    "value": "USART2",
+    "part": "B-2100S04P-A110",
+    "lcsc": "C124378",
+    "footprint": "插件,P=2.54mm",
+    "x_mil": 1690,
+    "y_mil": 190,
+    "angle": 0
+  }
+}

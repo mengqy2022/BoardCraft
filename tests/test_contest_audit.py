@@ -77,6 +77,25 @@ class Routing(Fixture):
 
 
 class Pins(Fixture):
+    def test_numbered_shell_requires_matching_pad_count_name_and_net(self):
+        page = {("COMPONENT","x"): {"partId":"USB.1"},
+                ("ATTR","d"): {"key":"Designator","parentId":"x","value":"USB1"},
+                ("ATTR","s"): {"key":"Symbol","parentId":"x","value":"sym"}}
+        symbol = {("ATTR",i+k): {"key":k,"parentId":i,"value":v}
+                  for i in ("a","b") for k,v in [("Pin Number","0"),("Pin Name","SH")]}
+        board = {("ATTR","d"): page["ATTR","d"]}
+        board.update({("PAD_NET",json.dumps(["PAD_NET","x","0",i])): {"padNet":"GND"}
+                      for i in ("p1","p2")})
+        def check():
+            return native_names(page, {"sym":symbol}, {"USB1"}, board)
+        self.assertEqual(check(), {"USB1.0":"SH"})
+        with patch.dict(symbol["ATTR","aPin Name"],value="OTHER"):
+            self.assertRaises(ValueError, check)
+        with patch.dict(board[next(k for k in board if k[0]=="PAD_NET")],padNet="5V"):
+            self.assertRaises(ValueError, check)
+        board.pop(next(k for k in board if k[0]=="PAD_NET"))
+        self.assertRaises(ValueError, check)
+
     def test_external_netlist_wrong_then_correct(self):
         for net, expected in [("+3V3", "failed"), ("0V", "ok")]:
             pins = {str(n): {"name": name, "net": value} for n, (name, value) in enumerate(
@@ -175,6 +194,11 @@ class Evidence(Fixture):
                  ("RULE", '["RULE","TRACK","T"]'): {"ruleState": "NORMAL",
                                                     "ruleContext": {"unit": "mil", "track": track}}}
         self.assertEqual(track_class(spec, rules, board, self.inv)["track"], "T")
+        selector = board["RULE_SELECTOR", '["RULE_SELECTOR",["NET_CLASS","V"]]']["ruleKeyValue"]
+        with patch.dict(selector, TRACK=["T",None]):
+            self.assertEqual(track_class(spec,rules,board,self.inv)["track"], "T")
+        with patch.dict(selector, TRACK=["T","override"]):
+            self.assertRaises(ValueError, track_class, spec,rules,board,self.inv)
         for obj, key, wrong in [(sub, "Track", "default"), (rules["classes"][0], "nets", []),
                                 (track["content"][0], "stroDef", 8), (rule, "unit", "mm"),
                                 (rules["nets"][0], "Track", "default"), (track, "isOpen", False)]:

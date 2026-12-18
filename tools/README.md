@@ -1,5 +1,13 @@
 # BoardCraft 绘制能力工具（tools/）
 
+## 原创 F 的完整工程检查
+
+`python tools/project_gate.py` 使用 Pillow 核验快照。加入 `--recompute` 后，使用 Shapely 2.x 从原生 PCB 和 Gerber 重算装配、同网焊盘、铜路、回地与制造文件数据。加入 `--report <新文件>` 可保存报告。退出码 1 表示存在失败、阻断或待核。报告复算不调用 EDA。
+
+当前完整几何程序只支持 Pulse 的两层、直线板框和顶面元件。移植到新项目时应替换板级几何参数、引脚约束、NC 处理及制造档案结构。通用入口 `contest_audit.py review` 继续适用于符合其输入结构的单页案例。历史审查证据缺失时不补填。
+
+生成页面索引前，先检查变更并重新取得对应阶段的原生证据。运行 `python tools/project_gate.py --recompute --report examples/F_Pulse/evidence/project-gate.json`，确认成功后执行 `python tools/build_review.py`。只检查索引是否仍匹配时执行 `python tools/build_review.py --check`。
+
 ## 参赛版 CLI 证据检查
 
 `contest_audit.py` 不启动 EDA，也不写工程。标准输出为 UTF-8 JSON。退出码 0 表示所请求范围内未发现阻断，1 表示有错误、待核或证据缺失。命令参数错误由 argparse 返回 2。单项状态 `not_specified` 和 `not_requested` 不计作已验证。
