@@ -17,7 +17,10 @@ class LabTests(unittest.TestCase):
 
     def test_clean_inputs_and_restored(self):
         self.assertEqual(lab.guard_files(), self.before)
-        self.assertEqual(self.report["sources"], self.before)
+        policy = "profiles/contest-examples.json"
+        self.assertEqual(self.report["sources"], {k:v for k,v in self.before.items() if k!=policy})
+        content = (lab.ROOT/policy).read_text(encoding="utf-8").encode()
+        self.assertEqual(self.report["policy_sha256_lf"], lab.hashlib.sha256(content).hexdigest())
         self.assertFalse(self.report["production_release"] or self.report["live_eda"])
         self.assertEqual(tuple(self.rows), lab.SCENARIOS)
         self.assertEqual(sum(map(len,self.rows.values())),18)

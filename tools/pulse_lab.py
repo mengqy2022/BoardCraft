@@ -1,5 +1,6 @@
 """Replay isolated faults on decoded Pulse data. Never write an EDA document."""
 import argparse
+import hashlib
 import json
 import sys
 
@@ -160,7 +161,13 @@ def replay():
     trials["width"] = sequence(narrow, [minimum, 9, 8])
     require(before == guard_files(), "Source changed during replay")
     refs = ("C7.1","C7.2","U2.47","U2.48","C10.1","C10.2","C14.1","C14.2")
-    return dict(sources=before, baseline=sha(PCB), original=sha(OLD), trials=trials,
+    # This Git-managed JSON profile may use CRLF in Windows checkouts. Keep the
+    # source-change guards byte-exact and normalize only its published digest.
+    policy_path = "profiles/contest-examples.json"
+    before.pop(policy_path)
+    policy_bytes = (ROOT / policy_path).read_bytes().replace(b"\r\n", b"\n")
+    return dict(sources=before, policy_sha256_lf=hashlib.sha256(policy_bytes).hexdigest(),
+                baseline=sha(PCB), original=sha(OLD), trials=trials,
                 config=dict(pin=pin, name=names[pin], expected=policy["expected_pins"][pin],
                             minimum=minimum, default=default, node=[node.x,node.y],
                             lines=["line:"+i for i in lines], via=via,
