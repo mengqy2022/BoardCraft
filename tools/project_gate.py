@@ -13,7 +13,7 @@ from contest_pins import (attrs, connected, inventory_pins, load, native, pad_ne
 from route_rules import validate_plan
 
 
-def required_paths(stage):
+def required_paths(stage, project="BoardCraft_F_Pulse"):
     base = "layout/" if stage == "layout" else ""
     paths = {k: base + v + ".json" for k,v in {
         "inventory":"stage-inventory", "geometry":"geometry", "sch_drc":"schematic",
@@ -28,6 +28,11 @@ def required_paths(stage):
                      project="../BoardCraft_F_Pulse/BoardCraft_F_Pulse.eprj3", manifest="../gif_frames/manifest.json",
                      gif="gif-check.json", layout="stage-layout.json", format_sch="format0.json",
                      format_pcb="format1.json", pcb_png="pcb.png", sch_png="schematic.png", engineering="../REVIEW.md")
+    require(project in {"BoardCraft_F_Pulse","BoardCraft_F_Pulse_R2"}, "Unknown Pulse project")
+    if project.endswith("_R2"):
+        paths = {k:v.replace("BoardCraft_F_Pulse",project).replace("Pulse_R1_","Pulse_R2_") for k,v in paths.items()}
+        if stage=="final":
+            paths.update(pour_stage="after-pour.epcb2",pour_result="after-pour.json",patterns="patterns.json")
     return paths
 
 
@@ -52,12 +57,17 @@ def verify_parts(bom, sch_file, pcb_file, positions):
         require(device == b["Device"] == json.loads(c["attrs"]["DeviceName"])["uuid"], f"Device ID {r}")
         lib = symbols[device]["META","META"]["attributes"]
         require(lib == parts[device]["META","META"]["attributes"], f"Library mismatch {r}")
-        for key in ("Symbol","Footprint","Manufacturer Part","Supplier Part","Supplier Footprint","Value",
+        for key in ("Symbol","Footprint","Manufacturer Part","Supplier Part","LCSC Purchase Code","Supplier Footprint","Value",
                     "Add into BOM","Convert to PCB"):
             require(a.get(key, lib.get(key)) == b.get(key, lib.get(key)) == lib.get(key), f"Override {r} {key}")
         require(a["Symbol"] == lib["Symbol"] and b["Footprint"] == lib["Footprint"]
                 and a["Add into BOM"] == a["Convert to PCB"] == "yes", f"Missing mapping {r}")
-        for field, attr in (("part","Manufacturer Part"), ("lcsc","Supplier Part"), ("footprint","Supplier Footprint")):
+        local = sch_file.parents[2].name == "BoardCraft_F_Pulse_R2" and r in {"USB1","LED1","SW1","SW2"}
+        code = "LCSC Purchase Code" if local else "Supplier Part"
+        if local:
+            require(not lib.get("Supplier Part") and lib["Land Pattern Source"].startswith("BoardCraft Pulse R2 / BC_R2_"),
+                    f"Unverified local device {r}")
+        for field, attr in (("part","Manufacturer Part"), ("lcsc",code), ("footprint","Supplier Footprint")):
             require(item[field] == lib[attr], f"BOM {r} {field}")
         if lib.get("Value"):
             value = re.sub(r"^(\d+)([unk])(\d+)$", r"\1.\3\2", item["value"])
@@ -83,7 +93,7 @@ def stage_objects(folder, stage, policy):
         require(sha(path) == artifacts[name]["sha256"], f"Stale {stage} {name}")
         return path
 
-    paths = required_paths(stage)
+    paths = required_paths(stage,report["project"])
     require(set(paths) <= set(artifacts), f"Missing {stage} artifacts {sorted(set(paths)-set(artifacts))}")
     for key, path in paths.items():
         artifact(key, ev/path)
@@ -132,6 +142,9 @@ def stage_objects(folder, stage, policy):
     require(connected(readback(sch)) == inventory_pins(inv) == policy["expected_pins"], "Design intent changed")
     _, page, symbols = native(artifact("schematic"), "SCH_PAGE")
     verify_parts(load(folder/"bom.json"), artifact("schematic"), src, geom["positions"])
+    if report["project"].endswith("_R2"):
+        from pulse_revision import check_revision
+        check_revision(folder,src,artifact("schematic"),stage)
     names = load(artifact("names"))
     wires = records(page, "WIRE")
     labels = [v for v in records(page, "ATTR").values() if v["key"] == "NET" and v["parentId"] in wires]
@@ -219,7 +232,9 @@ def complete(folder, policy, recompute=False):
 
 def run(folder, recompute=False):
     inv = load(folder/"evidence/inventory.json")
-    policy = load(ROOT/"profiles/contest-examples.json").get(inv["project"], {})
+    project = inv["project"]
+    policy = load(ROOT/"profiles/contest-examples.json").get(
+        "BoardCraft_F_Pulse" if project == "BoardCraft_F_Pulse_R2" else project, {})
     result = review(folder,policy,True)
     result["checks"]["engineering"] = checked(complete,folder,policy,recompute)
     states = {c["status"] for c in result["checks"].values()} | {result["status"]}

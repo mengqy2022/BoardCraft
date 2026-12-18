@@ -1,0 +1,25 @@
+{
+  "errors": [],
+  "review": [],
+  "rail_pins": [
+    "U1.2 GND -> GND",
+    "U2.23 VSS_1 -> GND",
+    "U2.24 VDD_1 -> 3V3",
+    "U2.35 VSS_2 -> GND",
+    "U2.36 VDD_2 -> 3V3",
+    "U2.47 VSS_3 -> GND",
+    "U2.48 VDD_3 -> 3V3",
+    "U2.8 VSSA -> GND",
+    "U2.9 VDDA -> 3V3"
+  ],
+  "supply_pins": [
+    "U2.24",
+    "U2.36",
+    "U2.48",
+    "U2.9"
+  ],
+  "named_pins": 140,
+  "pins": 140,
+  "explicit_pins": 114,
+  "pairs": 0
+}

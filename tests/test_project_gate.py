@@ -104,7 +104,7 @@ class PulseGate(unittest.TestCase):
 
     def test_only_stop_private_idle_cli(self):
         own = dict(sessionId="own",status="closed",origin="cli",headless=True,
-                   path=str(self.folder/live_pulse.FILES[0]))
+                   path=str(self.folder/live_pulse.files(self.folder)[0]))
         for shared in (False,True):
             sessions = [own,dict(sessionId="another")] if shared else [own]
             steps = [{"connected":False},{"sessionId":"own"},RuntimeError("busy"),True,

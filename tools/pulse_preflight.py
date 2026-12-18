@@ -88,7 +88,10 @@ def footprint(fp, ref, origin, bottom):
 
 
 def assess(folder=FOLDER):
-    pcb = folder/"BoardCraft_F_Pulse/pcb/PCB1.epcb2"
+    project = load(folder/"evidence/inventory.json")["project"]
+    require(project in {"BoardCraft_F_Pulse","BoardCraft_F_Pulse_R2"},"Unknown Pulse board")
+    r2 = project.endswith("_R2")
+    pcb = folder/project/"pcb/PCB1.epcb2"
     bom = load(folder/"bom.json")
     _, board, footprints = native(pcb,"PCB","FOOTPRINT")
     _, _, devices = native(pcb,"PCB","DEVICE")
@@ -100,7 +103,7 @@ def assess(folder=FOLDER):
     patterns = {}
     for ref,code in (("USB1","C283540"),("LED1","C2843868"),("SW1","C318884"),("SW2","C318884")):
         i = by_ref[ref]
-        require(material(ref)["Supplier Part"] == bom[ref]["lcsc"] == code, f"Drawing no longer applies to {ref}")
+        require(material(ref)["LCSC Purchase Code" if r2 else "Supplier Part"] == bom[ref]["lcsc"] == code, f"Drawing no longer applies to {ref}")
         fp = footprints[attrs(board,"Footprint")[i]]
         patterns[ref] = footprint(fp,ref,board["COMPONENT",i],edge["path"][1])
     require(material("U1")["Manufacturer Part"] == "AP2112K-3.3TRG1", "Different regulator")
@@ -113,7 +116,7 @@ def assess(folder=FOLDER):
         caps.append(dict(ref=ref,rail_v=rail,part=data["Manufacturer Part"],nominal_uf=nominal,
                          after_tolerance_uf=round(nominal*.90,2),budget_uf=1,
                          minimum_retention_pct=round(100/(nominal*.9),2),effective_uf=None))
-    return dict(project="BoardCraft_F_Pulse", revision="R1", production_release=False,
+    report = dict(project=project, revision="R2" if r2 else "R1", production_release=False,
                 status="needs_review", pcb_sha256=sha(pcb), bom_sha256=sha(folder/"bom.json"),
                 sources=SOURCES, patterns_mm=patterns, capacitors=caps, issues=[
         dict(title="USB-C 焊盘与插合", refs=["USB1"], source="usb",
@@ -125,6 +128,13 @@ def assess(folder=FOLDER):
         dict(title="稳压器有效电容", refs=["C1","C3"], source="ldo",
              action="按输入、输出各 1 µF 预算，补齐偏压、温度和老化降容数据，实测负载阶跃。")],
                 unit="mm", hardware_tested=False)
+    if r2:
+        from pulse_revision import patterns
+        report["pattern_audit"]=patterns(pcb)
+        report["issues"][0].update(title="USB-C 插合深度",action="推荐焊盘与槽孔的 CAD 标称值一致。向供应商确认 2.60 mm 基线、镀后槽宽及插合深度。")
+        report["issues"][1].update(title="RGB 亮度与钢网",action="六垫几何已对齐。复核钢网与极性，实测 3.3 V、560 Ω 条件下三色亮度。")
+        report["issues"][2].update(title="按键装配",action="两键行距已调整至 3.75 mm。确认实物焊脚覆盖与装配可达性。")
+    return report
 
 
 def verify(folder=FOLDER):
@@ -135,6 +145,7 @@ def verify(folder=FOLDER):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--r2", action="store_true", help="Review Pulse R2")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="Verify the saved comparison, not release readiness")
     mode.add_argument("--write", action="store_true", help="Rebuild the independent comparison")
@@ -144,12 +155,13 @@ def main():
     if args.pdf_dir:
         for source in SOURCES.values():
             require(sha(args.pdf_dir/source["file"]) == source["sha256"], "PDF revision "+source["file"])
+    folder = ROOT/"examples/F_Pulse_R2" if args.r2 else FOLDER
     if args.write:
-        report = assess()
-        (FOLDER/"evidence/preflight.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        report = assess(folder)
+        (folder/"evidence/preflight.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     else:
-        report = verify()
-    print("Pulse R1 | drawing comparison reproducible | production HOLD")
+        report = verify(folder)
+    print("Pulse",report["revision"],"| drawing comparison reproducible | production HOLD")
     for item in report["issues"]:
         print("  "+", ".join(item["refs"])+" : "+item["title"])
     return 2 if args.require_ready and not report["production_release"] else 0

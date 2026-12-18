@@ -1,0 +1,32 @@
+{
+  "time": "2026-12-18T21:11:05.002321+08:00",
+  "pcb_sha256": "0257fb02ac4f7d25aec09c42c59965419560d53f098f8b299b6a572affe751b8",
+  "drc": [
+    [
+      "Connection Error",
+      2
+    ]
+  ],
+  "rat": {
+    "items": [
+      {
+        "primitiveId": "rate7279b91a50d4303e11108d71833b873adafe14",
+        "net": "GND",
+        "startId": "e7279b91a50d4303e111",
+        "endId": "08d71833b873adafe14",
+        "start": {
+          "x": 1219.53,
+          "y": 902.6800000000001
+        },
+        "end": {
+          "x": 1184.44,
+          "y": 808
+        },
+        "length": 100.97331578194313,
+        "locked": false
+      }
+    ],
+    "hasMore": false,
+    "total": 1
+  }
+}

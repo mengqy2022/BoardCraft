@@ -1,4 +1,4 @@
-"""Run JLCEDA Pro CLI full checks on a private copy of the archived Pulse R1."""
+"""Run JLCEDA Pro CLI full checks on a private copy of the archived Pulse R1 or R2."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -63,13 +63,17 @@ def cli(*args):
     return result["value"]
 
 
+def files(directory):
+    return (directory.name+".eprj3", *FILES[1:])
+
+
 def hashes(directory):
-    return {path:sha(directory/path) for path in FILES}
+    return {path:sha(directory/path) for path in files(directory)}
 
 
 def inspect_copy(target):
     idle_before = cli("doctor").get("connected") is False
-    sid = cli("open","--path",target/FILES[0],"--headless","true")["sessionId"]
+    sid = cli("open","--path",target/files(target)[0],"--headless","true")["sessionId"]
     def invoke(js):
         return cli("invoke","--session",sid,"--timeout","105000","--code",js)
     try:
@@ -86,12 +90,12 @@ def inspect_copy(target):
             sessions = cli("session","list")
             if all(row["sessionId"] == sid and row["status"] == "closed" and
                    row["origin"] == "cli" and row["headless"] is True and
-                   Path(row["path"]).resolve() == (target/FILES[0]).resolve() for row in sessions):
+                   Path(row["path"]).resolve() == (target/files(target)[0]).resolve() for row in sessions):
                 cli("stop")
 
 
 def validate(report, folder=FOLDER):
-    require(report["sources"] == hashes(folder/NAME), "Live check belongs to another revision")
+    require(report["sources"] == hashes(folder/load(folder/"evidence/inventory.json")["project"]), "Live check belongs to another revision")
     sch, pcb = report["sch"], report["pcb"]
     archive = load(folder/"evidence/pcb.json")
     require(sch["drc"] == pcb["drc"] == [], "Non-empty live DRC")
@@ -106,15 +110,17 @@ def validate(report, folder=FOLDER):
                 sch=len(sch["drc"]), pcb=len(pcb["drc"]), rat=pcb["rat"]["total"])
 
 
-def check():
-    require(run(FOLDER)["status"]=="ok", "Offline gate blocked")
+def check(folder=FOLDER):
+    name = load(folder/"evidence/inventory.json")["project"]
+    require(name in {NAME,NAME+"_R2"}, "Unexpected project")
+    require(run(folder)["status"]=="ok", "Offline gate blocked")
     tool = next(s.strip() for s in command("--help").splitlines() if s.strip().startswith("JLCEDA Pro "))
-    sources = hashes(FOLDER/NAME)
+    sources = hashes(folder/name)
     with tempfile.TemporaryDirectory(prefix="BoardCraft-") as tmp:
-        target = Path(tmp)/NAME
-        for path in FILES:
+        target = Path(tmp)/name
+        for path in files(target):
             (target/path).parent.mkdir(exist_ok=True,parents=True)
-            shutil.copyfile(FOLDER/NAME/path,target/path)
+            shutil.copyfile(folder/name/path,target/path)
         require(hashes(target)==sources, "Copy mismatch")
         sch, pcb = inspect_copy(target)
     return dict(utc=datetime.now(timezone.utc).isoformat(), tool=tool, sources=sources,
@@ -125,10 +131,12 @@ def check():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,help="New JSON file, never overwrites an existing file")
+    parser.add_argument("--r2", action="store_true",help="Recheck the independent R2 project")
     args = parser.parse_args()
+    folder = ROOT/"examples/F_Pulse_R2" if args.r2 else FOLDER
     try:
-        report = check()
-        print(validate(report))
+        report = check(folder)
+        print(validate(report,folder))
         if args.out:
             with args.out.open("x", encoding="utf-8") as out:
                 json.dump(report,out,ensure_ascii=False,indent=2)

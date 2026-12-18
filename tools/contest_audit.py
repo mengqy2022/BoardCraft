@@ -180,7 +180,7 @@ def main():
     def run(folder, gif):
         project = load(folder / "evidence/inventory.json")["project"]
         custom = getattr(args, "policy", None)
-        policy = load(custom) if custom else profiles.get(project, {})
+        policy = load(custom) if custom else profiles.get("BoardCraft_F_Pulse" if project=="BoardCraft_F_Pulse_R2" else project, {})
         return review(folder, policy, gif)
 
     if args.mode == "pins":
