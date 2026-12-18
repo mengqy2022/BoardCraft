@@ -1,4 +1,4 @@
-"""Pulse R1 only. Reproduce the drawing comparison without opening the EDA or downloading PDFs."""
+"""Reproduce the Pulse R1 or R2 drawing comparison without opening the EDA or downloading PDFs."""
 import argparse
 import json
 from pathlib import Path
@@ -99,7 +99,7 @@ def assess(folder=FOLDER):
     def material(ref):
         return devices[attrs(board,"Device")[by_ref[ref]]]["META","META"]["attributes"]
     edge, = [v for v in records(board,"POLY").values() if v["layerId"]==11]
-    require(edge["path"] == [100,100,"L",2300,100,2300,1900,100,1900,100,100], "R1 board outline changed")
+    require(edge["path"] == [100,100,"L",2300,100,2300,1900,100,1900,100,100], "Pulse board outline changed")
     patterns = {}
     for ref,code in (("USB1","C283540"),("LED1","C2843868"),("SW1","C318884"),("SW2","C318884")):
         i = by_ref[ref]

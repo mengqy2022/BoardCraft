@@ -1,4 +1,4 @@
-"""Build a portable F-only archive. Originals and historical cases are not included."""
+"""Build a portable review archive of Pulse R1 and R2. A to E are excluded."""
 from pathlib import Path
 import argparse
 import hashlib

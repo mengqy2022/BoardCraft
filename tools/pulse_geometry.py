@@ -1,4 +1,4 @@
-"""Independent geometry review for Pulse R1. Dimensions in the native files are mil.
+"""Independent geometry review for Pulse R1 and R2. Dimensions in the native files are mil.
 This reader deliberately supports only this straight-edged two-layer board.
 """
 from collections import defaultdict, deque

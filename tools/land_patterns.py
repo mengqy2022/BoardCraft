@@ -115,6 +115,7 @@ if __name__=="__main__":
         result=inspect(args.pcb,args.profile,args.require)
         if args.all and result["uncovered"]:
             result["status"]="blocked"
+            print("Missing drawing profiles:",", ".join(sorted(result["uncovered"])))
         print(result["status"],"| parts",len(result["checked"]),"| pads",result["pads"],
               "| differing pads",result["differences"],"| unprofiled",len(result["uncovered"]))
         for ref,row in result["checked"].items():

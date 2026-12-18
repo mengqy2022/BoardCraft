@@ -37,3 +37,13 @@ jobs:
           echo "Pulse R1 and R2 each still has four open review groups. No live EDA or production approval." >> "$GITHUB_STEP_SUMMARY"
       - run: python -B tools/build_review.py --check
       - run: python -B tools/judge_demo.py
+      - name: Verify the standalone Pulse archive outside the checkout
+        run: |
+          package="$RUNNER_TEMP/Pulse-review.zip"
+          python -B tools/package_pulse.py "$package"
+          python -m zipfile -e "$package" "$RUNNER_TEMP/Pulse-review"
+          cd "$RUNNER_TEMP/Pulse-review"
+          python -B -m unittest discover -s tests -p "test_*.py"
+          python -B tools/build_review.py --check
+          python -B tools/project_gate.py --recompute
+          python -B tools/project_gate.py examples/F_Pulse_R2 --recompute
