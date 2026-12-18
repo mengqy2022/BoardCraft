@@ -96,11 +96,23 @@ class PulseGate(unittest.TestCase):
                 live_pulse.validate(changed)
 
     def test_cli_closes_own_session_after_failure(self):
-        with patch.object(live_pulse,"cli",side_effect=[{"sessionId":"own"},RuntimeError("busy"),True]) as cli, \
+        with patch.object(live_pulse,"cli",side_effect=[{"connected":True},{"sessionId":"own"},RuntimeError("busy"),True]) as cli, \
                 patch.object(live_pulse.time,"sleep"):
             with self.assertRaisesRegex(RuntimeError,"busy"):
                 live_pulse.inspect_copy(self.folder)
             cli.assert_called_with("session","close","--session","own","--destroy")
+
+    def test_only_stop_private_idle_cli(self):
+        own = dict(sessionId="own",status="closed",origin="cli",headless=True,
+                   path=str(self.folder/live_pulse.FILES[0]))
+        for shared in (False,True):
+            sessions = [own,dict(sessionId="another")] if shared else [own]
+            steps = [{"connected":False},{"sessionId":"own"},RuntimeError("busy"),True,
+                     {"connected":True},sessions,"stopping"]
+            with patch.object(live_pulse,"cli",side_effect=steps) as cli,patch.object(live_pulse.time,"sleep"):
+                with self.assertRaisesRegex(RuntimeError,"busy"):
+                    live_pulse.inspect_copy(self.folder)
+                self.assertEqual(cli.call_args.args,("session","list") if shared else ("stop",))
 
     def test_netlist_can_agree_and_violate_intent(self):
         policy = copy.deepcopy(self.policy)

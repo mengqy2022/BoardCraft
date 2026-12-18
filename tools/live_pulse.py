@@ -68,6 +68,7 @@ def hashes(directory):
 
 
 def inspect_copy(target):
+    idle_before = cli("doctor").get("connected") is False
     sid = cli("open","--path",target/FILES[0],"--headless","true")["sessionId"]
     def invoke(js):
         return cli("invoke","--session",sid,"--timeout","105000","--code",js)
@@ -79,6 +80,14 @@ def inspect_copy(target):
         return sch, invoke(PCB)
     finally:
         cli("session","close","--session",sid,"--destroy")
+        # A cold CLI launch can leave a busy owner process after the editor closes.
+        # Only stop a new server whose entire session list belongs to this copy.
+        if idle_before and cli("doctor").get("connected") is True:
+            sessions = cli("session","list")
+            if all(row["sessionId"] == sid and row["status"] == "closed" and
+                   row["origin"] == "cli" and row["headless"] is True and
+                   Path(row["path"]).resolve() == (target/FILES[0]).resolve() for row in sessions):
+                cli("stop")
 
 
 def validate(report, folder=FOLDER):
