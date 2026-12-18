@@ -1,0 +1,34 @@
+name: BoardCraft offline evidence
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Replay saved evidence and check the R1 fabrication hold
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install Pillow==12.2.0 shapely==2.2.0
+      - run: python -B -m unittest discover -s tests -p "test_*.py"
+      - run: python -B tools/project_gate.py --recompute
+      - run: python -B tools/pulse_preflight.py --check
+      - name: Confirm the R1 hold remains visible
+        run: |
+          code=0
+          python -B tools/pulse_preflight.py --require-ready || code=$?
+          test "$code" = 2
+          echo "Pulse R1 still has four open review groups. No live EDA or production approval." >> "$GITHUB_STEP_SUMMARY"
+      - run: python -B tools/build_review.py --check
+      - run: python -B tools/judge_demo.py

@@ -6,6 +6,7 @@
 - 增加 `tools/live_pulse.py`，仅在临时副本重建铜区及检查双 DRC、飞线和网表。保存[本次 140 脚复查结果](examples/F_Pulse/evidence/live-cli.json)。
 - 新增[投板前核对](examples/F_Pulse/PREFLIGHT.md)。四组事项尚未关闭。保留原始设计和终检证据。
 - [交互页](review/index.html)增加厂家推荐焊盘对照、七个去耦支路、NTC 故障与串口预览。修正 USB 外壳槽孔的显示方向。提供 [51 秒演示](assets/pulse-review.mp4)及可复现的浏览器检查。
+- 修复 Git 导出时两份参考文档的换行符与原始证据摘要不一致的问题，保留原始文字和校验标准。增加全新检出目录的离线检查工作流。
 
 ## 工作区更新 · Pulse、阶段审查与离线评审页
 
