@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id)
 const safe = x => String(x).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
 const titles = {routing:'规则分类',pin_roles:'引脚功能',pin_parity:'逐脚网表',reopened:'重开与完整 DRC',track_classes:'线宽规则',gif:'回放完整性',rule_gate:'工作区规则',layout:'布线前审查',final:'最终审查',engineering:'工程证据链'}
 const labels = {ok:'通过',pass:'通过',failed:'错误',blocked:'阻断',needs_review:'待核',not_specified:'未指定',not_applicable:'不适用'}
-let current, mode, panel, batch=[], frame=0, timer, zoom=1, dx=0, dy=0, dragging, selected='', net=''
+let current, mode, panel, batch=[], frame=0, timer, zoom=1, dx=0, dy=0, dragging, selected='', net='', branch='', pattern=''
 const tabset = (container,items,value,fn) => {
   $(container).replaceChildren(...items.map(([key,title])=>{
     const b=document.createElement('button')
@@ -17,7 +17,7 @@ const tabset = (container,items,value,fn) => {
 function selectCase(index){
   current=CASES[index]
   const t=current, c=t.checks, f=t.key==='F', result=c.reopened, parity=c.pin_parity
-  selected=net=''
+  selected=net=branch=pattern=''
   document.title=t.title+' · BoardCraft'
   $('cases').innerHTML='<h3>原创案例</h3>'+CASES.map((q,i)=>(i===1?'<hr><h3>历史快照</h3>':'')+
     '<button class="'+(index===i?'active':'')+'" aria-pressed="'+(index===i)+'"><b>'+q.key+'</b><div>'+safe(q.title)+
@@ -27,15 +27,20 @@ function selectCase(index){
   $('rev').textContent='CASE '+t.key+'   /   '+(f?'R1 · 55.88 × 45.72 mm':t.name)
   const bad=t.state==='failed', ok=t.state==='ok'
   $('state').className='badge '+(bad?'bad':ok?'':'warn')
-  $('state').textContent=bad?'禁止投板与上电':ok?'设计审查通过 · 样机未测':'阶段资料不完整'
+  $('state').textContent=bad?'禁止投板与上电':ok?'设计证据通过 · 样机未测':'阶段资料不完整'
   $('alert').className=bad?'bad':'warn'
   $('alert').textContent=bad?'U6.7 是 VSS/VSSA 地脚，原图接到了 +3V3。切换到 D′ 查看修正后的复核结果。':
    (f?'':t.key==='D′'?'U6.7 已修正为 GND。仍缺独立布局阶段证据，未放行生产。':'保存的 PCB DRC 为零。缺少完整布局阶段证据，请查看审查项。')
+  if(f){
+    $('alert').innerHTML='<b>投板前待核 · '+t.preflight.issues.length+' 组</b><span>USB-C、RGB、按键与稳压电容尚未确认，暂不放行生产。</span><button>逐项查看 →</button>'
+    $('alert').querySelector('button').onclick=()=>{showPanel('pre');if(innerWidth<=850)$('viewport').scrollIntoView()}
+  }
   $('stats').innerHTML=[['器件',parity.references],['网络',t.nets],['有网引脚',parity.connected_pins],['PCB 错误',result.pcb_drc],['未连飞线',result.ratlines]].map(([s,v])=>'<div><strong class="'+(v===0?'zero':'')+'">'+(v??'—')+'</strong>'+s+'</div>').join('')
   $('hash').textContent='PCB SHA-256  '+t.digest.slice(0,14)+'…'
   let links=[['原生工程',t.name+'/'+t.name+'.eprj3'],['原理图 DRC','evidence/schematic.json'],['PCB DRC','evidence/pcb.json'],['重开记录','evidence/reopened.json'],['完整回放',t.gif+'_ALL.gif']]
   if(f)links.unshift(['使用说明','README.md'],['设计说明','DESIGN.md'],['工程审查','REVIEW.md'],['完整门禁',t.report],['布局快照','evidence/stage-layout.json'],['终检明细','evidence/stage-final.json'],['铜路','evidence/copper.json'],['固件源码','firmware/pulse.c'],['Gerber 评审包','Pulse_R1_Review.zip'])
   else links.push(['基线比较','evidence/workbuddy.json'])
+  if(f)links.splice(1,0,['复查记录','evidence/live-cli.json'],['投板前说明','PREFLIGHT.md'],['尺寸对照','evidence/preflight.json'])
   $('files').innerHTML=links.map(([text,file])=>'<a target="_blank" rel="noopener" href="'+t.base+file+'">'+text+'</a>').join('')
   switchMode(f?'map':'PCB')
   showPanel('gate')
@@ -62,29 +67,39 @@ function switchMode(next){
   }
 }
 function draw(){
-  const s=current.scene, lit = n => (net && net!==n) ? .16 : 1
+  const s=current.scene, loop=current.loops[branch], lit = n => (net && net!==n) ? .16 : 1
+  const ground=new Set(Object.keys(loop?.return_vias||{}))
+  const vias=s.vias.filter(v=>loop?.ground_via_pair.includes(v[5]))
   let body='<rect x="100" y="100" width="2200" height="1800" rx="1" fill="#105d50" stroke="#99ddaf" stroke-width="7"/>'
-  for(const layer of [2,1])for(const [n,l,x,y,u,v,w] of s.lines)if(l===layer){
-    const hl=n===net
-    body+='<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="'+(hl?'#ffcc55':l===1?'#39c69a':'#6d9df7')+'" opacity="'+lit(n)+'" stroke-width="'+(hl?w+7:w)+'" stroke-linecap="round"/>'
+  for(const layer of [2,1])for(const [n,l,x,y,u,v,w,id] of s.lines)if(l===layer){
+    const ret=n==='GND'&&vias.some(([,a,b])=>(Math.hypot(a-x,b-y)<.01||Math.hypot(a-u,b-v)<.01))
+    const hl=loop?loop.supply.includes(id)||ret:n===net
+    body+='<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="'+(ret?'#63ecff':hl?'#ffcc55':l===1?'#39c69a':'#6d9df7')+'" opacity="'+(loop&&!hl ? .15 : lit(n))+'" stroke-width="'+(hl&&!loop?w+7:w)+'" stroke-linecap="round"/>'
   }
   for(const [r,m] of Object.entries(current.measure)){
     if(r.startsWith('NPTH'))continue
-    const [a,b,c,d]=m.box_mil, active=r===selected
+    const [a,b,c,d]=m.box_mil, active=r===selected&&!pattern&&!branch
     body+='<rect data-ref="'+r+'" x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'" rx="5" stroke="'+(active?'#ffdf70':'#a2e8cb')+'" stroke-width="'+(active?10:3)+'" fill="'+(active?'#ffe790':'#0c352f')+'" fill-opacity="'+(active?.24:.33)+'"><title>'+r+' · '+safe(current.bom[r].part)+'</title></rect>'
   }
-  for(const [n,x,y,d,h] of s.vias)body+='<circle cx="'+x+'" cy="'+y+'" r="'+d/2+'" fill="'+(net===n?'#ffce65':'#70ad87')+'" stroke="#154539" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+h/2+'" fill="#082924"/>'
-  for(const [pin,n,x,y,a,u,v,ang,w,h,shape,d,e] of s.pads){
-    const r=pin.split('.')[0], color=n===net&&net||selected===r?'#ffe75a':'#e6ba6c'
-    body+='<g data-ref="'+r+'" opacity="'+lit(n)+'" transform="translate('+x+' '+y+') rotate('+a+') translate('+u+' '+v+') rotate('+ang+')"><title>'+pin+' · '+safe(n||'NC')+'</title><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(shape==='RECT'?1:Math.min(w,h)/2)+'" fill="'+color+'"/>'
-    if(d)body+='<rect x="'+(-d/2)+'" y="'+(-e/2)+'" width="'+d+'" height="'+e+'" rx="'+(Math.min(d,e)/2)+'" fill="#0a2625"/>'
+  for(const [n,x,y,d,h,id] of s.vias)body+='<circle cx="'+x+'" cy="'+y+'" r="'+d/2+'" fill="'+(loop?.ground_via_pair.includes(id)?'#63ecff':net===n?'#ffce65':'#70ad87')+'" stroke="#154539" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+h/2+'" fill="#082924"/>'
+  for(const [pin,n,x,y,a,u,v,ang,w,h,shape,d,e,rot,ox,oy] of s.pads){
+    const r=pin.split('.')[0], hl=loop?loop.supply.includes(pin):n===net&&net||selected===r
+    const color=ground.has(pin)?'#63ecff':hl?'#ffe75a':'#e6ba6c'
+    body+='<g data-ref="'+r+'" opacity="'+(loop&&!hl&&!ground.has(pin)?.34:lit(n))+'" transform="translate('+x+' '+y+') rotate('+a+') translate('+u+' '+v+') rotate('+ang+')"><title>'+pin+' · '+safe(n||'NC')+'</title><rect x="'+(ox-w/2)+'" y="'+(oy-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(shape==='RECT'?1:Math.min(w,h)/2)+'" fill="'+color+'"/>'
+    if(d)body+='<rect transform="rotate('+rot+')" x="'+(-d/2)+'" y="'+(-e/2)+'" width="'+d+'" height="'+e+'" rx="'+(Math.min(d,e)/2)+'" fill="#0a2625"/>'
     body+='</g>'
   }
   for(const [x,y,d] of s.holes)body+='<circle cx="'+x+'" cy="'+y+'" r="'+d/2+'" fill="#102728" stroke="#b2cebb" stroke-width="3"/>'
   for(const [str,x,y,size] of s.labels)body+='<text transform="translate('+x+' '+y+') scale(1 -1)" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial" style="pointer-events:none" font-size="'+size+'">'+safe(str)+'</text>'
+  if(pattern)body+=drawingOverlay(pattern)
   $('sheet').innerHTML='<svg viewBox="36 32 2328 1950" role="img" aria-label="Pulse 双层布线，点选器件查看详情"><g transform="translate(0,2000) scale(1,-1)">'+body+'</g></svg>'
   $('focus').textContent=net?net+' · '+s.pads.filter(p=>p[1]===net).length+' 焊盘':selected?selected+' · '+current.bom[selected].value:'点击器件定位'
   $('caption').textContent='按原生坐标绘制，省略铺铜与泪滴。拖动平移，滚轮缩放。'
+  if(pattern)$('caption').textContent='黄色实心为 R1 铜垫，白色虚线为推荐图尺寸。省略阻焊与钢网。'
+  if(loop){
+    $('caption').textContent='黄色为供电，青色为地焊盘、短线与过孔。未绘制平面中的电流分布。'
+    $('focus').textContent=loop.cap+' → '+branch
+  }
 }
 function seek(value){
   frame=Math.max(0,Math.min(batch.length-1,Number(value)))
@@ -107,7 +122,7 @@ $('play').onclick=()=>{
 $('prev').onclick=()=>{pause();seek(frame-1)}
 $('next').onclick=()=>{pause();seek(frame+1)}
 $('range').oninput=e=>{pause();seek(e.target.value)}
-$('nets').onchange=e=>{net=e.target.value;selected='';draw();if(panel==='bom')showPanel('bom')}
+$('nets').onchange=e=>{net=e.target.value;selected=branch=pattern='';reset();draw();showPanel('bom')}
 function update(){ $('sheet').style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')' }
 function reset(){zoom=1;dx=dy=0;update()}
 function magnify(scale){
@@ -129,7 +144,7 @@ $('viewport').onpointerup=e=>{
   dragging=null
 }
 function choosePart(r){
-  selected=r;net=''
+  selected=r;net=branch=pattern=''
   if(mode!=='map')switchMode('map')
   $('nets').value='';draw();showPanel('bom')
 }
@@ -138,38 +153,58 @@ function entry(name,state,desc){
   return '<details><summary>'+safe(name)+'<span class="pill '+color+'">'+safe(labels[state]||state)+'</span></summary><p>'+safe(desc)+'</p></details>'
 }
 function showPanel(next){
+  if((pattern&&next!=='pre')||(branch&&next!=='loops')){
+    branch=pattern=selected=''
+    if(mode==='map'){reset();draw()}
+  }
   panel=next
   const f=current.key==='F', c=current.checks, d=$('detail')
-  tabset('panels',[['gate','门禁'],...(f?[['stage','分项审查'],['bom','器件'],['simulate','体验']]:[['compare','基线对比']])],panel,showPanel)
+  tabset('panels',[['gate','门禁'],...(f?[['pre','投板前'],['loops','去耦'],['stage','分项'],['bom','器件'],['simulate','体验']]:[['compare','基线对比']])],panel,showPanel)
   d.scrollTop=0
+  if(panel==='pre')return preflightPanel(d)
+  if(panel==='loops')return loopPanel(d)
   if(panel==='gate'){
     const ok=Object.values(c).filter(x=>x.status==='ok').length
     const info={routing:c.routing.modules?.join(' / '),pin_roles:'按符号脚名及指定端点检查，命名脚 '+c.pin_roles.named_pins+' 个。',pin_parity:'原理图与 PCB 有网脚一致，另有 '+c.pin_parity.unassigned_schematic_pins+' 个未分配网络的脚。',reopened:'原理图警告 '+c.reopened.schematic_warnings?.length+' 条，泪滴 '+c.reopened.teardrops+' 个。'+c.reopened.tool,track_classes:c.track_classes.checked?.map(x=>x.class+' · '+x.nets.join(', ')).join(' / ')||'档案没有指定网络类。',gif:'原理图 '+c.gif.SCH+' 帧，PCB '+c.gif.PCB+' 帧。逐帧核验文件摘要。',rule_gate:'规则文档检查仅覆盖归档版本。',layout:'独立布线前快照，11 项检查。',final:'26 项设计审查，含不适用项说明。',engineering:'40 个装配对象，67 个电源及地端点，7 个旁路，117 个有网焊盘。'}
-    d.innerHTML='<div class="mini"><strong>'+ok+' / '+Object.keys(c).length+' 组通过</strong><p>'+(f?'双层板 · 设计资料审查，未放行生产。':'历史快照 · 未按新门禁补填记录。')+'</p></div>'+
+    if(f){
+      const e=c.engineering
+      info.engineering=e.bom_parts+' 个物料位号，'+e.wire_groups+' 组网名，'+e.assembly_objects+' 个装配对象，'+e.power_pins+' 个电源地端点，'+e.loops+' 条去耦支路，'+e.physical_paths+' 个有网焊盘。'
+      info.layout='独立布线前快照，'+e.layout_checks+' 项检查。'
+      info.final=e.final_checks+' 项设计审查，含不适用项说明。'
+    }
+    d.innerHTML='<div class="mini"><strong>'+ok+' / '+Object.keys(c).length+' 组通过</strong><p>'+(f?safe(current.live.tool)+' · '+current.live.pins+' 脚一致<br>CLI 副本复查 '+current.live.utc.slice(0,16).replace('T',' ')+' UTC':'历史快照 · 未按新门禁补填记录。')+'</p></div>'+
     Object.entries(c).map(([k,x])=>entry(titles[k]||k,x.status,[...(x.errors||[]),...(x.review||[]),...(x.issues||[]),x.reason].filter(Boolean).join(' · ')||info[k]||'见工程证据')).join('')
     if(current.state==='failed')d.querySelectorAll('details')[1].open=true
   }else if(panel==='simulate'){
     d.innerHTML='<h2>温度指示 · 理想模型</h2><p>拖动温度，按 UP 或 DOWN 改变阈值。按 10 kΩ NTC、B = 3380 K 和 12 位 ADC 计算。</p>'+
       '<div class="mini"><strong id="lamp"></strong><p id="sample"></p></div>'+
+      '<select aria-label="传感器状态" id="sensor"><option value="normal">RT1 正常</option><option value="open">模拟 RT1 开路</option><option value="short">模拟 RT1 短路</option></select>'+
       '<label for="temperature">温度 <b id="degree"></b></label><input type="range" min="0" max="50" value="25" id="temperature">'+
       '<div class="controls"><button id="down">− DOWN</button><span class="push" id="setpoint"></span><button id="up">UP ＋</button></div>'+
-      '<p>低于设定值超过 1 °C 显示蓝色，高于设定值超过 1 °C 显示红色，其余显示绿色。</p><p>计算示例未连接实板。阻值公差、板温和发光亮度未计入。</p>'
+      '<code id="uart"></code><p>±1 °C 内亮绿灯，偏冷蓝、偏热红。ADC 小于 16 或大于 4079 时红蓝同亮，串口输出 FAULT。</p><p>串口文本为计算预览。未连接实板，未计入阻值公差、板温及亮度。</p>'
     let limit=25
     const simulate=()=>{
       const t=Number($('temperature').value),ratio=Math.exp(3380*(1/(273.15+t)-1/298.15))
-      const diff=t-limit, color=diff>1?'#c24126':diff<-1?'#2366cd':'#097650'
+      const state=$('sensor').value
+      const adc=state==='open'?4095:state==='short'?0:Math.round(4095*ratio/(1+ratio))
+      const fault=adc<16||adc>4079
+      $('temperature').disabled=fault
+      $('uart').textContent='ADC='+adc+' T='+(fault?'FAULT':t)+' SET='+limit
+      const diff=t-limit, color=fault?'#aa267d':diff>1?'#c24126':diff<-1?'#2366cd':'#097650'
       $('lamp').style.color=color
       $('lamp').textContent='●  LED1  ·  '+(diff>1?'红灯   偏热':diff<-1?'蓝灯   偏冷':'绿灯   在范围内')
-      $('degree').textContent=t+' °C'
+      if(fault)$('lamp').textContent='●  LED1  ·  红蓝同亮  FAULT'
+      $('degree').textContent=fault?'不可用':t+' °C'
       $('setpoint').textContent=limit+' °C'
-      $('sample').textContent='RT1  '+(ratio*10).toFixed(2)+' kΩ   ·   PA0  '+(3.3*ratio/(1+ratio)).toFixed(3)+' V   ·   ADC  '+Math.round(4095*ratio/(1+ratio))
+      $('sample').textContent='RT1  '+(fault?(adc?'开路':'短路'):(ratio*10).toFixed(2)+' kΩ')+'   ·   PA0  '+(fault?adc?3.3:0:3.3*ratio/(1+ratio)).toFixed(3)+' V   ·   ADC  '+adc
     }
+    $('sensor').onchange=simulate
     $('temperature').oninput=simulate
     $('down').onclick=()=>{limit=Math.max(0,limit-1);simulate()}
     $('up').onclick=()=>{limit=Math.min(50,limit+1);simulate()}
     simulate()
   }else if(panel==='stage'){
-    d.innerHTML='<select aria-label="检查阶段" id="stage"><option value="final">终检 · 26 项</option><option value="layout">布局 · 11 项</option></select><div id="checks"></div>'
+    d.innerHTML='<select aria-label="检查阶段" id="stage"><option value="final">终检 · '+c.engineering.final_checks+' 项</option><option value="layout">布局 · '+c.engineering.layout_checks+' 项</option></select><div id="checks"></div>'
     const render=()=>$('checks').innerHTML=Object.entries(current.stages[$('stage').value]).map(([n,v])=>entry(n,v.status,v.rationale)).join('')
     $('stage').onchange=render;render()
   }else if(panel==='bom'){

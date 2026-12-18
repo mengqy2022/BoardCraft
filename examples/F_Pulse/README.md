@@ -2,6 +2,10 @@
 
 **双层 · 55.88 × 45.72 mm · STM32F103C8T6 · USB-C 仅取电**
 
+**当前状态为评审样例，暂不投板。** [51 秒演示](../../assets/pulse-review.mp4) · [投板前的四组复核](PREFLIGHT.md) · [独立 CLI 复查](evidence/live-cli.json)
+
+点 **投板前** 可定位器件，按白色虚线对照推荐焊盘。点 **去耦** 可查看 7 个支路的实际供电线段和地孔。**体验** 支持 RT1 开路、短路和串口文本预览。
+
 [打开评审页面](../../review/index.html) · [电路及引脚](DESIGN.md) · [物料](bom.json) · [设计审查](REVIEW.md) · [完整门禁](evidence/project-gate.json) · [制造资料预审](Pulse_R1_Review.zip)
 
 为独立参赛版设计的第一个原创完整工程。没有 WorkBuddy 基线。双击解压后的 `review/index.html`，选择 **体验**，拖动温度并按 UP 或 DOWN。页面按理想热敏电阻模型计算，未连接实物。选择 **器件** 输入 U2、RT1 或物料号，点击即可查看位置、网络和相邻净距。切换至 **原理图** 或 **PCB 回放** 播放按原生图元分组的 CLI 画布回放。不是实时录像。
@@ -15,10 +19,11 @@
 ```sh
 python -m pip install Pillow "shapely>=2,<3"
 python tools/project_gate.py --recompute
+python tools/pulse_preflight.py --check
 python tools/build_review.py --check
 ```
 
-10 组检查涵盖规则分类、引脚功能、逐脚网表、重开结果、网络类、动图、规则文档、布局、终检及跨阶段证据。离线命令重算几何和归档一致性。重新执行当前 DRC 需在嘉立创中启动原理图完整检查，PCB 重铺铜后执行含连通性的完整 DRC 并核对飞线。改变源文件后，旧证据应失效。
+10 组检查涵盖规则分类、引脚功能、逐脚网表、重开结果、网络类、动图、规则文档、布局、终检及跨阶段证据。离线命令重算几何和归档一致性。若已安装嘉立创专业版且 `lceda-pro` 在 PATH，另运行 `python tools/live_pulse.py --out my-check.json`。此命令仅接受归档一致的 F，在临时副本对原理图执行完整 DRC，重建 PCB 铜区，执行完整 DRC、查询飞线并复查所有引脚。只会关闭本次会话，结果写入新文件。修改 R1 后需建立新修订的阶段证据。
 
 | 存档 | 结果 |
 | --- | --- |

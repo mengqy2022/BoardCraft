@@ -1,5 +1,12 @@
 # BoardCraft 参赛版变更记录
 
+## Pulse R1 · 厂家图纸核对与独立复查
+
+- 补齐两阶段强制证据、物料身份、网名、坐标锁定和不适用项检查。新增 5 项回归测试，覆盖遗漏 BOM、替换物料、错误豁免、过期报告与 CLI 出错后的清理。
+- 增加 `tools/live_pulse.py`，仅在临时副本重建铜区及检查双 DRC、飞线和网表。保存[本次 140 脚复查结果](examples/F_Pulse/evidence/live-cli.json)。
+- 新增[投板前核对](examples/F_Pulse/PREFLIGHT.md)。四组事项尚未关闭。保留原始设计和终检证据。
+- [交互页](review/index.html)增加厂家推荐焊盘对照、七个去耦支路、NTC 故障与串口预览。修正 USB 外壳槽孔的显示方向。提供 [51 秒演示](assets/pulse-review.mp4)及可复现的浏览器检查。
+
 ## 工作区更新 · Pulse、阶段审查与离线评审页
 
 - 新增原创 F，保留 36 个器件的原生双层工程、两阶段审查、泪滴前后记录、23 帧回放、Gerber 评审包及可编译示例固件。

@@ -7,6 +7,8 @@ import sys
 from contest_audit import ROOT, review
 from contest_pins import attrs, load, native, records, require
 from project_gate import run
+from pulse_preflight import verify
+from live_pulse import validate
 
 OUT = ROOT / "review"
 
@@ -24,11 +26,12 @@ def board_scene(pcb):
         hole = p.get("hole") or {}
         pads.append([refs[i]+"."+n,t["padNet"],part["x"],part["y"],part["angle"],
                      p["centerX"],p["centerY"],p["padAngle"],shape["width"],shape["height"],
-                     shape["padType"],hole.get("width",0),hole.get("height",0)])
-    for v in records(board,"LINE").values():
-        lines.append([v[k] for k in ("netName","layerId","startX","startY","endX","endY","width")])
-    for v in records(board,"VIA").values():
-        vias.append([v[k] for k in ("netName","centerX","centerY","viaDiameter","holeDiameter")])
+                     shape["padType"],hole.get("width",0),hole.get("height",0),p.get("relativeAngle",0),
+                     p["padOffsetX"],p["padOffsetY"]])
+    for ident,v in records(board,"LINE").items():
+        lines.append([v[k] for k in ("netName","layerId","startX","startY","endX","endY","width")]+["line:"+ident])
+    for ident,v in records(board,"VIA").items():
+        vias.append([v[k] for k in ("netName","centerX","centerY","viaDiameter","holeDiameter")]+["via:"+ident])
     for v in records(board,"PAD").values():
         holes.append([v["centerX"],v["centerY"],v["hole"]["width"]])
     for v in list(records(board,"STRING").values())+list(records(board,"ATTR").values()):
@@ -43,7 +46,11 @@ def build(pulse_only=False):
     names = [("A","按键指示灯"), ("B","STM32 最小系统"), ("C","GD32E230 开发板"),
              ("D","电流输出 · 原图"),("E","G474 开发板"),("D′","电流输出 · 修正")]
     if not pulse_only:
-        sources += [(key,title,old["folder"]) for (key,title),old in zip(names,history,strict=True)]
+        folders = {v["project"]:v["folder"] for v in history}
+        require(len(folders) == len(history) == len(names), "Unexpected historical index")
+        for key,title in names:
+            project = "BoardCraft_D_U6_GND" if key=="D′" else f"BoardCraft_{key}_Codex"
+            sources.append((key,title,folders[project]))
     profiles = load(ROOT/"profiles/contest-examples.json")
     rows = []
     for key,title,folder in sources:
@@ -61,10 +68,13 @@ def build(pulse_only=False):
                    report="evidence/project-gate.json" if key=="F" else None)
         if key == "F":
             saved = load(ev/"project-gate.json")
-            require(saved["sources"] == result["sources"] and saved["status"] == result["status"] == "ok"
-                    and saved["checks"]["engineering"].get("recomputed"),
+            require(saved["status"] == result["status"] == "ok" and
+                    saved["checks"]["engineering"].get("recomputed") is True,
                     "Regenerate project-gate.json with --recompute before publishing")
-            row.update(scene=board_scene(next((base/name).rglob("*.epcb2"))),
+            saved["checks"]["engineering"]["recomputed"] = False
+            require(saved == result, "Stale project-gate.json fields")
+            row.update(scene=board_scene(base/name/"pcb/PCB1.epcb2"),
+                       preflight=verify(base), live=validate(load(ev/"live-cli.json"),base),
                        bom=load(base/"bom.json"),measure=load(ev/"geometry.json")["component_measurements"],
                        stages={s:load(ev/f"stage-{s}.json")["checks"] for s in ("layout","final")},
                        loops=load(ev/"copper.json")["loops"])

@@ -2,7 +2,9 @@
 
 Start with [Pulse R1](examples/F_Pulse/README.md), an original two-layer STM32 temperature board. Extract the repository and open [review/index.html](review/index.html) locally for the interactive review. Run `python tools/project_gate.py --recompute` with Pillow and Shapely 2.x to replay the design evidence. The firmware was cross-compiled. Physical operation and production readiness remain unverified.
 
-[简体中文](README.md) · [55-second video](https://raw.githubusercontent.com/mengqy2022/BoardCraft/main/assets/boardcraft-contest.mp4) · [Review guide](docs/评审指南.md) · [Snapshots](repro_codex/README.md)
+[简体中文](README.md) · [51-second Pulse walkthrough](assets/pulse-review.mp4) · [55-second fault demo](assets/boardcraft-contest.mp4) · [Review guide](docs/评审指南.md) · [Snapshots](repro_codex/README.md)
+
+**Fabrication on hold.** The [CLI recheck](examples/F_Pulse/evidence/live-cli.json) matched all 140 logical pins with no schematic or PCB DRC findings and no unrouted connections. The [drawing checks](examples/F_Pulse/PREFLIGHT.md) flag four open groups covering USB-C, RGB, buttons and regulator capacitors. Run `python tools/pulse_preflight.py --check` to verify the comparison. With JLCEDA Pro CLI installed, `python tools/live_pulse.py` rebuilds copper and runs DRC on a temporary copy.
 
 **Can the schematic and the PCB agree on the wrong connection?** In example D, all 228 connected pins match and the saved PCB DRC reports zero errors. Comparing symbol pin functions with supply classifications catches VSS/VSSA on +3V3. The corrected copy preserves a separate reference for testing.
 

@@ -4,7 +4,7 @@
 
 **让嘉立创 EDA 的工程检查有据可查**
 
-[55 秒演示视频](https://raw.githubusercontent.com/mengqy2022/BoardCraft/main/assets/boardcraft-contest.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
+[51 秒体验 Pulse](assets/pulse-review.mp4) · [55 秒看错网检测](assets/boardcraft-contest.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
 
 `boardcraft-contest v1.0.0`　·　AI Agent 赛道　·　#嘉立创EDA AI生态热身赛
 
@@ -16,17 +16,24 @@
 
 [案例说明](examples/F_Pulse/README.md) · [评审页文件](review/index.html) · [原理图回放](examples/F_Pulse/F_SCH.gif) · [PCB 回放](examples/F_Pulse/F_PCB.gif) · [工程检查报告](examples/F_Pulse/evidence/project-gate.json)
 
-![BoardCraft 评审页面](review/preview.png)
+[![点击观看 Pulse 评审演示](review/preview.png)](assets/pulse-review.mp4)
 
-下载并完整解压仓库，双击 `review/index.html`。选择“体验”调整温度和阈值，或选择“器件”检索位号、查看邻近净距和定位网络。页面包含 F 和六套历史工程。GitHub 文件预览仅显示 HTML 源码。
+下载并完整解压仓库，双击 `review/index.html`。页面包含 F 和六套历史工程，GitHub 文件预览仅显示 HTML 源码。
+
+| 在 F 中尝试 | 能直接检查什么 |
+| --- | --- |
+| **投板前** → USB1 | 白色虚线叠加厂家推荐图。实际焊盘长 1.20 mm，图纸推荐 1.60 mm。 |
+| **去耦** → C7 → U2.48 | 追踪供电线、两端地焊盘及分别连接到底面地铜的过孔。 |
+| **体验** → 模拟 RT1 开路 | ADC 变为 4095，红蓝同亮，查看串口 FAULT 的计算预览。 |
 
 ```sh
 python -m pip install Pillow "shapely>=2,<3"
 python tools/project_gate.py --recompute
+python tools/pulse_preflight.py --check
 python tools/build_review.py --check
 ```
 
-F 的 10 组设计检查已通过，CLI 重开后原理图与 PCB 的完整 DRC 均为空，飞线为零。复算命令使用随附文件，不会启动嘉立创 EDA。温度体验使用理想模型。固件已编译，样机尚未上电，制造文件仅供评审。
+**设计检查 10 组通过，投板前仍有 4 组待核。** [嘉立创 CLI 副本复查](examples/F_Pulse/evidence/live-cli.json)的两份完整 DRC 均为空，飞线为零，140 个逻辑脚与归档一致。仍需确认 [USB-C、RGB、按键与稳压电容](examples/F_Pulse/PREFLIGHT.md)。固件已编译，样机未测，制造文件仅供评审。上面三条检查命令可离线运行。如已安装嘉立创专业版 CLI，另用 `python tools/live_pulse.py` 在临时副本重查。
 
 ## 用 D 案例检查错网
 
