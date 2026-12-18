@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "stage": "layout",
+  "project": "BoardCraft_A_Codex",
+  "revision": "27fc487576eef7fd",
+  "artifacts": {
+    "summary": {
+      "path": "summary.json",
+      "sha256": "e2f723eedf9b57e59729ca592a688b45bba36b7101e530633f8c521ce3d600cc"
+    },
+    "geometry": {
+      "path": "geometry.json",
+      "sha256": "1b7353a75c1ff3d34dc953cfa0debf7df6ee234c1ec0852b8391d2286fa11884"
+    },
+    "gate": {
+      "path": "gate.json",
+      "sha256": "228cce46a115fba96f51dd4b4a44f513f2a99c711734d14264ed83c9f539bd53"
+    },
+    "rules": {
+      "path": "rules.json",
+      "sha256": "26cac3a35421b4dd9ab38cde0d5e54f6066537c1e385dbc90f54aba1c4b07b33"
+    },
+    "names": {
+      "path": "names.json",
+      "sha256": "2bdb605ff760f67464dc75c9c193b400a7d31c676285a7a1cd711b4ab5326da9"
+    },
+    "reopened": {
+      "path": "reopened.json",
+      "sha256": "70fb934b0b6e7d140f4ddb598bcaa638ff58b812de5880a95f142a0b00e645fa"
+    },
+    "diff": {
+      "path": "diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407"
+    },
+    "first_pass": {
+      "path": "first_pass.json",
+      "sha256": "227f7fc68d72ccd8ab3304adba0f62e0ee01a22d2e4aafdc7909a7d50f97778a"
+    },
+    "native-rules": {
+      "path": "native-rules.json",
+      "sha256": "f95ba1974f5c51b6b5a0f93dab624dda777d3aad2b499522cce16674f65954f0"
+    },
+    "gif-check": {
+      "path": "gif-check.json",
+      "sha256": "37343afcb9f243148c7e4f9f2d0c115ce24fae27f69c8fd4d15e8c70b69272f7"
+    },
+    "pcb": {
+      "path": "../BoardCraft_A_Codex/pcb/PCB1.epcb2",
+      "sha256": "27fc487576eef7fd990d50b8ebe5af5c09f16cf194036766303e7dae517caeeb"
+    },
+    "inventory": {
+      "path": "stage-inventory.json",
+      "sha256": "6ff9b9b0fedb391ceae48d72118b4b9f7ec199da14591d8a3e1c6aa8ea1b19a2"
+    },
+    "schematic": {
+      "path": "../BoardCraft_A_Codex/sch/Main/P1.esch2",
+      "sha256": "ea815c5b5e87c4bbcd556cc4fb9b966798700959708c21a7c3d4fbd7b9cfed89"
+    },
+    "pcb_drc": {
+      "path": "pcb.json",
+      "sha256": "0fe3dbd04e8629cd83ded2e306a4e2f48f301d31e590873f6f19d84e9206d0c1"
+    },
+    "sch_drc": {
+      "path": "schematic.json",
+      "sha256": "1faa9df843e126b51392801dbbaaa27a5268c5231b21ee745e0b08530f2399fa"
+    },
+    "pcb_png": {
+      "path": "pcb.png",
+      "sha256": "8826fc7e9d605b8d296fbc05a229477d46323ddef35dc067e19535daf68f2219"
+    }
+  },
+  "checks": {
+    "INVENTORY": {
+      "status": "pending",
+      "rationale": "已从成品逐脚分析电源、偏置及接口候选，待对照各器件数据手册核对覆盖。",
+      "evidence": [
+        "rules",
+        "geometry"
+      ]
+    },
+    "PCB-L01/L17/L20": {
+      "status": "pending",
+      "rationale": "焊盘、供电与回地对象逐项列出，装配工具和去耦资料未闭合。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "PCB-L18": {
+      "status": "not_applicable",
+      "rationale": "无晶振器件与网络。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-P01": {
+      "status": "pending",
+      "rationale": "成品板框及安装孔见 summary。外壳、装配方向和板厚未做实物配合。",
+      "evidence": [
+        "summary",
+        "pcb_png"
+      ]
+    },
+    "PCB-P09": {
+      "status": "not_applicable",
+      "rationale": "仅有 Top 与 Bottom 两个铜层，无内电层。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-P10": {
+      "status": "not_applicable",
+      "rationale": "双面仅 GND 大面积覆铜，未分割内层电源区。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-P11": {
+      "status": "pending",
+      "rationale": "布线闭合，未完成全部工艺与独立设计复核。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-R18": {
+      "status": "pending",
+      "rationale": "仅做拓扑与几何检查，未完成全部供电及干扰审查。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-V04": {
+      "status": "pass",
+      "rationale": "逐对几何相交初检，矩形取包络，近似椭圆。相同位号与脚号的复合焊盘需确认封装图。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "RULE_GATE": {
+      "status": "pass",
+      "rationale": "工作区文档检查与当前源文件绑定。",
+      "evidence": [
+        "gate"
+      ]
+    }
+  },
+  "components": {
+    "C1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.3802 mm，C1.2 对 C2.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.3802 mm，C2.2 对 C1.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "J1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.7430 mm，J1.2 对 C1.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "LED1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 3.1532 mm，LED1.1 对 R1.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 3.1033 mm，R1.2 对 C2.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "SW1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 3.2883 mm，SW1.4 对 LED1.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    }
+  },
+  "power_pins": {
+    "J1.2": {
+      "status": "pending",
+      "rationale": "2 / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "J1.1": {
+      "status": "pending",
+      "rationale": "1 / VCC。候选电容 C1，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    }
+  },
+  "notice": "当前版本补审，不追认布线前已通过。"
+}

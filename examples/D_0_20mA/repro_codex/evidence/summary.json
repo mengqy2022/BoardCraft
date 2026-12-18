@@ -1,0 +1,669 @@
+{
+  "name": "BoardCraft_D_Codex",
+  "current": {
+    "components": 78,
+    "pads": 269,
+    "routed_pads": 232,
+    "layers": 2,
+    "lines": 482,
+    "vias": 75,
+    "pours": 2,
+    "fills": 2,
+    "tears": 109,
+    "nets": 45,
+    "length_mm": 1012.611
+  },
+  "workbuddy": {
+    "components": 78,
+    "pads": 269,
+    "routed_pads": 232,
+    "layers": 2,
+    "lines": 484,
+    "vias": 75,
+    "pours": 2,
+    "fills": 44,
+    "tears": 0,
+    "nets": 45,
+    "length_mm": 1015.038
+  },
+  "workbuddy_source": {
+    "P1.esch2": "3ed26aa57e3acee61afeed1be276b01e1c9f6475e3121a543d105afad63b5304",
+    "PCB1.epcb2": "1a2d7b2ef7357f4d2600b1a89054ddf39ae5e77dbc45d51d19523706133d57c4"
+  },
+  "pin_count": 265,
+  "connected_pins": 228,
+  "NC": 37,
+  "wire_groups": 175,
+  "boxes": 14,
+  "overlap": [],
+  "titles": [
+    "01  TYPE-C接口",
+    "02  DC-DC升压电路",
+    "03  LDO降压电路",
+    "04  USB转串口电路",
+    "05  OLED / UART 扩展",
+    "06  分立器件电流输出电路",
+    "07  主控电路",
+    "08  功能按键",
+    "09  晶振电路",
+    "10  集成芯片电流输出 / 运放",
+    "11  集成芯片与反馈",
+    "12  电压采集与保护",
+    "13  ADC 前级",
+    "14  M3螺丝孔"
+  ],
+  "sch_errors": 0,
+  "sch_warnings": {
+    "ATTRMATCHCODE": 1
+  },
+  "one_pin_nets": [],
+  "sch_pcb_diff": {},
+  "extra_empty_pcb_pins": [],
+  "pcb_drc": [],
+  "rat": 0,
+  "image_frames": 23,
+  "outline": [
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "",
+      "layerId": 11,
+      "width": 10,
+      "path": [
+        "R",
+        275,
+        2123.5039,
+        3543.3071,
+        1968.5039,
+        0,
+        118.1102
+      ],
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null,
+      "polyType": "NORMAL"
+    }
+  ],
+  "mounts": [],
+  "class_members": [],
+  "corners_to_review": [
+    [
+      "OSC_IN",
+      1,
+      2031.69,
+      736.535
+    ],
+    [
+      "$1N69",
+      1,
+      3240,
+      864.37
+    ],
+    [
+      "GP_FB",
+      1,
+      2995.34,
+      1250
+    ],
+    [
+      "$1N152",
+      1,
+      3054.66,
+      1315
+    ],
+    [
+      "$1N151",
+      1,
+      2995,
+      1644.66
+    ],
+    [
+      "VBUS",
+      1,
+      640,
+      1757.44
+    ],
+    [
+      "VBUS",
+      1,
+      786.69,
+      1757.6
+    ],
+    [
+      "+3V3",
+      1,
+      873.31,
+      1832.4
+    ],
+    [
+      "+3V3",
+      1,
+      875,
+      1897.44
+    ],
+    [
+      "+3V3",
+      1,
+      970.61,
+      1690
+    ],
+    [
+      "VBUS",
+      1,
+      645,
+      1364.37
+    ],
+    [
+      "+12V",
+      1,
+      1330,
+      1297.56
+    ],
+    [
+      "+3V3",
+      1,
+      1067.6,
+      821.185
+    ],
+    [
+      "+3V3",
+      1,
+      2660.34,
+      1100
+    ],
+    [
+      "+3V3",
+      1,
+      2657.44,
+      1035
+    ],
+    [
+      "+12V",
+      1,
+      2855,
+      1148.8949
+    ],
+    [
+      "IN+",
+      1,
+      2630.63,
+      725
+    ],
+    [
+      "VBUS",
+      1,
+      755.32,
+      1169.87
+    ],
+    [
+      "VBUS",
+      1,
+      725,
+      1169.87
+    ]
+  ],
+  "nets_of_interest": [
+    {
+      "name": "+12V",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / C3.2, C4.2, D1.1, R3.2, C20.1, U7.4, C13.2, Q1.2, U4.4, C23.1, C24.1, Q2.2",
+      "pins": [
+        "C3.2",
+        "C4.2",
+        "D1.1",
+        "R3.2",
+        "C20.1",
+        "U7.4",
+        "C13.2",
+        "Q1.2",
+        "U4.4",
+        "C23.1",
+        "C24.1",
+        "Q2.2"
+      ],
+      "vias": 8,
+      "line_mm": 74.278,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "20": 40
+      }
+    },
+    {
+      "name": "+3V3",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / C17.1, C16.2, R11.1, U6.4, U6.5, U6.6, U6.7, C8.2, U2.5, C7.2, H2.1, C9.2, C10.2, U3.5, U3.8, H1.3, R12.1, R13.1, C14.1, U5.3, C27.1, U8.5, D3.2",
+      "pins": [
+        "C17.1",
+        "C16.2",
+        "R11.1",
+        "U6.4",
+        "U6.5",
+        "U6.6",
+        "U6.7",
+        "C8.2",
+        "U2.5",
+        "C7.2",
+        "H2.1",
+        "C9.2",
+        "C10.2",
+        "U3.5",
+        "U3.8",
+        "H1.3",
+        "R12.1",
+        "R13.1",
+        "C14.1",
+        "U5.3",
+        "C27.1",
+        "U8.5",
+        "D3.2"
+      ],
+      "vias": 7,
+      "line_mm": 134.197,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "20": 78,
+        "10": 4
+      }
+    },
+    {
+      "name": "GND",
+      "class": "ground",
+      "evidence": "schematic.json ↔ pcb.json / USB1.13, USB1.14, USB1.A1B12, USB1.B1A12, R1.2, R2.2, C15.2, C17.2, C16.1, C1.1, C3.1, C2.1, C4.1, C6.1, C8.1, U1.2, R4.1, U2.2, C5.1, C7.1, H2.4, SW1.3, SW1.4, SW2.3, SW2.4, SW3.3, SW3.4, SW4.3, SW4.4, X1.2, X1.4, C18.2, C19.1, C9.1, C10.1, C20.2, U3.3, H1.4, U7.5, U7.9, C14.2, C13.1, U5.1, U5.2, R7.2, C11.1, C12.1, CN1.2, U4.11, C23.2, C24.2, C25.2, C21.1, C22.2, CN2.2, R14.1, R18.2, D2.2, C26.2, C27.2, CN3.2, R21.1, U8.2, D4.1",
+      "pins": [
+        "USB1.13",
+        "USB1.14",
+        "USB1.A1B12",
+        "USB1.B1A12",
+        "R1.2",
+        "R2.2",
+        "C15.2",
+        "C17.2",
+        "C16.1",
+        "C1.1",
+        "C3.1",
+        "C2.1",
+        "C4.1",
+        "C6.1",
+        "C8.1",
+        "U1.2",
+        "R4.1",
+        "U2.2",
+        "C5.1",
+        "C7.1",
+        "H2.4",
+        "SW1.3",
+        "SW1.4",
+        "SW2.3",
+        "SW2.4",
+        "SW3.3",
+        "SW3.4",
+        "SW4.3",
+        "SW4.4",
+        "X1.2",
+        "X1.4",
+        "C18.2",
+        "C19.1",
+        "C9.1",
+        "C10.1",
+        "C20.2",
+        "U3.3",
+        "H1.4",
+        "U7.5",
+        "U7.9",
+        "C14.2",
+        "C13.1",
+        "U5.1",
+        "U5.2",
+        "R7.2",
+        "C11.1",
+        "C12.1",
+        "CN1.2",
+        "U4.11",
+        "C23.2",
+        "C24.2",
+        "C25.2",
+        "C21.1",
+        "C22.2",
+        "CN2.2",
+        "R14.1",
+        "R18.2",
+        "D2.2",
+        "C26.2",
+        "C27.2",
+        "CN3.2",
+        "R21.1",
+        "U8.2",
+        "D4.1"
+      ],
+      "vias": 42,
+      "line_mm": 52.638,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "20": 34,
+        "15": 1,
+        "10": 8
+      }
+    },
+    {
+      "name": "OSC_IN",
+      "class": "crystal",
+      "evidence": "schematic.json ↔ pcb.json / U6.8, X1.1, C18.1",
+      "pins": [
+        "U6.8",
+        "X1.1",
+        "C18.1"
+      ],
+      "vias": 0,
+      "line_mm": 8.659,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "OSC_OUT",
+      "class": "crystal",
+      "evidence": "schematic.json ↔ pcb.json / U6.9, X1.3, C19.2",
+      "pins": [
+        "U6.9",
+        "X1.3",
+        "C19.2"
+      ],
+      "vias": 0,
+      "line_mm": 6.473,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "USB_D+",
+      "class": "differential",
+      "evidence": "schematic.json ↔ pcb.json / USB1.A6, USB1.B6, U3.1",
+      "pins": [
+        "USB1.A6",
+        "USB1.B6",
+        "U3.1"
+      ],
+      "vias": 0,
+      "line_mm": 7.921,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 8
+      }
+    },
+    {
+      "name": "USB_D-",
+      "class": "differential",
+      "evidence": "schematic.json ↔ pcb.json / USB1.B7, USB1.A7, U3.2",
+      "pins": [
+        "USB1.B7",
+        "USB1.A7",
+        "U3.2"
+      ],
+      "vias": 0,
+      "line_mm": 12.229,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 13
+      }
+    },
+    {
+      "name": "VBUS",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / USB1.A4B9, USB1.B4A9, C1.2, C2.2, C6.2, L1.1, U1.4, U1.5, U2.1, U2.3, C5.2",
+      "pins": [
+        "USB1.A4B9",
+        "USB1.B4A9",
+        "C1.2",
+        "C2.2",
+        "C6.2",
+        "L1.1",
+        "U1.4",
+        "U1.5",
+        "U2.1",
+        "U2.3",
+        "C5.2"
+      ],
+      "vias": 6,
+      "line_mm": 48.294,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "20": 57
+      }
+    }
+  ],
+  "min_via_mil": [
+    24,
+    12
+  ],
+  "silk": [
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 610,
+      "y": 1835,
+      "text": "USB",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 1280,
+      "y": 1905,
+      "text": "SWD",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 2050,
+      "y": 1905,
+      "text": "UART",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 1015,
+      "y": 547,
+      "text": "RST",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 1710,
+      "y": 547,
+      "text": "K1",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 2400,
+      "y": 547,
+      "text": "K2",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 3100,
+      "y": 547,
+      "text": "K3",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 3140,
+      "y": 1870,
+      "text": "0-20 mA",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    }
+  ],
+  "layer_map": [
+    [
+      1,
+      "TOP"
+    ],
+    [
+      2,
+      "BOTTOM"
+    ]
+  ],
+  "pin_conflict": [
+    [
+      "U6.7",
+      "VSS/VSSA",
+      "+3V3"
+    ]
+  ],
+  "screened_physical_pads": 269,
+  "source_sha256": "ae2c30afc7974e71f7cd5a75d175c830b5a97a3923ef3a258931d553f2fad7c9",
+  "vs_original": {},
+  "placement_changes": [],
+  "source_7": {
+    "name": "VSS/VSSA",
+    "number": "7",
+    "net": "+3V3",
+    "pinClass": "",
+    "pinDifferentialPairClass": "",
+    "props": {
+      "Pin Number": "7"
+    }
+  },
+  "source_files": {
+    "raw_schematic.json": "a9c482571331f65c1792204c5c17ca1dc33f3a93c101fd338629a577f3317f3d",
+    "raw_pcb.json": "a7e3a0b98d754b80de3541403696cc8f74d4a51e74b0972d602ef1e6ee1f47af",
+    "原理图_逐脚网表与DRC.json": "895feaff51b6ddb5f5407f9d2c7e33023495fc73a1eed29afce50d0c07751487",
+    "PCB_统计与DRC.json": "9f4a9d693d81bb391e0c4fd3d6973fd364a81e80a5313210918302c9dc7b1d04",
+    "raw_source_sch_primitives.json": "5abdbf8615f1b64223dc79df3cc8ba41828d204c7694e66e3c1c0f132189d3b7",
+    "网表_JLCEDA.json": "41b33658a97fe298003f82f4415441b6ce25e0a85f4eab07a3af97a321ed0344",
+    "网表_Protel2.net": "88dfca9eef3e51c45e75446468b62722d20c2761d87739e3845e00d792aa5a1a"
+  }
+}

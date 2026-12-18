@@ -1,0 +1,110 @@
+{
+  "method": "两层板信号线中心线投影到对面 GND 填充、导线和焊盘，扣除过孔钻孔。POURED 圆弧离散，未扣除所有异形孔，统计所有支线，投影缺口为复查线索，无法证明阻抗或高频回流。",
+  "nets": {
+    "OSC_IN": {
+      "all_segments_mm": 13.95,
+      "projection_without_gnd_mm": 1.554,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 1.5536,
+          "bbox_mil": [
+            1023.85,
+            -1044.15,
+            1067.1,
+            -1000.9
+          ]
+        }
+      ]
+    },
+    "OSC_OUT": {
+      "all_segments_mm": 12.593,
+      "projection_without_gnd_mm": 0.97,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 0.9703,
+          "bbox_mil": [
+            1120.0,
+            -1039.1,
+            1120.0,
+            -1000.9
+          ]
+        }
+      ]
+    },
+    "UART1_RX": {
+      "all_segments_mm": 16.838,
+      "projection_without_gnd_mm": 1.224,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 1.2243,
+          "bbox_mil": [
+            1515.96,
+            -636.04,
+            1550.04,
+            -601.96
+          ]
+        }
+      ]
+    },
+    "UART1_TX": {
+      "all_segments_mm": 18.189,
+      "projection_without_gnd_mm": 1.224,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 1.2243,
+          "bbox_mil": [
+            1540.96,
+            -611.04,
+            1575.04,
+            -576.96
+          ]
+        }
+      ]
+    },
+    "USBFS_DM": {
+      "all_segments_mm": 0.0,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    },
+    "USBFS_DP": {
+      "all_segments_mm": 7.223,
+      "projection_without_gnd_mm": 2.269,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 0.9703,
+          "bbox_mil": [
+            954.9,
+            -400.0,
+            993.1,
+            -400.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 1.2986,
+          "bbox_mil": [
+            1080.0,
+            -570.12,
+            1080.0,
+            -518.99
+          ]
+        }
+      ]
+    },
+    "USB_DM": {
+      "all_segments_mm": 0.0,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    },
+    "USB_DP": {
+      "all_segments_mm": 0.0,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    }
+  }
+}

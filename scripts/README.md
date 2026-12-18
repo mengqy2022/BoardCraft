@@ -1,5 +1,7 @@
 # 脚本目录说明
 
+当前评审使用仓库根目录下的 `python tools/judge_demo.py`。全部单测使用 `python -m unittest discover -s tests -p "test_*.py"`。视频源程序为 `scripts/render_contest_demo.py`，详见[视频说明](../视频说明.md)。以下为立项时的三组测试记录。
+
 本 skill 的可运行测试脚本统一放在仓库根 `tests/`，按赛事要求"3 个可运行测试案例"组织：
 
 - `tests/test_route_rules.py`（10 tests，底座自带，归因依赖）

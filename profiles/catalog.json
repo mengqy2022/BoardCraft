@@ -13,7 +13,9 @@
   "modules": {
     "common": {
       "references": [
-        "references/design-workflow.md"
+        "references/design-workflow.md",
+        "references/evidence-loop.md",
+        "references/task-routing-lite.md"
       ],
       "rules": [
         "HW-01–07"
@@ -24,7 +26,9 @@
     "schematic": {
       "references": [
         "references/schematic-style.md",
-        "references/easyeda-schematic.md"
+        "references/easyeda-schematic.md",
+        "references/eda-cli-driving.md",
+        "references/cert-exam-rules.md"
       ],
       "rules": [
         "SCH-01–34"
@@ -36,6 +40,8 @@
       "references": [
         "references/layout-manufacturing.md",
         "references/pcb-stage-review.md",
+        "references/eda-cli-driving.md",
+        "references/cert-exam-rules.md",
         "references/verification.md"
       ],
       "rules": [
@@ -43,6 +49,8 @@
         "PCB-V08",
         "PCB-V09",
         "PCB-P11",
+        "PCB-P12",
+        "PCB-V06",
         "PCB-V04"
       ],
       "trigger": "PCB layout/routing/final",
@@ -123,6 +131,7 @@
       "evidence_required": true
     },
     "rf": {
+      "handoff": "RF review requires specialist evidence outside the contest scope",
       "references": [
         "references/pcb-rf.md",
         "references/mcp-tooling.md"
@@ -134,6 +143,7 @@
       "evidence_required": true
     },
     "fpc": {
+      "handoff": "Flex mechanics and stackup require specialist review outside the contest scope",
       "references": [
         "references/pcb-fpc.md"
       ],

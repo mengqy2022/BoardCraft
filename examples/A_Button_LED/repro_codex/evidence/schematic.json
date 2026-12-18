@@ -1,0 +1,63 @@
+{
+  "drc": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "cb65165ef57e7db8",
+          "sheet": "cd8f86700d560089",
+          "name": "J1($1I7)"
+        }
+      ]
+    }
+  ],
+  "pins": {
+    "C1": {
+      "uid": "gge1",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "C2": {
+      "uid": "gge2",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "R1": {
+      "uid": "gge3",
+      "pins": {
+        "1": "VCC",
+        "2": "LED"
+      }
+    },
+    "LED1": {
+      "uid": "gge4",
+      "pins": {
+        "1": "LED",
+        "2": "KEY"
+      }
+    },
+    "SW1": {
+      "uid": "gge5",
+      "pins": {
+        "1": "KEY",
+        "2": "KEY",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "J1": {
+      "uid": "C124375",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    }
+  },
+  "components": 7,
+  "wire": 4
+}

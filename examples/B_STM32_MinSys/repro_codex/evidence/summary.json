@@ -1,0 +1,449 @@
+{
+  "name": "BoardCraft_B_Codex",
+  "current": {
+    "components": 19,
+    "pads": 102,
+    "routed_pads": 64,
+    "layers": 2,
+    "lines": 131,
+    "vias": 24,
+    "pours": 2,
+    "fills": 2,
+    "tears": 33,
+    "nets": 15,
+    "length_mm": 247.876
+  },
+  "workbuddy": {
+    "components": 19,
+    "pads": 102,
+    "routed_pads": 60,
+    "layers": 2,
+    "lines": 259,
+    "vias": 36,
+    "pours": 2,
+    "fills": 23,
+    "tears": 0,
+    "nets": 15,
+    "length_mm": 581.317
+  },
+  "workbuddy_source": {
+    "P1.esch2": "e00caaa1fbf26be0e583e819846249da6e95a3bc682c06344efd4fea14723953",
+    "PCB1.epcb2": "93f450d765284eb0ff2f33ef1ad71314f8cd65a519bc45e41a91c4d0daed57d8"
+  },
+  "pin_count": 102,
+  "connected_pins": 64,
+  "NC": 38,
+  "wire_groups": 64,
+  "boxes": 5,
+  "overlap": [],
+  "titles": [
+    "01   5 V 输入与 3.3 V 稳压",
+    "02   8 MHz 外部时钟",
+    "03   复位与启动模式",
+    "04   STM32F103C8T6  /  电源旁路",
+    "05   SWD  /  UART 桥与 USB 预留"
+  ],
+  "sch_errors": 0,
+  "sch_warnings": {
+    "SHOWDANDLING": 3,
+    "ATTRMATCHCODE": 1
+  },
+  "one_pin_nets": [
+    "USBFS_DM",
+    "USB_DP",
+    "USB_DM"
+  ],
+  "sch_pcb_diff": {},
+  "extra_empty_pcb_pins": [],
+  "pcb_drc": [],
+  "rat": 0,
+  "image_frames": 23,
+  "outline": [
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "",
+      "layerId": 11,
+      "width": 10,
+      "path": [
+        "R",
+        100,
+        -100,
+        2200,
+        1400,
+        0,
+        0
+      ],
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null,
+      "polyType": "NORMAL"
+    }
+  ],
+  "mounts": [],
+  "class_members": [],
+  "corners_to_review": [
+    [
+      "3V3",
+      1,
+      1182,
+      -1008
+    ]
+  ],
+  "nets_of_interest": [
+    {
+      "name": "3V3",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / U2.2, U2.4, C9.1, C1.1, R3.1, U1.1, U1.9, U1.24, U1.36, U1.48, C2.1, C3.1, C4.1, U3.4, U3.16, R2.1",
+      "pins": [
+        "U2.2",
+        "U2.4",
+        "C9.1",
+        "C1.1",
+        "R3.1",
+        "U1.1",
+        "U1.9",
+        "U1.24",
+        "U1.36",
+        "U1.48",
+        "C2.1",
+        "C3.1",
+        "C4.1",
+        "U3.4",
+        "U3.16",
+        "R2.1"
+      ],
+      "vias": 2,
+      "line_mm": 73.547,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "10": 42,
+        "20": 9
+      }
+    },
+    {
+      "name": "5V",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / J1.1, C8.1, U2.3",
+      "pins": [
+        "J1.1",
+        "C8.1",
+        "U2.3"
+      ],
+      "vias": 0,
+      "line_mm": 11.63,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "20": 5
+      }
+    },
+    {
+      "name": "GND",
+      "class": "ground",
+      "evidence": "schematic.json ↔ pcb.json / J1.2, C8.2, U2.1, C9.2, C1.2, C5.2, C6.2, SW1.3, SW1.4, C7.2, R1.2, U1.8, U1.23, U1.35, U1.47, C2.2, C3.2, C4.2, U3.1",
+      "pins": [
+        "J1.2",
+        "C8.2",
+        "U2.1",
+        "C9.2",
+        "C1.2",
+        "C5.2",
+        "C6.2",
+        "SW1.3",
+        "SW1.4",
+        "C7.2",
+        "R1.2",
+        "U1.8",
+        "U1.23",
+        "U1.35",
+        "U1.47",
+        "C2.2",
+        "C3.2",
+        "C4.2",
+        "U3.1"
+      ],
+      "vias": 18,
+      "line_mm": 16.622,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 7,
+        "20": 14
+      }
+    },
+    {
+      "name": "OSC_IN",
+      "class": "crystal",
+      "evidence": "schematic.json ↔ pcb.json / Y1.1, C5.1, U1.5",
+      "pins": [
+        "Y1.1",
+        "C5.1",
+        "U1.5"
+      ],
+      "vias": 0,
+      "line_mm": 13.95,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "OSC_OUT",
+      "class": "crystal",
+      "evidence": "schematic.json ↔ pcb.json / Y1.2, C6.1, U1.6",
+      "pins": [
+        "Y1.2",
+        "C6.1",
+        "U1.6"
+      ],
+      "vias": 0,
+      "line_mm": 12.593,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "UART1_RX",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U1.31, U3.2",
+      "pins": [
+        "U1.31",
+        "U3.2"
+      ],
+      "vias": 0,
+      "line_mm": 16.838,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 8
+      }
+    },
+    {
+      "name": "UART1_TX",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U1.30, U3.3",
+      "pins": [
+        "U1.30",
+        "U3.3"
+      ],
+      "vias": 0,
+      "line_mm": 18.189,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 6
+      }
+    },
+    {
+      "name": "USBFS_DM",
+      "class": "differential",
+      "evidence": "schematic.json ↔ pcb.json / U1.32",
+      "pins": [
+        "U1.32"
+      ],
+      "vias": 0,
+      "line_mm": 0.0,
+      "layers": [],
+      "widths_mil": {}
+    },
+    {
+      "name": "USBFS_DP",
+      "class": "differential",
+      "evidence": "schematic.json ↔ pcb.json / U1.33, R2.2",
+      "pins": [
+        "U1.33",
+        "R2.2"
+      ],
+      "vias": 0,
+      "line_mm": 7.223,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 5
+      }
+    },
+    {
+      "name": "USB_DM",
+      "class": "differential",
+      "evidence": "schematic.json ↔ pcb.json / U3.6",
+      "pins": [
+        "U3.6"
+      ],
+      "vias": 0,
+      "line_mm": 0.0,
+      "layers": [],
+      "widths_mil": {}
+    },
+    {
+      "name": "USB_DP",
+      "class": "differential",
+      "evidence": "schematic.json ↔ pcb.json / U3.5",
+      "pins": [
+        "U3.5"
+      ],
+      "vias": 0,
+      "line_mm": 0.0,
+      "layers": [],
+      "widths_mil": {}
+    }
+  ],
+  "min_via_mil": [
+    24,
+    12
+  ],
+  "silk": [
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 226,
+      "y": -320,
+      "text": "5V   GND",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 1070,
+      "y": -288,
+      "text": "DIO  CLK",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 343,
+      "y": -1380,
+      "text": "RESET",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 1060,
+      "y": -1405,
+      "text": "8 MHz",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 1810,
+      "y": -354,
+      "text": "UART  /  CH340C",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    },
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "layerId": 3,
+      "x": 1800,
+      "y": -1280,
+      "text": "STM32F103C8T6",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "strokeWidth": 6,
+      "bold": 0,
+      "italic": 0,
+      "origin": "CENTER_MIDDLE",
+      "angle": 0,
+      "reverse": false,
+      "expansion": 0,
+      "mirror": false,
+      "locked": false,
+      "zIndex": -1,
+      "specialColor": null
+    }
+  ],
+  "layer_map": [
+    [
+      1,
+      "TOP"
+    ],
+    [
+      2,
+      "BOTTOM"
+    ]
+  ],
+  "pin_conflict": [],
+  "screened_physical_pads": 102,
+  "source_sha256": "327b79a2345dfe896bbc3a4457fe3bf50317d597ab91d6e2dd4d6d0693e9ca9e"
+}

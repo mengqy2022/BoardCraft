@@ -1,0 +1,223 @@
+{
+  "time": "2026-12-18T13:00:46.383475+08:00",
+  "before": {
+    "page": {
+      "COMPONENT": 69,
+      "WIRE": 142,
+      "LINE": 167,
+      "RECT": 10
+    },
+    "board": {
+      "COMPONENT": 36,
+      "LINE": 382,
+      "VIA": 41,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 91,
+      "PAD_NET": 180
+    },
+    "sch": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "465265005e75b68c",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "$1N19"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "1b20fd3d7749127c",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "$1N31"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "463a556352888deb",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "$1N32"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "e877",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "USB1($1I3)"
+          },
+          {
+            "primitiveId": "e1391",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "LED1($1I23)"
+          },
+          {
+            "primitiveId": "e1416",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "LED2($1I24)"
+          },
+          {
+            "primitiveId": "e1640",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "SW1($1I34)"
+          },
+          {
+            "primitiveId": "e1942",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "U2($1I42)"
+          },
+          {
+            "primitiveId": "e3829",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "H1($1I64)"
+          },
+          {
+            "primitiveId": "e3883",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "H2($1I65)"
+          },
+          {
+            "primitiveId": "e3961",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "H3($1I66)"
+          },
+          {
+            "primitiveId": "e4117",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "H4($1I67)"
+          }
+        ]
+      }
+    ],
+    "pcb": [],
+    "rat": 0
+  },
+  "after": {
+    "page": {
+      "COMPONENT": 69,
+      "WIRE": 142,
+      "LINE": 167,
+      "RECT": 10
+    },
+    "board": {
+      "COMPONENT": 36,
+      "LINE": 382,
+      "VIA": 41,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 91,
+      "PAD_NET": 180
+    },
+    "sch": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "465265005e75b68c",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "$1N19"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "1b20fd3d7749127c",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "$1N31"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "463a556352888deb",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "$1N32"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "e877",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "USB1($1I3)"
+          },
+          {
+            "primitiveId": "e1391",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "LED1($1I23)"
+          },
+          {
+            "primitiveId": "e1416",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "LED2($1I24)"
+          },
+          {
+            "primitiveId": "e1640",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "SW1($1I34)"
+          },
+          {
+            "primitiveId": "e1942",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "U2($1I42)"
+          },
+          {
+            "primitiveId": "e3829",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "H1($1I64)"
+          },
+          {
+            "primitiveId": "e3883",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "H2($1I65)"
+          },
+          {
+            "primitiveId": "e3961",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "H3($1I66)"
+          },
+          {
+            "primitiveId": "e4117",
+            "sheet": "e1dcafa86b298b8d",
+            "name": "H4($1I67)"
+          }
+        ]
+      }
+    ],
+    "pcb": [],
+    "rat": 0
+  },
+  "equal": true,
+  "sch_sha256": "84a6ed20e3a37873e51910ccf775486279a667a27881502309eb300f62c8d103",
+  "pcb_sha256": "8968a070702f9afa1f102c3323536030bd079be71d2713d18b1ee5c8f8c2ef96",
+  "project": "fe42470833f7419eb46c36aae323459c29352049922ce9b3e3adeea23e089bb7",
+  "mode": {
+    "mode": "HALF_OFFLINE"
+  },
+  "tool": "lceda-pro 4.1.128.eafc08c8",
+  "method": "open --headless / invoke / check(true,false,true) / rebuildAllCopperRegions / save / getRatlines",
+  "gif_manifest_sha256": "be0f3fe9b7b0988e96d3190e08936d92da2a1c5e93ffc442b6032b8496ef80c8"
+}

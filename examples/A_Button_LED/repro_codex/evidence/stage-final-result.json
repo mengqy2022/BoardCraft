@@ -1,0 +1,21 @@
+{
+  "exit_code": 1,
+  "output": "PCB stage review BLOCKED:\n- EMC: not passed\n- FAB: not passed\n- INVENTORY: not passed\n- PCB-G06/G08: not passed\n- PCB-L01/L17/L20: not passed\n- PCB-L21: not passed\n- PCB-P01: not passed\n- PCB-P11: not passed\n- PCB-R11/R12: not passed\n- PCB-R18: not passed\n- PCB-V02: not passed\n- PI: not passed\n- THERMAL: not passed\n- components.C1: not passed\n- components.C2: not passed\n- components.J1: not passed\n- components.LED1: not passed\n- components.R1: not passed\n- components.SW1: not passed\n- power_pins.J1.1: not passed\n- power_pins.J1.2: not passed\n",
+  "pending_checks": [
+    "EMC",
+    "FAB",
+    "INVENTORY",
+    "PCB-G06/G08",
+    "PCB-L01/L17/L20",
+    "PCB-L21",
+    "PCB-P01",
+    "PCB-P11",
+    "PCB-R11/R12",
+    "PCB-R18",
+    "PCB-V02",
+    "PI",
+    "THERMAL"
+  ],
+  "pending_component_count": 6,
+  "pending_pin_count": 2
+}

@@ -1,0 +1,2977 @@
+{
+  "keep_one_name": [
+    {
+      "wireId": "15cb1e702f830b42",
+      "target": "GND",
+      "keepId": "e32a47b4f8013ebf",
+      "keepValue": "GND",
+      "removeIds": [],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "4da7aec5b3044dac",
+      "target": "GND",
+      "keepId": "e028f0ab68f36db3",
+      "keepValue": "GND",
+      "removeIds": [
+        "0af5fe6d2f696753",
+        "f26697348a5069c8"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "aff3caa8ca8780d4",
+      "target": "+3V3",
+      "keepId": "c11d122a924e5bf7",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "1f47b5c9f5530521",
+        "05f0139fefc6ce03"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "ce1f6b1641a5b41c",
+      "target": "AGND",
+      "keepId": "7d792b6d9551a3e3",
+      "keepValue": "AGND",
+      "removeIds": [
+        "4a46f8db2710b5f4",
+        "3274c11d65ce4d67"
+      ],
+      "oldValues": [
+        "AGND"
+      ]
+    },
+    {
+      "wireId": "42b652af307a3879",
+      "target": "NRST",
+      "keepId": "385b0e45ca0748ba",
+      "keepValue": "NRST",
+      "removeIds": [
+        "ac228e4511f4d264",
+        "59d5b6fbf54e4b8e"
+      ],
+      "oldValues": [
+        "NRST"
+      ]
+    },
+    {
+      "wireId": "13e1e79297470684",
+      "target": "BUZZER",
+      "keepId": "2bd240089d1166c9",
+      "keepValue": "BUZZER",
+      "removeIds": [
+        "436861839c6b2fc0",
+        "a6f741c4c5380ed2"
+      ],
+      "oldValues": [
+        "BUZZER"
+      ]
+    },
+    {
+      "wireId": "1305519aed572776",
+      "target": "BUZZER",
+      "keepId": "41107df45dd01f5c",
+      "keepValue": "BUZZER",
+      "removeIds": [
+        "cf2fb3729fe3d5d2",
+        "5320c8cbc1d51a05"
+      ],
+      "oldValues": [
+        "BUZZER"
+      ]
+    },
+    {
+      "wireId": "9019a02a39bb1f6d",
+      "target": "SPI_CS",
+      "keepId": "fc0242acc2052171",
+      "keepValue": "SPI_CS",
+      "removeIds": [
+        "c54fe156f2c73a68",
+        "a6ead47a30d119c7",
+        "0e2db139056d5d40"
+      ],
+      "oldValues": [
+        "SPI_CS"
+      ]
+    },
+    {
+      "wireId": "d9e3b5825448b72a",
+      "target": "SPI_CS",
+      "keepId": "c27ca144c1fc7f2f",
+      "keepValue": "SPI_CS",
+      "removeIds": [
+        "2e495c3d42207045",
+        "c8f0cae3a46088d9",
+        "2f0943b60b251d18"
+      ],
+      "oldValues": [
+        "SPI_CS"
+      ]
+    },
+    {
+      "wireId": "b44cdbf835def6a1",
+      "target": "GND",
+      "keepId": "200d585acc611eed",
+      "keepValue": "GND",
+      "removeIds": [
+        "96ce7df3bb7e8ae8",
+        "47df4409b731522d",
+        "999ac3e4ce5c1305"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "0984abb032ffe910",
+      "target": "GND",
+      "keepId": "1e70f1b492f3afa2",
+      "keepValue": "GND",
+      "removeIds": [
+        "4464c3d39fd845d5",
+        "0600166ae78c20fb",
+        "2ebda02e75c9c6c3"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "3aa7306f50ed1857",
+      "target": "GND",
+      "keepId": "6e715217e2e2c102",
+      "keepValue": "GND",
+      "removeIds": [
+        "1b061fedc75aac8b",
+        "50f1fd1b009f10f6",
+        "7711f0dcc28f49d9"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "aa5609658d34e0ca",
+      "target": "GND",
+      "keepId": "602a4cb9271ccf4d",
+      "keepValue": "GND",
+      "removeIds": [
+        "ac43340d0305c662",
+        "e56e028c715ea56f",
+        "5b4deacc45f76720"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "80c16d706a3c952b",
+      "target": "GND",
+      "keepId": "cf11c7002a397c37",
+      "keepValue": "GND",
+      "removeIds": [
+        "a50383f8d662b684",
+        "5f8520f84ba1f482",
+        "e7ff576bef4ba5a8"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "2ed8b6474a098f46",
+      "target": "GND",
+      "keepId": "2ec89dc9c84f4596",
+      "keepValue": "GND",
+      "removeIds": [
+        "4f5603b3d35ea5af",
+        "fc8d47c7f86affd7",
+        "e0be43135bcf67f9"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "a45ed98ce309b3fc",
+      "target": "GND",
+      "keepId": "eaafdd11aa00ec69",
+      "keepValue": "GND",
+      "removeIds": [
+        "aacc75c1c797f935",
+        "4e2cb119af6b0717",
+        "1d08f311bdb58efc"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "76771b647f80bde8",
+      "target": "GND",
+      "keepId": "d70f86ec277de2d8",
+      "keepValue": "GND",
+      "removeIds": [
+        "fe5a275932a27e7e",
+        "4a0ce210bd1d731b",
+        "bafda811b1d97089"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "72ac0fa4b2fd7562",
+      "target": "GND",
+      "keepId": "1783d1aa6bdbeeaa",
+      "keepValue": "GND",
+      "removeIds": [
+        "4f27c3caa4041e84",
+        "54595a36c9a89a85",
+        "9ae861b6c28702a1"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "58aafc1a33b907ec",
+      "target": "GND",
+      "keepId": "dfcedf1baab6eb84",
+      "keepValue": "GND",
+      "removeIds": [
+        "0d5e6e270c5c1209",
+        "e06549f349199294",
+        "c22967d5a4691b05"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "3bee9e2a7763aea9",
+      "target": "GND",
+      "keepId": "5cc5646ed22444e0",
+      "keepValue": "GND",
+      "removeIds": [
+        "a01bcddbd69c6e90",
+        "352f5aa639c60449",
+        "dd9f1d710b8eedba"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "f4adafd88632a9a3",
+      "target": "GND",
+      "keepId": "1105786bc6622170",
+      "keepValue": "GND",
+      "removeIds": [
+        "9b5c8962388d7d55",
+        "c5628b670ff8e140",
+        "a6e7d82087a4776b"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "8a5a3624d7d630f0",
+      "target": "GND",
+      "keepId": "e89358e7b909d021",
+      "keepValue": "GND",
+      "removeIds": [
+        "82c9d321f852ff0c",
+        "92e0fb124fdb4a42",
+        "771d3b15bffffbd7"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "8fcad856da7ab72b",
+      "target": "GND",
+      "keepId": "8d8dcd65e4bea448",
+      "keepValue": "GND",
+      "removeIds": [
+        "e6294fce6ba1d080",
+        "ceb4696b2cab5b4e",
+        "6792cad29f590c9c"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "1365cc8e605cf5bc",
+      "target": "GND",
+      "keepId": "758be07ea1e0e657",
+      "keepValue": "GND",
+      "removeIds": [
+        "975a3c947d968abc",
+        "9025c37d6eb1661a",
+        "edf0d51ce26267fb"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "67f7302b524c1490",
+      "target": "GND",
+      "keepId": "b931b0e53e20c7bb",
+      "keepValue": "GND",
+      "removeIds": [
+        "6758ef2d0d29f9da",
+        "d1f687fc21c5362f",
+        "5e0bbbf28e9b8e5d"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "15e141701fea38d5",
+      "target": "GND",
+      "keepId": "d7e95d2d4a1b8bde",
+      "keepValue": "GND",
+      "removeIds": [
+        "8d800a1dffe2f139",
+        "b49202d5aa62ed0e",
+        "5014284dcddee092"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "92a0cafd44036654",
+      "target": "GND",
+      "keepId": "56a69440b4a8d25f",
+      "keepValue": "GND",
+      "removeIds": [
+        "ddf339944b6f1e49",
+        "612209e4f6364f94",
+        "56c1f8551812f1e3"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "2283feb308bcbb26",
+      "target": "GND",
+      "keepId": "4918b0f924f08878",
+      "keepValue": "GND",
+      "removeIds": [
+        "1e11ee49e0a436af",
+        "956a152bbc717381",
+        "4169e43a1fcce2ae"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "d8dfa3287904e2c3",
+      "target": "GND",
+      "keepId": "5f50569b4bb6e9ff",
+      "keepValue": "GND",
+      "removeIds": [
+        "317c62eee9ae6282",
+        "588bb79b19052211",
+        "57a9adf4670a6f48"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "b24eda3173547bdb",
+      "target": "GND",
+      "keepId": "24ebf34b994c9e4a",
+      "keepValue": "GND",
+      "removeIds": [
+        "289d3db45843706e",
+        "2141b619ff4aece4",
+        "e08fef3e9e2f6e2c"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "0621b0fd92f7ab57",
+      "target": "GND",
+      "keepId": "c30a01737a370145",
+      "keepValue": "GND",
+      "removeIds": [
+        "e14941b779179a7f",
+        "c774230b1ec925d1",
+        "23c3ce80fe5f64ab"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "ab4991f7cfd228c7",
+      "target": "AGND",
+      "keepId": "5cd3f9ce70b7aa4c",
+      "keepValue": "GND",
+      "removeIds": [
+        "e37fce8251821044",
+        "8cf5275dd203adc0",
+        "031829d5e468f797",
+        "f6e97e2870c78596",
+        "54d917e619165117",
+        "5a1544c2e155eb1f"
+      ],
+      "oldValues": [
+        "AGND",
+        "GND"
+      ]
+    },
+    {
+      "wireId": "d2d9cdd8982152aa",
+      "target": "GND",
+      "keepId": "d47fed9ee165559d",
+      "keepValue": "GND",
+      "removeIds": [
+        "49614c332e0bd39e",
+        "e578a02bddea380f",
+        "29f9d23f5f7c71c5"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "3bb68c91a291167b",
+      "target": "GND",
+      "keepId": "17827a99249f0637",
+      "keepValue": "GND",
+      "removeIds": [
+        "bd6b4086a9cb5ce2",
+        "d65a41b26ef44e4b",
+        "5ce57361306badbd"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "527ab73b7124f24e",
+      "target": "GND",
+      "keepId": "6f8f9e83b3c0cda1",
+      "keepValue": "GND",
+      "removeIds": [
+        "e8df5c0790c0a51c",
+        "2ff54c64ac913bda",
+        "c3ac4a726d46850a"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "f6cbaedcf9189e8e",
+      "target": "GND",
+      "keepId": "c5fb09aa49a6fb71",
+      "keepValue": "GND",
+      "removeIds": [
+        "acfc8e630d01f955",
+        "82eae0e344ed30cc",
+        "0f72d7ec9d745c1c"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "d9e76d67f5900915",
+      "target": "GND",
+      "keepId": "45e2cd0e06bab2a8",
+      "keepValue": "GND",
+      "removeIds": [
+        "088fb7fd05b21a86",
+        "95ee7009bf597d3a",
+        "37bdd14bbc2db288"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "e93f89f847679da2",
+      "target": "GND",
+      "keepId": "cb2b5482e2188777",
+      "keepValue": "GND",
+      "removeIds": [
+        "5213ac2078fc002f",
+        "9052ff5edd4cd283",
+        "0a2ff4714cb4a90d"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "5721de28ad6776da",
+      "target": "GND",
+      "keepId": "50c03fdb027b1d42",
+      "keepValue": "GND",
+      "removeIds": [
+        "284ab8ed37078f89",
+        "823039da96d6ec87",
+        "45f78c6011aef35d"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "0cf5dd7b372c3f4a",
+      "target": "GND",
+      "keepId": "7a4666ffd5e4721e",
+      "keepValue": "GND",
+      "removeIds": [
+        "272fc178a4217166",
+        "db1d25175c1052d7",
+        "641980cd3d6aa262"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "530fba789d01536f",
+      "target": "GND",
+      "keepId": "802b14fdfa1ba8d4",
+      "keepValue": "GND",
+      "removeIds": [
+        "6ea21587d58f0c5f",
+        "45d23332c4600b7e",
+        "1d504b8bdbc5d536"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "666c622e6d605920",
+      "target": "GND",
+      "keepId": "37f3874163072556",
+      "keepValue": "GND",
+      "removeIds": [
+        "e1616ec4d0905b57",
+        "859eeea99c7f477a",
+        "2cb3351c54ae4358"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "667ed475f12cef82",
+      "target": "GND",
+      "keepId": "4b601ec7070c2675",
+      "keepValue": "GND",
+      "removeIds": [
+        "be7c2be4b9ef5a0c",
+        "314cc2f1edb1fccc",
+        "946651ae1cd760c3"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "aec858bac6690b7e",
+      "target": "GND",
+      "keepId": "ba36bd32b4b11c9a",
+      "keepValue": "GND",
+      "removeIds": [
+        "c806c4dd17b1df48",
+        "6349edf7c9a70675",
+        "5a2766eb4926cf7a"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "27b4fcfff5cd0072",
+      "target": "GND",
+      "keepId": "ebb87ed0f8f15e68",
+      "keepValue": "GND",
+      "removeIds": [
+        "765a91079fb8961e",
+        "3c5cbab2441334fd",
+        "40bf734e90ccb8ec"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "da6802eb82d30993",
+      "target": "GND",
+      "keepId": "40909f3f395d2ef2",
+      "keepValue": "GND",
+      "removeIds": [
+        "d90db39b883ff271",
+        "e7328e57170f5046",
+        "659dfe4d80228241"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "2766412dfbf70672",
+      "target": "GND",
+      "keepId": "32b01d26f0c18e67",
+      "keepValue": "GND",
+      "removeIds": [
+        "939a05b9483eb2fd",
+        "4a9f88265ff44217",
+        "569f8f1c6f4fbb3f"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "ba9573cc0dac8596",
+      "target": "GND",
+      "keepId": "378a28b4bb6f281f",
+      "keepValue": "GND",
+      "removeIds": [
+        "3d0e8d1207d0ab91",
+        "d0744adca78fb23f",
+        "71091ec95f2048a6"
+      ],
+      "oldValues": [
+        "GND"
+      ]
+    },
+    {
+      "wireId": "fa07533b5ec37fde",
+      "target": "+3V3",
+      "keepId": "2d7f5c1ca7e9c64b",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "0238ca10375241cf",
+        "b2a10efab7bc99ef",
+        "508edf850fb723e6"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "583811f9dc529f96",
+      "target": "+3V3",
+      "keepId": "99ad9cc6b2c006e6",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "05d133b137331b8c",
+        "851feb36db74d89f",
+        "a1b399336185d289"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "8bb62e22c0e49bc3",
+      "target": "+3V3",
+      "keepId": "f74a872f173631f5",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "e839c677c3b51cda",
+        "459130c7d91907ad",
+        "1d1ca0643858a4a3"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "ac2f7fdd8317b3c3",
+      "target": "+3V3",
+      "keepId": "43e3ef4a6adb0d86",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "ad632fb15d800422",
+        "b76604b1c4f566ad",
+        "106d6eeb470ae53d"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "0f65463a53a5d96a",
+      "target": "+3V3",
+      "keepId": "db1672dc4e5a335b",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "1519362a4567950a",
+        "01f98cf7449bba13",
+        "8de6de39da18654b"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "3eb1c7ad00b5f75a",
+      "target": "+3V3",
+      "keepId": "5e0702dc98e710e2",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "48fc71a0e592a47a",
+        "4299ba64b29ac7a9",
+        "682691111bca6f52"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "61e8a5deb545a4e8",
+      "target": "+3V3",
+      "keepId": "93a0bc4a43c6f25a",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "d2680efd30ad8894",
+        "a5eb55de1c3a40ca",
+        "5a7c1c1ac9019eb0"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "b840047a4f4fd020",
+      "target": "+3V3",
+      "keepId": "dc4232ea33d27963",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "f4aabf7028864729",
+        "a61a215528074249",
+        "d77bcac2378ef5d4"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "fb377c78b5c0ae89",
+      "target": "+3V3",
+      "keepId": "4950606d0b941ba5",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "7f6fcef60a4796af",
+        "ad381b86bebf0fc3",
+        "bae9ce193004a192"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "b5e18882c33384fd",
+      "target": "+3V3",
+      "keepId": "0092bf9afa328506",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "1252555d68f2d8d5",
+        "909d0446174e12d3",
+        "49c602b81d22c3c8"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "616a58854a792531",
+      "target": "+3V3",
+      "keepId": "c2361c3c6073ebb6",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "50ccacba68caa26e",
+        "321ad2b7e850445b",
+        "bc2d139ddf36af44"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "22c51200215420cd",
+      "target": "+3V3",
+      "keepId": "a870e2ae092875a6",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "6b0fea4e17eee191",
+        "4254cba96a8409ad"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "8d33327b15696628",
+      "target": "+3V3",
+      "keepId": "c0ade4c0861dbdbf",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "6756aac601babae4",
+        "2ebb8e769b2221d7"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "a427858ccb6944f6",
+      "target": "+3V3",
+      "keepId": "7b10890b528746fa",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "59f4a1444db7495a",
+        "d01d18f6e60fdd5d"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "b8284e26494a0dd4",
+      "target": "+3V3",
+      "keepId": "f4a38bf5e573b44b",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "3b44b10f089e57cf",
+        "88a1d28d7ab08e4e"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "ba29b2b4eefc709a",
+      "target": "+3V3",
+      "keepId": "d6c1ad4bf5c56cd3",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "76034961f7ef8756",
+        "56dacb0dfb9417ba"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "e7893710b34f0373",
+      "target": "+3V3",
+      "keepId": "fbfaf88b663dfa9c",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "4bf3f8974d8f30da",
+        "2f453dd411f5ff22",
+        "afeabeec84c0d725",
+        "220d6a764a089716",
+        "7a656a347c73c74a"
+      ],
+      "oldValues": [
+        "+3V3",
+        "VBAT"
+      ]
+    },
+    {
+      "wireId": "bb8fd9d175f9bf5d",
+      "target": "EC_A",
+      "keepId": "524ae6454a0cba6c",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "8d124582e3f82df9",
+        "3ef38b1c6566ba13",
+        "4e4320faf5f5e605",
+        "a7a3384d812b4489",
+        "5895f24a07b94744"
+      ],
+      "oldValues": [
+        "+3V3",
+        "EC_A"
+      ]
+    },
+    {
+      "wireId": "40f8f467790a2fc5",
+      "target": "+3V3",
+      "keepId": "075898270b6f3ab2",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "60b478a46e48d08b",
+        "2c846d56567198c8"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "6821e0beb1434f98",
+      "target": "+3V3",
+      "keepId": "a7ae6a40d5147e42",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "1df6078c989431e1",
+        "ef9516be5b51274d",
+        "11da583cc98ba603",
+        "dc28d34698947196",
+        "afd72690da63463b"
+      ],
+      "oldValues": [
+        "+3V3",
+        "TFT_BLK"
+      ]
+    },
+    {
+      "wireId": "3884c6de1eb49ebf",
+      "target": "+3V3",
+      "keepId": "3a43065b6a244b65",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "888bc30ebc87b845",
+        "fd7391c07d713505",
+        "eb585b5e0581c025",
+        "0ef2b398d6a84e87",
+        "95817110fc7c7485"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "cf9c3f827abaf9cb",
+      "target": "+3V3",
+      "keepId": "96418abad4978671",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "4a7a9ef16985a3de",
+        "dc33a06b684dcb16"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "bbfb01774985c493",
+      "target": "+3V3",
+      "keepId": "2126f4fd6a56df28",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "c764e3a321a557df",
+        "f0a261d65b5e3ad4"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "f2952f03236bd6b4",
+      "target": "+3V3",
+      "keepId": "7e67d7fc401e8378",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "91eb0dd505603761",
+        "607d6cde4adaf673"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "0f368756e6bcf3fb",
+      "target": "+3V3",
+      "keepId": "d39069adf944aaf6",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "d74aa41a153ae579",
+        "58131e1432ba0bcf"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "f15def21fe7354db",
+      "target": "+3V3",
+      "keepId": "b9e4c2b872f4439f",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "46b6149afd7110cc",
+        "1d0a6ff92742e253"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "7b6094a188ecc4e9",
+      "target": "+3V3",
+      "keepId": "e93f646dfc4cecf5",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "1dbc8f4f52e1981b",
+        "f68bbc163f56a5d0"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "ddd2325d4b406cc8",
+      "target": "+3V3",
+      "keepId": "b496f4d6a3a7cad0",
+      "keepValue": "+3V3",
+      "removeIds": [
+        "f05ccf9d825679a7",
+        "2fe7a4d9840b5350"
+      ],
+      "oldValues": [
+        "+3V3"
+      ]
+    },
+    {
+      "wireId": "146071db63bc1d2a",
+      "target": "+5V",
+      "keepId": "34e24520918c8db5",
+      "keepValue": "+5V",
+      "removeIds": [
+        "23115e24811e22c9",
+        "bc5209fc0bd7202d"
+      ],
+      "oldValues": [
+        "+5V"
+      ]
+    },
+    {
+      "wireId": "ab9863634d06b922",
+      "target": "+5V",
+      "keepId": "2fcb74b494e63a9b",
+      "keepValue": "+5V",
+      "removeIds": [
+        "0a5efb1f2b137a80",
+        "ecf28ae16640d3ef"
+      ],
+      "oldValues": [
+        "+5V"
+      ]
+    },
+    {
+      "wireId": "8ae24b05843451f4",
+      "target": "+5V",
+      "keepId": "15f4f911d41e08a3",
+      "keepValue": "+5V",
+      "removeIds": [
+        "47c97483c32e5970",
+        "b26410f180e74e6b"
+      ],
+      "oldValues": [
+        "+5V"
+      ]
+    },
+    {
+      "wireId": "fbcfa23b90bcb5c1",
+      "target": "+5V",
+      "keepId": "5fc9fb0deccfb6fc",
+      "keepValue": "+5V",
+      "removeIds": [
+        "1ece41d6c1a3b73e",
+        "075f9f533ec39d30"
+      ],
+      "oldValues": [
+        "+5V"
+      ]
+    },
+    {
+      "wireId": "cd351ca67171c948",
+      "target": "+5V",
+      "keepId": "8d9e7b318051883a",
+      "keepValue": "+5V",
+      "removeIds": [
+        "d76a0c2a79182eaa",
+        "3517fb90b260c0f5"
+      ],
+      "oldValues": [
+        "+5V"
+      ]
+    },
+    {
+      "wireId": "ecb32c727ea54f6d",
+      "target": "+5V",
+      "keepId": "d15ff348392a1808",
+      "keepValue": "+5V",
+      "removeIds": [
+        "af9e8eb9a0c5d44d",
+        "f3ed8489ac2aa8aa"
+      ],
+      "oldValues": [
+        "+5V"
+      ]
+    },
+    {
+      "wireId": "29d51e3a66c89f71",
+      "target": "+5V",
+      "keepId": "d4373fdfbcef74cf",
+      "keepValue": "+5V",
+      "removeIds": [
+        "0704f14def876ddd",
+        "ae3f37617fccf2b4"
+      ],
+      "oldValues": [
+        "+5V"
+      ]
+    },
+    {
+      "wireId": "498b33d022d3bc99",
+      "target": "VBUS1",
+      "keepId": "b683a2fd0a7f2013",
+      "keepValue": "VBUS1",
+      "removeIds": [
+        "7c637d2f86254b34",
+        "e5f1cf80a202c198"
+      ],
+      "oldValues": [
+        "VBUS1"
+      ]
+    },
+    {
+      "wireId": "45222874bbbc15b7",
+      "target": "VBUS1",
+      "keepId": "f10e6eb70935d039",
+      "keepValue": "VBUS1",
+      "removeIds": [
+        "02bb4ba9d9b35474",
+        "fbfaa9d8bc40951d"
+      ],
+      "oldValues": [
+        "VBUS1"
+      ]
+    },
+    {
+      "wireId": "9fd4b1db7db28099",
+      "target": "VBUS1",
+      "keepId": "b31ed3c5b0717266",
+      "keepValue": "VBUS1",
+      "removeIds": [
+        "578156e3f6c5f345",
+        "e91c71a3811a0196"
+      ],
+      "oldValues": [
+        "VBUS1"
+      ]
+    },
+    {
+      "wireId": "436a86f4d57fe470",
+      "target": "VBUS1",
+      "keepId": "beec1394b0387998",
+      "keepValue": "VBUS1",
+      "removeIds": [
+        "8742dc8beae22037",
+        "d592ee21b79cb1bd"
+      ],
+      "oldValues": [
+        "VBUS1"
+      ]
+    },
+    {
+      "wireId": "d60e2e4fa8eec2cf",
+      "target": "VBUS2",
+      "keepId": "e320d0948dd4444d",
+      "keepValue": "VBUS2",
+      "removeIds": [
+        "b682854d60971dd9",
+        "3bf01160829e2a53"
+      ],
+      "oldValues": [
+        "VBUS2"
+      ]
+    },
+    {
+      "wireId": "655af67ed7c5f6f3",
+      "target": "VBUS2",
+      "keepId": "35d63bfd83aab8d3",
+      "keepValue": "VBUS2",
+      "removeIds": [
+        "294d3a840ff38e9d",
+        "c51953a472087a32"
+      ],
+      "oldValues": [
+        "VBUS2"
+      ]
+    },
+    {
+      "wireId": "330a8bec9daa7c5c",
+      "target": "VBUS2",
+      "keepId": "65b32e8316983f27",
+      "keepValue": "VBUS2",
+      "removeIds": [
+        "63d172ab08e092da",
+        "178930e3e888c0aa"
+      ],
+      "oldValues": [
+        "VBUS2"
+      ]
+    },
+    {
+      "wireId": "e1085e56b593747d",
+      "target": "VBAT",
+      "keepId": "e2d3c7eb6c7055e2",
+      "keepValue": "VBAT",
+      "removeIds": [
+        "7d63c6a2fe6ec85f",
+        "77b30eaa8a048ede"
+      ],
+      "oldValues": [
+        "VBAT"
+      ]
+    },
+    {
+      "wireId": "5b0a2faca80c4f46",
+      "target": "VBAT",
+      "keepId": "6a53711f40c45206",
+      "keepValue": "VBAT",
+      "removeIds": [
+        "09c03b80308b8c1f",
+        "4d522bfd5e2949a0"
+      ],
+      "oldValues": [
+        "VBAT"
+      ]
+    },
+    {
+      "wireId": "908677f806849731",
+      "target": "A3V3",
+      "keepId": "9f7ba4f5aa161b29",
+      "keepValue": "A3V3",
+      "removeIds": [
+        "9663355664a18cfe",
+        "655a69c9a331e3b4"
+      ],
+      "oldValues": [
+        "A3V3"
+      ]
+    },
+    {
+      "wireId": "9735e3fb9d6276f1",
+      "target": "A3V3",
+      "keepId": "482d2fc805119e6c",
+      "keepValue": "A3V3",
+      "removeIds": [
+        "8a2a693f445fb7a4",
+        "a96d3fc5056530dc"
+      ],
+      "oldValues": [
+        "A3V3"
+      ]
+    },
+    {
+      "wireId": "744c661a2705b1ac",
+      "target": "A3V3",
+      "keepId": "b063b5e36e7cff91",
+      "keepValue": "A3V3",
+      "removeIds": [
+        "889ba6aee4299389",
+        "7a927c3dbf4f7722"
+      ],
+      "oldValues": [
+        "A3V3"
+      ]
+    },
+    {
+      "wireId": "33c02d69ac89a8a9",
+      "target": "A3V3",
+      "keepId": "652de988485bbd45",
+      "keepValue": "A3V3",
+      "removeIds": [
+        "623869c9cde6f240",
+        "8551bbd96bd97e79",
+        "400343aafb367397",
+        "b71609f15740d524",
+        "2d0f0eba896053ca"
+      ],
+      "oldValues": [
+        "A3V3",
+        "VREF+"
+      ]
+    },
+    {
+      "wireId": "09ebad4ce3a93367",
+      "target": "AGND",
+      "keepId": "20af8d401ecc916f",
+      "keepValue": "AGND",
+      "removeIds": [
+        "02992e056b58a735",
+        "068289f67aaf6207"
+      ],
+      "oldValues": [
+        "AGND"
+      ]
+    },
+    {
+      "wireId": "d8d933535771fc01",
+      "target": "AGND",
+      "keepId": "dacb05890ce24d35",
+      "keepValue": "AGND",
+      "removeIds": [
+        "f7a2389d77888059",
+        "7f5d3d6722e781e1"
+      ],
+      "oldValues": [
+        "AGND"
+      ]
+    },
+    {
+      "wireId": "bf81db09aa0e81ba",
+      "target": "AGND",
+      "keepId": "2618fae9879b0f40",
+      "keepValue": "AGND",
+      "removeIds": [
+        "06ac814918d2dfbe",
+        "3d994db011a94e7c"
+      ],
+      "oldValues": [
+        "AGND"
+      ]
+    },
+    {
+      "wireId": "5093ef9522359639",
+      "target": "VREF+",
+      "keepId": "83815ab9c9642e6e",
+      "keepValue": "VREF+",
+      "removeIds": [
+        "e433c60f60ebd4c1",
+        "4493c530555dc5f1"
+      ],
+      "oldValues": [
+        "VREF+"
+      ]
+    },
+    {
+      "wireId": "b81decfcf602e7f4",
+      "target": "USB_D+",
+      "keepId": "0af34800331e36d7",
+      "keepValue": "USB_D+",
+      "removeIds": [
+        "f78461f5fc2067a7",
+        "812eee689a953bf2",
+        "0be2fa1813217f51",
+        "80c7b4f253b3c1d7",
+        "da20499f6dd82843"
+      ],
+      "oldValues": [
+        "USB_D+",
+        "USB_D-"
+      ]
+    },
+    {
+      "wireId": "a515918558db7617",
+      "target": "USB_D+",
+      "keepId": "fc7be4df8214ba5f",
+      "keepValue": "USB_D+",
+      "removeIds": [
+        "13d5330b2636d1e2",
+        "2d2107c2f9cb3971"
+      ],
+      "oldValues": [
+        "USB_D+"
+      ]
+    },
+    {
+      "wireId": "0268c90e2bbb680f",
+      "target": "UD+",
+      "keepId": "70fde23e037a1319",
+      "keepValue": "USB_D+",
+      "removeIds": [
+        "dd90f8c8a2d07f78",
+        "e301c1e8be3ef0f8",
+        "5675992422703784",
+        "650f739d26d93fa0",
+        "f0b5b580b92cf431"
+      ],
+      "oldValues": [
+        "UD+",
+        "USB_D+"
+      ]
+    },
+    {
+      "wireId": "435d8603eebf494b",
+      "target": "USB_D+",
+      "keepId": "473b40eb96294d19",
+      "keepValue": "USB_D+",
+      "removeIds": [
+        "502fa20535f3da8e",
+        "fab97cbaf4986a40"
+      ],
+      "oldValues": [
+        "USB_D+"
+      ]
+    },
+    {
+      "wireId": "f50a60e75262af6d",
+      "target": "CC1",
+      "keepId": "0933298d67fb6bb0",
+      "keepValue": "USB_D-",
+      "removeIds": [
+        "ef25e0af6ed4d15e",
+        "a178cba15b4980d1",
+        "1a854ae8c6cd6f93",
+        "2df3a6eff3d669ac",
+        "d06ae388e3d23090"
+      ],
+      "oldValues": [
+        "CC1",
+        "USB_D-"
+      ]
+    },
+    {
+      "wireId": "43a5a69d53731a61",
+      "target": "UD-",
+      "keepId": "dd486c3bec0d955a",
+      "keepValue": "USB_D-",
+      "removeIds": [
+        "91ab795a2d10df2a",
+        "e21edbbd045cff7b",
+        "9a03fecfefb58205",
+        "db4cd4c56361a32c",
+        "f4601c619802204a"
+      ],
+      "oldValues": [
+        "UD-",
+        "USB_D-"
+      ]
+    },
+    {
+      "wireId": "f9fd36e5478984d7",
+      "target": "USB_D-",
+      "keepId": "e9e4416fe17a8c62",
+      "keepValue": "USB_D-",
+      "removeIds": [
+        "f58d63c9e20d21e7",
+        "3cd08a2b6257f6e0"
+      ],
+      "oldValues": [
+        "USB_D-"
+      ]
+    },
+    {
+      "wireId": "7c612f2be702864d",
+      "target": "USB_D+_2",
+      "keepId": "c8a572f9e0ca23cb",
+      "keepValue": "USB_D+_2",
+      "removeIds": [
+        "fc9ce682d0bad01c",
+        "a516ec41f2f13444",
+        "b368c6da40fabe37",
+        "811cd0e0f9ac5a15",
+        "a7c7099152400fb7"
+      ],
+      "oldValues": [
+        "USB_D+_2",
+        "USB_D-_2"
+      ]
+    },
+    {
+      "wireId": "246c0f18ee1091dd",
+      "target": "USB_D+_2",
+      "keepId": "700d4bed6f5a64d6",
+      "keepValue": "USB_D+_2",
+      "removeIds": [
+        "b22028bea5250246",
+        "33babab4b69e4e50"
+      ],
+      "oldValues": [
+        "USB_D+_2"
+      ]
+    },
+    {
+      "wireId": "cbdbbe4b0cbb443c",
+      "target": "CC2",
+      "keepId": "f0208152343e078d",
+      "keepValue": "USB_D-_2",
+      "removeIds": [
+        "44bdcdd531b4994b",
+        "96f5be9dfb78a732",
+        "94416b3aa546e042",
+        "d932244e61a5221a",
+        "712f0fe3d1cad365"
+      ],
+      "oldValues": [
+        "CC2",
+        "USB_D-_2"
+      ]
+    },
+    {
+      "wireId": "cecaabe34f717f4c",
+      "target": "UART_TXD",
+      "keepId": "3316f4ed020c4fed",
+      "keepValue": "UART_TXD",
+      "removeIds": [
+        "ce4300c522ade26a",
+        "e6eaca7f91eacc0e"
+      ],
+      "oldValues": [
+        "UART_TXD"
+      ]
+    },
+    {
+      "wireId": "7374e3260fc21fb6",
+      "target": "UART_TXD",
+      "keepId": "119f593769c8c87a",
+      "keepValue": "UART_TXD",
+      "removeIds": [
+        "8f4d5fc2e994b84c",
+        "09a22e8403c7d710"
+      ],
+      "oldValues": [
+        "UART_TXD"
+      ]
+    },
+    {
+      "wireId": "327f27100a1d00d7",
+      "target": "UART_TXD",
+      "keepId": "5c6aff182f15cad7",
+      "keepValue": "UART_TXD",
+      "removeIds": [
+        "dd3c622619ca2f69",
+        "fb07fe61367743a6"
+      ],
+      "oldValues": [
+        "UART_TXD"
+      ]
+    },
+    {
+      "wireId": "5252ca51eaaf0691",
+      "target": "UART_RXD",
+      "keepId": "7a9707dd3d149dca",
+      "keepValue": "UART_RXD",
+      "removeIds": [
+        "0abb3ce66b6a1ef2",
+        "652cb2d51177644c"
+      ],
+      "oldValues": [
+        "UART_RXD"
+      ]
+    },
+    {
+      "wireId": "80d295d897a4afd0",
+      "target": "UART_RXD",
+      "keepId": "cb152044bb0d6038",
+      "keepValue": "UART_RXD",
+      "removeIds": [
+        "fc373d4f34f5ce7a",
+        "8f10504a9d66d954"
+      ],
+      "oldValues": [
+        "UART_RXD"
+      ]
+    },
+    {
+      "wireId": "8b2c34bd1d1a4149",
+      "target": "UART_RXD",
+      "keepId": "540742d146bf0e80",
+      "keepValue": "UART_RXD",
+      "removeIds": [
+        "ef70fbfb02e9189d",
+        "9949542e4d040280"
+      ],
+      "oldValues": [
+        "UART_RXD"
+      ]
+    },
+    {
+      "wireId": "92c648cc64517905",
+      "target": "SPI_MISO",
+      "keepId": "166306dc73ae32f9",
+      "keepValue": "SPI_MISO",
+      "removeIds": [
+        "ba2c4fe7c6ddf967",
+        "7abe2a9f2f25d360"
+      ],
+      "oldValues": [
+        "SPI_MISO"
+      ]
+    },
+    {
+      "wireId": "16779b5abe94dc92",
+      "target": "SPI_MISO",
+      "keepId": "cbb04ebf453cf6a3",
+      "keepValue": "SPI_MISO",
+      "removeIds": [
+        "67129754bea33ee0",
+        "fe050771103920b4"
+      ],
+      "oldValues": [
+        "SPI_MISO"
+      ]
+    },
+    {
+      "wireId": "fa2a525d1d21acf0",
+      "target": "SPI_MOSI",
+      "keepId": "d64e9e53c4be37f6",
+      "keepValue": "SPI_MOSI",
+      "removeIds": [
+        "38236b7bb94fa0de",
+        "d9d460b446fe884f"
+      ],
+      "oldValues": [
+        "SPI_MOSI"
+      ]
+    },
+    {
+      "wireId": "77a5a65db317c6a0",
+      "target": "SPI_MOSI",
+      "keepId": "e89b9ca1495e5afb",
+      "keepValue": "SPI_MOSI",
+      "removeIds": [
+        "2ec1a0b25d094f16",
+        "b23b5ab7ebc6126a"
+      ],
+      "oldValues": [
+        "SPI_MOSI"
+      ]
+    },
+    {
+      "wireId": "cb12a8e89a395868",
+      "target": "SPI_CLK",
+      "keepId": "1a0963b022929acc",
+      "keepValue": "SPI_CLK",
+      "removeIds": [
+        "c45d98c45a18e05e",
+        "e804457048087c10"
+      ],
+      "oldValues": [
+        "SPI_CLK"
+      ]
+    },
+    {
+      "wireId": "72c7c71eaf9eec6a",
+      "target": "SPI_CLK",
+      "keepId": "1abc253b0d81b6f3",
+      "keepValue": "SPI_CLK",
+      "removeIds": [
+        "3fa52c9dd4f8fcfa",
+        "188778ee0e4e6661"
+      ],
+      "oldValues": [
+        "SPI_CLK"
+      ]
+    },
+    {
+      "wireId": "f984711aa5ab3507",
+      "target": "OSC_IN",
+      "keepId": "fe70fd897b679d29",
+      "keepValue": "OSC_IN",
+      "removeIds": [
+        "87817d370f60c074",
+        "bf209916cbd0f28e"
+      ],
+      "oldValues": [
+        "OSC_IN"
+      ]
+    },
+    {
+      "wireId": "00f5dd97d8c2496d",
+      "target": "OSC_IN",
+      "keepId": "b18ceda1f95a702b",
+      "keepValue": "OSC_IN",
+      "removeIds": [
+        "b7078a3dde8af0ae",
+        "ac6eb24e5b95cf95"
+      ],
+      "oldValues": [
+        "OSC_IN"
+      ]
+    },
+    {
+      "wireId": "5e333eb6a94c6eee",
+      "target": "OSC_IN",
+      "keepId": "88fb581c977b5714",
+      "keepValue": "OSC_IN",
+      "removeIds": [
+        "7632c1b64fe84509",
+        "a312e0625e123131"
+      ],
+      "oldValues": [
+        "OSC_IN"
+      ]
+    },
+    {
+      "wireId": "7cfc7f02987232db",
+      "target": "OSC_OUT",
+      "keepId": "fed748ebd139a32c",
+      "keepValue": "OSC_OUT",
+      "removeIds": [
+        "6b7a69413889efdc",
+        "fff9471449ce6e34"
+      ],
+      "oldValues": [
+        "OSC_OUT"
+      ]
+    },
+    {
+      "wireId": "59077b7536b22c3c",
+      "target": "OSC_OUT",
+      "keepId": "927453a70baf4bfb",
+      "keepValue": "OSC_OUT",
+      "removeIds": [
+        "588725c883084caa",
+        "f95d21216f6af213"
+      ],
+      "oldValues": [
+        "OSC_OUT"
+      ]
+    },
+    {
+      "wireId": "d0ca7701f061b87f",
+      "target": "OSC32_IN",
+      "keepId": "17b928096c0e7c9e",
+      "keepValue": "OSC32_IN",
+      "removeIds": [
+        "6e2d47a623b63a60",
+        "4148b51a424791ca"
+      ],
+      "oldValues": [
+        "OSC32_IN"
+      ]
+    },
+    {
+      "wireId": "911eadfa91f57787",
+      "target": "OSC32_IN",
+      "keepId": "b816d67665783183",
+      "keepValue": "OSC32_IN",
+      "removeIds": [
+        "e7b5c90a51995966",
+        "fc9bff5595128747"
+      ],
+      "oldValues": [
+        "OSC32_IN"
+      ]
+    },
+    {
+      "wireId": "c18819e830260bdf",
+      "target": "OSC32_IN",
+      "keepId": "f89f4558974f20f1",
+      "keepValue": "OSC32_IN",
+      "removeIds": [
+        "93249e0f8ef83508",
+        "4cbd11fba1144090"
+      ],
+      "oldValues": [
+        "OSC32_IN"
+      ]
+    },
+    {
+      "wireId": "37070a957e85a86f",
+      "target": "OSC32_OUT",
+      "keepId": "0fe53d75d87a228e",
+      "keepValue": "OSC32_OUT",
+      "removeIds": [
+        "1a4f2ab19a2e369b",
+        "f1e2fdfb3f32892b"
+      ],
+      "oldValues": [
+        "OSC32_OUT"
+      ]
+    },
+    {
+      "wireId": "2617d050e4174c98",
+      "target": "OSC32_OUT",
+      "keepId": "d41ec8cb4d37a9dc",
+      "keepValue": "OSC32_OUT",
+      "removeIds": [
+        "8a2854a3e8de4b77",
+        "a50c69c14616e97d"
+      ],
+      "oldValues": [
+        "OSC32_OUT"
+      ]
+    },
+    {
+      "wireId": "c469f0a1c57d09c8",
+      "target": "NRST",
+      "keepId": "5060f20abd8c81e8",
+      "keepValue": "NRST",
+      "removeIds": [
+        "37172b3ab6ccf2d9",
+        "448dac64633c5633"
+      ],
+      "oldValues": [
+        "NRST"
+      ]
+    },
+    {
+      "wireId": "1af631ffa2da439a",
+      "target": "NRST",
+      "keepId": "77e014f319784edb",
+      "keepValue": "NRST",
+      "removeIds": [
+        "e5e526fcbc354f31",
+        "ea37b526ba2e139d"
+      ],
+      "oldValues": [
+        "NRST"
+      ]
+    },
+    {
+      "wireId": "2ceb0c9815c634ae",
+      "target": "BOOT0",
+      "keepId": "b690449dd011b016",
+      "keepValue": "BOOT0",
+      "removeIds": [
+        "00bc5004ca4a552f",
+        "ecca4759c35d81ad"
+      ],
+      "oldValues": [
+        "BOOT0"
+      ]
+    },
+    {
+      "wireId": "b3d8c2d32c224585",
+      "target": "LED",
+      "keepId": "cb44ece04e38c35b",
+      "keepValue": "LED",
+      "removeIds": [
+        "1efeeb77631b2219",
+        "8384e0657230644d"
+      ],
+      "oldValues": [
+        "LED"
+      ]
+    },
+    {
+      "wireId": "2f8b17eb6ff3bbb3",
+      "target": "BUZZER",
+      "keepId": "0a0fdbe8d260d12d",
+      "keepValue": "BUZZER",
+      "removeIds": [
+        "5fa8d5789cd78b67",
+        "3d0e48ff5c35a322"
+      ],
+      "oldValues": [
+        "BUZZER"
+      ]
+    },
+    {
+      "wireId": "584e76c99fcbf9f9",
+      "target": "BUZZER",
+      "keepId": "3f259e37458d3280",
+      "keepValue": "BUZZER",
+      "removeIds": [
+        "c38b30e6b2b0fdcc",
+        "58d2da645e7a0b44"
+      ],
+      "oldValues": [
+        "BUZZER"
+      ]
+    },
+    {
+      "wireId": "1a62ec77ec72896d",
+      "target": "EC_A",
+      "keepId": "1cf4625fbf2a0ca0",
+      "keepValue": "EC_A",
+      "removeIds": [
+        "a421be412c4da1f4",
+        "a41cc9d3575dba88"
+      ],
+      "oldValues": [
+        "EC_A"
+      ]
+    },
+    {
+      "wireId": "b7fe698f75ab227f",
+      "target": "EC_A",
+      "keepId": "6ef6dbfc8aa08ae0",
+      "keepValue": "EC_A",
+      "removeIds": [
+        "d93bc8e634183cc1",
+        "ced77daa29bd9901"
+      ],
+      "oldValues": [
+        "EC_A"
+      ]
+    },
+    {
+      "wireId": "bd4999ce2bcfd06c",
+      "target": "EC_B",
+      "keepId": "47ebb68dec71413f",
+      "keepValue": "EC_B",
+      "removeIds": [
+        "fbe7706cc7e78c07",
+        "683c64f0faca2e7e"
+      ],
+      "oldValues": [
+        "EC_B"
+      ]
+    },
+    {
+      "wireId": "e507cc2b8239c66f",
+      "target": "EC_B",
+      "keepId": "647fc7a160eec150",
+      "keepValue": "EC_B",
+      "removeIds": [
+        "e33c55cd417a9f67",
+        "134f12ac2f94c48b"
+      ],
+      "oldValues": [
+        "EC_B"
+      ]
+    },
+    {
+      "wireId": "68c8c65408e12d59",
+      "target": "EC_S",
+      "keepId": "abac8fa32011ba9f",
+      "keepValue": "EC_S",
+      "removeIds": [
+        "828b41d8371bead7",
+        "be89f6fedaeabd61"
+      ],
+      "oldValues": [
+        "EC_S"
+      ]
+    },
+    {
+      "wireId": "0927746c163392ca",
+      "target": "EC_S",
+      "keepId": "8b0ab23c7a41e09a",
+      "keepValue": "EC_S",
+      "removeIds": [
+        "64835ccf7e70a41f",
+        "a376482d540e2c90"
+      ],
+      "oldValues": [
+        "EC_S"
+      ]
+    },
+    {
+      "wireId": "432be03dce766a95",
+      "target": "TFT_SCL",
+      "keepId": "4a56e53d4b00e943",
+      "keepValue": "TFT_SCL",
+      "removeIds": [
+        "ae52e82003503419",
+        "70a7bf18a0b5aab3"
+      ],
+      "oldValues": [
+        "TFT_SCL"
+      ]
+    },
+    {
+      "wireId": "6ed9738230b1ef3b",
+      "target": "TFT_SCL",
+      "keepId": "eb1524fe20bcc20c",
+      "keepValue": "TFT_SCL",
+      "removeIds": [
+        "2ed50b3826d95e65",
+        "feb0da825c0ba5a8"
+      ],
+      "oldValues": [
+        "TFT_SCL"
+      ]
+    },
+    {
+      "wireId": "c7817bcffac51a13",
+      "target": "PA6",
+      "keepId": "013f57a61d3e8ab1",
+      "keepValue": "TFT_SDA",
+      "removeIds": [
+        "858659c903a1cf23",
+        "3cb2d7c851859488",
+        "cae126f5ce49b09d",
+        "3251e342578fde48",
+        "c1edc9a68e12230d"
+      ],
+      "oldValues": [
+        "PA6",
+        "TFT_SDA"
+      ]
+    },
+    {
+      "wireId": "ce281a8a6ac6eace",
+      "target": "TFT_SDA",
+      "keepId": "0fc85a933dce0983",
+      "keepValue": "TFT_SDA",
+      "removeIds": [
+        "83ecb949abefa3ec",
+        "ae93cadd9b7002e2"
+      ],
+      "oldValues": [
+        "TFT_SDA"
+      ]
+    },
+    {
+      "wireId": "b816b1f502a50e60",
+      "target": "TFT_RES",
+      "keepId": "73d0406acc5b6ef9",
+      "keepValue": "TFT_RES",
+      "removeIds": [
+        "875bed05d2ce3278",
+        "014c01d436324f6c"
+      ],
+      "oldValues": [
+        "TFT_RES"
+      ]
+    },
+    {
+      "wireId": "c6cce9d04c8cdd11",
+      "target": "TFT_RES",
+      "keepId": "5b477c04a41b4013",
+      "keepValue": "TFT_RES",
+      "removeIds": [
+        "956b6225c35c6e1d",
+        "73d923d85ac1abff"
+      ],
+      "oldValues": [
+        "TFT_RES"
+      ]
+    },
+    {
+      "wireId": "40f7c850bac5c947",
+      "target": "TFT_DC",
+      "keepId": "49d911a8649d2eaf",
+      "keepValue": "TFT_DC",
+      "removeIds": [
+        "c8dc5e10c47f420d",
+        "4e3463ba3642ae53"
+      ],
+      "oldValues": [
+        "TFT_DC"
+      ]
+    },
+    {
+      "wireId": "0511cc4367ec4a05",
+      "target": "TFT_DC",
+      "keepId": "0303f36ac463f989",
+      "keepValue": "TFT_DC",
+      "removeIds": [
+        "47d6168025b34849",
+        "c0fbdb404dc8e2c6"
+      ],
+      "oldValues": [
+        "TFT_DC"
+      ]
+    },
+    {
+      "wireId": "1a66512a2cf24b1a",
+      "target": "TFT_CS",
+      "keepId": "d298e1679e90032c",
+      "keepValue": "TFT_CS",
+      "removeIds": [
+        "41b083e0c4428fca",
+        "29c5f41e4d03ee8f"
+      ],
+      "oldValues": [
+        "TFT_CS"
+      ]
+    },
+    {
+      "wireId": "1dfc707571749b89",
+      "target": "TFT_CS",
+      "keepId": "1e9f55423cc2b29f",
+      "keepValue": "TFT_CS",
+      "removeIds": [
+        "116a00f34955084d",
+        "38eca1cd5310d0de"
+      ],
+      "oldValues": [
+        "TFT_CS"
+      ]
+    },
+    {
+      "wireId": "4892aa7ae6103271",
+      "target": "TFT_BLK",
+      "keepId": "bcf08ea3255f5fe3",
+      "keepValue": "TFT_BLK",
+      "removeIds": [
+        "6319de649bac4d7d",
+        "0f47dca41246a726"
+      ],
+      "oldValues": [
+        "TFT_BLK"
+      ]
+    },
+    {
+      "wireId": "4c55cbd0aafe6604",
+      "target": "PA0",
+      "keepId": "b546c33d9830c0d8",
+      "keepValue": "PA0",
+      "removeIds": [
+        "ab0dd0a524e1ab79",
+        "e31bc0a8937d50fb"
+      ],
+      "oldValues": [
+        "PA0"
+      ]
+    },
+    {
+      "wireId": "4327c5eb9b47016c",
+      "target": "PA0",
+      "keepId": "68dd36d51285ad14",
+      "keepValue": "PA0",
+      "removeIds": [
+        "239ccac33d603da3",
+        "5455403cdd490fe2"
+      ],
+      "oldValues": [
+        "PA0"
+      ]
+    },
+    {
+      "wireId": "4e15fc2c24fe27b1",
+      "target": "PA1",
+      "keepId": "26c3a347b97ca7ff",
+      "keepValue": "PA1",
+      "removeIds": [
+        "b9e6b11a0d55ca25",
+        "552e688701d0bda7"
+      ],
+      "oldValues": [
+        "PA1"
+      ]
+    },
+    {
+      "wireId": "ded4a60ae2a58c36",
+      "target": "PA1",
+      "keepId": "0415229a9342c3e8",
+      "keepValue": "PA1",
+      "removeIds": [
+        "5b0ac02b22db6539",
+        "1139fb11d9f1a747"
+      ],
+      "oldValues": [
+        "PA1"
+      ]
+    },
+    {
+      "wireId": "2d1c042eab09c4ee",
+      "target": "PA2",
+      "keepId": "595f577c078119a7",
+      "keepValue": "PA2",
+      "removeIds": [
+        "fb135bf885b91a07",
+        "d14f9fb690ad0463"
+      ],
+      "oldValues": [
+        "PA2"
+      ]
+    },
+    {
+      "wireId": "4b8ddbb5a3abb6b1",
+      "target": "PA2",
+      "keepId": "e8fd53c5c1cafe37",
+      "keepValue": "PA2",
+      "removeIds": [
+        "506dd0abe9b95dcb",
+        "1428372a341a3b79"
+      ],
+      "oldValues": [
+        "PA2"
+      ]
+    },
+    {
+      "wireId": "1220272a81373ff2",
+      "target": "PA3",
+      "keepId": "7fedd9dc477c521a",
+      "keepValue": "PA3",
+      "removeIds": [
+        "a338c5d022c6bd63",
+        "a612326d3c6c74bd"
+      ],
+      "oldValues": [
+        "PA3"
+      ]
+    },
+    {
+      "wireId": "42e32dfd3f929a53",
+      "target": "PA3",
+      "keepId": "942beeecd8bbedf5",
+      "keepValue": "PA3",
+      "removeIds": [
+        "fb219a5d10784f87",
+        "0fdafec96859e949"
+      ],
+      "oldValues": [
+        "PA3"
+      ]
+    },
+    {
+      "wireId": "9c6bd4611ab559fc",
+      "target": "PA4",
+      "keepId": "1a74a706d61247b5",
+      "keepValue": "PA4",
+      "removeIds": [
+        "6d26a0f4fabae3f7",
+        "6234d189c1140aef"
+      ],
+      "oldValues": [
+        "PA4"
+      ]
+    },
+    {
+      "wireId": "5874fff6a0761286",
+      "target": "PA4",
+      "keepId": "80555b93b05da577",
+      "keepValue": "PA4",
+      "removeIds": [
+        "4b7c6e946b392690",
+        "c65e9614b59ba181"
+      ],
+      "oldValues": [
+        "PA4"
+      ]
+    },
+    {
+      "wireId": "19f196f42515ab8f",
+      "target": "PA6",
+      "keepId": "2d9b5e6e4212370a",
+      "keepValue": "PA6",
+      "removeIds": [
+        "42ac6489e7900639",
+        "642f2828a7630007"
+      ],
+      "oldValues": [
+        "PA6"
+      ]
+    },
+    {
+      "wireId": "9aff637e2ae4a656",
+      "target": "EXT_BAT",
+      "keepId": "6a0a0f7ac9fb9d0f",
+      "keepValue": "EXT_BAT",
+      "removeIds": [
+        "b40665ce5891e849",
+        "b6354201555ada2f"
+      ],
+      "oldValues": [
+        "EXT_BAT"
+      ]
+    },
+    {
+      "wireId": "a9ea758e80d0b5b5",
+      "target": "EXT_BAT",
+      "keepId": "6e1ebb698b9696ad",
+      "keepValue": "EXT_BAT",
+      "removeIds": [
+        "db109bddd9656028",
+        "520036ea5df2b13a"
+      ],
+      "oldValues": [
+        "EXT_BAT"
+      ]
+    },
+    {
+      "wireId": "d37732fa36ab6c9c",
+      "target": "CC1",
+      "keepId": "1ed6a89e6c2cae23",
+      "keepValue": "CC1",
+      "removeIds": [
+        "cbe688677816f715",
+        "0f24cfaf0df25951"
+      ],
+      "oldValues": [
+        "CC1"
+      ]
+    },
+    {
+      "wireId": "934a9492c63a010e",
+      "target": "CC2",
+      "keepId": "3b446f62a6c483ee",
+      "keepValue": "CC2",
+      "removeIds": [
+        "e61bde89ba69a326",
+        "af28ab421843ac71"
+      ],
+      "oldValues": [
+        "CC2"
+      ]
+    }
+  ],
+  "split_wires": [
+    {
+      "wireId": "7574915a759b047f",
+      "oldLine": [
+        435,
+        190,
+        440,
+        190,
+        460,
+        190,
+        440,
+        190,
+        465,
+        190,
+        460,
+        190
+      ],
+      "oldNames": [
+        "A3V3",
+        "BOOT0"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            440,
+            190
+          ],
+          "net": "BOOT0",
+          "line": [
+            440,
+            190,
+            448,
+            190
+          ],
+          "refs": [
+            [
+              "R8",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            460,
+            190
+          ],
+          "net": "A3V3",
+          "line": [
+            452,
+            190,
+            460,
+            190
+          ],
+          "refs": [
+            [
+              "R10",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "ad2cd59c5e7b31b0",
+      "oldLine": [
+        495,
+        190,
+        500,
+        190,
+        520,
+        190,
+        500,
+        190,
+        525,
+        190,
+        520,
+        190
+      ],
+      "oldNames": [
+        "A3V3",
+        "AGND"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            500,
+            190
+          ],
+          "net": "AGND",
+          "line": [
+            500,
+            190,
+            508,
+            190
+          ],
+          "refs": [
+            [
+              "R10",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            520,
+            190
+          ],
+          "net": "A3V3",
+          "line": [
+            512,
+            190,
+            520,
+            190
+          ],
+          "refs": [
+            [
+              "R11",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "b00312746f5e9005",
+      "oldLine": [
+        900,
+        400,
+        930,
+        400
+      ],
+      "oldNames": [
+        "+3V3",
+        "EC_B",
+        "GND"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            900,
+            400
+          ],
+          "net": "GND",
+          "line": [
+            900,
+            400,
+            908,
+            400
+          ],
+          "refs": [
+            [
+              "C14",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            930,
+            400
+          ],
+          "net": "EC_B",
+          "line": [
+            922,
+            400,
+            930,
+            400
+          ],
+          "refs": [
+            [
+              "C15",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "892d09380b53f5d0",
+      "oldLine": [
+        995,
+        400,
+        990,
+        400,
+        970,
+        400,
+        990,
+        400,
+        965,
+        400,
+        970,
+        400
+      ],
+      "oldNames": [
+        "+3V3",
+        "EC_S",
+        "GND"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            970,
+            400
+          ],
+          "net": "GND",
+          "line": [
+            970,
+            400,
+            978,
+            400
+          ],
+          "refs": [
+            [
+              "C15",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            990,
+            400
+          ],
+          "net": "EC_S",
+          "line": [
+            982,
+            400,
+            990,
+            400
+          ],
+          "refs": [
+            [
+              "C16",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "11a85276b2ec4c74",
+      "oldLine": [
+        55,
+        120,
+        105,
+        120
+      ],
+      "oldNames": [
+        "GND",
+        "OSC_OUT"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            55,
+            120
+          ],
+          "net": "GND",
+          "line": [
+            55,
+            120,
+            63,
+            120
+          ],
+          "refs": [
+            [
+              "C17",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            105,
+            120
+          ],
+          "net": "OSC_OUT",
+          "line": [
+            97,
+            120,
+            105,
+            120
+          ],
+          "refs": [
+            [
+              "C18",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "978dc799539d8b22",
+      "oldLine": [
+        285,
+        120,
+        315,
+        120
+      ],
+      "oldNames": [
+        "GND",
+        "OSC32_OUT"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            285,
+            120
+          ],
+          "net": "GND",
+          "line": [
+            285,
+            120,
+            293,
+            120
+          ],
+          "refs": [
+            [
+              "C19",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            315,
+            120
+          ],
+          "net": "OSC32_OUT",
+          "line": [
+            307,
+            120,
+            315,
+            120
+          ],
+          "refs": [
+            [
+              "C20",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "a28f813160a72f22",
+      "oldLine": [
+        825,
+        320,
+        820,
+        320,
+        800,
+        320,
+        820,
+        320,
+        780,
+        320,
+        800,
+        320
+      ],
+      "oldNames": [
+        "GND",
+        "LED"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            780,
+            320
+          ],
+          "net": "LED",
+          "line": [
+            780,
+            320,
+            788,
+            320
+          ],
+          "refs": [
+            [
+              "R7",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            800,
+            320
+          ],
+          "net": "GND",
+          "line": [
+            800,
+            320,
+            808,
+            320
+          ],
+          "refs": [
+            [
+              "LED1",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            820,
+            320
+          ],
+          "net": "LED",
+          "line": [
+            812,
+            320,
+            820,
+            320
+          ],
+          "refs": [
+            [
+              "LED2",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "ed90fd64c7f509b8",
+      "oldLine": [
+        755,
+        570,
+        750,
+        570,
+        730,
+        570,
+        750,
+        570,
+        725,
+        570,
+        730,
+        570
+      ],
+      "oldNames": [
+        "GND",
+        "PA0"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            730,
+            570
+          ],
+          "net": "GND",
+          "line": [
+            730,
+            570,
+            738,
+            570
+          ],
+          "refs": [
+            [
+              "SW1",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            750,
+            570
+          ],
+          "net": "PA0",
+          "line": [
+            742,
+            570,
+            750,
+            570
+          ],
+          "refs": [
+            [
+              "SW2",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "07078bc095b1bb63",
+      "oldLine": [
+        835,
+        570,
+        830,
+        570,
+        810,
+        570,
+        830,
+        570,
+        805,
+        570,
+        810,
+        570
+      ],
+      "oldNames": [
+        "GND",
+        "NRST"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            810,
+            570
+          ],
+          "net": "GND",
+          "line": [
+            810,
+            570,
+            818,
+            570
+          ],
+          "refs": [
+            [
+              "SW2",
+              "2"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            830,
+            570
+          ],
+          "net": "NRST",
+          "line": [
+            822,
+            570,
+            830,
+            570
+          ],
+          "refs": [
+            [
+              "SW3",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "8cf169dd1f345f7e",
+      "oldLine": [
+        540,
+        760,
+        490,
+        760
+      ],
+      "oldNames": [
+        "+3V3",
+        "VBUS2"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            490,
+            760
+          ],
+          "net": "VBUS2",
+          "line": [
+            490,
+            760,
+            498,
+            760
+          ],
+          "refs": [
+            [
+              "U2",
+              "3"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            540,
+            760
+          ],
+          "net": "+3V3",
+          "line": [
+            532,
+            760,
+            540,
+            760
+          ],
+          "refs": [
+            [
+              "U3",
+              "2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "wireId": "c62061d2a3fb172d",
+      "oldLine": [
+        760,
+        320,
+        740,
+        320,
+        740,
+        320,
+        715,
+        320
+      ],
+      "oldNames": [
+        "+3V3",
+        "LED"
+      ],
+      "stubs": [
+        {
+          "pin": [
+            740,
+            320
+          ],
+          "net": "+3V3",
+          "line": [
+            740,
+            320,
+            748,
+            320
+          ],
+          "refs": [
+            [
+              "R6",
+              "2"
+            ],
+            [
+              "R7",
+              "1"
+            ]
+          ]
+        },
+        {
+          "pin": [
+            760,
+            320
+          ],
+          "net": "LED",
+          "line": [
+            752,
+            320,
+            760,
+            320
+          ],
+          "refs": [
+            [
+              "LED1",
+              "1"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "remove_test_netlabel": true
+}

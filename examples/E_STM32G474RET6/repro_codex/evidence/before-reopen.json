@@ -1,0 +1,20 @@
+{
+  "page": {
+    "COMPONENT": 57,
+    "WIRE": 271,
+    "LINE": 271,
+    "RECT": 16
+  },
+  "board": {
+    "COMPONENT": 57,
+    "LINE": 789,
+    "VIA": 128,
+    "POUR": 2,
+    "POURED": 2,
+    "TEARDROP": 210,
+    "PAD_NET": 283
+  },
+  "sch": [],
+  "pcb": [],
+  "rat": 0
+}

@@ -1,5 +1,54 @@
 # BoardCraft 绘制能力工具（tools/）
 
+## 参赛版 CLI 证据检查
+
+`contest_audit.py` 不启动 EDA，也不写工程。标准输出为 UTF-8 JSON。退出码 0 表示所请求范围内未发现阻断，1 表示有错误、待核或证据缺失。命令参数错误由 argparse 返回 2。单项状态 `not_specified` 和 `not_requested` 不计作已验证。
+
+### 导入前逐脚检查
+
+```sh
+python tools/contest_audit.py pins netlist.json inventory.json --policy project-policy.json
+```
+
+使用嘉立创 CLI 导出的 v2 网表，支持原始 `components` 或 `value.nl` 内嵌 JSON。每个元件提供 `props.Designator` 和 `pinInfoMap[脚号].name/net`。输入清单按[规则路由](../references/task-routing.md)建立。若 `source_sha256` 绑定其他工程文件，在清单单列原始网表文件的 `netlist_sha256`。若所有网络含 `pins` 列表，另核对有网引脚归属。
+
+可省略 `--policy`。以下是单个项目约束的格式示意，实际值须取自项目资料。
+
+```json
+{
+  "basis": "器件数据手册对应页码、引脚表和接口定义",
+  "positive_rails": ["+3V3"],
+  "expected_pins": {"U1.1": "VIN_5V", "U1.2": "+3V3"},
+  "pairs": [{"plus": ["USB1.A6", "U2.1"], "minus": ["USB1.A7", "U2.2"]}]
+}
+```
+
+优先核对明确脚位约束，通用筛查覆盖常见 VDD、VCC、GND 和 VSS 变体。只有网络类别有依据且正电源明确时才报告地脚误接正电源。负电源、不同接地域、VREF、VIN/VOUT、复用脚与特殊偏置需按资料确认，另列 `expected_pins`。差分约束按直连段给出两边端点，串阻两侧分段列出。单脚网络列待核。未列入约束的无名脚、负载、外部条件和电气极限仍须审查。
+
+### 保存与重开复核
+
+```sh
+python tools/contest_audit.py review examples/E_STM32G474RET6/repro_codex --gif
+python tools/contest_audit.py examples
+```
+
+三个命令都接受 `--report 新文件.json`，保存完整结果后只在终端显示摘要。已有文件会保留。成品含泪滴时，另读 `first_pass.json`，校验首检时间顺序、首检 DRC 和飞线、两次逐脚网表及重铺记录。没有初次源板快照时只能核对记录，无法复原当时铜形。
+
+第二条命令需要本地 A～E 六套完整复现目录及 Pillow。缺少原生工程的副本仍可运行下方单元测试。完整示例包含禁用的 D 反例，预期退出码为 1。参阅[结果](../evidence/contest-audit/README.md)。
+
+| 证据 | 核验范围 |
+| --- | --- |
+| 案例目录下以工程名命名的文件夹 | 单工程、单图页、单 PCB，分别为 `.eprj3`、`.esch2`、`.epcb2`。核对工程名、UUID、实际启用铜层、符号脚名、原生 PAD_NET 与 WIRE 的 NET 属性数量。自动命名空值单列。 |
+| `evidence/inventory.json`、`schematic.json`、`pcb.json` | 前者含 `schematic_sha256` 与绑定 PCB 的 `source_sha256`。后两者使用 `pins[位号].pins[脚号]`、`drc` 及 PCB 的 `rat`。比较四份有网引脚表。空脚和机械脚单独审查。 |
+| `evidence/reopened.json` | 核对三个源文件摘要、CLI 版本和完整连通性口径、前后图元计数、错误、警告及飞线。不能据此追认新一次 DRC。 |
+| `evidence/native-rules.json` | 按[项目约束](../profiles/contest-examples.json)对照 CLI 类成员、父类及子网 Track、原生 NET/RULE_SELECTOR/RULE、单位与各配置行的最小/默认/最大值。只检查已配置规则，实际铜宽和载流能力另审。可通过 `--policy` 提供单项目对象。 |
+| `evidence/gate.json`、`stage-layout.json`、`stage-final.json` | 分开记录规则门禁、布线前独立快照和最终 PCB-V07 审查。阶段报告引用的文件都需在案例目录内。不能用最终快照追认布局阶段通过。 |
+| 可选 `--gif` | 读取 `gif_frames/manifest.json`、PNG、`evidence/gif-check.json` 与三份 `*_SCH.gif`、`*_PCB.gif`、`*_ALL.gif`。检查阶段次序、渐进的连线和布局、终帧计数、文件摘要及 GIF 解码帧唯一性。仅适用于参赛版逐步回放格式。不能证明截图构图、原始采集真实性或与渲染成品逐像素一致。 |
+
+离线复核只判断已有证据是否一致。授予生产放行前仍须核对当前实际板件、工程审查、制造文件与必要的实测。
+
+## 绘制辅助函数
+
 `design_checks.py` 把现有教学/实战工程暴露过的真实短板固化为可运行检查。全部离线、纯标准库，不修改工程，只做检查与留证。
 
 ## 五项能力
@@ -71,6 +120,7 @@ EDA 实读的设计规则（最小线宽 5mil、默认 10mil、DRC 要求间距 
 ## 测试
 
 ```bash
-python -m unittest tests.test_design_capabilities -v   # 19 tests OK
-python -m unittest discover -s tests -v                # 34 tests OK（全仓）
+python tests/test_design_capabilities.py
+python tests/test_contest_audit.py
+python -m unittest discover -s tests -p "test_*.py"
 ```

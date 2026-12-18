@@ -1,0 +1,1026 @@
+{
+  "schema_version": 1,
+  "stage": "layout",
+  "project": "BoardCraft_E_Codex",
+  "revision": "e127348933d882fe",
+  "artifacts": {
+    "summary": {
+      "path": "summary.json",
+      "sha256": "e502d9421917349feb3c35bf44b8db8329223be68849ca94f106d94e5dd89762"
+    },
+    "geometry": {
+      "path": "geometry.json",
+      "sha256": "860c27e1b016cede748c6b29fe1d7440bd8a1104102f40206fc3988d4224a0af"
+    },
+    "gate": {
+      "path": "gate.json",
+      "sha256": "7d0bff310dffe15169cc43d22e2522af52d8dcec6b8ae292e6d72df6653e1167"
+    },
+    "rules": {
+      "path": "rules.json",
+      "sha256": "f77fbf7ab65ffde40228fef2c85115be346975b61684a1fdd9bb935ff9b1d6a3"
+    },
+    "names": {
+      "path": "names.json",
+      "sha256": "09fd6562851dd863e86c17be6ec2e2e99a3c6dcbee18bc042847648c8af28648"
+    },
+    "reopened": {
+      "path": "reopened.json",
+      "sha256": "78db5077be2a0f8e3164d83c0d5c3aedf9f36202dfa7bdce6ac7288185994970"
+    },
+    "diff": {
+      "path": "diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407"
+    },
+    "first_pass": {
+      "path": "first_pass.json",
+      "sha256": "7589a7dbd22b4d1e6b460f6ea47669cc384b90e639b4dd5075557a34c8c0b2cc"
+    },
+    "native-rules": {
+      "path": "native-rules.json",
+      "sha256": "0963154b3abab04205fd4d1cf82a778bd34fc1aa1cd025ed5088952b9c55b3f5"
+    },
+    "gif-check": {
+      "path": "gif-check.json",
+      "sha256": "19545c073cbe1d20e3847b57a7734b477415f9d89f9eb3270bcc268f68e97a64"
+    },
+    "pcb": {
+      "path": "../BoardCraft_E_Codex/pcb/PCB1.epcb2",
+      "sha256": "e127348933d882fe335e1601146a1a2c4e27752475255c0ec7f336acb098d4c6"
+    },
+    "inventory": {
+      "path": "stage-inventory.json",
+      "sha256": "cae3d7ba1720fab9a9abc7537335ed46d560060a93f6289f6b7aee935dcfc48d"
+    },
+    "schematic": {
+      "path": "../BoardCraft_E_Codex/sch/Main/P1.esch2",
+      "sha256": "fe7aeffbac22c4c18e67c8651562920696dabe3620d6bc55208c8d5379f732d5"
+    },
+    "pcb_drc": {
+      "path": "pcb.json",
+      "sha256": "03036b3df6c71f8825cd4c85c76ddfa27bb056775e5fbf20d9be05d8652d9585"
+    },
+    "sch_drc": {
+      "path": "schematic.json",
+      "sha256": "28027f49821a4876a36ac3593f0f97e4483f08ca183e6897f000d7c3857ca09b"
+    },
+    "pcb_png": {
+      "path": "pcb.png",
+      "sha256": "5d5389c0aa2a6735da80c3d9a15871700b837884531229b0dce3cef52f3d6682"
+    }
+  },
+  "checks": {
+    "INVENTORY": {
+      "status": "pending",
+      "rationale": "已从成品逐脚分析电源、偏置及接口候选，待对照各器件数据手册核对覆盖。",
+      "evidence": [
+        "rules",
+        "geometry"
+      ]
+    },
+    "PCB-L01/L17/L20": {
+      "status": "pending",
+      "rationale": "焊盘、供电与回地对象逐项列出，装配工具和去耦资料未闭合。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "PCB-L18": {
+      "status": "pending",
+      "rationale": "晶振线面与过孔已统计，负载、起振裕量及屏蔽待核。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-P01": {
+      "status": "pending",
+      "rationale": "成品板框及安装孔见 summary。外壳、装配方向和板厚未做实物配合。",
+      "evidence": [
+        "summary",
+        "pcb_png"
+      ]
+    },
+    "PCB-P09": {
+      "status": "not_applicable",
+      "rationale": "仅有 Top 与 Bottom 两个铜层，无内电层。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-P10": {
+      "status": "not_applicable",
+      "rationale": "双面仅 GND 大面积覆铜，未分割内层电源区。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-P11": {
+      "status": "pending",
+      "rationale": "布线闭合，未完成全部工艺与独立设计复核。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-R18": {
+      "status": "pending",
+      "rationale": "仅做拓扑与几何检查，未完成全部供电及干扰审查。",
+      "evidence": [
+        "summary"
+      ]
+    },
+    "PCB-V04": {
+      "status": "pass",
+      "rationale": "逐对几何相交初检，矩形取包络，近似椭圆。相同位号与脚号的复合焊盘需确认封装图。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "RULE_GATE": {
+      "status": "pass",
+      "rationale": "工作区文档检查与当前源文件绑定。",
+      "evidence": [
+        "gate"
+      ]
+    }
+  },
+  "components": {
+    "BUZZER1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8221 mm，BUZZER1.2 对 Q1.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.6007 mm，C1.1 对 U3.3。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8133 mm，C2.1 对 U3.4。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C3": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.4255 mm，C3.1 对 C7.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C4": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.4368 mm，C4.2 对 C6.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C5": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.3292 mm，C5.2 对 U5.16。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C6": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.4368 mm，C6.2 对 C4.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C7": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.7062 mm，C7.1 对 U5.48。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C8": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.9184 mm，C8.2 对 R9.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C9": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.7890 mm，C9.2 对 D1.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C10": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8372 mm，C10.1 对 U6.4。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C11": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.3058 mm，C11.1 对 U6.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C12": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.7721 mm，C12.2 对 U5.11。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C13": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8212 mm，C13.2 对 R7.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C14": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.7369 mm，C14.1 对 C15.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C15": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.7369 mm，C15.2 对 C14.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C16": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8060 mm，C16.2 对 U7.B。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C17": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.4019 mm，C17.1 对 X1.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C18": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.4019 mm，C18.1 对 X1.3。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C19": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.3352 mm，C19.1 对 C16.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "C20": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.2119 mm，C20.1 对 X2.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "D1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.7890 mm，D1.1 对 C9.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "D2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.9809 mm，D2.2 对 R15.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.4902 mm，H1.12 对 Q1.3。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "LED1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.5044 mm，LED1.2 对 R6.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "LED2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.3774 mm，LED2.2 对 R7.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "P1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.2250 mm，P1.1 对 SW3.4。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "Q1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8221 mm，Q1.2 对 BUZZER1.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.5374 mm，R1.1 对 USB1.14。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.5630 mm，R2.1 对 USB1.13。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R3": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.3552 mm，R3.1 对 USB2.14。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R4": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.2850 mm，R4.1 对 USB2.13。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R5": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.1537 mm，R5.1 对 R9.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R6": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.5044 mm，R6.2 对 LED1.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R7": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8212 mm，R7.1 对 C13.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R8": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.5938 mm，R8.2 对 X1.3。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R9": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.9184 mm，R9.2 对 C8.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R10": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.1680 mm，R10.1 对 R14.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R11": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.4808 mm，R11.1 对 R12.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R12": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.4808 mm，R12.2 对 R11.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R13": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.2269 mm，R13.1 对 Q1.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R14": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.1680 mm，R14.2 对 R10.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "R15": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.9809 mm，R15.1 对 D2.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "SW1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.2638 mm，SW1.3 对 P1.8。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "SW2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.2426 mm，SW2.4 对 P1.5。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "SW3": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.2250 mm，SW3.4 对 P1.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 1.6185 mm，U1.3 对 R1.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8967 mm，U2.3 对 R3.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U3": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8133 mm，U3.4 对 C2.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U4": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 2.5550 mm，U4.4 对 R5.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.7721 mm，U5.11 对 C12.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U6": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8372 mm，U6.4 对 C10.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U7": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.8060 mm，U7.B 对 C16.2。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.5374 mm，USB1.14 对 R1.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.2850 mm，USB2.13 对 R4.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "X1": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.4019 mm，X1.2 对 C17.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "X2": {
+      "status": "pending",
+      "rationale": "与相邻器件最近焊盘间隙 0.2119 mm，X2.2 对 C20.1。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "NPTH1": {
+      "status": "pending",
+      "rationale": "独立机械开孔。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "NPTH2": {
+      "status": "pending",
+      "rationale": "独立机械开孔。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "NPTH3": {
+      "status": "pending",
+      "rationale": "独立机械开孔。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "NPTH4": {
+      "status": "pending",
+      "rationale": "独立机械开孔。未取得装配工具及本体三维净空验收依据。",
+      "evidence": [
+        "geometry"
+      ]
+    }
+  },
+  "power_pins": {
+    "H1.1": {
+      "status": "pending",
+      "rationale": "1 / EXT_BAT。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.2": {
+      "status": "pending",
+      "rationale": "2 / EXT_BAT。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.15": {
+      "status": "pending",
+      "rationale": "15 / A3V3。候选电容 C4，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.16": {
+      "status": "pending",
+      "rationale": "16 / A3V3。候选电容 C4，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.17": {
+      "status": "pending",
+      "rationale": "17 / AGND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.18": {
+      "status": "pending",
+      "rationale": "18 / AGND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.33": {
+      "status": "pending",
+      "rationale": "33 / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.34": {
+      "status": "pending",
+      "rationale": "34 / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.35": {
+      "status": "pending",
+      "rationale": "35 / +3V3。候选电容 C11，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.36": {
+      "status": "pending",
+      "rationale": "36 / +3V3。候选电容 C11，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.37": {
+      "status": "pending",
+      "rationale": "37 / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.38": {
+      "status": "pending",
+      "rationale": "38 / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.39": {
+      "status": "pending",
+      "rationale": "39 / +5V。候选电容 C1，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "H1.40": {
+      "status": "pending",
+      "rationale": "40 / +5V。候选电容 C1，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "P1.2": {
+      "status": "pending",
+      "rationale": "2 / +3V3。候选电容 C13，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "P1.1": {
+      "status": "pending",
+      "rationale": "1 / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U1.1": {
+      "status": "pending",
+      "rationale": "GND / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U1.2": {
+      "status": "pending",
+      "rationale": "VO- / +5V。候选电容 C1，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U1.3": {
+      "status": "pending",
+      "rationale": "VI+ / VBUS1。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U2.1": {
+      "status": "pending",
+      "rationale": "GND / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U2.2": {
+      "status": "pending",
+      "rationale": "VO- / +5V。候选电容 C1，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U2.3": {
+      "status": "pending",
+      "rationale": "VI+ / VBUS2。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U3.1": {
+      "status": "pending",
+      "rationale": "ADJ(GND) / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U3.2": {
+      "status": "pending",
+      "rationale": "VOUT(TAB) / +3V3。候选电容 C2，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U3.3": {
+      "status": "pending",
+      "rationale": "VIN / +5V。候选电容 C1，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U3.4": {
+      "status": "pending",
+      "rationale": "TAB / +3V3。候选电容 C2，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U4.3": {
+      "status": "pending",
+      "rationale": "/WP(IO2) / +3V3。候选电容 C2，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U4.4": {
+      "status": "pending",
+      "rationale": "GND / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U4.8": {
+      "status": "pending",
+      "rationale": "VCC / +3V3。候选电容 C3，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U4.7": {
+      "status": "pending",
+      "rationale": "/HOLDor/RESET(IO3) / +3V3。候选电容 C3，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.1": {
+      "status": "pending",
+      "rationale": "VBAT / VBAT。候选电容 C9，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.15": {
+      "status": "pending",
+      "rationale": "VSS / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.16": {
+      "status": "pending",
+      "rationale": "VDD / +3V3。候选电容 C5，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.27": {
+      "status": "pending",
+      "rationale": "VSSA / AGND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.28": {
+      "status": "pending",
+      "rationale": "VREF+ / VREF+。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.29": {
+      "status": "pending",
+      "rationale": "VDDA / A3V3。候选电容 C4，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.31": {
+      "status": "pending",
+      "rationale": "VSS / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.32": {
+      "status": "pending",
+      "rationale": "VDD / +3V3。候选电容 C6，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.47": {
+      "status": "pending",
+      "rationale": "VSS / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.48": {
+      "status": "pending",
+      "rationale": "VDD / +3V3。候选电容 C7，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.63": {
+      "status": "pending",
+      "rationale": "VSS / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U5.64": {
+      "status": "pending",
+      "rationale": "VDD / +3V3。候选电容 C8，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U6.3": {
+      "status": "pending",
+      "rationale": "GND / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U6.8": {
+      "status": "pending",
+      "rationale": "V3 / +3V3。候选电容 C11，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U6.5": {
+      "status": "pending",
+      "rationale": "VCC / +3V3。候选电容 C10，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U7.3": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U7.4": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U7.2": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U7.C": {
+      "status": "pending",
+      "rationale": "C / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U7.5": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U7.1": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "U7.6": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB1.A1B12": {
+      "status": "pending",
+      "rationale": "GND / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB1.A4B9": {
+      "status": "pending",
+      "rationale": "VBUS / VBUS1。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB1.B4A9": {
+      "status": "pending",
+      "rationale": "VBUS / VBUS1。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB1.B1A12": {
+      "status": "pending",
+      "rationale": "GND / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB1.13": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB1.14": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB2.A1B12": {
+      "status": "pending",
+      "rationale": "GND / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB2.A4B9": {
+      "status": "pending",
+      "rationale": "VBUS / VBUS2。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB2.B4A9": {
+      "status": "pending",
+      "rationale": "VBUS / VBUS2。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB2.B1A12": {
+      "status": "pending",
+      "rationale": "GND / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB2.13": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "USB2.14": {
+      "status": "pending",
+      "rationale": "EH / GND。候选电容 —，去程与回程见 geometry。尚无全套料号、偏压曲线及稳定性依据。",
+      "evidence": [
+        "geometry"
+      ]
+    }
+  },
+  "notice": "当前版本补审，不追认布线前已通过。"
+}

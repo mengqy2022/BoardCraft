@@ -1,0 +1,138 @@
+{
+  "name": "BoardCraft_A_Codex",
+  "current": {
+    "components": 6,
+    "pads": 14,
+    "routed_pads": 14,
+    "layers": 2,
+    "lines": 9,
+    "vias": 6,
+    "pours": 2,
+    "fills": 2,
+    "tears": 8,
+    "nets": 4,
+    "length_mm": 28.384
+  },
+  "workbuddy": {
+    "components": 6,
+    "pads": 14,
+    "routed_pads": 14,
+    "layers": 2,
+    "lines": 6,
+    "vias": 8,
+    "pours": 2,
+    "fills": 40,
+    "tears": 0,
+    "nets": 4,
+    "length_mm": 25.999
+  },
+  "workbuddy_source": {
+    "P1.esch2": "f4886ece23ece2beb2f3dee10c7ce7902f334115350b9b486bdbe23df5f6dcf8",
+    "PCB2.epcb2": "3dd543b049fd0ab5028e93d27c789e1dc0ee83d5c4db611e06fabb88a0e015c6"
+  },
+  "pin_count": 14,
+  "connected_pins": 14,
+  "NC": 0,
+  "wire_groups": 4,
+  "boxes": 3,
+  "overlap": [],
+  "titles": [
+    "01   5 V 输入与滤波",
+    "02   限流与指示",
+    "03   按下点亮"
+  ],
+  "sch_errors": 0,
+  "sch_warnings": {
+    "ATTRMATCHCODE": 1
+  },
+  "one_pin_nets": [],
+  "sch_pcb_diff": {},
+  "extra_empty_pcb_pins": [],
+  "pcb_drc": [],
+  "rat": 0,
+  "image_frames": 17,
+  "outline": [
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "",
+      "layerId": 11,
+      "width": 0.1,
+      "path": [
+        0,
+        0,
+        "L",
+        1259.8425,
+        0,
+        1259.8425,
+        -472.4409,
+        0,
+        -472.4409,
+        0,
+        0
+      ],
+      "locked": true,
+      "zIndex": -1,
+      "specialColor": null,
+      "polyType": "NORMAL"
+    }
+  ],
+  "mounts": [],
+  "class_members": [],
+  "corners_to_review": [],
+  "nets_of_interest": [
+    {
+      "name": "GND",
+      "class": "ground",
+      "evidence": "schematic.json ↔ pcb.json / C1.2, C2.2, SW1.3, SW1.4, J1.2",
+      "pins": [
+        "C1.2",
+        "C2.2",
+        "SW1.3",
+        "SW1.4",
+        "J1.2"
+      ],
+      "vias": 6,
+      "line_mm": 0.0,
+      "layers": [],
+      "widths_mil": {}
+    },
+    {
+      "name": "VCC",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / C1.1, C2.1, R1.1, J1.1",
+      "pins": [
+        "C1.1",
+        "C2.1",
+        "R1.1",
+        "J1.1"
+      ],
+      "vias": 0,
+      "line_mm": 12.065,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "20": 3
+      }
+    }
+  ],
+  "min_via_mil": [
+    24,
+    12
+  ],
+  "silk": [],
+  "layer_map": [
+    [
+      1,
+      "TOP"
+    ],
+    [
+      2,
+      "BOTTOM"
+    ]
+  ],
+  "pin_conflict": [],
+  "screened_physical_pads": 14,
+  "source_sha256": "27fc487576eef7fd990d50b8ebe5af5c09f16cf194036766303e7dae517caeeb"
+}

@@ -1,6 +1,6 @@
 # 嘉立创EDA CLI 画布级驱动（赛事增量）
 
-来源：赛事期间真实工程经验（2026-12-08），首次沉淀于本作品。适用：嘉立创EDA 专业版 v4.1.70+ 与 easyeda-cli skill。
+来源为赛事工程经验（2026-12-08）。使用嘉立创EDA 专业版原生 `lceda-pro` CLI，命令和签名以当前安装版本为准。
 
 ## 会话与窗口
 
@@ -25,7 +25,7 @@ await eda.dmt_EditorControl.activateDocument(tabId)
 
 - 用画布级 `eda.sch_PrimitiveComponent.create(device, x, y, ...)` 与 `eda.sch_PrimitiveWire.create([x1,y1,x2,y2,...], net)`；不要用 Source 层 API（`sch_SourcePrimitiveComponent.add`），否则画布不显示结果。
 - 网名即连接：同名导线自动同网，不需要 NetFlag/NetPort 端点。端点过密（间距 10–20）会让不同网络的 flag 符号重叠，触发 GLOBALNETSHORTED。
-- 网格约束：端点必须落在 10 网格上，否则 `create failed!` / NETOBJECTONGRID。若器件引脚 y 是 5 结尾，引线须纯水平到引脚 y，不能斜拉到整十坐标。
+- 按当前工程网格和真实引脚位置设置端点。历史案例同时出现过 10 和 5 源单位网格，不能把任一数值固定到所有工程。遇到 NETOBJECTONGRID 先复核吸附与网格，不能为凑整移动引脚。
 - 导线自动合并：不同网名端点太近会被合并成一个 WIRE 组、网名互相覆盖，导致 SWCLK/UART1_RX/USB_DM 等网名丢失。判据：连线后逐条核查关键网名清单齐全。
 - 移动器件后引脚坐标整体偏移，对应连线端点必须重读重连。
 - Y 轴方向：原理图 y 越大越靠视觉上方。放功能框与标题时 topLeftY 用区域 y 最大端，标题 y 略小于框顶；按"y 小=顶部"直觉放会全错位。

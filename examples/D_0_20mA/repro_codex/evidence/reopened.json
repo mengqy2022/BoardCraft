@@ -1,0 +1,127 @@
+{
+  "time": "2026-12-18T13:14:31.940828+08:00",
+  "before": {
+    "page": {
+      "COMPONENT": 158,
+      "WIRE": 175,
+      "LINE": 236,
+      "RECT": 14
+    },
+    "board": {
+      "COMPONENT": 78,
+      "LINE": 482,
+      "VIA": 75,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 109,
+      "PAD_NET": 269
+    },
+    "sch": [
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "b1f2bdbb427f1fa1",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "U3($1I34)"
+          },
+          {
+            "primitiveId": "8aaa5ebe7f83263d",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R14($1I61)"
+          },
+          {
+            "primitiveId": "95b9a60faae4f5aa",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R17($1I62)"
+          },
+          {
+            "primitiveId": "924e5343e2a39c1e",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R18($1I63)"
+          },
+          {
+            "primitiveId": "b6a49f5048adb5c3",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R19($1I64)"
+          },
+          {
+            "primitiveId": "cbcb4011f8cee78d",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R20($1I65)"
+          }
+        ]
+      }
+    ],
+    "pcb": [],
+    "rat": 0
+  },
+  "after": {
+    "page": {
+      "COMPONENT": 158,
+      "WIRE": 175,
+      "LINE": 236,
+      "RECT": 14
+    },
+    "board": {
+      "COMPONENT": 78,
+      "LINE": 482,
+      "VIA": 75,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 109,
+      "PAD_NET": 269
+    },
+    "sch": [
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "b1f2bdbb427f1fa1",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "U3($1I34)"
+          },
+          {
+            "primitiveId": "8aaa5ebe7f83263d",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R14($1I61)"
+          },
+          {
+            "primitiveId": "95b9a60faae4f5aa",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R17($1I62)"
+          },
+          {
+            "primitiveId": "924e5343e2a39c1e",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R18($1I63)"
+          },
+          {
+            "primitiveId": "b6a49f5048adb5c3",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R19($1I64)"
+          },
+          {
+            "primitiveId": "cbcb4011f8cee78d",
+            "sheet": "41bf5cd9fbcc167a",
+            "name": "R20($1I65)"
+          }
+        ]
+      }
+    ],
+    "pcb": [],
+    "rat": 0
+  },
+  "equal": true,
+  "sch_sha256": "2835bb4e18c552ea5e1b05fef774eff1c0eab618e1684899aea8e62319d22c14",
+  "pcb_sha256": "ae2c30afc7974e71f7cd5a75d175c830b5a97a3923ef3a258931d553f2fad7c9",
+  "project": "7f0a64ba68b07ffb3363f65f3312d83c2e2ba9167bcfe088b26312b3361cad6c",
+  "mode": {
+    "mode": "HALF_OFFLINE"
+  },
+  "tool": "lceda-pro 4.1.128.eafc08c8",
+  "method": "open --headless / invoke / check(true,false,true) / rebuildAllCopperRegions / save / getRatlines",
+  "gif_manifest_sha256": "7f5a3c6fe7d5919499833ecebdae876db26e14e65bc7856182e6280736c91b90"
+}

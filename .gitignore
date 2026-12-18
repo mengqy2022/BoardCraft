@@ -1,2 +1,14 @@
 # 录制会话产物（体积大、可再生成，不入库）
 *.miora
+__pycache__/
+*.py[cod]
+/repro_codex/BoardCraft_Contest_A-E.zip
+/repro_codex/BoardCraft_Contest_A-E.sha256
+/examples/**/repro_codex/**/evidence/*.zip
+/examples/**/repro_codex/**/evidence/format[01].json
+/examples/**/repro_codex/**/evidence/route.log
+/examples/**/repro_codex/**/evidence/router.in
+/examples/**/repro_codex/**/evidence/routes.txt
+/examples/E_STM32G474RET6/evidence/backup_*/
+/examples/E_STM32G474RET6/evidence/tmp/
+/examples/E_STM32G474RET6/repro_codex/evidence/reference.png

@@ -1,0 +1,197 @@
+{
+  "project": "BoardCraft_A_Codex",
+  "revision": "27fc487576eef7fd",
+  "source_sha256": "27fc487576eef7fd990d50b8ebe5af5c09f16cf194036766303e7dae517caeeb",
+  "schematic_sha256": "ea815c5b5e87c4bbcd556cc4fb9b966798700959708c21a7c3d4fbd7b9cfed89",
+  "layers": 2,
+  "components": [
+    {
+      "ref": "C1",
+      "role": "电容",
+      "part": "CL21A106KAYNNNE_C15850",
+      "evidence": "PCB1.epcb2 / COMPONENT f9be58f5e89e6b6f",
+      "layer": 1,
+      "xy_mm": [
+        6.731,
+        -6.5184
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C2",
+      "role": "电容",
+      "part": "CC0603KRX7R9BB104",
+      "evidence": "PCB1.epcb2 / COMPONENT 07045879856367df",
+      "layer": 1,
+      "xy_mm": [
+        10.2362,
+        -6.8184
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "J1",
+      "role": "接口",
+      "part": "HDR-M_2.54_1x2P",
+      "evidence": "PCB1.epcb2 / COMPONENT a5582230e214a127",
+      "layer": 1,
+      "xy_mm": [
+        2.413,
+        -6.2484
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "LED1",
+      "role": "指示灯",
+      "part": "KT-0603R",
+      "evidence": "PCB1.epcb2 / COMPONENT 3664dfd7aa699c19",
+      "layer": 1,
+      "xy_mm": [
+        18.7198,
+        -4.7643
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "R1",
+      "role": "电阻",
+      "part": "0805W8F1001T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 476ee61fa8e438db",
+      "layer": 1,
+      "xy_mm": [
+        14.478,
+        -6.5184
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "SW1",
+      "role": "开关",
+      "part": "TS-1187A-B-A-B",
+      "evidence": "PCB1.epcb2 / COMPONENT 544e13ed5f9b346b",
+      "layer": 1,
+      "xy_mm": [
+        25.908,
+        -5.8649
+      ],
+      "rotation": 180,
+      "locked": false
+    }
+  ],
+  "nets": [
+    {
+      "name": "GND",
+      "class": "ground",
+      "evidence": "schematic.json ↔ pcb.json / C1.2, C2.2, SW1.3, SW1.4, J1.2",
+      "pins": [
+        "C1.2",
+        "C2.2",
+        "SW1.3",
+        "SW1.4",
+        "J1.2"
+      ],
+      "vias": 6,
+      "line_mm": 0.0,
+      "layers": [],
+      "widths_mil": {}
+    },
+    {
+      "name": "KEY",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / LED1.2, SW1.1, SW1.2",
+      "pins": [
+        "LED1.2",
+        "SW1.1",
+        "SW1.2"
+      ],
+      "vias": 0,
+      "line_mm": 12.078,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 5
+      }
+    },
+    {
+      "name": "LED",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / R1.2, LED1.1",
+      "pins": [
+        "R1.2",
+        "LED1.1"
+      ],
+      "vias": 0,
+      "line_mm": 4.242,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 1
+      }
+    },
+    {
+      "name": "VCC",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / C1.1, C2.1, R1.1, J1.1",
+      "pins": [
+        "C1.1",
+        "C2.1",
+        "R1.1",
+        "J1.1"
+      ],
+      "vias": 0,
+      "line_mm": 12.065,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "20": 3
+      }
+    }
+  ],
+  "features": {
+    "power": {
+      "state": "present",
+      "evidence": "inventory.json / VCC"
+    },
+    "analog": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "differential": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "switching_power": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "high_speed": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "crystal": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    }
+  },
+  "unverified": [
+    "通用 GPIO 实际边沿、外设负载、外接线缆及供电电流",
+    "板厂成品叠层、阻抗、装配、样机验证"
+  ]
+}

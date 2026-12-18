@@ -1,0 +1,127 @@
+{
+  "BoardCraft_A_Codex": {
+    "basis": "A 教学板接口、LED 极性与限流支路，按原理图功能复核",
+    "expected_pins": {
+      "J1.1": "VCC",
+      "J1.2": "GND",
+      "LED1.1": "LED",
+      "LED1.2": "KEY",
+      "R1.1": "VCC",
+      "R1.2": "LED"
+    }
+  },
+  "BoardCraft_C_Codex": {
+    "basis": "C 原图 USB1 与 U2 数据路径，按连接器和收发器脚序",
+    "pairs": [
+      {
+        "plus": [
+          "USB1.6",
+          "USB1.8",
+          "U2.1"
+        ],
+        "minus": [
+          "USB1.5",
+          "USB1.7",
+          "U2.2"
+        ]
+      }
+    ]
+  },
+  "BoardCraft_D_Codex": {
+    "basis": "D 低压正电源域及 USB1 至 U3 的直连段，按原图引脚定义",
+    "positive_rails": [
+      "+3V3",
+      "+12V",
+      "VBUS"
+    ],
+    "pairs": [
+      {
+        "plus": [
+          "USB1.A6",
+          "USB1.B6",
+          "U3.1"
+        ],
+        "minus": [
+          "USB1.A7",
+          "USB1.B7",
+          "U3.2"
+        ]
+      }
+    ]
+  },
+  "BoardCraft_D_U6_GND": {
+    "basis": "D 低压正电源域及 USB1 至 U3 的直连段，按原图引脚定义",
+    "positive_rails": [
+      "+3V3",
+      "+12V",
+      "VBUS"
+    ],
+    "pairs": [
+      {
+        "plus": [
+          "USB1.A6",
+          "USB1.B6",
+          "U3.1"
+        ],
+        "minus": [
+          "USB1.A7",
+          "USB1.B7",
+          "U3.2"
+        ]
+      }
+    ]
+  },
+  "BoardCraft_E_Codex": {
+    "basis": "E 例 CERT-PCB-01 和 USB1/USB2 直连段。100 mil 为本例已有上限，非通用要求。",
+    "pairs": [
+      {
+        "plus": [
+          "USB1.A6",
+          "USB1.B6",
+          "U5.46"
+        ],
+        "minus": [
+          "USB1.A7",
+          "USB1.B7",
+          "U5.45"
+        ]
+      },
+      {
+        "plus": [
+          "USB2.A6",
+          "USB2.B6",
+          "U6.1"
+        ],
+        "minus": [
+          "USB2.A7",
+          "USB2.B7",
+          "U6.2"
+        ]
+      }
+    ],
+    "track_classes": [
+      {
+        "name": "PWR_Class",
+        "track": "PWR",
+        "nets": [
+          "+3V3",
+          "+5V",
+          "A3V3",
+          "EXT_BAT",
+          "VBAT",
+          "VBUS1",
+          "VBUS2"
+        ],
+        "all_power": true,
+        "unit": "mil",
+        "layers": {
+          "1": [
+            10,
+            20,
+            100
+          ]
+        }
+      }
+    ]
+  }
+}

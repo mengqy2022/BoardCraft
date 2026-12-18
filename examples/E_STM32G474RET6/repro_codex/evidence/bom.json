@@ -1,0 +1,598 @@
+{
+  "source": "物料清单 .xlsx",
+  "sha256": "de69727007d0d567d1fd152e1da2781cc63f14cb23959bd20c735b68701ea3c0",
+  "sheet": "BOM",
+  "part_count": 57,
+  "screws": 4,
+  "code_mismatch": [],
+  "literal_package_differences": [
+    "D1",
+    "D2",
+    "LED1",
+    "LED2",
+    "P1",
+    "Q1",
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "USB1",
+    "USB2",
+    "X1",
+    "X2"
+  ],
+  "parts": [
+    {
+      "row": 3,
+      "ref": "BUZZER1",
+      "expected_code": "C94598",
+      "actual_code": "C94598",
+      "expected_value": "MLT-5020",
+      "actual_value": "4kHz",
+      "expected_title": "BUZ-SMD_L5.0-W5.5-P4.60",
+      "actual_title": "BUZ-SMD_L5.0-W5.5-P4.60"
+    },
+    {
+      "row": 4,
+      "ref": "C1",
+      "expected_code": "C7177",
+      "actual_code": "C7177",
+      "expected_value": "10uF",
+      "actual_value": "10uF",
+      "expected_title": "CASE-A_3216",
+      "actual_title": "CASE-A_3216"
+    },
+    {
+      "row": 4,
+      "ref": "C2",
+      "expected_code": "C7177",
+      "actual_code": "C7177",
+      "expected_value": "10uF",
+      "actual_value": "10uF",
+      "expected_title": "CASE-A_3216",
+      "actual_title": "CASE-A_3216"
+    },
+    {
+      "row": 5,
+      "ref": "C3",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C4",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C5",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C6",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C7",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C8",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C9",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C10",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C11",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C12",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C13",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C14",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C15",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 5,
+      "ref": "C16",
+      "expected_code": "C1591",
+      "actual_code": "C1591",
+      "expected_value": "100nF",
+      "actual_value": "100nF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 6,
+      "ref": "C17",
+      "expected_code": "C1647",
+      "actual_code": "C1647",
+      "expected_value": "18pF",
+      "actual_value": "18pF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 6,
+      "ref": "C18",
+      "expected_code": "C1647",
+      "actual_code": "C1647",
+      "expected_value": "18pF",
+      "actual_value": "18pF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 6,
+      "ref": "C19",
+      "expected_code": "C1647",
+      "actual_code": "C1647",
+      "expected_value": "18pF",
+      "actual_value": "18pF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 6,
+      "ref": "C20",
+      "expected_code": "C1647",
+      "actual_code": "C1647",
+      "expected_value": "18pF",
+      "actual_value": "18pF",
+      "expected_title": "C0603",
+      "actual_title": "C0603"
+    },
+    {
+      "row": 7,
+      "ref": "D1",
+      "expected_code": "C77320",
+      "actual_code": "C77320",
+      "expected_value": "BAT54CT",
+      "actual_value": "BAT54CT",
+      "expected_title": "SOT-523-3",
+      "actual_title": "SOT-523-3_L1.6-W0.8-P1.00-LS1.6-BR"
+    },
+    {
+      "row": 8,
+      "ref": "D2",
+      "expected_code": "C191023",
+      "actual_code": "C191023",
+      "expected_value": "1N5819WS",
+      "actual_value": "1N5819WS",
+      "expected_title": "SOD-323",
+      "actual_title": "SOD-323_L1.8-W1.3-LS2.5-RD"
+    },
+    {
+      "row": 9,
+      "ref": "H1",
+      "expected_code": "C50980",
+      "actual_code": "C50980",
+      "expected_value": "2.54mm 2*20P直排针",
+      "actual_value": "2.54mm 2*20P直排针",
+      "expected_title": "HDR-TH_40P-P2.54-V-M-R2-C20-S2.54",
+      "actual_title": "HDR-TH_40P-P2.54-V-M-R2-C20-S2.54"
+    },
+    {
+      "row": 10,
+      "ref": "LED1",
+      "expected_code": "C84263",
+      "actual_code": "C84263",
+      "expected_value": "红色",
+      "actual_value": "NCD0603R1",
+      "expected_title": "LED0603",
+      "actual_title": "LED0603-RD_RED"
+    },
+    {
+      "row": 11,
+      "ref": "LED2",
+      "expected_code": "C84264",
+      "actual_code": "C84264",
+      "expected_value": "黄绿色",
+      "actual_value": "NCD0603C1",
+      "expected_title": "LED0603",
+      "actual_title": "LED0603-RD"
+    },
+    {
+      "row": 12,
+      "ref": "P1",
+      "expected_code": "C27438",
+      "actual_code": "C27438",
+      "expected_value": "2.54-1*8P母环保",
+      "actual_value": "2.54-1*8P母环保",
+      "expected_title": "HDR-TH_8P-P2.54-V-F-1",
+      "actual_title": "HDR-TH_8P-P2.54-V-F"
+    },
+    {
+      "row": 13,
+      "ref": "Q1",
+      "expected_code": "C431710",
+      "actual_code": "C431710",
+      "expected_value": "SS8050",
+      "actual_value": "SS8050",
+      "expected_title": "SOT-23-3",
+      "actual_title": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR"
+    },
+    {
+      "row": 14,
+      "ref": "R1",
+      "expected_code": "C23186",
+      "actual_code": "C23186",
+      "expected_value": "5.1kΩ",
+      "actual_value": "5.1kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 14,
+      "ref": "R2",
+      "expected_code": "C23186",
+      "actual_code": "C23186",
+      "expected_value": "5.1kΩ",
+      "actual_value": "5.1kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 14,
+      "ref": "R3",
+      "expected_code": "C23186",
+      "actual_code": "C23186",
+      "expected_value": "5.1kΩ",
+      "actual_value": "5.1kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 14,
+      "ref": "R4",
+      "expected_code": "C23186",
+      "actual_code": "C23186",
+      "expected_value": "5.1kΩ",
+      "actual_value": "5.1kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 15,
+      "ref": "R5",
+      "expected_code": "C25804",
+      "actual_code": "C25804",
+      "expected_value": "10kΩ",
+      "actual_value": "10kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 15,
+      "ref": "R8",
+      "expected_code": "C25804",
+      "actual_code": "C25804",
+      "expected_value": "10kΩ",
+      "actual_value": "10kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 15,
+      "ref": "R9",
+      "expected_code": "C25804",
+      "actual_code": "C25804",
+      "expected_value": "10kΩ",
+      "actual_value": "10kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 15,
+      "ref": "R10",
+      "expected_code": "C25804",
+      "actual_code": "C25804",
+      "expected_value": "10kΩ",
+      "actual_value": "10kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 15,
+      "ref": "R14",
+      "expected_code": "C25804",
+      "actual_code": "C25804",
+      "expected_value": "10kΩ",
+      "actual_value": "10kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 16,
+      "ref": "R6",
+      "expected_code": "C21190",
+      "actual_code": "C21190",
+      "expected_value": "1kΩ",
+      "actual_value": "1kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 16,
+      "ref": "R7",
+      "expected_code": "C21190",
+      "actual_code": "C21190",
+      "expected_value": "1kΩ",
+      "actual_value": "1kΩ",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 17,
+      "ref": "R11",
+      "expected_code": "C21189",
+      "actual_code": "C21189",
+      "expected_value": "0Ω",
+      "actual_value": "0Ω",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 17,
+      "ref": "R12",
+      "expected_code": "C21189",
+      "actual_code": "C21189",
+      "expected_value": "0Ω",
+      "actual_value": "0Ω",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 18,
+      "ref": "R13",
+      "expected_code": "C23204",
+      "actual_code": "C23204",
+      "expected_value": "560Ω",
+      "actual_value": "560Ω",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 18,
+      "ref": "R15",
+      "expected_code": "C23204",
+      "actual_code": "C23204",
+      "expected_value": "560Ω",
+      "actual_value": "560Ω",
+      "expected_title": "R0603",
+      "actual_title": "R0603"
+    },
+    {
+      "row": 20,
+      "ref": "SW1",
+      "expected_code": "C918859",
+      "actual_code": "C918859",
+      "expected_value": "PTS815SJK250SMTRLFS",
+      "actual_value": "PTS815SJK250SMTRLFS",
+      "expected_title": "SW-SMD_4P-L4.2-W3.3-P2.15-LS5.1",
+      "actual_title": "SW-SMD_4P-L4.2-W3.3-P2.15-LS5.1"
+    },
+    {
+      "row": 20,
+      "ref": "SW2",
+      "expected_code": "C918859",
+      "actual_code": "C918859",
+      "expected_value": "PTS815SJK250SMTRLFS",
+      "actual_value": "PTS815SJK250SMTRLFS",
+      "expected_title": "SW-SMD_4P-L4.2-W3.3-P2.15-LS5.1",
+      "actual_title": "SW-SMD_4P-L4.2-W3.3-P2.15-LS5.1"
+    },
+    {
+      "row": 20,
+      "ref": "SW3",
+      "expected_code": "C918859",
+      "actual_code": "C918859",
+      "expected_value": "PTS815SJK250SMTRLFS",
+      "actual_value": "PTS815SJK250SMTRLFS",
+      "expected_title": "SW-SMD_4P-L4.2-W3.3-P2.15-LS5.1",
+      "actual_title": "SW-SMD_4P-L4.2-W3.3-P2.15-LS5.1"
+    },
+    {
+      "row": 21,
+      "ref": "U1",
+      "expected_code": "C5456874",
+      "actual_code": "C5456874",
+      "expected_value": "CH213K",
+      "actual_value": "CH213K",
+      "expected_title": "SOT-23-3",
+      "actual_title": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+    },
+    {
+      "row": 21,
+      "ref": "U2",
+      "expected_code": "C5456874",
+      "actual_code": "C5456874",
+      "expected_value": "CH213K",
+      "actual_value": "CH213K",
+      "expected_title": "SOT-23-3",
+      "actual_title": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+    },
+    {
+      "row": 22,
+      "ref": "U3",
+      "expected_code": "C347222",
+      "actual_code": "C347222",
+      "expected_value": "AMS1117-3.3",
+      "actual_value": "AMS1117-3.3",
+      "expected_title": "SOT-223-4",
+      "actual_title": "SOT-223-4_L6.5-W3.5-P2.30-LS7.0-BR"
+    },
+    {
+      "row": 23,
+      "ref": "U4",
+      "expected_code": "C2613930",
+      "actual_code": "C2613930",
+      "expected_value": "W25Q128JVSIM",
+      "actual_value": "W25Q128JVSIM",
+      "expected_title": "SOIC-8",
+      "actual_title": "SOIC-8_L5.2-W5.2-P1.27-LS7.9-BL"
+    },
+    {
+      "row": 24,
+      "ref": "U5",
+      "expected_code": "C521608",
+      "actual_code": "C521608",
+      "expected_value": "STM32G474RET6",
+      "actual_value": "STM32G474RET6",
+      "expected_title": "LQFP-64",
+      "actual_title": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL"
+    },
+    {
+      "row": 25,
+      "ref": "U6",
+      "expected_code": "C2977777",
+      "actual_code": "C2977777",
+      "expected_value": "CH340N",
+      "actual_value": "CH340N",
+      "expected_title": "SOP-8",
+      "actual_title": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL"
+    },
+    {
+      "row": 26,
+      "ref": "U7",
+      "expected_code": "C2925423",
+      "actual_code": "C2925423",
+      "expected_value": "SIQ-02FVS3",
+      "actual_value": "SIQ-02FVS3",
+      "expected_title": "SW-SMD_SIQ-02FVS3_1",
+      "actual_title": "SW-SMD_SIQ-02FVS3_1"
+    },
+    {
+      "row": 27,
+      "ref": "USB1",
+      "expected_code": "C2765186",
+      "actual_code": "C2765186",
+      "expected_value": "TYPE-C 16PIN 2MD(073)",
+      "actual_value": "TYPE-C 16PIN 2MD(073)",
+      "expected_title": "USB-C-SMD_TYPE-C-6PIN-2MD-073",
+      "actual_title": "USB-C-SMD_TYPE-C-16PIN-2MD-073"
+    },
+    {
+      "row": 27,
+      "ref": "USB2",
+      "expected_code": "C2765186",
+      "actual_code": "C2765186",
+      "expected_value": "TYPE-C 16PIN 2MD(073)",
+      "actual_value": "TYPE-C 16PIN 2MD(073)",
+      "expected_title": "USB-C-SMD_TYPE-C-6PIN-2MD-073",
+      "actual_title": "USB-C-SMD_TYPE-C-16PIN-2MD-073"
+    },
+    {
+      "row": 28,
+      "ref": "X1",
+      "expected_code": "C2682775",
+      "actual_code": "C2682775",
+      "expected_value": "8MHz",
+      "actual_value": "8MHz",
+      "expected_title": "SMD3225-4P",
+      "actual_title": "CRYSTAL-SMD_4P-L3.2-W2.5-BL"
+    },
+    {
+      "row": 29,
+      "ref": "X2",
+      "expected_code": "C5213671",
+      "actual_code": "C5213671",
+      "expected_value": "32.768KHz",
+      "actual_value": "32.768kHz",
+      "expected_title": "SMD3215-2P",
+      "actual_title": "CRYSTAL-SMD_L3.2-W1.5-1"
+    }
+  ]
+}

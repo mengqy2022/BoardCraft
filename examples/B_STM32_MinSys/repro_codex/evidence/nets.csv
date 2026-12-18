@@ -1,0 +1,16 @@
+﻿网络,用途初筛,引脚,走线层,分段线宽 mil / 数量,过孔,铜线总长 mm
+3V3,power,U2.2 U2.4 C9.1 C1.1 R3.1 U1.1 U1.9 U1.24 U1.36 U1.48 C2.1 C3.1 C4.1 U3.4 U3.16 R2.1,"[1, 2]","{10: 42, 20: 9}",2,73.547
+5V,power,J1.1 C8.1 U2.3,[1],{20: 5},0,11.63
+BOOT0,low_speed,R1.1 U1.44,[1],{10: 3},0,6.018
+GND,ground,J1.2 C8.2 U2.1 C9.2 C1.2 C5.2 C6.2 SW1.3 SW1.4 C7.2 R1.2 U1.8 U1.23 U1.35 U1.47 C2.2 C3.2 C4.2 U3.1,[1],"{10: 7, 20: 14}",18,16.622
+NRST,low_speed,SW1.1 SW1.2 R3.2 C7.1 U1.7,"[1, 2]",{10: 13},2,42.86
+OSC_IN,crystal,Y1.1 C5.1 U1.5,[1],{10: 4},0,13.95
+OSC_OUT,crystal,Y1.2 C6.1 U1.6,[1],{10: 4},0,12.593
+SWCLK,high_speed,U1.37 J2.2,"[1, 2]",{10: 5},1,13.416
+SWDIO,high_speed,U1.34 J2.1,"[1, 2]",{10: 6},1,14.99
+UART1_RX,low_speed,U1.31 U3.2,[1],{10: 8},0,16.838
+UART1_TX,low_speed,U1.30 U3.3,[1],{10: 6},0,18.189
+USBFS_DM,differential,U1.32,[],{},0,0.0
+USBFS_DP,differential,U1.33 R2.2,[1],{10: 5},0,7.223
+USB_DM,differential,U3.6,[],{},0,0.0
+USB_DP,differential,U3.5,[],{},0,0.0

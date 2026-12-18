@@ -1,0 +1,3499 @@
+{
+  "units": "mil",
+  "note": "相邻节点间仅整段加宽。20 mil 试算剩余间隙至少 6.45 mil。未满足则保留 10 mil。距离截断于 50 mil。回地变化以重铺后的原生 DRC 及飞线为准。",
+  "trial": 0,
+  "changed": 127,
+  "segments": [
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "f362b2cae07b7cb1"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 0.406,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "2b02556c23a3a27b",
+        "7c64671208fa6fb9"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 20.355,
+      "nearest": "20168bd162586458",
+      "obstacle_net": "BUZ_K",
+      "mm": 3.292,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "d4928ec0ce800304"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 11.0,
+      "nearest": "207c9bbce51967cf",
+      "obstacle_net": "BUZ_K",
+      "mm": 0.359,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "ebb711bcfeca9711"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 50.111,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 0.144,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "2ad4dafd2220710a"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.0,
+      "nearest": "b9bb7facaeaab1b7",
+      "obstacle_net": "TFT_SCL",
+      "mm": 1.676,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "650b562c8d393cf0"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 43.393,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 2.591,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "56892da8c062d44f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 10.326,
+      "nearest": "BUZZER1.3",
+      "obstacle_net": "",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "70133e7df8c54d8f",
+        "8cf716bb1bdcfaaa"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 17.0,
+      "nearest": "95e014b11f8aac16",
+      "obstacle_net": "NRST",
+      "mm": 6.153,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "928e1aaedae53b4d",
+        "b6f601219191c58b"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 10.456,
+      "nearest": "39b30badf63a206b",
+      "obstacle_net": "TFT_SCL",
+      "mm": 3.898,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "8a90a62e1e83e9a3"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 27.348,
+      "nearest": "P1.3",
+      "obstacle_net": "TFT_SCL",
+      "mm": 2.443,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "758889c329687e53"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 55.711,
+      "nearest": "39b30badf63a206b",
+      "obstacle_net": "TFT_SCL",
+      "mm": 0.647,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "0d46847526e8a602",
+        "3bacb7b86c70434a",
+        "94add7d458d77dca"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.701,
+      "nearest": "SW3.4",
+      "obstacle_net": "PA0",
+      "mm": 5.531,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "668d8398ac73688b"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 4.47,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "31fa0fc7f2147199",
+        "eaf8eb5ab92302b3"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 7.698,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 7.842,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "02f24c8ef88a429a",
+        "5d02550b6500ac66"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.042,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 4.337,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "c71c283e7a95ed1b"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.456,
+      "nearest": "via",
+      "obstacle_net": "PA2",
+      "mm": 3.089,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "3826118bc7721d03"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.972,
+      "nearest": "U5.15",
+      "obstacle_net": "GND",
+      "mm": 0.305,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "22a5090078bd0ae7"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.972,
+      "nearest": "U5.15",
+      "obstacle_net": "GND",
+      "mm": 0.144,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "09b9b23489ccab68",
+        "58a1006bfd9fbf90",
+        "5f03c054dcfd3260",
+        "6d10b3e2abd90995",
+        "7c1b2b2baaebc813",
+        "8db66e57c508d6eb",
+        "dc6b9f0be0f30624"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.424,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 5.061,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "29a51b8e6c26a03b"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "PB3",
+      "mm": 1.727,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "01db3c16a1b47d3e",
+        "36be0bf565742e7a",
+        "49e3281f705fc427",
+        "4b178ed4cea99846",
+        "cd4f02afde7c3759"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.338,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 4.87,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "135ebe9081363f88"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 4.105,
+      "nearest": "U5.31",
+      "obstacle_net": "GND",
+      "mm": 2.642,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "50ebd56cbff44236"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 28.812,
+      "nearest": "C6.2",
+      "obstacle_net": "GND",
+      "mm": 0.575,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "37f11fe71a6e883b"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 32.812,
+      "nearest": "C6.2",
+      "obstacle_net": "GND",
+      "mm": 0.051,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "3a2f721b65df29e4",
+        "447886c0b4a3f067",
+        "5bea99a7646f2aae",
+        "7cc07bb9bb617748",
+        "8d9162dcb0bb5ac7"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.338,
+      "nearest": "via",
+      "obstacle_net": "A3V3",
+      "mm": 5.512,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "2c485720db96aa98"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 11.87,
+      "nearest": "97a1dae9a1258474",
+      "obstacle_net": "AGND",
+      "mm": 0.305,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "dae0157d6715702a"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 4.877,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "a4b7ae866a80c0d1"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.042,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 2.443,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "8650cf664b28fef7",
+        "b6c35c6389688ee9"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 4.317,
+      "nearest": "U5.47",
+      "obstacle_net": "GND",
+      "mm": 1.531,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "78f6a4da33e8ed03",
+        "951be3460ccf4ff4"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 4.317,
+      "nearest": "U5.47",
+      "obstacle_net": "GND",
+      "mm": 3.169,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "1751eb8e11215da6",
+        "568fc445deb78fdb"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 5.624,
+      "nearest": "C7.2",
+      "obstacle_net": "GND",
+      "mm": 5.044,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "878db9a1501cfd4a",
+        "93a8e1429f28d9bb"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 29.812,
+      "nearest": "C3.2",
+      "obstacle_net": "GND",
+      "mm": 4.699,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "60d640126963ce26",
+        "66003476ab0200a2",
+        "9004e84ba1daf6cd"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 21.0,
+      "nearest": "via",
+      "obstacle_net": "SPI_CS",
+      "mm": 1.475,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "b94507a2277c5ecf"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 26.599,
+      "nearest": "U4.6",
+      "obstacle_net": "SPI_CLK",
+      "mm": 0.152,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "61a895adac537764",
+        "e4642149e60782cd"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 35.983,
+      "nearest": "via",
+      "obstacle_net": "SPI_CS",
+      "mm": 6.509,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "f305c1f6eac40be4"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 2.743,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "4d81d4ae3df5e9e5"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 5.69,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "653621c9d89ecc97",
+        "77ecbfdc5e0ed9cd",
+        "d1b2d24687796cc5"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 4.0,
+      "nearest": "via",
+      "obstacle_net": "SPI_CS",
+      "mm": 7.536,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "9143bf7f4fc39c79"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 22.95,
+      "nearest": "via",
+      "obstacle_net": "SPI_MISO",
+      "mm": 4.572,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "bc82eacbba9f0069",
+        "dd219a7f9f8363a8"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.042,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 8.634,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "5799362585a5164e"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 4.184,
+      "nearest": "U5.63",
+      "obstacle_net": "GND",
+      "mm": 0.508,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "994dec8bffdb92b6",
+        "ae8897c1bb6b0bb4"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 2.09,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "c60b41634c8219b2"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.277,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 0.203,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "e80eedb956f174ab"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 11.941,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 3.951,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "9502f80f45f9ac36"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 37.326,
+      "nearest": "0c49a79327847db4",
+      "obstacle_net": "EC_B",
+      "mm": 0.203,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "83c1d19cb11b80ca"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 7.0,
+      "nearest": "900e5f5485ed1960",
+      "obstacle_net": "EXT_BAT",
+      "mm": 0.66,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "d8169b9ff9f0df23"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.042,
+      "nearest": "via",
+      "obstacle_net": "LED",
+      "mm": 12.357,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "2ab4b724faddff3c"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 6.646,
+      "nearest": "U6.7",
+      "obstacle_net": "UART_RXD",
+      "mm": 4.957,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "c4be231b398372c1"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 27.598,
+      "nearest": "U6.7",
+      "obstacle_net": "UART_RXD",
+      "mm": 0.406,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "8187787ccee81298"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 27.598,
+      "nearest": "U6.7",
+      "obstacle_net": "UART_RXD",
+      "mm": 0.406,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "b783d3855b443464",
+        "dbd1898c2d4da857"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.898,
+      "nearest": "U6.7",
+      "obstacle_net": "UART_RXD",
+      "mm": 3.334,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "19ece386e84048fa"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 7.508,
+      "nearest": "U6.6",
+      "obstacle_net": "UART_TXD",
+      "mm": 1.149,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "72764205f82f0a03"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 27.598,
+      "nearest": "U6.6",
+      "obstacle_net": "UART_TXD",
+      "mm": 0.406,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "4d728d36a2433d71",
+        "f3c828597381afa5"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 7.838,
+      "nearest": "U6.6",
+      "obstacle_net": "UART_TXD",
+      "mm": 1.996,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "8badc0afa3fb9922"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 42.623,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 3.962,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "02f920036752a2ae"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.691,
+      "nearest": "U6.4",
+      "obstacle_net": "",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 2,
+      "tracks": [
+        "1478ce8e6e3fad0d",
+        "b4cb6f0ef0ef23ad"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 3.532,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "70949a58790c42b6"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.0,
+      "nearest": "75bb53279042c450",
+      "obstacle_net": "USB_D-",
+      "mm": 1.88,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "1026ab6a16a373d8",
+        "2d2ec0fa3e5f5d6a"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 27.598,
+      "nearest": "U6.7",
+      "obstacle_net": "UART_RXD",
+      "mm": 9.443,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "642dd89b3300c4bd"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 2.54,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "48e4b69722b46dfe",
+        "7cb52bd1692819cc",
+        "a7362ceef03427f5"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.333,
+      "nearest": "SW2.2",
+      "obstacle_net": "GND",
+      "mm": 15.342,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "+3V3",
+      "layer": 1,
+      "tracks": [
+        "44b7b53382fd1d92"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 4.521,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+5V",
+      "layer": 1,
+      "tracks": [
+        "5f0d7e1279411b2d",
+        "6ad812d6e8a1007c"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 26.734,
+      "nearest": "C1.2",
+      "obstacle_net": "GND",
+      "mm": 3.8,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+5V",
+      "layer": 1,
+      "tracks": [
+        "4fbb0c2b46689903",
+        "87d4da9773be6d38"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 6.312,
+      "nearest": "U1.1",
+      "obstacle_net": "GND",
+      "mm": 6.902,
+      "proposed": 10,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+5V",
+      "layer": 1,
+      "tracks": [
+        "045b9379c1df6d5d"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 9.0,
+      "nearest": "db5b5f5ea6386ed9",
+      "obstacle_net": "USB_DP",
+      "mm": 2.692,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+5V",
+      "layer": 2,
+      "tracks": [
+        "8f338afd9327c622"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 1.727,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+5V",
+      "layer": 1,
+      "tracks": [
+        "a2451141f115e593",
+        "fc56441f77f90f7d"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 6.312,
+      "nearest": "U2.1",
+      "obstacle_net": "GND",
+      "mm": 8.833,
+      "proposed": 10,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+5V",
+      "layer": 1,
+      "tracks": [
+        "0adebe2f6d410909",
+        "225d4b291ad964fb",
+        "713f031b575a873d",
+        "938e6f3347c70593"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 7.0,
+      "nearest": "262db22d8645e0b2",
+      "obstacle_net": "USB_D+",
+      "mm": 19.396,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "+5V",
+      "layer": 1,
+      "tracks": [
+        "866bc1334fa47771"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 2.54,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 1,
+      "tracks": [
+        "d1f4145b2440a0e0",
+        "f75a778d612f4fa2"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.0,
+      "nearest": "c7f3566f58f668ec",
+      "obstacle_net": "VREF+",
+      "mm": 3.267,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 1,
+      "tracks": [
+        "f7567b5c865de004"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 18.941,
+      "nearest": "c7f3566f58f668ec",
+      "obstacle_net": "VREF+",
+      "mm": 0.051,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 1,
+      "tracks": [
+        "f71252765e7b497f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.33,
+      "nearest": "7cc07bb9bb617748",
+      "obstacle_net": "+3V3",
+      "mm": 0.79,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 2,
+      "tracks": [
+        "9727ef76a9b6db7d"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.0,
+      "nearest": "259c3a559bf65d99",
+      "obstacle_net": "GND",
+      "mm": 0.072,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 2,
+      "tracks": [
+        "d7c1d85a44177d4e"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 2.438,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 1,
+      "tracks": [
+        "1de47c8c40447045",
+        "25d234c6e661b892"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.042,
+      "nearest": "8d9162dcb0bb5ac7",
+      "obstacle_net": "+3V3",
+      "mm": 1.684,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 1,
+      "tracks": [
+        "f859c54bff299707"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 16.113,
+      "nearest": "c7f3566f58f668ec",
+      "obstacle_net": "VREF+",
+      "mm": 0.102,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 1,
+      "tracks": [
+        "1dbadd126349796b",
+        "20636c385baec46e",
+        "bbf0018232b2c38f",
+        "e73728dbc3b2daed",
+        "f7c5e463a2a5ac88"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.784,
+      "nearest": "R12.2",
+      "obstacle_net": "AGND",
+      "mm": 13.003,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "A3V3",
+      "layer": 1,
+      "tracks": [
+        "b3c46b5619187f34"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 55.711,
+      "nearest": "c98acd48ea17b845",
+      "obstacle_net": "VREF+",
+      "mm": 2.54,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "AGND",
+      "layer": 1,
+      "tracks": [
+        "6ae46ce202c66de9",
+        "97a1dae9a1258474"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.344,
+      "nearest": "R11.1",
+      "obstacle_net": "+3V3",
+      "mm": 3.834,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "AGND",
+      "layer": 2,
+      "tracks": [
+        "78707a3b09019e69",
+        "85ab58a03123a28c"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.277,
+      "nearest": "via",
+      "obstacle_net": "PB10",
+      "mm": 6.527,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "AGND",
+      "layer": 1,
+      "tracks": [
+        "c4e919ee888b370e"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 6.638,
+      "nearest": "via",
+      "obstacle_net": "PB10",
+      "mm": 0.072,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "AGND",
+      "layer": 1,
+      "tracks": [
+        "46f69da4ee3ba1ce"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.0,
+      "nearest": "9a5074ea524b46fe",
+      "obstacle_net": "VREF+",
+      "mm": 1.067,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "AGND",
+      "layer": 1,
+      "tracks": [
+        "3f80d4b7bfca27fc",
+        "c7e5ba44d5d935f9"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 13.0,
+      "nearest": "20636c385baec46e",
+      "obstacle_net": "A3V3",
+      "mm": 6.528,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "AGND",
+      "layer": 1,
+      "tracks": [
+        "78ae6e140cceb508"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 55.711,
+      "nearest": "bbf0018232b2c38f",
+      "obstacle_net": "A3V3",
+      "mm": 2.54,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "EXT_BAT",
+      "layer": 1,
+      "tracks": [
+        "7f5c31d8ce16e208",
+        "900e5f5485ed1960",
+        "aac5e8f92ba3a78b",
+        "cc2fd0b41b5a25a8",
+        "d73b6cbaeeee074b",
+        "dcbdc6fdf70e7774",
+        "e81a1a4868b5f3da",
+        "e84fd8115d80813f",
+        "f3a1989edad9046b"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.381,
+      "nearest": "C19.2",
+      "obstacle_net": "GND",
+      "mm": 19.076,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "EXT_BAT",
+      "layer": 2,
+      "tracks": [
+        "8d142d1ecdaf9b44",
+        "9de4616e3c30fcc7",
+        "bb90e1e4c0645c4c"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.498,
+      "nearest": "2842f583f5c2b60e",
+      "obstacle_net": "PA1",
+      "mm": 19.777,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "EXT_BAT",
+      "layer": 1,
+      "tracks": [
+        "0e32e3ee00d02047"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 33.0,
+      "nearest": "927377ad0d496f14",
+      "obstacle_net": "PA0",
+      "mm": 2.54,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "4992343eed4be649"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.33,
+      "nearest": "447886c0b4a3f067",
+      "obstacle_net": "+3V3",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "d72a2460718bff00"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 13.0,
+      "nearest": "cd318ac201b4ba17",
+      "obstacle_net": "EC_S",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "9af12e7d3147d244"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.33,
+      "nearest": "7ed257328295ba8b",
+      "obstacle_net": "PA1",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "dd88483ffa7870a0"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 10.572,
+      "nearest": "via",
+      "obstacle_net": "PA4",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "7615dbc7bf1e20da"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.0,
+      "nearest": "aaa7266e3ecb8b6a",
+      "obstacle_net": "VREF+",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "cfb47c77cc9f9edd"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.33,
+      "nearest": "008ab98a362dc315",
+      "obstacle_net": "BUZ_B",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "07ce331a261232fc"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.652,
+      "nearest": "U5.14",
+      "obstacle_net": "PA2",
+      "mm": 1.118,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "3f64f96edeb24563"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.774,
+      "nearest": "U5.32",
+      "obstacle_net": "+3V3",
+      "mm": 1.118,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "1e16e4217d673082"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.695,
+      "nearest": "U5.64",
+      "obstacle_net": "+3V3",
+      "mm": 1.118,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "7d277ed0fe9b7e38"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 5.048,
+      "nearest": "C17.1",
+      "obstacle_net": "OSC_IN",
+      "mm": 0.287,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "b53a30d19e148cc8"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 5.048,
+      "nearest": "C17.1",
+      "obstacle_net": "OSC_IN",
+      "mm": 0.864,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "7e710dc7175eb33f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.688,
+      "nearest": "X1.3",
+      "obstacle_net": "OSC_OUT",
+      "mm": 1.078,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "f78e6c4443d49947"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 21.0,
+      "nearest": "5e2622994c4a65c5",
+      "obstacle_net": "OSC_OUT",
+      "mm": 0.305,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "4bf4515713bc6b73",
+        "7e6c83e4a4f1d874",
+        "8f57174f2f7283b1"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.44,
+      "nearest": "Q1.1",
+      "obstacle_net": "BUZ_B",
+      "mm": 4.417,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "d655c3207ded1c90"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.0,
+      "nearest": "23357bafddf7b4bd",
+      "obstacle_net": "BUZ_K",
+      "mm": 0.711,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "0ef0da22cf56fed6"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 26.012,
+      "nearest": "c1759b5d79fff465",
+      "obstacle_net": "PA0",
+      "mm": 0.254,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "0274d8c32ea97e0e"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 4.87,
+      "nearest": "via",
+      "obstacle_net": "BUZ_B",
+      "mm": 2.514,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "83c41cfaaa4fdadc",
+        "fc4d1fcb9eebe304"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "TFT_CS",
+      "mm": 3.787,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "093e14352faac990"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 57.125,
+      "nearest": "U3.3",
+      "obstacle_net": "+5V",
+      "mm": 1.067,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "58cab4f5e8590fdb"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 1.016,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "44ac332147c5369a"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 29.812,
+      "nearest": "C3.1",
+      "obstacle_net": "+3V3",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "e8de865099aecf94"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.042,
+      "nearest": "02f24c8ef88a429a",
+      "obstacle_net": "+3V3",
+      "mm": 0.287,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "b466c425af532f2f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 11.12,
+      "nearest": "via",
+      "obstacle_net": "PA1",
+      "mm": 0.61,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "bd74613226c1b38a"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 24.598,
+      "nearest": "1751eb8e11215da6",
+      "obstacle_net": "+3V3",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "0a5e7edabd210759",
+        "4e676cca773c4380"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 11.0,
+      "nearest": "ed80ee8f8ad46f1a",
+      "obstacle_net": "VBAT",
+      "mm": 0.969,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "409cba4854caf27e"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 29.812,
+      "nearest": "C10.1",
+      "obstacle_net": "+3V3",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "2928665c8a91b150"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 16.77,
+      "nearest": "713f031b575a873d",
+      "obstacle_net": "+5V",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "877216a4be9e4b34"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 14.698,
+      "nearest": "eaf8eb5ab92302b3",
+      "obstacle_net": "+3V3",
+      "mm": 0.287,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "bf60c9a9d0892d49"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 17.459,
+      "nearest": "via",
+      "obstacle_net": "LED",
+      "mm": 0.61,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "46d99a727e9ea7e5"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 23.184,
+      "nearest": "7c1e5fcf5887f443",
+      "obstacle_net": "EC_A",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "d72a958dee2d8786"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 27.0,
+      "nearest": "d82b6782b4494fa1",
+      "obstacle_net": "TFT_RES",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "b143c32a701c54e0"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 13.0,
+      "nearest": "7f5c31d8ce16e208",
+      "obstacle_net": "EXT_BAT",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "4fc7594f4f03551d"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 15.0,
+      "nearest": "a05550a0f29c6822",
+      "obstacle_net": "NRST",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "c6374aa792c0c95c"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 13.0,
+      "nearest": "f3a1989edad9046b",
+      "obstacle_net": "EXT_BAT",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "62981de7055a8037"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 28.812,
+      "nearest": "C20.1",
+      "obstacle_net": "OSC32_OUT",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "6d4ea55321503ff6"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 33.74,
+      "nearest": "LED1.2",
+      "obstacle_net": "PWR_A",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "508856f347fb13af"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 33.74,
+      "nearest": "LED2.2",
+      "obstacle_net": "LED_A",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "68bfd9cae85ee972"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 32.784,
+      "nearest": "R1.1",
+      "obstacle_net": "CC1_B",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "c668bf9759a63825"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 32.785,
+      "nearest": "R2.1",
+      "obstacle_net": "CC1_A",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "eb0b7c287b90bbc3"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 20.992,
+      "nearest": "R2.1",
+      "obstacle_net": "CC1_A",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "f61294fb3312102f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 32.785,
+      "nearest": "R4.1",
+      "obstacle_net": "CC2_A",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "7c824d680b16b3a9"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 32.784,
+      "nearest": "R9.1",
+      "obstacle_net": "BOOT0",
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "2196a899b92cde1b"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 33.784,
+      "nearest": "R15.1",
+      "obstacle_net": "BUZ_K",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "47b5613baa7fc75a"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 0.711,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "34e80158b989dc37"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 24.598,
+      "nearest": "a7362ceef03427f5",
+      "obstacle_net": "+3V3",
+      "mm": 0.711,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "c426dc37b469c967"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 18.0,
+      "nearest": "4fbb0c2b46689903",
+      "obstacle_net": "+5V",
+      "mm": 0.66,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "61443fbbb46681f5"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 18.0,
+      "nearest": "fc56441f77f90f7d",
+      "obstacle_net": "+5V",
+      "mm": 0.66,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "8662fec5f42fa761"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 0.864,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "e51a048cdb97a528"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 27.426,
+      "nearest": "500378883409ac1d",
+      "obstacle_net": "SPI_CS",
+      "mm": 0.66,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "54db2209a3e908d5"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 5.0,
+      "nearest": "2e77a87466b24708",
+      "obstacle_net": "USB_DP",
+      "mm": 0.144,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "8d9539458458ca60"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 3.562,
+      "nearest": "U5.48",
+      "obstacle_net": "+3V3",
+      "mm": 1.067,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "545a52b9a20be35f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 7.0,
+      "nearest": "a96a09166cb90811",
+      "obstacle_net": "USB_D+",
+      "mm": 0.072,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "0f1d40d1bf4fcf4e"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 7.0,
+      "nearest": "527115581b0604fb",
+      "obstacle_net": "USB_D+",
+      "mm": 1.981,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "4b5cc2e5b4d1d2c1"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "92f835cfda14e0ee"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 0.813,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "0068fff4b257221e"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 0.965,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "3f04cb6d5e5f8b80"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 23.778,
+      "nearest": "U7.B",
+      "obstacle_net": "EC_B",
+      "mm": 1.016,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "320e9e7f6f319bb1"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 40,
+      "nearest": null,
+      "obstacle_net": null,
+      "mm": 0.965,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "1db61ff87d61d2be"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 21.0,
+      "nearest": "9dae52152f787b98",
+      "obstacle_net": "BOOT0",
+      "mm": 1.016,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "1aa2879756b6e5f8"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 17.0,
+      "nearest": "ef1c39f54f09210a",
+      "obstacle_net": "BOOT0",
+      "mm": 1.016,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "091046ebb153deff"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.791,
+      "nearest": "USB1.A4B9",
+      "obstacle_net": "VBUS1",
+      "mm": 0.965,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "4978992344a9e351"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 11.575,
+      "nearest": "USB1.B4A9",
+      "obstacle_net": "VBUS1",
+      "mm": 1.149,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "54d50b22e8e4228f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.0,
+      "nearest": "b963927c5f4603b3",
+      "obstacle_net": "VBUS2",
+      "mm": 0.965,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "c881a304bef60e54"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 10.0,
+      "nearest": "c3ce9b280f4cf577",
+      "obstacle_net": "VBUS2",
+      "mm": 1.149,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "2fbecf805b844d6d",
+        "e26418277b24e9cb"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.042,
+      "nearest": "via",
+      "obstacle_net": "+3V3",
+      "mm": 7.69,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "9d16441d2954601d",
+        "a29b383973288658"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "+3V3",
+      "mm": 5.383,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "259c3a559bf65d99",
+        "2df4d69b8a827e72"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 4.0,
+      "nearest": "via",
+      "obstacle_net": "A3V3",
+      "mm": 7.913,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "307b801617fd92f7",
+        "6ca41fd0734f4995",
+        "dd15facd7213133a",
+        "ddb780b5687cad14"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "NRST",
+      "mm": 13.28,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "d3868dd44e2ced67"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 5.624,
+      "nearest": "C17.1",
+      "obstacle_net": "OSC_IN",
+      "mm": 4.742,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "9519d1901360ef4b"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 28.284,
+      "nearest": "C17.1",
+      "obstacle_net": "OSC_IN",
+      "mm": 0.914,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "075612092f761fea",
+        "1cc845241946a83b",
+        "e3356b726d4e4d37",
+        "fb12151ce4593781"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.344,
+      "nearest": "R15.1",
+      "obstacle_net": "BUZ_K",
+      "mm": 7.309,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "26357d452c07c757"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 9.042,
+      "nearest": "293d5353ae6f24f2",
+      "obstacle_net": "PA3",
+      "mm": 3.161,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "125277d00529a829",
+        "1afccbefae10cf5e",
+        "2846bafb359ec2cb",
+        "290fbec9feb00377",
+        "2cb2bc3c4c5cd387",
+        "5527454e305cc47f",
+        "7b540b0b8df884a4",
+        "97b4455f9d940eca"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.499,
+      "nearest": "3d930ba84433ae52",
+      "obstacle_net": "BUZ_B",
+      "mm": 8.287,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "2b42b15c22b8b748"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 10.572,
+      "nearest": "via",
+      "obstacle_net": "PA4",
+      "mm": 0.762,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "244e6f94321ff1a9",
+        "24e91ae539b9bad5",
+        "2f16cadfd8314d00",
+        "4a6d5eb23c637674",
+        "50d27a99bca61216",
+        "7a3ca1095c0aba14",
+        "b23b604aaa09deac",
+        "c13a9b7b046eca7e",
+        "cc16f6f8b86c6ec7"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "A3V3",
+      "mm": 26.073,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "23db0f20b5e77dcf"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 8.33,
+      "nearest": "008ab98a362dc315",
+      "obstacle_net": "BUZ_B",
+      "mm": 0.718,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "5ff21211314d4fda"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 11.0,
+      "nearest": "f04780804c524718",
+      "obstacle_net": "LED",
+      "mm": 0.287,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "1dc70bd826ece1f9",
+        "7f1e656e7028a89e",
+        "a385fd4936dfbd52",
+        "cbf9aa3d142ba27f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.971,
+      "nearest": "b2e43163d35f5999",
+      "obstacle_net": "LED",
+      "mm": 3.527,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "ffc52ba22ef3871a"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 11.0,
+      "nearest": "814372e4acf352a2",
+      "obstacle_net": "PB13",
+      "mm": 0.102,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "tracks": [
+        "0768e24e406985d0",
+        "3b95c8a6f1b84e52",
+        "9f9548f2994903bc",
+        "da34feb0d43f10b2"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.0,
+      "nearest": "via",
+      "obstacle_net": "EC_A",
+      "mm": 5.23,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "120410e5ffa71a6f",
+        "553282ff5030a2e0"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.284,
+      "nearest": "C17.1",
+      "obstacle_net": "OSC_IN",
+      "mm": 3.181,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "dc95756038c96d39"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 21.0,
+      "nearest": "c2cec99f4638cd4f",
+      "obstacle_net": "OSC_IN",
+      "mm": 0.051,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "2cf52c58227db8b5"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 2.441,
+      "nearest": "X1.3",
+      "obstacle_net": "OSC_OUT",
+      "mm": 2.443,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "tracks": [
+        "b8ffa83f35bd4714"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 21.0,
+      "nearest": "5e2622994c4a65c5",
+      "obstacle_net": "OSC_OUT",
+      "mm": 0.457,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBAT",
+      "layer": 1,
+      "tracks": [
+        "9f13c6597359e39f"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 24.598,
+      "nearest": "4ab27ece5c6e3279",
+      "obstacle_net": "OSC32_IN",
+      "mm": 0.406,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBAT",
+      "layer": 1,
+      "tracks": [
+        "7db4f9e20c5aa071"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 4.317,
+      "nearest": "U5.2",
+      "obstacle_net": "",
+      "mm": 1.724,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "VBAT",
+      "layer": 1,
+      "tracks": [
+        "8591491a1eaa0602",
+        "c239501b7d82f86b",
+        "c5fe876b8df8e432",
+        "e59efc8dde5d54fb",
+        "ed80ee8f8ad46f1a"
+      ],
+      "widths": [
+        10
+      ],
+      "min_clearance_at_20mil": 1.441,
+      "nearest": "D1.2",
+      "obstacle_net": "EXT_BAT",
+      "mm": 5.109,
+      "proposed": 10,
+      "final_mil": [
+        10
+      ]
+    },
+    {
+      "net": "VBUS1",
+      "layer": 1,
+      "tracks": [
+        "5e11c99efb79cdd1",
+        "8f2e8e5efe806be5"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 6.261,
+      "nearest": "USB1.B1A12",
+      "obstacle_net": "GND",
+      "mm": 2.964,
+      "proposed": 10,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS1",
+      "layer": 1,
+      "tracks": [
+        "62cf0cb5f4fdbd3e"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 6.261,
+      "nearest": "USB1.B1A12",
+      "obstacle_net": "GND",
+      "mm": 0.144,
+      "proposed": 10,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS1",
+      "layer": 1,
+      "tracks": [
+        "b7720cbf28cebb3d"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 10.086,
+      "nearest": "USB1.B5",
+      "obstacle_net": "CC1_B",
+      "mm": 0.305,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS1",
+      "layer": 1,
+      "tracks": [
+        "adfcd822e550d0e9"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 25.991,
+      "nearest": "USB1.A8",
+      "obstacle_net": "",
+      "mm": 1.118,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS1",
+      "layer": 2,
+      "tracks": [
+        "08ec605e4e9ce38c"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 37.479,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 3.15,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS1",
+      "layer": 1,
+      "tracks": [
+        "2458e351292ee879",
+        "d8ec17d3fa6505a0"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 8.594,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 1.747,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS2",
+      "layer": 1,
+      "tracks": [
+        "327d1036cdba5a2e",
+        "846d5d75d6a901a2",
+        "8f2474dbeac0c758"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 6.638,
+      "nearest": "USB2.B5",
+      "obstacle_net": "CC2_B",
+      "mm": 4.755,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS2",
+      "layer": 1,
+      "tracks": [
+        "bc4e6b9b564100a7"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 6.638,
+      "nearest": "USB2.B5",
+      "obstacle_net": "CC2_B",
+      "mm": 0.144,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS2",
+      "layer": 1,
+      "tracks": [
+        "c3ce9b280f4cf577"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 9.71,
+      "nearest": "USB2.B1A12",
+      "obstacle_net": "GND",
+      "mm": 0.305,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS2",
+      "layer": 1,
+      "tracks": [
+        "4dc58da64ebce6a2"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 9.0,
+      "nearest": "a96a09166cb90811",
+      "obstacle_net": "USB_D+",
+      "mm": 1.676,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS2",
+      "layer": 2,
+      "tracks": [
+        "e8b36831d659b86e"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 39.362,
+      "nearest": "via",
+      "obstacle_net": "GND",
+      "mm": 3.15,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS2",
+      "layer": 1,
+      "tracks": [
+        "84a940c7da4ff6a5",
+        "b963927c5f4603b3"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 6.606,
+      "nearest": "USB2.A1B12",
+      "obstacle_net": "GND",
+      "mm": 1.382,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS2",
+      "layer": 1,
+      "tracks": [
+        "baf1a90056faa7d6"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 6.606,
+      "nearest": "USB2.A1B12",
+      "obstacle_net": "GND",
+      "mm": 0.144,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    },
+    {
+      "net": "VBUS2",
+      "layer": 1,
+      "tracks": [
+        "faee43fc04c06855"
+      ],
+      "widths": [
+        20
+      ],
+      "min_clearance_at_20mil": 9.751,
+      "nearest": "USB2.B8",
+      "obstacle_net": "",
+      "mm": 0.305,
+      "proposed": 20,
+      "final_mil": [
+        20
+      ]
+    }
+  ]
+}

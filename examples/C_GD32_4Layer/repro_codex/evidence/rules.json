@@ -1,0 +1,523 @@
+{
+  "skill": "boardcraft-contest",
+  "version": "1.0.0",
+  "stage_plans": {
+    "schematic": {
+      "schema_version": 1,
+      "skill_version": "1.0.0",
+      "project": "BoardCraft_C_Codex",
+      "revision": "8968a070702f9afa",
+      "source_sha256": "8968a070702f9afa1f102c3323536030bd079be71d2713d18b1ee5c8f8c2ef96",
+      "stage": "schematic",
+      "modules": {
+        "analog": {
+          "references": [
+            "references/power-ground.md",
+            "references/verification.md"
+          ],
+          "rules": [
+            "PCB-V09"
+          ],
+          "trigger": "sensitive analog signal path",
+          "evidence_required": true
+        },
+        "common": {
+          "references": [
+            "references/design-workflow.md"
+          ],
+          "rules": [
+            "HW-01–07"
+          ],
+          "trigger": "all hardware tasks",
+          "evidence_required": true
+        },
+        "crystal": {
+          "references": [
+            "references/differential-crystal.md"
+          ],
+          "rules": [
+            "PCB-L18/L19"
+          ],
+          "trigger": "oscillator sensitive loop",
+          "evidence_required": true
+        },
+        "high-speed": {
+          "references": [
+            "references/differential-crystal.md"
+          ],
+          "rules": [
+            "PCB-R14/R17"
+          ],
+          "trigger": "edge/timing/interface-qualified high speed",
+          "evidence_required": true
+        },
+        "power": {
+          "references": [
+            "references/power-ground.md"
+          ],
+          "rules": [
+            "PCB-L01/L17/L20/L22",
+            "PCB-G06/G08",
+            "PCB-R11/R12"
+          ],
+          "trigger": "PCB supply and complete return review",
+          "evidence_required": true
+        },
+        "schematic": {
+          "references": [
+            "references/schematic-style.md",
+            "references/easyeda-schematic.md"
+          ],
+          "rules": [
+            "SCH-01–34"
+          ],
+          "trigger": "schematic editing/review",
+          "evidence_required": true
+        }
+      },
+      "classification": {
+        "analog": {
+          "state": "present",
+          "evidence": "inventory.json / MCU 模拟供电"
+        },
+        "crystal": {
+          "state": "present",
+          "evidence": "inventory.json / OSC32_IN, OSC32_OUT, OSC_IN, OSC_OUT"
+        },
+        "differential": {
+          "state": "present",
+          "evidence": "inventory.json / USB_D+, USB_D-"
+        },
+        "fpc": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        },
+        "high_speed": {
+          "state": "present",
+          "evidence": "inventory.json / PA13/SWDIO, PA14/SWCLK"
+        },
+        "power": {
+          "state": "present",
+          "evidence": "inventory.json / +5V, 3V3"
+        },
+        "rf": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        },
+        "switching_power": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        }
+      },
+      "unresolved": [],
+      "routing_status": "classified",
+      "evidence_status": "not_checked",
+      "note": "Classification is not electrical, DRC or stage approval."
+    },
+    "layout": {
+      "schema_version": 1,
+      "skill_version": "1.0.0",
+      "project": "BoardCraft_C_Codex",
+      "revision": "8968a070702f9afa",
+      "source_sha256": "8968a070702f9afa1f102c3323536030bd079be71d2713d18b1ee5c8f8c2ef96",
+      "stage": "layout",
+      "modules": {
+        "analog": {
+          "references": [
+            "references/power-ground.md",
+            "references/verification.md"
+          ],
+          "rules": [
+            "PCB-V09"
+          ],
+          "trigger": "sensitive analog signal path",
+          "evidence_required": true
+        },
+        "common": {
+          "references": [
+            "references/design-workflow.md"
+          ],
+          "rules": [
+            "HW-01–07"
+          ],
+          "trigger": "all hardware tasks",
+          "evidence_required": true
+        },
+        "crystal": {
+          "references": [
+            "references/differential-crystal.md"
+          ],
+          "rules": [
+            "PCB-L18/L19"
+          ],
+          "trigger": "oscillator sensitive loop",
+          "evidence_required": true
+        },
+        "high-speed": {
+          "references": [
+            "references/differential-crystal.md"
+          ],
+          "rules": [
+            "PCB-R14/R17"
+          ],
+          "trigger": "edge/timing/interface-qualified high speed",
+          "evidence_required": true
+        },
+        "pcb": {
+          "references": [
+            "references/layout-manufacturing.md",
+            "references/pcb-stage-review.md",
+            "references/verification.md"
+          ],
+          "rules": [
+            "PCB-V07",
+            "PCB-V08",
+            "PCB-V09",
+            "PCB-P11",
+            "PCB-V04"
+          ],
+          "trigger": "PCB layout/routing/final",
+          "evidence_required": true
+        },
+        "power": {
+          "references": [
+            "references/power-ground.md"
+          ],
+          "rules": [
+            "PCB-L01/L17/L20/L22",
+            "PCB-G06/G08",
+            "PCB-R11/R12"
+          ],
+          "trigger": "PCB supply and complete return review",
+          "evidence_required": true
+        },
+        "silkscreen": {
+          "references": [
+            "references/pcb-silkscreen.md"
+          ],
+          "rules": [
+            "PCB-V02"
+          ],
+          "trigger": "PCB text and manufacturing output",
+          "evidence_required": true
+        }
+      },
+      "classification": {
+        "analog": {
+          "state": "present",
+          "evidence": "inventory.json / MCU 模拟供电"
+        },
+        "crystal": {
+          "state": "present",
+          "evidence": "inventory.json / OSC32_IN, OSC32_OUT, OSC_IN, OSC_OUT"
+        },
+        "differential": {
+          "state": "present",
+          "evidence": "inventory.json / USB_D+, USB_D-"
+        },
+        "fpc": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        },
+        "high_speed": {
+          "state": "present",
+          "evidence": "inventory.json / PA13/SWDIO, PA14/SWCLK"
+        },
+        "power": {
+          "state": "present",
+          "evidence": "inventory.json / +5V, 3V3"
+        },
+        "rf": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        },
+        "switching_power": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        }
+      },
+      "unresolved": [],
+      "routing_status": "classified",
+      "evidence_status": "not_checked",
+      "note": "Classification is not electrical, DRC or stage approval."
+    },
+    "routing": {
+      "schema_version": 1,
+      "skill_version": "1.0.0",
+      "project": "BoardCraft_C_Codex",
+      "revision": "8968a070702f9afa",
+      "source_sha256": "8968a070702f9afa1f102c3323536030bd079be71d2713d18b1ee5c8f8c2ef96",
+      "stage": "routing",
+      "modules": {
+        "analog": {
+          "references": [
+            "references/power-ground.md",
+            "references/verification.md"
+          ],
+          "rules": [
+            "PCB-V09"
+          ],
+          "trigger": "sensitive analog signal path",
+          "evidence_required": true
+        },
+        "common": {
+          "references": [
+            "references/design-workflow.md"
+          ],
+          "rules": [
+            "HW-01–07"
+          ],
+          "trigger": "all hardware tasks",
+          "evidence_required": true
+        },
+        "crystal": {
+          "references": [
+            "references/differential-crystal.md"
+          ],
+          "rules": [
+            "PCB-L18/L19"
+          ],
+          "trigger": "oscillator sensitive loop",
+          "evidence_required": true
+        },
+        "high-speed": {
+          "references": [
+            "references/differential-crystal.md"
+          ],
+          "rules": [
+            "PCB-R14/R17"
+          ],
+          "trigger": "edge/timing/interface-qualified high speed",
+          "evidence_required": true
+        },
+        "pcb": {
+          "references": [
+            "references/layout-manufacturing.md",
+            "references/pcb-stage-review.md",
+            "references/verification.md"
+          ],
+          "rules": [
+            "PCB-V07",
+            "PCB-V08",
+            "PCB-V09",
+            "PCB-P11",
+            "PCB-V04"
+          ],
+          "trigger": "PCB layout/routing/final",
+          "evidence_required": true
+        },
+        "power": {
+          "references": [
+            "references/power-ground.md"
+          ],
+          "rules": [
+            "PCB-L01/L17/L20/L22",
+            "PCB-G06/G08",
+            "PCB-R11/R12"
+          ],
+          "trigger": "PCB supply and complete return review",
+          "evidence_required": true
+        },
+        "silkscreen": {
+          "references": [
+            "references/pcb-silkscreen.md"
+          ],
+          "rules": [
+            "PCB-V02"
+          ],
+          "trigger": "PCB text and manufacturing output",
+          "evidence_required": true
+        }
+      },
+      "classification": {
+        "analog": {
+          "state": "present",
+          "evidence": "inventory.json / MCU 模拟供电"
+        },
+        "crystal": {
+          "state": "present",
+          "evidence": "inventory.json / OSC32_IN, OSC32_OUT, OSC_IN, OSC_OUT"
+        },
+        "differential": {
+          "state": "present",
+          "evidence": "inventory.json / USB_D+, USB_D-"
+        },
+        "fpc": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        },
+        "high_speed": {
+          "state": "present",
+          "evidence": "inventory.json / PA13/SWDIO, PA14/SWCLK"
+        },
+        "power": {
+          "state": "present",
+          "evidence": "inventory.json / +5V, 3V3"
+        },
+        "rf": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        },
+        "switching_power": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        }
+      },
+      "unresolved": [],
+      "routing_status": "classified",
+      "evidence_status": "not_checked",
+      "note": "Classification is not electrical, DRC or stage approval."
+    },
+    "final": {
+      "schema_version": 1,
+      "skill_version": "1.0.0",
+      "project": "BoardCraft_C_Codex",
+      "revision": "8968a070702f9afa",
+      "source_sha256": "8968a070702f9afa1f102c3323536030bd079be71d2713d18b1ee5c8f8c2ef96",
+      "stage": "final",
+      "modules": {
+        "analog": {
+          "references": [
+            "references/power-ground.md",
+            "references/verification.md"
+          ],
+          "rules": [
+            "PCB-V09"
+          ],
+          "trigger": "sensitive analog signal path",
+          "evidence_required": true
+        },
+        "common": {
+          "references": [
+            "references/design-workflow.md"
+          ],
+          "rules": [
+            "HW-01–07"
+          ],
+          "trigger": "all hardware tasks",
+          "evidence_required": true
+        },
+        "crystal": {
+          "references": [
+            "references/differential-crystal.md"
+          ],
+          "rules": [
+            "PCB-L18/L19"
+          ],
+          "trigger": "oscillator sensitive loop",
+          "evidence_required": true
+        },
+        "high-speed": {
+          "references": [
+            "references/differential-crystal.md"
+          ],
+          "rules": [
+            "PCB-R14/R17"
+          ],
+          "trigger": "edge/timing/interface-qualified high speed",
+          "evidence_required": true
+        },
+        "pcb": {
+          "references": [
+            "references/layout-manufacturing.md",
+            "references/pcb-stage-review.md",
+            "references/verification.md"
+          ],
+          "rules": [
+            "PCB-V07",
+            "PCB-V08",
+            "PCB-V09",
+            "PCB-P11",
+            "PCB-V04"
+          ],
+          "trigger": "PCB layout/routing/final",
+          "evidence_required": true
+        },
+        "power": {
+          "references": [
+            "references/power-ground.md"
+          ],
+          "rules": [
+            "PCB-L01/L17/L20/L22",
+            "PCB-G06/G08",
+            "PCB-R11/R12"
+          ],
+          "trigger": "PCB supply and complete return review",
+          "evidence_required": true
+        },
+        "silkscreen": {
+          "references": [
+            "references/pcb-silkscreen.md"
+          ],
+          "rules": [
+            "PCB-V02"
+          ],
+          "trigger": "PCB text and manufacturing output",
+          "evidence_required": true
+        }
+      },
+      "classification": {
+        "analog": {
+          "state": "present",
+          "evidence": "inventory.json / MCU 模拟供电"
+        },
+        "crystal": {
+          "state": "present",
+          "evidence": "inventory.json / OSC32_IN, OSC32_OUT, OSC_IN, OSC_OUT"
+        },
+        "differential": {
+          "state": "present",
+          "evidence": "inventory.json / USB_D+, USB_D-"
+        },
+        "fpc": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        },
+        "high_speed": {
+          "state": "present",
+          "evidence": "inventory.json / PA13/SWDIO, PA14/SWCLK"
+        },
+        "power": {
+          "state": "present",
+          "evidence": "inventory.json / +5V, 3V3"
+        },
+        "rf": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        },
+        "switching_power": {
+          "state": "absent",
+          "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+        }
+      },
+      "unresolved": [],
+      "routing_status": "classified",
+      "evidence_status": "not_checked",
+      "note": "Classification is not electrical, DRC or stage approval."
+    }
+  },
+  "coverage": {
+    "schematic": [],
+    "layout": [],
+    "routing": [],
+    "final": []
+  },
+  "available_contest_references": {
+    "cert-exam-rules.md": "9aff5dc1fbc1f982a40f91aa178ac6c412e74289d32eabfbd16cf083a216a051",
+    "eda-cli-driving.md": "10783a107987d79aee4ad6898d788dffcf223099ef66baece5cd2e1a7b1fc920",
+    "evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+    "power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+    "schematic-style.md": "0fc2fbe76f319798123f497dbd7e5b48779aea7b3779c756bc9744da66ba5d2c",
+    "task-routing-lite.md": "ca3de09017bc2f3a2278f37f85e3a703ea1bbe90e4640726f32eb5ffaa7d9fcf",
+    "verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331"
+  },
+  "unbundled_profile_references": [
+    "references/design-workflow.md",
+    "references/differential-crystal.md",
+    "references/easyeda-schematic.md",
+    "references/layout-manufacturing.md",
+    "references/pcb-silkscreen.md",
+    "references/pcb-stage-review.md"
+  ],
+  "scope": "参赛版规则分类。CERT 专用参数仅用于 E。缺少的索引文件不视作已读，工作区规范独立核验。"
+}

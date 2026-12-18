@@ -1,0 +1,1980 @@
+{
+  "project": "BoardCraft_D_U6_GND",
+  "revision": "ea263724fc267252",
+  "source_sha256": "ea263724fc267252f39288fff7e6ad8a61e12acf04b9011d4c9a1afc3b40d4f8",
+  "schematic_sha256": "5f4cfce57b9ef9b8c0169ebb9dbbd616edff67498570a5bd8767f83e3de51106",
+  "layers": 2,
+  "components": [
+    {
+      "ref": "C1",
+      "role": "电容",
+      "part": "CL21A226MAQNNNE",
+      "evidence": "PCB1.epcb2 / COMPONENT 9ca78eef1f51edfd",
+      "layer": 1,
+      "xy_mm": [
+        16.383,
+        33.655
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C2",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 226c9a9121400171",
+      "layer": 1,
+      "xy_mm": [
+        18.415,
+        33.909
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C3",
+      "role": "电容",
+      "part": "CL21A226MAQNNNE",
+      "evidence": "PCB1.epcb2 / COMPONENT 7cda378ffac7e051",
+      "layer": 1,
+      "xy_mm": [
+        31.75,
+        32.004
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C4",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT cb86ef58bb097286",
+      "layer": 1,
+      "xy_mm": [
+        33.782,
+        32.258
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C5",
+      "role": "电容",
+      "part": "CL10A105KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT e90852f6285353d7",
+      "layer": 1,
+      "xy_mm": [
+        16.256,
+        45.339
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C6",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 8686a82bbaf38d18",
+      "layer": 1,
+      "xy_mm": [
+        18.161,
+        45.339
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C7",
+      "role": "电容",
+      "part": "CL10A105KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 4cadf49339964f8c",
+      "layer": 1,
+      "xy_mm": [
+        22.225,
+        48.895
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C8",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 0a775da139c6bb48",
+      "layer": 1,
+      "xy_mm": [
+        24.13,
+        48.895
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C9",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 219afe2bee0f29a0",
+      "layer": 1,
+      "xy_mm": [
+        27.813,
+        42.926
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "C10",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT f78994483cddc4ab",
+      "layer": 1,
+      "xy_mm": [
+        27.813,
+        39.116
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "C11",
+      "role": "电容",
+      "part": "CL10B223KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT f64d5f58fa31925d",
+      "layer": 1,
+      "xy_mm": [
+        64.262,
+        26.416
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C12",
+      "role": "电容",
+      "part": "CL10B223KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 292e553122b52cbd",
+      "layer": 1,
+      "xy_mm": [
+        83.566,
+        38.481
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C13",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 7867d34d26c75e3d",
+      "layer": 1,
+      "xy_mm": [
+        74.041,
+        23.749
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C14",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 648618196bd398e5",
+      "layer": 1,
+      "xy_mm": [
+        68.199,
+        26.289
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "C15",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 9897cf8164627fcd",
+      "layer": 1,
+      "xy_mm": [
+        45.847,
+        20.193
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C16",
+      "role": "电容",
+      "part": "CL10A105KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 22f32ae620713b17",
+      "layer": 1,
+      "xy_mm": [
+        43.434,
+        26.035
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "C17",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 25d2caa67b3e2070",
+      "layer": 1,
+      "xy_mm": [
+        50.735,
+        22.4648
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C18",
+      "role": "电容",
+      "part": "CL10C330JB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 301b6cb2adcf95d3",
+      "layer": 1,
+      "xy_mm": [
+        49.403,
+        19.431
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C19",
+      "role": "电容",
+      "part": "CL10C330JB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 4eb1c79f6dbd3852",
+      "layer": 1,
+      "xy_mm": [
+        55.753,
+        19.685
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C20",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT bbd2b1e7fbb8f054",
+      "layer": 1,
+      "xy_mm": [
+        72.39,
+        27.813
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "C21",
+      "role": "电容",
+      "part": "CL10A105KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 5cabba4ec22ecee5",
+      "layer": 1,
+      "xy_mm": [
+        65.659,
+        35.306
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "C22",
+      "role": "电容",
+      "part": "CL10A105KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 1306532ee7216b2a",
+      "layer": 1,
+      "xy_mm": [
+        67.31,
+        39.243
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C23",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 1b2a730ae3b67dbb",
+      "layer": 1,
+      "xy_mm": [
+        59.309,
+        40.767
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "C24",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT f309957374b843fd",
+      "layer": 1,
+      "xy_mm": [
+        73.914,
+        36.322
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C25",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 3438c80d1ed961d8",
+      "layer": 1,
+      "xy_mm": [
+        83.185,
+        28.702
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C26",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT 9c756b2b109a0da8",
+      "layer": 1,
+      "xy_mm": [
+        19.05,
+        20.066
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "C27",
+      "role": "电容",
+      "part": "CL10B104KB8NNNC",
+      "evidence": "PCB1.epcb2 / COMPONENT df6a236f0e445d55",
+      "layer": 1,
+      "xy_mm": [
+        25.4,
+        20.193
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "CN1",
+      "role": "接线端子",
+      "part": "XY118-5.0-2P",
+      "evidence": "PCB1.epcb2 / COMPONENT 01a7d84501f1aa1c",
+      "layer": 1,
+      "xy_mm": [
+        92.985,
+        19.9366
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "CN2",
+      "role": "接线端子",
+      "part": "XY118-5.0-2P",
+      "evidence": "PCB1.epcb2 / COMPONENT b53985f2ab5afd2b",
+      "layer": 1,
+      "xy_mm": [
+        92.985,
+        39.9366
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "CN3",
+      "role": "接线端子",
+      "part": "XY118-5.0-2P",
+      "evidence": "PCB1.epcb2 / COMPONENT 9cc84ea13566b3a6",
+      "layer": 1,
+      "xy_mm": [
+        10.985,
+        19.9366
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "D1",
+      "role": "二极管",
+      "part": "SS34_C8678",
+      "evidence": "PCB1.epcb2 / COMPONENT 8c4f4a91574ca1d7",
+      "layer": 1,
+      "xy_mm": [
+        27.305,
+        33.02
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "D2",
+      "role": "二极管",
+      "part": "SMF24A_C19077514",
+      "evidence": "PCB1.epcb2 / COMPONENT 6e687193019dfda2",
+      "layer": 1,
+      "xy_mm": [
+        79.756,
+        29.337
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "D3",
+      "role": "二极管",
+      "part": "B5817W_C7420328",
+      "evidence": "PCB1.epcb2 / COMPONENT 8f0fc1baae77def5",
+      "layer": 1,
+      "xy_mm": [
+        22.352,
+        20.828
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "D4",
+      "role": "二极管",
+      "part": "B5817W_C7420328",
+      "evidence": "PCB1.epcb2 / COMPONENT 59583aaf28e0aba3",
+      "layer": 1,
+      "xy_mm": [
+        22.352,
+        18.415
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "H1",
+      "role": "排针",
+      "part": "2.54-1*4P母",
+      "evidence": "PCB1.epcb2 / COMPONENT 6788878e397bf761",
+      "layer": 1,
+      "xy_mm": [
+        51.985,
+        50.937
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "H2",
+      "role": "排针",
+      "part": "PZ254V-11-04P",
+      "evidence": "PCB1.epcb2 / COMPONENT 9c001cb6779b70e1",
+      "layer": 1,
+      "xy_mm": [
+        31.985,
+        50.937
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "L1",
+      "role": "电感",
+      "part": "YSPI0630A-220M",
+      "evidence": "PCB1.epcb2 / COMPONENT 7a592479ea4421f6",
+      "layer": 1,
+      "xy_mm": [
+        22.098,
+        27.686
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "Q1",
+      "role": "晶体管",
+      "part": "2SD882_C842818",
+      "evidence": "PCB1.epcb2 / COMPONENT e233c5ac8242b536",
+      "layer": 1,
+      "xy_mm": [
+        77.343,
+        23.241
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "Q2",
+      "role": "晶体管",
+      "part": "2SD882_C842818",
+      "evidence": "PCB1.epcb2 / COMPONENT b25902c77ba7ddd9",
+      "layer": 1,
+      "xy_mm": [
+        63.5,
+        40.005
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "R1",
+      "role": "电阻",
+      "part": "0603WAF5101T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 00b7b68586e95aab",
+      "layer": 1,
+      "xy_mm": [
+        11.684,
+        34.036
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "R2",
+      "role": "电阻",
+      "part": "0603WAF5101T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT d13547215e66d170",
+      "layer": 1,
+      "xy_mm": [
+        11.684,
+        45.847
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "R3",
+      "role": "电阻",
+      "part": "0603WAF5102T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 674e905f65e0d6ed",
+      "layer": 1,
+      "xy_mm": [
+        25.527,
+        35.433
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "R4",
+      "role": "电阻",
+      "part": "0603WAF2701T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 6c227634ee6acb57",
+      "layer": 1,
+      "xy_mm": [
+        25.527,
+        37.084
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "R5",
+      "role": "电阻",
+      "part": "0603WAF1002T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 773f78711b68492f",
+      "layer": 1,
+      "xy_mm": [
+        62.484,
+        26.416
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "R6",
+      "role": "电阻",
+      "part": "0603WAF1002T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 442a11a7fba34852",
+      "layer": 1,
+      "xy_mm": [
+        83.566,
+        35.433
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "R7",
+      "role": "电阻",
+      "part": "0603WAF1002T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 0f66c357e302de4e",
+      "layer": 1,
+      "xy_mm": [
+        81.534,
+        25.654
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "R8",
+      "role": "电阻",
+      "part": "0603WAF2002T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT e4585fbf7f1dded1",
+      "layer": 1,
+      "xy_mm": [
+        81.534,
+        23.876
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "R9",
+      "role": "电阻",
+      "part": "RT0805BRD07100RL",
+      "evidence": "PCB1.epcb2 / COMPONENT 2d8fb6f6a7b7ee31",
+      "layer": 1,
+      "xy_mm": [
+        82.296,
+        20.955
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "R10",
+      "role": "电阻",
+      "part": "ARG05BTC0020",
+      "evidence": "PCB1.epcb2 / COMPONENT 8d2dc1474a0b414f",
+      "layer": 1,
+      "xy_mm": [
+        67.818,
+        18.415
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "R11",
+      "role": "电阻",
+      "part": "0603WAF1002T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 20473d08aad761a2",
+      "layer": 1,
+      "xy_mm": [
+        44.069,
+        21.59
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "R12",
+      "role": "电阻",
+      "part": "0603WAF1002T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 910bc5f426691f98",
+      "layer": 1,
+      "xy_mm": [
+        65.786,
+        29.464
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "R13",
+      "role": "电阻",
+      "part": "0603WAF1002T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT f19ab81f0a6af0e0",
+      "layer": 1,
+      "xy_mm": [
+        68.326,
+        27.94
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "R14",
+      "role": "电阻",
+      "part": "0603WAF1003T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT a39974485e6507c3",
+      "layer": 1,
+      "xy_mm": [
+        69.088,
+        39.243
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "R15",
+      "role": "电阻",
+      "part": "RT0805BRD07100RL",
+      "evidence": "PCB1.epcb2 / COMPONENT 8ccb430de76290b1",
+      "layer": 1,
+      "xy_mm": [
+        82.423,
+        32.512
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "R16",
+      "role": "电阻",
+      "part": "ARG06BTC0150",
+      "evidence": "PCB1.epcb2 / COMPONENT fdb041f8d734b1d4",
+      "layer": 1,
+      "xy_mm": [
+        85.598,
+        30.861
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "R17",
+      "role": "电阻",
+      "part": "0603WAF1003T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 05f2b948f80275f9",
+      "layer": 1,
+      "xy_mm": [
+        76.073,
+        41.021
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "R18",
+      "role": "电阻",
+      "part": "0603WAF1003T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 1119fc8ecb299cca",
+      "layer": 1,
+      "xy_mm": [
+        76.073,
+        44.069
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "R19",
+      "role": "电阻",
+      "part": "0603WAF1003T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT 1e988233e5517c99",
+      "layer": 1,
+      "xy_mm": [
+        76.835,
+        33.401
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "R20",
+      "role": "电阻",
+      "part": "0603WAF1003T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT b2cae9390b842893",
+      "layer": 1,
+      "xy_mm": [
+        76.835,
+        31.75
+      ],
+      "rotation": 180,
+      "locked": false
+    },
+    {
+      "ref": "R21",
+      "role": "电阻",
+      "part": "0603WAF1500T5E",
+      "evidence": "PCB1.epcb2 / COMPONENT d7721a497815dd19",
+      "layer": 1,
+      "xy_mm": [
+        17.272,
+        20.066
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "SW1",
+      "role": "开关",
+      "part": "KH-6X6X5H-STM",
+      "evidence": "PCB1.epcb2 / COMPONENT df952e0cdb43050d",
+      "layer": 1,
+      "xy_mm": [
+        24.9851,
+        8.9371
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "SW2",
+      "role": "开关",
+      "part": "KH-6X6X5H-STM",
+      "evidence": "PCB1.epcb2 / COMPONENT 62408e35067916cc",
+      "layer": 1,
+      "xy_mm": [
+        42.9849,
+        8.9371
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "SW3",
+      "role": "开关",
+      "part": "KH-6X6X5H-STM",
+      "evidence": "PCB1.epcb2 / COMPONENT b074876e63be011a",
+      "layer": 1,
+      "xy_mm": [
+        60.9851,
+        8.9371
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "SW4",
+      "role": "开关",
+      "part": "KH-6X6X5H-STM",
+      "evidence": "PCB1.epcb2 / COMPONENT 426a6f1e5c549769",
+      "layer": 1,
+      "xy_mm": [
+        78.9849,
+        8.9371
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "U1",
+      "role": "芯片或模块",
+      "part": "MT3608B",
+      "evidence": "PCB1.epcb2 / COMPONENT 63353a0b0dd14051",
+      "layer": 1,
+      "xy_mm": [
+        21.59,
+        34.671
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "U2",
+      "role": "芯片或模块",
+      "part": "TLV75733PDBVR",
+      "evidence": "PCB1.epcb2 / COMPONENT d82ade617524e8b4",
+      "layer": 1,
+      "xy_mm": [
+        21.082,
+        45.593
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "U3",
+      "role": "芯片或模块",
+      "part": "CH340N",
+      "evidence": "PCB1.epcb2 / COMPONENT d9d0e00e4ce243db",
+      "layer": 1,
+      "xy_mm": [
+        21.971,
+        41.021
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "U4",
+      "role": "芯片或模块",
+      "part": "LM324PWRG",
+      "evidence": "PCB1.epcb2 / COMPONENT cd70d75abababa2f",
+      "layer": 1,
+      "xy_mm": [
+        78.867,
+        37.084
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "U5",
+      "role": "芯片或模块",
+      "part": "INA199A1DCKR",
+      "evidence": "PCB1.epcb2 / COMPONENT c32ae270cc04d57f",
+      "layer": 1,
+      "xy_mm": [
+        68.199,
+        24.003
+      ],
+      "rotation": 90,
+      "locked": false
+    },
+    {
+      "ref": "U6",
+      "role": "芯片或模块",
+      "part": "STM32G071C8T6",
+      "evidence": "PCB1.epcb2 / COMPONENT 5a605ceabafa64b5",
+      "layer": 1,
+      "xy_mm": [
+        51.985,
+        28.937
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "U7",
+      "role": "芯片或模块",
+      "part": "GP8212S-TC50-EW",
+      "evidence": "PCB1.epcb2 / COMPONENT b7aee12f5f62216c",
+      "layer": 1,
+      "xy_mm": [
+        69.723,
+        32.385
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "U8",
+      "role": "芯片或模块",
+      "part": "LMV321IDBVR_C7972",
+      "evidence": "PCB1.epcb2 / COMPONENT 8d6adbd9129049aa",
+      "layer": 1,
+      "xy_mm": [
+        28.067,
+        19.558
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "USB1",
+      "role": "USB 插座",
+      "part": "TYPE-C 16PIN 2MD(073)",
+      "evidence": "PCB1.epcb2 / COMPONENT cd06e74d5a4a3504",
+      "layer": 1,
+      "xy_mm": [
+        11.9847,
+        39.9366
+      ],
+      "rotation": 270,
+      "locked": false
+    },
+    {
+      "ref": "X1",
+      "role": "晶体",
+      "part": "X32258MSB4SI",
+      "evidence": "PCB1.epcb2 / COMPONENT fbb27e848e03d456",
+      "layer": 1,
+      "xy_mm": [
+        52.705,
+        19.558
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "SCREW1",
+      "role": "机械孔",
+      "part": "M3螺丝",
+      "evidence": "PCB1.epcb2 / COMPONENT d01cc21dd6f21270",
+      "layer": 1,
+      "xy_mm": [
+        9.9851,
+        50.9368
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "SCREW2",
+      "role": "机械孔",
+      "part": "M3螺丝",
+      "evidence": "PCB1.epcb2 / COMPONENT 2e9b1491aaaa0994",
+      "layer": 1,
+      "xy_mm": [
+        93.985,
+        50.9368
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "SCREW3",
+      "role": "机械孔",
+      "part": "M3螺丝",
+      "evidence": "PCB1.epcb2 / COMPONENT f31b4b9d6ca9cb4b",
+      "layer": 1,
+      "xy_mm": [
+        9.9851,
+        6.9366
+      ],
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "ref": "SCREW4",
+      "role": "机械孔",
+      "part": "M3螺丝",
+      "evidence": "PCB1.epcb2 / COMPONENT 2e56fa1e32fc24e1",
+      "layer": 1,
+      "xy_mm": [
+        93.985,
+        6.9366
+      ],
+      "rotation": 0,
+      "locked": false
+    }
+  ],
+  "nets": [
+    {
+      "name": "$1N127",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U7.8, C21.2",
+      "pins": [
+        "U7.8",
+        "C21.2"
+      ],
+      "vias": 0,
+      "line_mm": 1.464,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 2
+      }
+    },
+    {
+      "name": "$1N128",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U7.7, C22.1, Q2.1, R14.2",
+      "pins": [
+        "U7.7",
+        "C22.1",
+        "Q2.1",
+        "R14.2"
+      ],
+      "vias": 0,
+      "line_mm": 7.573,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 5
+      }
+    },
+    {
+      "name": "$1N134",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U4.5, C25.1, R15.1, R16.2, D2.1",
+      "pins": [
+        "U4.5",
+        "C25.1",
+        "R15.1",
+        "R16.2",
+        "D2.1"
+      ],
+      "vias": 2,
+      "line_mm": 15.155,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "10": 13
+      }
+    },
+    {
+      "name": "$1N135",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U4.3, Q2.3, R15.2",
+      "pins": [
+        "U4.3",
+        "Q2.3",
+        "R15.2"
+      ],
+      "vias": 2,
+      "line_mm": 23.091,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "10": 10
+      }
+    },
+    {
+      "name": "$1N145",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / CN2.1, R16.1",
+      "pins": [
+        "CN2.1",
+        "R16.1"
+      ],
+      "vias": 0,
+      "line_mm": 9.498,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 2
+      }
+    },
+    {
+      "name": "$1N147",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U4.6, U4.7, R19.1",
+      "pins": [
+        "U4.6",
+        "U4.7",
+        "R19.1"
+      ],
+      "vias": 0,
+      "line_mm": 2.389,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "$1N150",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U4.1, U4.2, R17.1",
+      "pins": [
+        "U4.1",
+        "U4.2",
+        "R17.1"
+      ],
+      "vias": 0,
+      "line_mm": 1.886,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "$1N151",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U4.10, R17.2, R18.1",
+      "pins": [
+        "U4.10",
+        "R17.2",
+        "R18.1"
+      ],
+      "vias": 0,
+      "line_mm": 10.612,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 6
+      }
+    },
+    {
+      "name": "$1N152",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U4.9, R19.2, R20.1",
+      "pins": [
+        "U4.9",
+        "R19.2",
+        "R20.1"
+      ],
+      "vias": 0,
+      "line_mm": 6.717,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "$1N156",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / C26.1, CN3.1, R21.2, U8.1, D3.1, D4.2",
+      "pins": [
+        "C26.1",
+        "CN3.1",
+        "R21.2",
+        "U8.1",
+        "D3.1",
+        "D4.2"
+      ],
+      "vias": 0,
+      "line_mm": 20.589,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 13
+      }
+    },
+    {
+      "name": "$1N166",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / Q1.1, U4.14",
+      "pins": [
+        "Q1.1",
+        "U4.14"
+      ],
+      "vias": 2,
+      "line_mm": 28.488,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "10": 13
+      }
+    },
+    {
+      "name": "$1N18",
+      "class": "switching_power",
+      "evidence": "schematic.json ↔ pcb.json / L1.2, D1.2, U1.1",
+      "pins": [
+        "L1.2",
+        "D1.2",
+        "U1.1"
+      ],
+      "vias": 0,
+      "line_mm": 7.829,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "$1N21",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U1.3, R3.1, R4.2",
+      "pins": [
+        "U1.3",
+        "R3.1",
+        "R4.2"
+      ],
+      "vias": 0,
+      "line_mm": 3.562,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "$1N57",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / R5.1, R6.2, C11.2",
+      "pins": [
+        "R5.1",
+        "R6.2",
+        "C11.2"
+      ],
+      "vias": 2,
+      "line_mm": 28.788,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "10": 9
+      }
+    },
+    {
+      "name": "$1N59",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / R6.1, C12.2, U4.12",
+      "pins": [
+        "R6.1",
+        "C12.2",
+        "U4.12"
+      ],
+      "vias": 0,
+      "line_mm": 3.513,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "$1N6",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / USB1.B5, R1.1",
+      "pins": [
+        "USB1.B5",
+        "R1.1"
+      ],
+      "vias": 0,
+      "line_mm": 5.549,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "$1N60",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / R7.1, R8.1, U4.13",
+      "pins": [
+        "R7.1",
+        "R8.1",
+        "U4.13"
+      ],
+      "vias": 2,
+      "line_mm": 23.658,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "10": 11
+      }
+    },
+    {
+      "name": "$1N69",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / R8.2, Q1.3, R9.2",
+      "pins": [
+        "R8.2",
+        "Q1.3",
+        "R9.2"
+      ],
+      "vias": 0,
+      "line_mm": 5.391,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "$1N8",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / USB1.A5, R2.1",
+      "pins": [
+        "USB1.A5",
+        "R2.1"
+      ],
+      "vias": 0,
+      "line_mm": 5.805,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "+12V",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / C3.2, C4.2, D1.1, R3.2, C20.1, U7.4, C13.2, Q1.2, U4.4, C23.1, C24.1, Q2.2",
+      "pins": [
+        "C3.2",
+        "C4.2",
+        "D1.1",
+        "R3.2",
+        "C20.1",
+        "U7.4",
+        "C13.2",
+        "Q1.2",
+        "U4.4",
+        "C23.1",
+        "C24.1",
+        "Q2.2"
+      ],
+      "vias": 8,
+      "line_mm": 74.278,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "20": 40
+      }
+    },
+    {
+      "name": "+3V3",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / C17.1, C16.2, R11.1, U6.4, U6.5, U6.6, C8.2, U2.5, C7.2, H2.1, C9.2, C10.2, U3.5, U3.8, H1.3, R12.1, R13.1, C14.1, U5.3, C27.1, U8.5, D3.2",
+      "pins": [
+        "C17.1",
+        "C16.2",
+        "R11.1",
+        "U6.4",
+        "U6.5",
+        "U6.6",
+        "C8.2",
+        "U2.5",
+        "C7.2",
+        "H2.1",
+        "C9.2",
+        "C10.2",
+        "U3.5",
+        "U3.8",
+        "H1.3",
+        "R12.1",
+        "R13.1",
+        "C14.1",
+        "U5.3",
+        "C27.1",
+        "U8.5",
+        "D3.2"
+      ],
+      "vias": 7,
+      "line_mm": 135.101,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "20": 75,
+        "10": 4
+      }
+    },
+    {
+      "name": "GND",
+      "class": "ground",
+      "evidence": "schematic.json ↔ pcb.json / USB1.13, USB1.14, USB1.A1B12, USB1.B1A12, R1.2, R2.2, C15.2, C17.2, C16.1, U6.7, C1.1, C3.1, C2.1, C4.1, C6.1, C8.1, U1.2, R4.1, U2.2, C5.1, C7.1, H2.4, SW1.3, SW1.4, SW2.3, SW2.4, SW3.3, SW3.4, SW4.3, SW4.4, X1.2, X1.4, C18.2, C19.1, C9.1, C10.1, C20.2, U3.3, H1.4, U7.5, U7.9, C14.2, C13.1, U5.1, U5.2, R7.2, C11.1, C12.1, CN1.2, U4.11, C23.2, C24.2, C25.2, C21.1, C22.2, CN2.2, R14.1, R18.2, D2.2, C26.2, C27.2, CN3.2, R21.1, U8.2, D4.1",
+      "pins": [
+        "USB1.13",
+        "USB1.14",
+        "USB1.A1B12",
+        "USB1.B1A12",
+        "R1.2",
+        "R2.2",
+        "C15.2",
+        "C17.2",
+        "C16.1",
+        "U6.7",
+        "C1.1",
+        "C3.1",
+        "C2.1",
+        "C4.1",
+        "C6.1",
+        "C8.1",
+        "U1.2",
+        "R4.1",
+        "U2.2",
+        "C5.1",
+        "C7.1",
+        "H2.4",
+        "SW1.3",
+        "SW1.4",
+        "SW2.3",
+        "SW2.4",
+        "SW3.3",
+        "SW3.4",
+        "SW4.3",
+        "SW4.4",
+        "X1.2",
+        "X1.4",
+        "C18.2",
+        "C19.1",
+        "C9.1",
+        "C10.1",
+        "C20.2",
+        "U3.3",
+        "H1.4",
+        "U7.5",
+        "U7.9",
+        "C14.2",
+        "C13.1",
+        "U5.1",
+        "U5.2",
+        "R7.2",
+        "C11.1",
+        "C12.1",
+        "CN1.2",
+        "U4.11",
+        "C23.2",
+        "C24.2",
+        "C25.2",
+        "C21.1",
+        "C22.2",
+        "CN2.2",
+        "R14.1",
+        "R18.2",
+        "D2.2",
+        "C26.2",
+        "C27.2",
+        "CN3.2",
+        "R21.1",
+        "U8.2",
+        "D4.1"
+      ],
+      "vias": 42,
+      "line_mm": 54.867,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "20": 35,
+        "15": 1,
+        "10": 11
+      }
+    },
+    {
+      "name": "GP_FB",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U7.6, U4.8, R20.2",
+      "pins": [
+        "U7.6",
+        "U4.8",
+        "R20.2"
+      ],
+      "vias": 0,
+      "line_mm": 16.878,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 12
+      }
+    },
+    {
+      "name": "IN+",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U5.4, R9.1, R10.2",
+      "pins": [
+        "U5.4",
+        "R9.1",
+        "R10.2"
+      ],
+      "vias": 0,
+      "line_mm": 21.858,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "15": 2,
+        "10": 4
+      }
+    },
+    {
+      "name": "IN-",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U5.5, R10.1, CN1.1",
+      "pins": [
+        "U5.5",
+        "R10.1",
+        "CN1.1"
+      ],
+      "vias": 0,
+      "line_mm": 31.992,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "15": 2,
+        "10": 6
+      }
+    },
+    {
+      "name": "NRST",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / C15.1, R11.2, U6.10, SW1.1, SW1.2",
+      "pins": [
+        "C15.1",
+        "R11.2",
+        "U6.10",
+        "SW1.1",
+        "SW1.2"
+      ],
+      "vias": 0,
+      "line_mm": 55.483,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 18
+      }
+    },
+    {
+      "name": "OSC_IN",
+      "class": "crystal",
+      "evidence": "schematic.json ↔ pcb.json / U6.8, X1.1, C18.1",
+      "pins": [
+        "U6.8",
+        "X1.1",
+        "C18.1"
+      ],
+      "vias": 0,
+      "line_mm": 8.659,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "OSC_OUT",
+      "class": "crystal",
+      "evidence": "schematic.json ↔ pcb.json / U6.9, X1.3, C19.2",
+      "pins": [
+        "U6.9",
+        "X1.3",
+        "C19.2"
+      ],
+      "vias": 0,
+      "line_mm": 6.473,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 4
+      }
+    },
+    {
+      "name": "PA0",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.11, SW2.1, SW2.2",
+      "pins": [
+        "U6.11",
+        "SW2.1",
+        "SW2.2"
+      ],
+      "vias": 0,
+      "line_mm": 34.644,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 10
+      }
+    },
+    {
+      "name": "PA1",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.12, SW3.1, SW3.2",
+      "pins": [
+        "U6.12",
+        "SW3.1",
+        "SW3.2"
+      ],
+      "vias": 0,
+      "line_mm": 25.851,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 8
+      }
+    },
+    {
+      "name": "PA10",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.32, H1.1",
+      "pins": [
+        "U6.32",
+        "H1.1"
+      ],
+      "vias": 0,
+      "line_mm": 19.018,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "PA13",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.35, H2.3",
+      "pins": [
+        "U6.35",
+        "H2.3"
+      ],
+      "vias": 0,
+      "line_mm": 25.591,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 5
+      }
+    },
+    {
+      "name": "PA14",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.36, H2.2",
+      "pins": [
+        "U6.36",
+        "H2.2"
+      ],
+      "vias": 0,
+      "line_mm": 26.989,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 5
+      }
+    },
+    {
+      "name": "PA2",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.13, SW4.1, SW4.2",
+      "pins": [
+        "U6.13",
+        "SW4.1",
+        "SW4.2"
+      ],
+      "vias": 0,
+      "line_mm": 39.761,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 9
+      }
+    },
+    {
+      "name": "PA3",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U6.14, U5.6",
+      "pins": [
+        "U6.14",
+        "U5.6"
+      ],
+      "vias": 0,
+      "line_mm": 14.518,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 5
+      }
+    },
+    {
+      "name": "PA4",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U6.15, R5.2",
+      "pins": [
+        "U6.15",
+        "R5.2"
+      ],
+      "vias": 0,
+      "line_mm": 6.256,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 2
+      }
+    },
+    {
+      "name": "PA5",
+      "class": "analog",
+      "evidence": "schematic.json ↔ pcb.json / U6.16, U8.3, U8.4",
+      "pins": [
+        "U6.16",
+        "U8.3",
+        "U8.4"
+      ],
+      "vias": 2,
+      "line_mm": 32.67,
+      "layers": [
+        1,
+        2
+      ],
+      "widths_mil": {
+        "10": 7
+      }
+    },
+    {
+      "name": "PA9",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.29, H1.2",
+      "pins": [
+        "U6.29",
+        "H1.2"
+      ],
+      "vias": 0,
+      "line_mm": 18.587,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 2
+      }
+    },
+    {
+      "name": "PB10",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.22, R12.2, U7.1",
+      "pins": [
+        "U6.22",
+        "R12.2",
+        "U7.1"
+      ],
+      "vias": 0,
+      "line_mm": 13.733,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 5
+      }
+    },
+    {
+      "name": "PB11",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.23, R13.2, U7.2",
+      "pins": [
+        "U6.23",
+        "R13.2",
+        "U7.2"
+      ],
+      "vias": 0,
+      "line_mm": 15.116,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 6
+      }
+    },
+    {
+      "name": "PB6",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.45, U3.7",
+      "pins": [
+        "U6.45",
+        "U3.7"
+      ],
+      "vias": 0,
+      "line_mm": 28.868,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "PB7",
+      "class": "low_speed",
+      "evidence": "schematic.json ↔ pcb.json / U6.46, U3.6",
+      "pins": [
+        "U6.46",
+        "U3.6"
+      ],
+      "vias": 0,
+      "line_mm": 28.549,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 3
+      }
+    },
+    {
+      "name": "USB_D+",
+      "class": "differential",
+      "evidence": "schematic.json ↔ pcb.json / USB1.A6, USB1.B6, U3.1",
+      "pins": [
+        "USB1.A6",
+        "USB1.B6",
+        "U3.1"
+      ],
+      "vias": 0,
+      "line_mm": 7.921,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 8
+      }
+    },
+    {
+      "name": "USB_D-",
+      "class": "differential",
+      "evidence": "schematic.json ↔ pcb.json / USB1.B7, USB1.A7, U3.2",
+      "pins": [
+        "USB1.B7",
+        "USB1.A7",
+        "U3.2"
+      ],
+      "vias": 0,
+      "line_mm": 12.229,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "10": 13
+      }
+    },
+    {
+      "name": "VBUS",
+      "class": "power",
+      "evidence": "schematic.json ↔ pcb.json / USB1.A4B9, USB1.B4A9, C1.2, C2.2, C6.2, L1.1, U1.4, U1.5, U2.1, U2.3, C5.2",
+      "pins": [
+        "USB1.A4B9",
+        "USB1.B4A9",
+        "C1.2",
+        "C2.2",
+        "C6.2",
+        "L1.1",
+        "U1.4",
+        "U1.5",
+        "U2.1",
+        "U2.3",
+        "C5.2"
+      ],
+      "vias": 6,
+      "line_mm": 48.294,
+      "layers": [
+        1
+      ],
+      "widths_mil": {
+        "20": 57
+      }
+    }
+  ],
+  "features": {
+    "power": {
+      "state": "present",
+      "evidence": "inventory.json / +12V, +3V3, VBUS"
+    },
+    "analog": {
+      "state": "present",
+      "evidence": "inventory.json / $1N127, $1N128, $1N134, $1N135, $1N145, $1N147, $1N150, $1N151, $1N152, $1N156, $1N166, $1N21, $1N57, $1N59, $1N60, $1N69, GP_FB, IN+, IN-, PA3, PA4, PA5"
+    },
+    "differential": {
+      "state": "present",
+      "evidence": "inventory.json / USB_D+, USB_D-"
+    },
+    "switching_power": {
+      "state": "present",
+      "evidence": "inventory.json / $1N18"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "high_speed": {
+      "state": "present",
+      "evidence": "inventory.json / USB 及边沿待核"
+    },
+    "crystal": {
+      "state": "present",
+      "evidence": "inventory.json / OSC_IN, OSC_OUT"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    }
+  },
+  "unverified": [
+    "通用 GPIO 实际边沿、外设负载、外接线缆及供电电流",
+    "板厂成品叠层、阻抗、装配、样机验证"
+  ]
+}

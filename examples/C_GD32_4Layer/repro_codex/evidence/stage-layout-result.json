@@ -1,0 +1,14 @@
+{
+  "exit_code": 1,
+  "output": "PCB stage review BLOCKED:\n- INVENTORY: not passed\n- PCB-L01/L17/L20: not passed\n- PCB-L18: not passed\n- PCB-P01: not passed\n- PCB-P11: not passed\n- PCB-R18: not passed\n- components.U1: not passed\n- components.USB1: not passed\n- components.R6: not passed\n- components.R1: not passed\n- components.LDO1: not passed\n- components.C1: not passed\n- components.C2: not passed\n- components.C4: not passed\n- components.C3: not passed\n- components.LED1: not passed\n- components.LED2: not passed\n- components.R2: not passed\n- components.R3: not passed\n- components.R4: not passed\n- components.C5: not passed\n- components.SW1: not passed\n- components.R5: not passed\n- components.R7: not passed\n- components.C8: not passed\n- components.U2: not passed\n- components.C6: not passed\n- components.C7: not passed\n- components.X1: not passed\n- components.C13: not passed\n- components.C15: not passed\n- components.X2: not passed\n- components.C14: not passed\n- components.C16: not passed\n- components.C9: not passed\n- components.C10: not passed\n- components.C11: not passed\n- components.C12: not passed\n- components.H1: not passed\n- components.H2: not passed\n- components.H3: not passed\n- components.H4: not passed\n- power_pins.H2.1: not passed\n- power_pins.H2.2: not passed\n- power_pins.H2.20: not passed\n- power_pins.H2.3: not passed\n- power_pins.H3.1: not passed\n- power_pins.H3.2: not passed\n- power_pins.H3.3: not passed\n- power_pins.H4.1: not passed\n- power_pins.H4.4: not passed\n- power_pins.LDO1.1: not passed\n- power_pins.LDO1.2: not passed\n- power_pins.LDO1.3: not passed\n- power_pins.LDO1.5: not passed\n- power_pins.U1.1: not passed\n- power_pins.U1.23: not passed\n- power_pins.U1.24: not passed\n- power_pins.U1.47: not passed\n- power_pins.U1.48: not passed\n- power_pins.U1.8: not passed\n- power_pins.U1.9: not passed\n- power_pins.U2.3: not passed\n- power_pins.U2.5: not passed\n- power_pins.U2.8: not passed\n- power_pins.USB1.1: not passed\n- power_pins.USB1.11: not passed\n- power_pins.USB1.12: not passed\n- power_pins.USB1.13: not passed\n- power_pins.USB1.14: not passed\n- power_pins.USB1.2: not passed\n",
+  "pending_checks": [
+    "INVENTORY",
+    "PCB-L01/L17/L20",
+    "PCB-L18",
+    "PCB-P01",
+    "PCB-P11",
+    "PCB-R18"
+  ],
+  "pending_component_count": 36,
+  "pending_pin_count": 29
+}

@@ -1,0 +1,57 @@
+{
+  "page": {
+    "COMPONENT": 158,
+    "WIRE": 175,
+    "LINE": 236,
+    "RECT": 14
+  },
+  "board": {
+    "COMPONENT": 78,
+    "LINE": 483,
+    "VIA": 75,
+    "POUR": 2,
+    "POURED": 2,
+    "TEARDROP": 110,
+    "PAD_NET": 269
+  },
+  "sch": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "b1f2bdbb427f1fa1",
+          "sheet": "aba1ca13723a5a5a",
+          "name": "U3($1I34)"
+        },
+        {
+          "primitiveId": "8aaa5ebe7f83263d",
+          "sheet": "aba1ca13723a5a5a",
+          "name": "R14($1I61)"
+        },
+        {
+          "primitiveId": "95b9a60faae4f5aa",
+          "sheet": "aba1ca13723a5a5a",
+          "name": "R17($1I62)"
+        },
+        {
+          "primitiveId": "924e5343e2a39c1e",
+          "sheet": "aba1ca13723a5a5a",
+          "name": "R18($1I63)"
+        },
+        {
+          "primitiveId": "b6a49f5048adb5c3",
+          "sheet": "aba1ca13723a5a5a",
+          "name": "R19($1I64)"
+        },
+        {
+          "primitiveId": "cbcb4011f8cee78d",
+          "sheet": "aba1ca13723a5a5a",
+          "name": "R20($1I65)"
+        }
+      ]
+    }
+  ],
+  "pcb": [],
+  "rat": 0
+}

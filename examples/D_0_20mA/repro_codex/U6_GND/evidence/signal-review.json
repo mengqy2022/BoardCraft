@@ -1,0 +1,25 @@
+{
+  "method": "两层板信号线中心线投影到对面 GND 填充、导线和焊盘，扣除过孔钻孔。POURED 圆弧离散，未扣除所有异形孔，统计所有支线，投影缺口为复查线索，无法证明阻抗或高频回流。",
+  "nets": {
+    "OSC_IN": {
+      "all_segments_mm": 8.659,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    },
+    "OSC_OUT": {
+      "all_segments_mm": 6.473,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    },
+    "USB_D+": {
+      "all_segments_mm": 7.921,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    },
+    "USB_D-": {
+      "all_segments_mm": 12.229,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    }
+  }
+}

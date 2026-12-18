@@ -1,0 +1,1443 @@
+{
+  "skill": "boardcraft-contest",
+  "version": "1.0.0",
+  "utc": "2026-12-18T07:48:26.413421+00:00",
+  "mode": "examples",
+  "live_eda": false,
+  "cases": [
+    {
+      "status": "blocked",
+      "project": "BoardCraft_A_Codex",
+      "revision": "27fc487576eef7fd",
+      "checks": {
+        "routing": {
+          "status": "ok",
+          "modules": [
+            "common",
+            "pcb",
+            "power",
+            "silkscreen"
+          ],
+          "reference_sha256": {
+            "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+            "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+            "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+            "references/layout-manufacturing.md": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+            "references/pcb-stage-review.md": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+            "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+            "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+            "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+            "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+            "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
+          },
+          "inventory_sha256": "17af793eb6af902fa86934720a14027dcc7f3c4a5fa022a25211e2e857cb614b",
+          "review": []
+        },
+        "pin_roles": {
+          "status": "ok",
+          "errors": [],
+          "review": [],
+          "rail_pins": [],
+          "supply_pins": [],
+          "named_pins": 14,
+          "pins": 14,
+          "explicit_pins": 6,
+          "pairs": 0
+        },
+        "pin_parity": {
+          "status": "ok",
+          "connected_pins": 14,
+          "references": 6,
+          "unassigned_schematic_pins": 0
+        },
+        "reopened": {
+          "status": "ok",
+          "tool": "lceda-pro 4.1.128.eafc08c8",
+          "recorded": "2026-12-18T12:56:54.938518+08:00",
+          "layers": 2,
+          "schematic_warnings": [
+            "ATTRMATCHCODE"
+          ],
+          "pcb_drc": 0,
+          "ratlines": 0,
+          "wire_groups": 4,
+          "blank_net_attributes": 0,
+          "pcb_line_objects": 9,
+          "teardrops": 8,
+          "first_pass_record": "compared"
+        },
+        "track_classes": {
+          "status": "not_specified"
+        },
+        "gif": {
+          "status": "ok",
+          "SCH": 8,
+          "PCB": 9,
+          "ALL": 17
+        },
+        "rule_gate": {
+          "status": "ok",
+          "recorded": "2026-12-18T13:22:52.359288+08:00",
+          "scope": "archived rule gate only"
+        },
+        "layout": {
+          "status": "blocked",
+          "reason": "ValueError No independent pre-routing PCB snapshot"
+        },
+        "final": {
+          "status": "blocked",
+          "issue_count": 23,
+          "issues": [
+            "EMC: not passed",
+            "FAB: not passed",
+            "INVENTORY: not passed",
+            "PCB-G06/G08: not passed",
+            "PCB-L01/L17/L20: not passed",
+            "PCB-L21: not passed",
+            "PCB-P01: not passed",
+            "PCB-P11: not passed",
+            "PCB-P12: missing review",
+            "PCB-R11/R12: not passed",
+            "PCB-R18: not passed",
+            "PCB-V02: not passed",
+            "PI: not passed",
+            "THERMAL: not passed",
+            "layer_decision: missing structured layer-count review",
+            "components.C1: not passed",
+            "components.C2: not passed",
+            "components.J1: not passed",
+            "components.LED1: not passed",
+            "components.R1: not passed",
+            "components.SW1: not passed",
+            "power_pins.J1.1: not passed",
+            "power_pins.J1.2: not passed"
+          ],
+          "report_sha256": "dd8279e426dff3bfeaad630cf4289ce9897eb4df3c9f6ad721eda1679dd87060"
+        }
+      },
+      "sources": {
+        "BoardCraft_A_Codex.eprj3": "2f9b736390b941d43cd70195231c3fa9a5e825d6c249ddc951246527a2b7c07d",
+        "P1.esch2": "ea815c5b5e87c4bbcd556cc4fb9b966798700959708c21a7c3d4fbd7b9cfed89",
+        "PCB1.epcb2": "27fc487576eef7fd990d50b8ebe5af5c09f16cf194036766303e7dae517caeeb"
+      },
+      "policy": {
+        "basis": "A 教学板接口、LED 极性与限流支路，按原理图功能复核",
+        "expected_pins": {
+          "J1.1": "VCC",
+          "J1.2": "GND",
+          "LED1.1": "LED",
+          "LED1.2": "KEY",
+          "R1.1": "VCC",
+          "R1.2": "LED"
+        }
+      },
+      "scope": "offline evidence only",
+      "folder": "examples/A_Button_LED/repro_codex"
+    },
+    {
+      "status": "blocked",
+      "project": "BoardCraft_B_Codex",
+      "revision": "327b79a2345dfe89",
+      "checks": {
+        "routing": {
+          "status": "ok",
+          "modules": [
+            "analog",
+            "common",
+            "crystal",
+            "high-speed",
+            "pcb",
+            "power",
+            "silkscreen"
+          ],
+          "reference_sha256": {
+            "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+            "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+            "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+            "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+            "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+            "references/differential-crystal.md": "85d5e1ff1e2dbf83b606934d54e3ca58cb4e81c40d6e4b293497d14aeff2d00d",
+            "references/layout-manufacturing.md": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+            "references/pcb-stage-review.md": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+            "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+            "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+            "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
+          },
+          "inventory_sha256": "c98ca2f0036b9c1d0f4b8bedad334097fc7670a417ce50d0e21cc62c8430f93f",
+          "review": []
+        },
+        "pin_roles": {
+          "status": "needs_review",
+          "errors": [],
+          "review": [
+            "VERIFY_SYMBOL_OR_DOMAIN Y1.2 GND -> OSC_OUT",
+            "SINGLE_PIN U1.32 USBFS_DM",
+            "SINGLE_PIN U3.6 USB_DM",
+            "SINGLE_PIN U3.5 USB_DP"
+          ],
+          "rail_pins": [
+            "U1.23 VSS_1 -> GND",
+            "U1.24 VDD_1 -> 3V3",
+            "U1.35 VSS_2 -> GND",
+            "U1.36 VDD_2 -> 3V3",
+            "U1.47 VSS_3 -> GND",
+            "U1.48 VDD_3 -> 3V3",
+            "U1.8 VSSA -> GND",
+            "U1.9 VDDA -> 3V3",
+            "U3.1 GND -> GND",
+            "U3.16 VCC -> 3V3",
+            "Y1.2 GND -> OSC_OUT"
+          ],
+          "supply_pins": [
+            "U1.24",
+            "U1.36",
+            "U1.48",
+            "U1.9",
+            "U3.16"
+          ],
+          "named_pins": 102,
+          "pins": 102,
+          "explicit_pins": 0,
+          "pairs": 0
+        },
+        "pin_parity": {
+          "status": "ok",
+          "connected_pins": 64,
+          "references": 19,
+          "unassigned_schematic_pins": 38
+        },
+        "reopened": {
+          "status": "ok",
+          "tool": "lceda-pro 4.1.128.eafc08c8",
+          "recorded": "2026-12-18T13:20:13.684074+08:00",
+          "layers": 2,
+          "schematic_warnings": [
+            "SHOWDANDLING",
+            "SHOWDANDLING",
+            "SHOWDANDLING",
+            "ATTRMATCHCODE"
+          ],
+          "pcb_drc": 0,
+          "ratlines": 0,
+          "wire_groups": 64,
+          "blank_net_attributes": 0,
+          "pcb_line_objects": 135,
+          "teardrops": 33,
+          "first_pass_record": "compared"
+        },
+        "track_classes": {
+          "status": "not_specified"
+        },
+        "gif": {
+          "status": "ok",
+          "SCH": 11,
+          "PCB": 12,
+          "ALL": 23
+        },
+        "rule_gate": {
+          "status": "ok",
+          "recorded": "2026-12-18T13:22:52.359288+08:00",
+          "scope": "archived rule gate only"
+        },
+        "layout": {
+          "status": "blocked",
+          "reason": "ValueError No independent pre-routing PCB snapshot"
+        },
+        "final": {
+          "status": "blocked",
+          "issue_count": 55,
+          "issues": [
+            "EMC: not passed",
+            "FAB: not passed",
+            "INVENTORY: not passed",
+            "PCB-G06/G08: not passed",
+            "PCB-L01/L17/L20: not passed",
+            "PCB-L18: not passed",
+            "PCB-L21: not passed",
+            "PCB-P01: not passed",
+            "PCB-P11: not passed",
+            "PCB-P12: missing review",
+            "PCB-R11/R12: not passed",
+            "PCB-R14/R17: not passed",
+            "PCB-R18: not passed",
+            "PCB-V02: not passed",
+            "PI: not passed",
+            "SI: not passed",
+            "THERMAL: not passed",
+            "layer_decision: missing structured layer-count review",
+            "components.C1: not passed",
+            "components.C2: not passed",
+            "components.C3: not passed",
+            "components.C4: not passed",
+            "components.C5: not passed",
+            "components.C6: not passed",
+            "components.C7: not passed",
+            "components.C8: not passed",
+            "components.C9: not passed",
+            "components.J1: not passed",
+            "components.J2: not passed",
+            "components.R1: not passed",
+            "components.R2: not passed",
+            "components.R3: not passed",
+            "components.SW1: not passed",
+            "components.U1: not passed",
+            "components.U2: not passed",
+            "components.U3: not passed",
+            "components.Y1: not passed",
+            "power_pins.J1.1: not passed",
+            "power_pins.J1.2: not passed",
+            "power_pins.U1.1: not passed",
+            "power_pins.U1.23: not passed",
+            "power_pins.U1.24: not passed",
+            "power_pins.U1.35: not passed",
+            "power_pins.U1.36: not passed",
+            "power_pins.U1.47: not passed",
+            "power_pins.U1.48: not passed",
+            "power_pins.U1.8: not passed",
+            "power_pins.U1.9: not passed",
+            "power_pins.U2.1: not passed",
+            "power_pins.U2.2: not passed",
+            "power_pins.U2.3: not passed",
+            "power_pins.U2.4: not passed",
+            "power_pins.U3.1: not passed",
+            "power_pins.U3.16: not passed",
+            "power_pins.U3.4: not passed"
+          ],
+          "report_sha256": "f13116a9914bfdf02e33df8d922f32c5318e74d05a22d42b87892ccf8a2749a7"
+        }
+      },
+      "sources": {
+        "BoardCraft_B_Codex.eprj3": "c211ae4957b27f6d463ff8c230d4b47e73e6dd2f72b36a77e9d4ace30baa6799",
+        "P1.esch2": "dd543ff0e781e1fb1a590307390259aa49895f6f06abd0a63b8a49fb66d4e956",
+        "PCB1.epcb2": "327b79a2345dfe896bbc3a4457fe3bf50317d597ab91d6e2dd4d6d0693e9ca9e"
+      },
+      "policy": {},
+      "scope": "offline evidence only",
+      "folder": "examples/B_STM32_MinSys/repro_codex"
+    },
+    {
+      "status": "blocked",
+      "project": "BoardCraft_C_Codex",
+      "revision": "8968a070702f9afa",
+      "checks": {
+        "routing": {
+          "status": "ok",
+          "modules": [
+            "analog",
+            "common",
+            "crystal",
+            "high-speed",
+            "pcb",
+            "power",
+            "silkscreen"
+          ],
+          "reference_sha256": {
+            "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+            "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+            "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+            "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+            "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+            "references/differential-crystal.md": "85d5e1ff1e2dbf83b606934d54e3ca58cb4e81c40d6e4b293497d14aeff2d00d",
+            "references/layout-manufacturing.md": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+            "references/pcb-stage-review.md": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+            "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+            "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+            "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
+          },
+          "inventory_sha256": "4675b7a77eb237b947215736fa16395bf4d3ddaf68b26ecf01272b2a68eb940e",
+          "review": []
+        },
+        "pin_roles": {
+          "status": "needs_review",
+          "errors": [],
+          "review": [
+            "SINGLE_PIN U1.20 PB2",
+            "SINGLE_PIN U1.35 PF6",
+            "SINGLE_PIN U1.36 PF7"
+          ],
+          "rail_pins": [
+            "LDO1.2 VSS -> GND",
+            "U1.1 VDD -> 3V3",
+            "U1.23 VSS -> GND",
+            "U1.24 VDD -> 3V3",
+            "U1.47 VSS -> GND",
+            "U1.48 VDD -> 3V3",
+            "U1.8 VSSA -> GND",
+            "U1.9 VDDA -> 3V3",
+            "U2.3 GND -> GND",
+            "U2.5 VCC -> 3V3",
+            "USB1.1 GND -> GND",
+            "USB1.12 GND -> GND"
+          ],
+          "supply_pins": [
+            "U1.1",
+            "U1.24",
+            "U1.48",
+            "U1.9",
+            "U2.5"
+          ],
+          "named_pins": 178,
+          "pins": 178,
+          "explicit_pins": 0,
+          "pairs": 1
+        },
+        "pin_parity": {
+          "status": "ok",
+          "connected_pins": 174,
+          "references": 36,
+          "unassigned_schematic_pins": 4
+        },
+        "reopened": {
+          "status": "ok",
+          "tool": "lceda-pro 4.1.128.eafc08c8",
+          "recorded": "2026-12-18T13:00:46.383475+08:00",
+          "layers": 2,
+          "schematic_warnings": [
+            "SHOWDANDLING",
+            "SHOWDANDLING",
+            "SHOWDANDLING",
+            "ATTRMATCHCODE"
+          ],
+          "pcb_drc": 0,
+          "ratlines": 0,
+          "wire_groups": 142,
+          "blank_net_attributes": 0,
+          "pcb_line_objects": 382,
+          "teardrops": 91,
+          "first_pass_record": "compared"
+        },
+        "track_classes": {
+          "status": "not_specified"
+        },
+        "gif": {
+          "status": "ok",
+          "SCH": 11,
+          "PCB": 12,
+          "ALL": 23
+        },
+        "rule_gate": {
+          "status": "ok",
+          "recorded": "2026-12-18T13:22:52.359288+08:00",
+          "scope": "archived rule gate only"
+        },
+        "layout": {
+          "status": "blocked",
+          "reason": "ValueError No independent pre-routing PCB snapshot"
+        },
+        "final": {
+          "status": "blocked",
+          "issue_count": 83,
+          "issues": [
+            "EMC: not passed",
+            "FAB: not passed",
+            "INVENTORY: not passed",
+            "PCB-G06/G08: not passed",
+            "PCB-L01/L17/L20: not passed",
+            "PCB-L18: not passed",
+            "PCB-L21: not passed",
+            "PCB-P01: not passed",
+            "PCB-P11: not passed",
+            "PCB-P12: missing review",
+            "PCB-R11/R12: not passed",
+            "PCB-R14/R17: not passed",
+            "PCB-R18: not passed",
+            "PCB-V02: not passed",
+            "PI: not passed",
+            "SI: not passed",
+            "THERMAL: not passed",
+            "layer_decision: missing structured layer-count review",
+            "components.U1: not passed",
+            "components.USB1: not passed",
+            "components.R6: not passed",
+            "components.R1: not passed",
+            "components.LDO1: not passed",
+            "components.C1: not passed",
+            "components.C2: not passed",
+            "components.C4: not passed",
+            "components.C3: not passed",
+            "components.LED1: not passed",
+            "components.LED2: not passed",
+            "components.R2: not passed",
+            "components.R3: not passed",
+            "components.R4: not passed",
+            "components.C5: not passed",
+            "components.SW1: not passed",
+            "components.R5: not passed",
+            "components.R7: not passed",
+            "components.C8: not passed",
+            "components.U2: not passed",
+            "components.C6: not passed",
+            "components.C7: not passed",
+            "components.X1: not passed",
+            "components.C13: not passed",
+            "components.C15: not passed",
+            "components.X2: not passed",
+            "components.C14: not passed",
+            "components.C16: not passed",
+            "components.C9: not passed",
+            "components.C10: not passed",
+            "components.C11: not passed",
+            "components.C12: not passed",
+            "components.H1: not passed",
+            "components.H2: not passed",
+            "components.H3: not passed",
+            "components.H4: not passed",
+            "power_pins.H2.1: not passed",
+            "power_pins.H2.2: not passed",
+            "power_pins.H2.20: not passed",
+            "power_pins.H2.3: not passed",
+            "power_pins.H3.1: not passed",
+            "power_pins.H3.2: not passed",
+            "power_pins.H3.3: not passed",
+            "power_pins.H4.1: not passed",
+            "power_pins.H4.4: not passed",
+            "power_pins.LDO1.1: not passed",
+            "power_pins.LDO1.2: not passed",
+            "power_pins.LDO1.3: not passed",
+            "power_pins.LDO1.5: not passed",
+            "power_pins.U1.1: not passed",
+            "power_pins.U1.23: not passed",
+            "power_pins.U1.24: not passed",
+            "power_pins.U1.47: not passed",
+            "power_pins.U1.48: not passed",
+            "power_pins.U1.8: not passed",
+            "power_pins.U1.9: not passed",
+            "power_pins.U2.3: not passed",
+            "power_pins.U2.5: not passed",
+            "power_pins.U2.8: not passed",
+            "power_pins.USB1.1: not passed",
+            "power_pins.USB1.11: not passed",
+            "power_pins.USB1.12: not passed",
+            "power_pins.USB1.13: not passed",
+            "power_pins.USB1.14: not passed",
+            "power_pins.USB1.2: not passed"
+          ],
+          "report_sha256": "1a9c8fc6335637f72d4399f99eb9fd1ad6a89b2119bd3d89f579346733e943da"
+        }
+      },
+      "sources": {
+        "BoardCraft_C_Codex.eprj3": "fe42470833f7419eb46c36aae323459c29352049922ce9b3e3adeea23e089bb7",
+        "P1.esch2": "84a6ed20e3a37873e51910ccf775486279a667a27881502309eb300f62c8d103",
+        "PCB1.epcb2": "8968a070702f9afa1f102c3323536030bd079be71d2713d18b1ee5c8f8c2ef96"
+      },
+      "policy": {
+        "basis": "C 原图 USB1 与 U2 数据路径，按连接器和收发器脚序",
+        "pairs": [
+          {
+            "plus": [
+              "USB1.6",
+              "USB1.8",
+              "U2.1"
+            ],
+            "minus": [
+              "USB1.5",
+              "USB1.7",
+              "U2.2"
+            ]
+          }
+        ]
+      },
+      "scope": "offline evidence only",
+      "folder": "examples/C_GD32_4Layer/repro_codex"
+    },
+    {
+      "status": "failed",
+      "project": "BoardCraft_D_Codex",
+      "revision": "ae2c30afc7974e71",
+      "checks": {
+        "routing": {
+          "status": "ok",
+          "modules": [
+            "analog",
+            "common",
+            "crystal",
+            "high-speed",
+            "pcb",
+            "power",
+            "silkscreen",
+            "switching-power"
+          ],
+          "reference_sha256": {
+            "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+            "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+            "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+            "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+            "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+            "references/differential-crystal.md": "85d5e1ff1e2dbf83b606934d54e3ca58cb4e81c40d6e4b293497d14aeff2d00d",
+            "references/layout-manufacturing.md": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+            "references/pcb-stage-review.md": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+            "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+            "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+            "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
+          },
+          "inventory_sha256": "dd03ed018b797768352d14128e6aa14012764eb6fb8bb9342c6e7d630866b5ad",
+          "review": []
+        },
+        "pin_roles": {
+          "status": "failed",
+          "errors": [
+            "GROUND_TO_POSITIVE U6.7 VSS/VSSA -> +3V3"
+          ],
+          "review": [],
+          "rail_pins": [
+            "U1.2 GND -> GND",
+            "U2.2 GND -> GND",
+            "U3.3 GND -> GND",
+            "U3.5 VCC -> +3V3",
+            "U4.11 GND -> GND",
+            "U4.4 VCC -> +12V",
+            "U5.2 GND -> GND",
+            "U6.6 VDD/VDDA -> +3V3",
+            "U6.7 VSS/VSSA -> +3V3",
+            "U7.4 VCC -> +12V",
+            "U7.5 GND -> GND",
+            "U8.2 GND -> GND",
+            "USB1.A1B12 GND -> GND",
+            "USB1.B1A12 GND -> GND",
+            "X1.2 GND -> GND",
+            "X1.4 GND -> GND"
+          ],
+          "supply_pins": [
+            "U3.5",
+            "U4.4",
+            "U6.6",
+            "U7.4"
+          ],
+          "named_pins": 265,
+          "pins": 265,
+          "explicit_pins": 0,
+          "pairs": 1
+        },
+        "pin_parity": {
+          "status": "ok",
+          "connected_pins": 228,
+          "references": 78,
+          "unassigned_schematic_pins": 37
+        },
+        "reopened": {
+          "status": "ok",
+          "tool": "lceda-pro 4.1.128.eafc08c8",
+          "recorded": "2026-12-18T13:14:31.940828+08:00",
+          "layers": 2,
+          "schematic_warnings": [
+            "ATTRMATCHCODE"
+          ],
+          "pcb_drc": 0,
+          "ratlines": 0,
+          "wire_groups": 175,
+          "blank_net_attributes": 6,
+          "pcb_line_objects": 482,
+          "teardrops": 109,
+          "first_pass_record": "compared"
+        },
+        "track_classes": {
+          "status": "not_specified"
+        },
+        "gif": {
+          "status": "ok",
+          "SCH": 11,
+          "PCB": 12,
+          "ALL": 23
+        },
+        "rule_gate": {
+          "status": "ok",
+          "recorded": "2026-12-18T13:22:52.359288+08:00",
+          "scope": "archived rule gate only"
+        },
+        "layout": {
+          "status": "blocked",
+          "reason": "ValueError No independent pre-routing PCB snapshot"
+        },
+        "final": {
+          "status": "blocked",
+          "issue_count": 131,
+          "issues": [
+            "EMC: not passed",
+            "FAB: not passed",
+            "INVENTORY: not passed",
+            "PCB-G06/G08: not passed",
+            "PCB-L01/L17/L20: not passed",
+            "PCB-L18: not passed",
+            "PCB-L21: not passed",
+            "PCB-P01: not passed",
+            "PCB-P11: not passed",
+            "PCB-P12: missing review",
+            "PCB-R11/R12: not passed",
+            "PCB-R14/R17: not passed",
+            "PCB-R18: not passed",
+            "PCB-V02: not passed",
+            "PCB-V04: not passed",
+            "PI: not passed",
+            "SI: not passed",
+            "THERMAL: not passed",
+            "layer_decision: missing structured layer-count review",
+            "components.C1: not passed",
+            "components.C2: not passed",
+            "components.C3: not passed",
+            "components.C4: not passed",
+            "components.C5: not passed",
+            "components.C6: not passed",
+            "components.C7: not passed",
+            "components.C8: not passed",
+            "components.C9: not passed",
+            "components.C10: not passed",
+            "components.C11: not passed",
+            "components.C12: not passed",
+            "components.C13: not passed",
+            "components.C14: not passed",
+            "components.C15: not passed",
+            "components.C16: not passed",
+            "components.C17: not passed",
+            "components.C18: not passed",
+            "components.C19: not passed",
+            "components.C20: not passed",
+            "components.C21: not passed",
+            "components.C22: not passed",
+            "components.C23: not passed",
+            "components.C24: not passed",
+            "components.C25: not passed",
+            "components.C26: not passed",
+            "components.C27: not passed",
+            "components.CN1: not passed",
+            "components.CN2: not passed",
+            "components.CN3: not passed",
+            "components.D1: not passed",
+            "components.D2: not passed",
+            "components.D3: not passed",
+            "components.D4: not passed",
+            "components.H1: not passed",
+            "components.H2: not passed",
+            "components.L1: not passed",
+            "components.Q1: not passed",
+            "components.Q2: not passed",
+            "components.R1: not passed",
+            "components.R2: not passed",
+            "components.R3: not passed",
+            "components.R4: not passed",
+            "components.R5: not passed",
+            "components.R6: not passed",
+            "components.R7: not passed",
+            "components.R8: not passed",
+            "components.R9: not passed",
+            "components.R10: not passed",
+            "components.R11: not passed",
+            "components.R12: not passed",
+            "components.R13: not passed",
+            "components.R14: not passed",
+            "components.R15: not passed",
+            "components.R16: not passed",
+            "components.R17: not passed",
+            "components.R18: not passed",
+            "components.R19: not passed",
+            "components.R20: not passed",
+            "components.R21: not passed",
+            "components.SW1: not passed",
+            "components.SW2: not passed",
+            "components.SW3: not passed",
+            "components.SW4: not passed",
+            "components.U1: not passed",
+            "components.U2: not passed",
+            "components.U3: not passed",
+            "components.U4: not passed",
+            "components.U5: not passed",
+            "components.U6: not passed",
+            "components.U7: not passed",
+            "components.U8: not passed",
+            "components.USB1: not passed",
+            "components.X1: not passed",
+            "components.SCREW1: not passed",
+            "components.SCREW2: not passed",
+            "components.SCREW3: not passed",
+            "components.SCREW4: not passed",
+            "power_pins.H1.3: not passed",
+            "power_pins.H1.4: not passed",
+            "power_pins.H2.1: not passed",
+            "power_pins.H2.4: not passed",
+            "power_pins.U1.2: not passed",
+            "power_pins.U1.4: not passed",
+            "power_pins.U1.5: not passed",
+            "power_pins.U2.1: not passed",
+            "power_pins.U2.2: not passed",
+            "power_pins.U2.3: not passed",
+            "power_pins.U2.5: not passed",
+            "power_pins.U3.3: not passed",
+            "power_pins.U3.5: not passed",
+            "power_pins.U3.8: not passed",
+            "power_pins.U4.11: not passed",
+            "power_pins.U4.4: not passed",
+            "power_pins.U5.1: not passed",
+            "power_pins.U5.2: not passed",
+            "power_pins.U5.3: not passed",
+            "power_pins.U6.4: not passed",
+            "power_pins.U6.5: not passed",
+            "power_pins.U6.6: not passed",
+            "power_pins.U6.7: not passed",
+            "power_pins.U7.4: not passed",
+            "power_pins.U7.5: not passed",
+            "power_pins.U7.9: not passed",
+            "power_pins.U8.2: not passed",
+            "power_pins.U8.5: not passed",
+            "power_pins.USB1.13: not passed",
+            "power_pins.USB1.14: not passed",
+            "power_pins.USB1.A1B12: not passed",
+            "power_pins.USB1.A4B9: not passed",
+            "power_pins.USB1.B1A12: not passed",
+            "power_pins.USB1.B4A9: not passed"
+          ],
+          "report_sha256": "74116a2101011516c3f2ecf17ba2734f3304590909a2886fc9090fcabfd5a94f"
+        }
+      },
+      "sources": {
+        "BoardCraft_D_Codex.eprj3": "7f0a64ba68b07ffb3363f65f3312d83c2e2ba9167bcfe088b26312b3361cad6c",
+        "P1.esch2": "2835bb4e18c552ea5e1b05fef774eff1c0eab618e1684899aea8e62319d22c14",
+        "PCB1.epcb2": "ae2c30afc7974e71f7cd5a75d175c830b5a97a3923ef3a258931d553f2fad7c9"
+      },
+      "policy": {
+        "basis": "D 低压正电源域及 USB1 至 U3 的直连段，按原图引脚定义",
+        "positive_rails": [
+          "+3V3",
+          "+12V",
+          "VBUS"
+        ],
+        "pairs": [
+          {
+            "plus": [
+              "USB1.A6",
+              "USB1.B6",
+              "U3.1"
+            ],
+            "minus": [
+              "USB1.A7",
+              "USB1.B7",
+              "U3.2"
+            ]
+          }
+        ]
+      },
+      "scope": "offline evidence only",
+      "folder": "examples/D_0_20mA/repro_codex"
+    },
+    {
+      "status": "blocked",
+      "project": "BoardCraft_E_Codex",
+      "revision": "e127348933d882fe",
+      "checks": {
+        "routing": {
+          "status": "ok",
+          "modules": [
+            "analog",
+            "common",
+            "crystal",
+            "high-speed",
+            "pcb",
+            "power",
+            "silkscreen"
+          ],
+          "reference_sha256": {
+            "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+            "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+            "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+            "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+            "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+            "references/differential-crystal.md": "85d5e1ff1e2dbf83b606934d54e3ca58cb4e81c40d6e4b293497d14aeff2d00d",
+            "references/layout-manufacturing.md": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+            "references/pcb-stage-review.md": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+            "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+            "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+            "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
+          },
+          "inventory_sha256": "78cbc07371b5d21c6a42c4f78be9bb01ec49c0517875cbeb2157c2521bbb0930",
+          "review": []
+        },
+        "pin_roles": {
+          "status": "ok",
+          "errors": [],
+          "review": [],
+          "rail_pins": [
+            "U1.1 GND -> GND",
+            "U2.1 GND -> GND",
+            "U4.4 GND -> GND",
+            "U4.8 VCC -> +3V3",
+            "U5.15 VSS -> GND",
+            "U5.16 VDD -> +3V3",
+            "U5.27 VSSA -> AGND",
+            "U5.29 VDDA -> A3V3",
+            "U5.31 VSS -> GND",
+            "U5.32 VDD -> +3V3",
+            "U5.47 VSS -> GND",
+            "U5.48 VDD -> +3V3",
+            "U5.63 VSS -> GND",
+            "U5.64 VDD -> +3V3",
+            "U6.3 GND -> GND",
+            "U6.5 VCC -> +3V3",
+            "USB1.A1B12 GND -> GND",
+            "USB1.B1A12 GND -> GND",
+            "USB2.A1B12 GND -> GND",
+            "USB2.B1A12 GND -> GND",
+            "X1.2 GND -> GND",
+            "X1.4 GND -> GND"
+          ],
+          "supply_pins": [
+            "U4.8",
+            "U5.16",
+            "U5.29",
+            "U5.32",
+            "U5.48",
+            "U5.64",
+            "U6.5"
+          ],
+          "named_pins": 279,
+          "pins": 279,
+          "explicit_pins": 0,
+          "pairs": 2
+        },
+        "pin_parity": {
+          "status": "ok",
+          "connected_pins": 271,
+          "references": 57,
+          "unassigned_schematic_pins": 8
+        },
+        "reopened": {
+          "status": "ok",
+          "tool": "lceda-pro 4.1.128.eafc08c8",
+          "recorded": "2026-12-18T13:20:03.366530+08:00",
+          "layers": 2,
+          "schematic_warnings": [],
+          "pcb_drc": 0,
+          "ratlines": 0,
+          "wire_groups": 271,
+          "blank_net_attributes": 0,
+          "pcb_line_objects": 789,
+          "teardrops": 210,
+          "first_pass_record": "compared"
+        },
+        "track_classes": {
+          "status": "ok",
+          "checked": [
+            {
+              "class": "PWR_Class",
+              "track": "PWR",
+              "nets": [
+                "+3V3",
+                "+5V",
+                "A3V3",
+                "EXT_BAT",
+                "VBAT",
+                "VBUS1",
+                "VBUS2"
+              ],
+              "unit": "mil",
+              "layers": {
+                "1": [
+                  10,
+                  20,
+                  100
+                ]
+              }
+            }
+          ]
+        },
+        "gif": {
+          "status": "ok",
+          "SCH": 11,
+          "PCB": 12,
+          "ALL": 23
+        },
+        "rule_gate": {
+          "status": "ok",
+          "recorded": "2026-12-18T13:22:52.359288+08:00",
+          "scope": "archived rule gate only"
+        },
+        "layout": {
+          "status": "blocked",
+          "reason": "ValueError No independent pre-routing PCB snapshot"
+        },
+        "final": {
+          "status": "blocked",
+          "issue_count": 143,
+          "issues": [
+            "EMC: not passed",
+            "FAB: not passed",
+            "INVENTORY: not passed",
+            "PCB-G06/G08: not passed",
+            "PCB-L01/L17/L20: not passed",
+            "PCB-L18: not passed",
+            "PCB-L21: not passed",
+            "PCB-P01: not passed",
+            "PCB-P11: not passed",
+            "PCB-P12: missing review",
+            "PCB-R11/R12: not passed",
+            "PCB-R14/R17: not passed",
+            "PCB-R18: not passed",
+            "PCB-V02: not passed",
+            "PI: not passed",
+            "SI: not passed",
+            "THERMAL: not passed",
+            "layer_decision: missing structured layer-count review",
+            "components.BUZZER1: not passed",
+            "components.C1: not passed",
+            "components.C2: not passed",
+            "components.C3: not passed",
+            "components.C4: not passed",
+            "components.C5: not passed",
+            "components.C6: not passed",
+            "components.C7: not passed",
+            "components.C8: not passed",
+            "components.C9: not passed",
+            "components.C10: not passed",
+            "components.C11: not passed",
+            "components.C12: not passed",
+            "components.C13: not passed",
+            "components.C14: not passed",
+            "components.C15: not passed",
+            "components.C16: not passed",
+            "components.C17: not passed",
+            "components.C18: not passed",
+            "components.C19: not passed",
+            "components.C20: not passed",
+            "components.D1: not passed",
+            "components.D2: not passed",
+            "components.H1: not passed",
+            "components.LED1: not passed",
+            "components.LED2: not passed",
+            "components.P1: not passed",
+            "components.Q1: not passed",
+            "components.R1: not passed",
+            "components.R2: not passed",
+            "components.R3: not passed",
+            "components.R4: not passed",
+            "components.R5: not passed",
+            "components.R6: not passed",
+            "components.R7: not passed",
+            "components.R8: not passed",
+            "components.R9: not passed",
+            "components.R10: not passed",
+            "components.R11: not passed",
+            "components.R12: not passed",
+            "components.R13: not passed",
+            "components.R14: not passed",
+            "components.R15: not passed",
+            "components.SW1: not passed",
+            "components.SW2: not passed",
+            "components.SW3: not passed",
+            "components.U1: not passed",
+            "components.U2: not passed",
+            "components.U3: not passed",
+            "components.U4: not passed",
+            "components.U5: not passed",
+            "components.U6: not passed",
+            "components.U7: not passed",
+            "components.USB1: not passed",
+            "components.USB2: not passed",
+            "components.X1: not passed",
+            "components.X2: not passed",
+            "components.NPTH1: not passed",
+            "components.NPTH2: not passed",
+            "components.NPTH3: not passed",
+            "components.NPTH4: not passed",
+            "power_pins.H1.1: not passed",
+            "power_pins.H1.15: not passed",
+            "power_pins.H1.16: not passed",
+            "power_pins.H1.17: not passed",
+            "power_pins.H1.18: not passed",
+            "power_pins.H1.2: not passed",
+            "power_pins.H1.33: not passed",
+            "power_pins.H1.34: not passed",
+            "power_pins.H1.35: not passed",
+            "power_pins.H1.36: not passed",
+            "power_pins.H1.37: not passed",
+            "power_pins.H1.38: not passed",
+            "power_pins.H1.39: not passed",
+            "power_pins.H1.40: not passed",
+            "power_pins.P1.1: not passed",
+            "power_pins.P1.2: not passed",
+            "power_pins.U1.1: not passed",
+            "power_pins.U1.2: not passed",
+            "power_pins.U1.3: not passed",
+            "power_pins.U2.1: not passed",
+            "power_pins.U2.2: not passed",
+            "power_pins.U2.3: not passed",
+            "power_pins.U3.1: not passed",
+            "power_pins.U3.2: not passed",
+            "power_pins.U3.3: not passed",
+            "power_pins.U3.4: not passed",
+            "power_pins.U4.3: not passed",
+            "power_pins.U4.4: not passed",
+            "power_pins.U4.7: not passed",
+            "power_pins.U4.8: not passed",
+            "power_pins.U5.1: not passed",
+            "power_pins.U5.15: not passed",
+            "power_pins.U5.16: not passed",
+            "power_pins.U5.27: not passed",
+            "power_pins.U5.28: not passed",
+            "power_pins.U5.29: not passed",
+            "power_pins.U5.31: not passed",
+            "power_pins.U5.32: not passed",
+            "power_pins.U5.47: not passed",
+            "power_pins.U5.48: not passed",
+            "power_pins.U5.63: not passed",
+            "power_pins.U5.64: not passed",
+            "power_pins.U6.3: not passed",
+            "power_pins.U6.5: not passed",
+            "power_pins.U6.8: not passed",
+            "power_pins.U7.1: not passed",
+            "power_pins.U7.2: not passed",
+            "power_pins.U7.3: not passed",
+            "power_pins.U7.4: not passed",
+            "power_pins.U7.5: not passed",
+            "power_pins.U7.6: not passed",
+            "power_pins.U7.C: not passed",
+            "power_pins.USB1.13: not passed",
+            "power_pins.USB1.14: not passed",
+            "power_pins.USB1.A1B12: not passed",
+            "power_pins.USB1.A4B9: not passed",
+            "power_pins.USB1.B1A12: not passed",
+            "power_pins.USB1.B4A9: not passed",
+            "power_pins.USB2.13: not passed",
+            "power_pins.USB2.14: not passed",
+            "power_pins.USB2.A1B12: not passed",
+            "power_pins.USB2.A4B9: not passed",
+            "power_pins.USB2.B1A12: not passed",
+            "power_pins.USB2.B4A9: not passed"
+          ],
+          "report_sha256": "133308528f1820948c7ce30119e4f242bdaf951e8d320ab795f2ddb7a346f588"
+        }
+      },
+      "sources": {
+        "BoardCraft_E_Codex.eprj3": "4a1b3887621f289de369e7347fd691899d664ffcde7172bca09aeb9a3d64427f",
+        "P1.esch2": "fe7aeffbac22c4c18e67c8651562920696dabe3620d6bc55208c8d5379f732d5",
+        "PCB1.epcb2": "e127348933d882fe335e1601146a1a2c4e27752475255c0ec7f336acb098d4c6"
+      },
+      "policy": {
+        "basis": "E 例 CERT-PCB-01 和 USB1/USB2 直连段。100 mil 为本例已有上限，非通用要求。",
+        "pairs": [
+          {
+            "plus": [
+              "USB1.A6",
+              "USB1.B6",
+              "U5.46"
+            ],
+            "minus": [
+              "USB1.A7",
+              "USB1.B7",
+              "U5.45"
+            ]
+          },
+          {
+            "plus": [
+              "USB2.A6",
+              "USB2.B6",
+              "U6.1"
+            ],
+            "minus": [
+              "USB2.A7",
+              "USB2.B7",
+              "U6.2"
+            ]
+          }
+        ],
+        "track_classes": [
+          {
+            "name": "PWR_Class",
+            "track": "PWR",
+            "nets": [
+              "+3V3",
+              "+5V",
+              "A3V3",
+              "EXT_BAT",
+              "VBAT",
+              "VBUS1",
+              "VBUS2"
+            ],
+            "all_power": true,
+            "unit": "mil",
+            "layers": {
+              "1": [
+                10,
+                20,
+                100
+              ]
+            }
+          }
+        ]
+      },
+      "scope": "offline evidence only",
+      "folder": "examples/E_STM32G474RET6/repro_codex"
+    },
+    {
+      "status": "blocked",
+      "project": "BoardCraft_D_U6_GND",
+      "revision": "ea263724fc267252",
+      "checks": {
+        "routing": {
+          "status": "ok",
+          "modules": [
+            "analog",
+            "common",
+            "crystal",
+            "high-speed",
+            "pcb",
+            "power",
+            "silkscreen",
+            "switching-power"
+          ],
+          "reference_sha256": {
+            "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+            "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+            "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+            "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+            "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+            "references/differential-crystal.md": "85d5e1ff1e2dbf83b606934d54e3ca58cb4e81c40d6e4b293497d14aeff2d00d",
+            "references/layout-manufacturing.md": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+            "references/pcb-stage-review.md": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+            "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+            "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+            "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
+          },
+          "inventory_sha256": "7cb6d71a03c050b997bc3713484b44e7606511ba5072a0d330132bd6eb231272",
+          "review": []
+        },
+        "pin_roles": {
+          "status": "ok",
+          "errors": [],
+          "review": [],
+          "rail_pins": [
+            "U1.2 GND -> GND",
+            "U2.2 GND -> GND",
+            "U3.3 GND -> GND",
+            "U3.5 VCC -> +3V3",
+            "U4.11 GND -> GND",
+            "U4.4 VCC -> +12V",
+            "U5.2 GND -> GND",
+            "U6.6 VDD/VDDA -> +3V3",
+            "U6.7 VSS/VSSA -> GND",
+            "U7.4 VCC -> +12V",
+            "U7.5 GND -> GND",
+            "U8.2 GND -> GND",
+            "USB1.A1B12 GND -> GND",
+            "USB1.B1A12 GND -> GND",
+            "X1.2 GND -> GND",
+            "X1.4 GND -> GND"
+          ],
+          "supply_pins": [
+            "U3.5",
+            "U4.4",
+            "U6.6",
+            "U7.4"
+          ],
+          "named_pins": 265,
+          "pins": 265,
+          "explicit_pins": 0,
+          "pairs": 1
+        },
+        "pin_parity": {
+          "status": "ok",
+          "connected_pins": 228,
+          "references": 78,
+          "unassigned_schematic_pins": 37
+        },
+        "reopened": {
+          "status": "ok",
+          "tool": "lceda-pro 4.1.128.eafc08c8",
+          "recorded": "2026-12-18T13:18:05.959586+08:00",
+          "layers": 2,
+          "schematic_warnings": [
+            "ATTRMATCHCODE"
+          ],
+          "pcb_drc": 0,
+          "ratlines": 0,
+          "wire_groups": 175,
+          "blank_net_attributes": 6,
+          "pcb_line_objects": 483,
+          "teardrops": 110,
+          "first_pass_record": "compared"
+        },
+        "track_classes": {
+          "status": "not_specified"
+        },
+        "gif": {
+          "status": "ok",
+          "SCH": 11,
+          "PCB": 12,
+          "ALL": 23
+        },
+        "rule_gate": {
+          "status": "ok",
+          "recorded": "2026-12-18T13:22:52.359288+08:00",
+          "scope": "archived rule gate only"
+        },
+        "layout": {
+          "status": "blocked",
+          "reason": "ValueError No independent pre-routing PCB snapshot"
+        },
+        "final": {
+          "status": "blocked",
+          "issue_count": 131,
+          "issues": [
+            "EMC: not passed",
+            "FAB: not passed",
+            "INVENTORY: not passed",
+            "PCB-G06/G08: not passed",
+            "PCB-L01/L17/L20: not passed",
+            "PCB-L18: not passed",
+            "PCB-L21: not passed",
+            "PCB-P01: not passed",
+            "PCB-P11: not passed",
+            "PCB-P12: missing review",
+            "PCB-R11/R12: not passed",
+            "PCB-R14/R17: not passed",
+            "PCB-R18: not passed",
+            "PCB-V02: not passed",
+            "PCB-V04: not passed",
+            "PI: not passed",
+            "SI: not passed",
+            "THERMAL: not passed",
+            "layer_decision: missing structured layer-count review",
+            "components.C1: not passed",
+            "components.C2: not passed",
+            "components.C3: not passed",
+            "components.C4: not passed",
+            "components.C5: not passed",
+            "components.C6: not passed",
+            "components.C7: not passed",
+            "components.C8: not passed",
+            "components.C9: not passed",
+            "components.C10: not passed",
+            "components.C11: not passed",
+            "components.C12: not passed",
+            "components.C13: not passed",
+            "components.C14: not passed",
+            "components.C15: not passed",
+            "components.C16: not passed",
+            "components.C17: not passed",
+            "components.C18: not passed",
+            "components.C19: not passed",
+            "components.C20: not passed",
+            "components.C21: not passed",
+            "components.C22: not passed",
+            "components.C23: not passed",
+            "components.C24: not passed",
+            "components.C25: not passed",
+            "components.C26: not passed",
+            "components.C27: not passed",
+            "components.CN1: not passed",
+            "components.CN2: not passed",
+            "components.CN3: not passed",
+            "components.D1: not passed",
+            "components.D2: not passed",
+            "components.D3: not passed",
+            "components.D4: not passed",
+            "components.H1: not passed",
+            "components.H2: not passed",
+            "components.L1: not passed",
+            "components.Q1: not passed",
+            "components.Q2: not passed",
+            "components.R1: not passed",
+            "components.R2: not passed",
+            "components.R3: not passed",
+            "components.R4: not passed",
+            "components.R5: not passed",
+            "components.R6: not passed",
+            "components.R7: not passed",
+            "components.R8: not passed",
+            "components.R9: not passed",
+            "components.R10: not passed",
+            "components.R11: not passed",
+            "components.R12: not passed",
+            "components.R13: not passed",
+            "components.R14: not passed",
+            "components.R15: not passed",
+            "components.R16: not passed",
+            "components.R17: not passed",
+            "components.R18: not passed",
+            "components.R19: not passed",
+            "components.R20: not passed",
+            "components.R21: not passed",
+            "components.SW1: not passed",
+            "components.SW2: not passed",
+            "components.SW3: not passed",
+            "components.SW4: not passed",
+            "components.U1: not passed",
+            "components.U2: not passed",
+            "components.U3: not passed",
+            "components.U4: not passed",
+            "components.U5: not passed",
+            "components.U6: not passed",
+            "components.U7: not passed",
+            "components.U8: not passed",
+            "components.USB1: not passed",
+            "components.X1: not passed",
+            "components.SCREW1: not passed",
+            "components.SCREW2: not passed",
+            "components.SCREW3: not passed",
+            "components.SCREW4: not passed",
+            "power_pins.H1.3: not passed",
+            "power_pins.H1.4: not passed",
+            "power_pins.H2.1: not passed",
+            "power_pins.H2.4: not passed",
+            "power_pins.U1.2: not passed",
+            "power_pins.U1.4: not passed",
+            "power_pins.U1.5: not passed",
+            "power_pins.U2.1: not passed",
+            "power_pins.U2.2: not passed",
+            "power_pins.U2.3: not passed",
+            "power_pins.U2.5: not passed",
+            "power_pins.U3.3: not passed",
+            "power_pins.U3.5: not passed",
+            "power_pins.U3.8: not passed",
+            "power_pins.U4.11: not passed",
+            "power_pins.U4.4: not passed",
+            "power_pins.U5.1: not passed",
+            "power_pins.U5.2: not passed",
+            "power_pins.U5.3: not passed",
+            "power_pins.U6.4: not passed",
+            "power_pins.U6.5: not passed",
+            "power_pins.U6.6: not passed",
+            "power_pins.U6.7: not passed",
+            "power_pins.U7.4: not passed",
+            "power_pins.U7.5: not passed",
+            "power_pins.U7.9: not passed",
+            "power_pins.U8.2: not passed",
+            "power_pins.U8.5: not passed",
+            "power_pins.USB1.13: not passed",
+            "power_pins.USB1.14: not passed",
+            "power_pins.USB1.A1B12: not passed",
+            "power_pins.USB1.A4B9: not passed",
+            "power_pins.USB1.B1A12: not passed",
+            "power_pins.USB1.B4A9: not passed"
+          ],
+          "report_sha256": "ab13ee81eeb8f1f0304a6514f46c7eafbde0fba06e514cc4aa0cb84cfa66630f"
+        }
+      },
+      "sources": {
+        "BoardCraft_D_U6_GND.eprj3": "0aba19c38dd7969544dff807441bd7780021fe42d6a078431cd34ec094727f39",
+        "P1.esch2": "5f4cfce57b9ef9b8c0169ebb9dbbd616edff67498570a5bd8767f83e3de51106",
+        "PCB1.epcb2": "ea263724fc267252f39288fff7e6ad8a61e12acf04b9011d4c9a1afc3b40d4f8"
+      },
+      "policy": {
+        "basis": "D 低压正电源域及 USB1 至 U3 的直连段，按原图引脚定义",
+        "positive_rails": [
+          "+3V3",
+          "+12V",
+          "VBUS"
+        ],
+        "pairs": [
+          {
+            "plus": [
+              "USB1.A6",
+              "USB1.B6",
+              "U3.1"
+            ],
+            "minus": [
+              "USB1.A7",
+              "USB1.B7",
+              "U3.2"
+            ]
+          }
+        ]
+      },
+      "scope": "offline evidence only",
+      "folder": "examples/D_0_20mA/repro_codex/U6_GND"
+    }
+  ]
+}

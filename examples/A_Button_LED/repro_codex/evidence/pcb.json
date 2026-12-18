@@ -1,0 +1,104 @@
+{
+  "drc": [],
+  "rat": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "pins": {
+    "C1": {
+      "uid": "gge1",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "C2": {
+      "uid": "gge2",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "J1": {
+      "uid": "C124375",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "LED1": {
+      "uid": "gge4",
+      "pins": {
+        "1": "LED",
+        "2": "KEY"
+      }
+    },
+    "R1": {
+      "uid": "gge3",
+      "pins": {
+        "1": "VCC",
+        "2": "LED"
+      }
+    },
+    "SW1": {
+      "uid": "gge5",
+      "pins": {
+        "1": "KEY",
+        "2": "KEY",
+        "3": "GND",
+        "4": "GND"
+      }
+    }
+  },
+  "imported": null,
+  "before": {
+    "C1": {
+      "uid": "gge1",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "C2": {
+      "uid": "gge2",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "J1": {
+      "uid": "C124375",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "LED1": {
+      "uid": "gge4",
+      "pins": {
+        "1": "LED",
+        "2": "KEY"
+      }
+    },
+    "R1": {
+      "uid": "gge3",
+      "pins": {
+        "1": "VCC",
+        "2": "LED"
+      }
+    },
+    "SW1": {
+      "uid": "gge5",
+      "pins": {
+        "1": "KEY",
+        "2": "KEY",
+        "3": "GND",
+        "4": "GND"
+      }
+    }
+  },
+  "components": 6,
+  "lines": 9,
+  "via": 6
+}

@@ -1,0 +1,105 @@
+{
+  "page": {
+    "COMPONENT": 69,
+    "WIRE": 142,
+    "LINE": 167,
+    "RECT": 10
+  },
+  "board": {
+    "COMPONENT": 36,
+    "LINE": 382,
+    "VIA": 41,
+    "POUR": 2,
+    "POURED": 2,
+    "TEARDROP": 91,
+    "PAD_NET": 180
+  },
+  "sch": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "465265005e75b68c",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "$1N19"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1b20fd3d7749127c",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "$1N31"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "463a556352888deb",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "$1N32"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "e877",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "USB1($1I3)"
+        },
+        {
+          "primitiveId": "e1391",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "LED1($1I23)"
+        },
+        {
+          "primitiveId": "e1416",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "LED2($1I24)"
+        },
+        {
+          "primitiveId": "e1640",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "SW1($1I34)"
+        },
+        {
+          "primitiveId": "e1942",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "U2($1I42)"
+        },
+        {
+          "primitiveId": "e3829",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "H1($1I64)"
+        },
+        {
+          "primitiveId": "e3883",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "H2($1I65)"
+        },
+        {
+          "primitiveId": "e3961",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "H3($1I66)"
+        },
+        {
+          "primitiveId": "e4117",
+          "sheet": "e1dcafa86b298b8d",
+          "name": "H4($1I67)"
+        }
+      ]
+    }
+  ],
+  "pcb": [],
+  "rat": 0
+}

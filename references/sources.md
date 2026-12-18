@@ -1,4 +1,4 @@
-> 来源标注：本文件原样复制自 boardcraft v3.0.2（作者自有前期底座，CC BY-SA 4.0，created 2026-11-01），作为本赛事作品的归因依赖，非赛事新开发内容。原始出处见仓库根 provenance.json / upstream_dependency。
+> 本文沿用 boardcraft v3.0.2 的资料索引（作者自有前期底座，CC BY-SA 4.0，created 2026-11-01）。参赛版修正许可链接，来源见 provenance.json / upstream_dependency。
 
 # 来源、许可与适用范围
 
@@ -31,7 +31,7 @@
 
 TI/ST/ADI与嘉立创资料保留各自版权；本仓库仅保存整理后的文字、链接及适用性说明，不随包分发厂商PDF、图片、用户附件或EDA工程。原工作区三份二次PDF只作交叉审查，不作为独立数值权威，也不随包分发。
 
-本规则文档对原工作区CC BY-SA 4.0规范进行压缩、去重、按任务重组，保留来源归属；许可见[LICENSE](../LICENSE)。引用不表示原作者认可本Skill或任何PCB。
+本规则文档对原工作区 CC BY-SA 4.0 规范进行压缩、去重、按任务重组，保留来源归属。许可见 [LICENSE](../LICENSE.txt)。引用不表示原作者认可本 Skill 或任何 PCB。
 
 ## 更新一条规则时
 

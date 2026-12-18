@@ -1,0 +1,70 @@
+{
+  "page": {
+    "COMPONENT": 19,
+    "WIRE": 64,
+    "LINE": 64,
+    "RECT": 5
+  },
+  "board": {
+    "COMPONENT": 19,
+    "LINE": 135,
+    "VIA": 24,
+    "POUR": 2,
+    "POURED": 2,
+    "TEARDROP": 33,
+    "PAD_NET": 102
+  },
+  "sch": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "d1994cc1019801d2",
+          "sheet": "980383f651da04d3",
+          "name": "$1N39"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "227561057e2138cf",
+          "sheet": "980383f651da04d3",
+          "name": "$1N59"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "a170336820bc8ed6",
+          "sheet": "980383f651da04d3",
+          "name": "$1N58"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "629a2540d3bbc90f",
+          "sheet": "980383f651da04d3",
+          "name": "J1($1I1)"
+        },
+        {
+          "primitiveId": "4f372a6e8b2df314",
+          "sheet": "980383f651da04d3",
+          "name": "J2($1I19)"
+        }
+      ]
+    }
+  ],
+  "pcb": [],
+  "rat": 0
+}

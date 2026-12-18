@@ -1,0 +1,24 @@
+{
+  "exit_code": 1,
+  "output": "PCB stage review BLOCKED:\n- EMC: not passed\n- FAB: not passed\n- INVENTORY: not passed\n- PCB-G06/G08: not passed\n- PCB-L01/L17/L20: not passed\n- PCB-L18: not passed\n- PCB-L21: not passed\n- PCB-P01: not passed\n- PCB-P11: not passed\n- PCB-R11/R12: not passed\n- PCB-R14/R17: not passed\n- PCB-R18: not passed\n- PCB-V02: not passed\n- PI: not passed\n- SI: not passed\n- THERMAL: not passed\n- components.C1: not passed\n- components.C2: not passed\n- components.C3: not passed\n- components.C4: not passed\n- components.C5: not passed\n- components.C6: not passed\n- components.C7: not passed\n- components.C8: not passed\n- components.C9: not passed\n- components.J1: not passed\n- components.J2: not passed\n- components.R1: not passed\n- components.R2: not passed\n- components.R3: not passed\n- components.SW1: not passed\n- components.U1: not passed\n- components.U2: not passed\n- components.U3: not passed\n- components.Y1: not passed\n- power_pins.J1.1: not passed\n- power_pins.J1.2: not passed\n- power_pins.U1.1: not passed\n- power_pins.U1.23: not passed\n- power_pins.U1.24: not passed\n- power_pins.U1.35: not passed\n- power_pins.U1.36: not passed\n- power_pins.U1.47: not passed\n- power_pins.U1.48: not passed\n- power_pins.U1.8: not passed\n- power_pins.U1.9: not passed\n- power_pins.U2.1: not passed\n- power_pins.U2.2: not passed\n- power_pins.U2.3: not passed\n- power_pins.U2.4: not passed\n- power_pins.U3.1: not passed\n- power_pins.U3.16: not passed\n- power_pins.U3.4: not passed\n",
+  "pending_checks": [
+    "EMC",
+    "FAB",
+    "INVENTORY",
+    "PCB-G06/G08",
+    "PCB-L01/L17/L20",
+    "PCB-L18",
+    "PCB-L21",
+    "PCB-P01",
+    "PCB-P11",
+    "PCB-R11/R12",
+    "PCB-R14/R17",
+    "PCB-R18",
+    "PCB-V02",
+    "PI",
+    "SI",
+    "THERMAL"
+  ],
+  "pending_component_count": 19,
+  "pending_pin_count": 18
+}

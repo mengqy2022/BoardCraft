@@ -1,0 +1,51 @@
+{
+  "最终PCB核验.json": {
+    "source_sha256": "2667bf7cd8d56ee44251fd484c33fdec10284de4aa3d6de5e94bd61d6205d275",
+    "record": {
+      "ok": true,
+      "value": {
+        "nets": 46,
+        "gndPins": 53,
+        "pours": [
+          {
+            "layer": 1,
+            "net": "GND"
+          },
+          {
+            "layer": 2,
+            "net": "GND"
+          }
+        ],
+        "ratlines": 1,
+        "drcGroups": [
+          {
+            "name": "Clearance Error",
+            "subgroups": 2,
+            "errors": 16
+          },
+          {
+            "name": "Connection Error",
+            "subgroups": 1,
+            "errors": 2
+          }
+        ]
+      },
+      "logs": [],
+      "durationMs": 2009
+    }
+  },
+  "最终原理图核验.json": {
+    "source_sha256": "f20bb247d44ce0f8c360739db4ded5c244ad1528e148bbcbc57f14fefb6edbfa",
+    "record": {
+      "ok": true,
+      "value": {
+        "drcTotal": 0,
+        "drcCounts": {},
+        "wireCount": 175,
+        "wiresWithoutSingleName": 0
+      },
+      "logs": [],
+      "durationMs": 969
+    }
+  }
+}

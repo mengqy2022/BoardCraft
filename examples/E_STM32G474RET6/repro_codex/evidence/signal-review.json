@@ -1,0 +1,293 @@
+{
+  "method": "两层板信号线中心线投影到对面 GND 填充、导线和焊盘，扣除过孔钻孔。POURED 圆弧离散，未扣除所有异形孔，统计所有支线，投影缺口为复查线索，无法证明阻抗或高频回流。",
+  "nets": {
+    "OSC32_IN": {
+      "all_segments_mm": 9.79,
+      "projection_without_gnd_mm": 7.814,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 0.6353,
+          "bbox_mil": [
+            1180.0,
+            1790.0,
+            1180.0,
+            1815.01
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.762,
+          "bbox_mil": [
+            1150.0,
+            1790.0,
+            1180.0,
+            1790.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 5.6037,
+          "bbox_mil": [
+            994.0,
+            1634.0,
+            1150.0,
+            1790.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.8128,
+          "bbox_mil": [
+            994.0,
+            1602.0,
+            994.0,
+            1634.0
+          ]
+        }
+      ]
+    },
+    "OSC32_OUT": {
+      "all_segments_mm": 7.784,
+      "projection_without_gnd_mm": 2.239,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 0.4572,
+          "bbox_mil": [
+            1040.0,
+            1830.0,
+            1040.0,
+            1848.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.4861,
+          "bbox_mil": [
+            1040.0,
+            1816.47,
+            1053.53,
+            1830.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 1.2957,
+          "bbox_mil": [
+            974.0,
+            1602.0,
+            974.0,
+            1653.01
+          ]
+        }
+      ]
+    },
+    "OSC_IN": {
+      "all_segments_mm": 8.163,
+      "projection_without_gnd_mm": 3.453,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 0.2289,
+          "bbox_mil": [
+            986.0,
+            1792.0,
+            986.0,
+            1801.01
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 1.2932,
+          "bbox_mil": [
+            950.0,
+            1756.0,
+            986.0,
+            1792.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 1.931,
+          "bbox_mil": [
+            954.0,
+            1602.0,
+            954.0,
+            1760.0
+          ]
+        }
+      ]
+    },
+    "OSC_OUT": {
+      "all_segments_mm": 9.883,
+      "projection_without_gnd_mm": 1.827,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 0.0257,
+          "bbox_mil": [
+            900.99,
+            1716.0,
+            902.0,
+            1716.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.9521,
+          "bbox_mil": [
+            902.0,
+            1689.49,
+            928.51,
+            1716.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.8497,
+          "bbox_mil": [
+            936.0,
+            1602.0,
+            936.0,
+            1658.2
+          ]
+        }
+      ]
+    },
+    "UART_RXD": {
+      "all_segments_mm": 15.172,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    },
+    "UART_TXD": {
+      "all_segments_mm": 14.24,
+      "projection_without_gnd_mm": 0.0,
+      "tentative_gaps": []
+    },
+    "USB_D+": {
+      "all_segments_mm": 13.657,
+      "projection_without_gnd_mm": 2.216,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 0.1295,
+          "bbox_mil": [
+            624.0,
+            488.0,
+            624.0,
+            493.1
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.0718,
+          "bbox_mil": [
+            622.0,
+            486.0,
+            624.0,
+            488.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 2.0142,
+          "bbox_mil": [
+            622.0,
+            323.9,
+            622.0,
+            486.0
+          ]
+        }
+      ]
+    },
+    "USB_D-": {
+      "all_segments_mm": 7.932,
+      "projection_without_gnd_mm": 3.545,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 2.7795,
+          "bbox_mil": [
+            562.0,
+            323.9,
+            562.0,
+            479.01
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.762,
+          "bbox_mil": [
+            562.0,
+            324.0,
+            592.0,
+            324.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.0036,
+          "bbox_mil": [
+            592.0,
+            323.9,
+            592.1,
+            324.0
+          ]
+        }
+      ]
+    },
+    "USB_DM": {
+      "all_segments_mm": 26.302,
+      "projection_without_gnd_mm": 2.449,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 2.4486,
+          "bbox_mil": [
+            1152.0,
+            323.9,
+            1152.0,
+            532.1
+          ]
+        }
+      ]
+    },
+    "USB_DP": {
+      "all_segments_mm": 25.617,
+      "projection_without_gnd_mm": 3.214,
+      "tentative_gaps": [
+        {
+          "layer": 1,
+          "gap_mm": 2.4486,
+          "bbox_mil": [
+            1172.0,
+            323.9,
+            1172.0,
+            532.1
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.762,
+          "bbox_mil": [
+            1172.0,
+            324.0,
+            1202.0,
+            324.0
+          ]
+        },
+        {
+          "layer": 1,
+          "gap_mm": 0.0036,
+          "bbox_mil": [
+            1202.0,
+            323.9,
+            1202.1,
+            324.0
+          ]
+        }
+      ]
+    }
+  }
+}

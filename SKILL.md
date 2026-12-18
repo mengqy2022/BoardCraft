@@ -5,7 +5,9 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 # BoardCraft 板匠 · 赛事实战版
 
-工作于 Agent 规则层，不是 EDA 插件：不出现在嘉立创EDA 菜单，而是经 CLI 调用画布级 API 绘图、跑 DRC，把规则与证据落在工作区文件里。
+评审首次体验请先读 [评审指南](docs/评审指南.md)，运行 `python tools/judge_demo.py`。该入口只核对六套指定的历史工程。新项目使用下方的按阶段检查。
+
+本目录是独立的 `boardcraft-contest`。通过嘉立创专业版原生 `lceda-pro` CLI 操作图页与执行 DRC。离线工具只读本地证据。无需另装全局 boardcraft、easyeda-api 或 Bridge。
 
 **作品身份**：参赛项目 BoardCraft，以 STM32F103C8T6 实战工程与"纯 CLI 裸画 vs 规则驱动"对比实证为主体的增量作品；规则库与自带测试作为作者自有前期底座 boardcraft v3.0.2 的归因依赖（CC BY-SA 4.0），来源见 `provenance.json`，不宣称为本作品新开发内容。**项目立项日 2026-12-11**（= 报名立项提交日 = 仓库创建日），官方赛事窗口 2026-12-03 至 2027-02-12，立项日在窗口内，满足规则 02-1「赛事期间新立项」；即使按内容最早产生日期 2026-12-08 认定，同样在窗口内。继承内容的原始产生日期如实保留，不改写为立项日。**报名状态为主办方审核中，本项目自 2026-12-11 起开发中。**
 
@@ -22,9 +24,20 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 1. **读现状**：打开目标工程与图页，读取项目说明、当前画布与已有审查记录，确认工程身份、修订和允许修改范围。判据：能说清工程名、当前图页 UUID、锁定项；用户手动接管后先重读，不重放旧补丁。
 2. **立需求—依据—验收**：新板、电气功能或接口变更先用 `references/evidence-loop.md` 的方法建立关键需求→依据/计算→验收映射。判据：每条需求有可核验依据与验收方法；未测项明确标注未验证。纯排版或局部修复只补受影响项。
 3. **路由规则**：按 `references/task-routing-lite.md` 从当前工程快照分类任务，生成规则清单。判据：未知项单列，不用网名或频率单值判定高速/RF/FPC；规则清单可逐条追溯。
-4. **CLI 驱动执行**：用 `references/eda-cli-driving.md` 的画布级 API 放置元件、连线、跑 DRC。判据：先 `openDocument` + `activateDocument` 打开目标图页再写入；端点严格落在 10 网格；连线后逐条核查网名清单。
-5. **DRC 门禁**：运行 `sch_Drc.check(strict)`，按 `references/evidence-loop.md` 分类 error / fatal / 短路 / warn。判据：0 error、0 fatal、0 短路；每条 warn 有分类说明，未压到零的如实记录，不用"零错误"代替电气正确性。考证复现实战追加：按 `references/cert-exam-rules.md` 的 CERT-SCH-05 追求 0 warning，按 CERT-PCB-08 跑 `pcb_Drc.check(true,false,true)` + 飞线 0，按 CERT-WORKFLOW-02 录制含布局/布线过程帧的分步 GIF 并在录制后还原成品复核。
-6. **证据归档**：导出画布截图、更新审查记录、跑离线可复现测试。判据：证据文件与 commit 留痕；`tests/` 三条命令本地全绿；clone 后测试案例 3 仍能读到 `evidence/` 副本。
+4. **CLI 驱动执行**：用 `references/eda-cli-driving.md` 的画布级 API 放置元件、连线、跑 DRC。判据：先 `openDocument` + `activateDocument` 打开目标图页再写入；端点与网名标签落在 EDA 网格（实测 5 源单位，别用 447.5 这类半格坐标）；**每根 WIRE 组写入后必须回读其 `Name` 属性并确认恰好 1 个**（CERT-SCH-07），不可用「同名重复多次」当作无害。
+5. **DRC 门禁**：运行 `sch_Drc.check(strict)`，按 `references/evidence-loop.md` 分类 error / fatal / 短路 / warn。判据：0 error、0 fatal、0 短路、**0 ONENETNAME**；每条 warn 有分类说明，未压到零的如实记录，不用"零错误"代替电气正确性。考证复现实战追加：按 `references/cert-exam-rules.md` 的 CERT-SCH-05 追求 0 warning，按 CERT-PCB-08 跑 `pcb_Drc.check(true,false,true)` + 飞线 0，按 CERT-WORKFLOW-02 录制含布局/布线过程帧的分步 GIF 并在录制后还原成品复核。原理图网名变更后，PCB 必须用 `pcb_Document.importChanges(undefined,true)` 重导并回读网表/铺铜网络（`pcb_Net.setNetlist` 返回 true 不代表已应用）。
+6. **证据归档** 保存原生文件、CLI 导出、阶段快照、实际规则和核验结果。离线测试运行 `python -m unittest discover -s tests -p "test_*.py"`。未执行的工程检查逐项保留。
+
+## 按阶段执行的检查
+
+| 时点 | 操作与停止条件 |
+| --- | --- |
+| 读取与分类 | 按 [规则路由](references/task-routing-lite.md) 生成并校验清单。源文件、清单或适用参考改变时重新生成。专项待核须列出。 |
+| 原理图完成、导入 PCB 前 | 导出 CLI 网表，运行 `python tools/contest_audit.py pins netlist.json inventory.json`。按[引脚检查](references/easyeda-schematic.md)处理接错电源域、悬空供电脚、接口极性及单脚网络。查准确器件资料后再决定是否改网。 |
+| 布局完成、批量布线前 | 保存独立布局快照，执行 [PCB-V07](references/pcb-stage-review.md)。未通过时列出装配空间、回流、去耦和板层选择的缺口，不追认历史通过。 |
+| 规则写入与成品重开 | 用 CLI 读回每个网络类的实际成员、Track 及层参数。按 [工具说明](tools/README.md)保存资料，运行 `python tools/contest_audit.py review <案例目录>`。录制了过程动图时加 `--gif`。单独检查当前完整 DRC、规则门禁、飞线和阶段报告。 |
+
+离线状态 `ok` 仅对应已查范围。出现 `failed`、`blocked` 或 `needs_review` 时，报告具体对象与证据，继续可独立完成的检查。原样对照若保留电气错误，明确禁止投板或上电，不覆盖原件。参赛例子的 [约束](profiles/contest-examples.json) 只按项目名精确匹配，考试专属参数不沿用到普通项目。
 
 ## 按任务读取
 
@@ -32,10 +45,11 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 - **任务规则分类**：读 `references/task-routing-lite.md`。
 - **嘉立创EDA 实时自动化**：读 `references/eda-cli-driving.md`，接口查当前已安装 CLI 文档；API 名不靠记忆，用 `doc api` 现查签名。
 - **原理图排版与分区**：读底座归因文档 `references/schematic-style.md`（SCH-01～27、SCH-28～34）。
+- **网名唯一性（每次连线后必查）**：读 `references/cert-exam-rules.md` 的 CERT-SCH-07，跑 `tools/check_sch_netname_uniqueness.js` 回读每根导线的网名属性数量并压到 1；重复网名会让 PCB 网表/铺铜网络错乱。
 - **考证复现实战（例子 E 起）**：读增量规则 `references/cert-exam-rules.md`（CERT-SCH/PCB/WORKFLOW），并按 `examples/E_STM32G474RET6/规则对照报告.md` 核对考试规则与 BoardCraft 规则差异；冲突时采用 CERT 更严口径并在验收记录写明。
 - **电源、GND、去耦**：读底座归因文档 `references/power-ground.md`。
 - **核验与交付**：读 `references/evidence-loop.md`；DRC 结果、电气审查、未验证项分开记录。
-- **底座完整规则库**：`references/` 中标"底座归因"的文档来自 boardcraft v3.0.2 原样复制；需要 underside 规则编号全表时以底座 `CHANGELOG.md`、`provenance.json` 为准，本 skill 不复制其历史日期。
+- **来源与范围** 参赛版规则目录在 `profiles/catalog.json`。上游方法与参赛增量的归属见 `provenance.json`。
 
 ## 触发边界
 
@@ -53,4 +67,4 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 ## 交付与证据
 
-返回变更摘要、核验结果、未验证项与证据路径。本作品证据：`evidence/`（DESIGN_EVIDENCE、SCHEMATIC_REVIEW、三张画布 PNG）、`tests/`（3 个可运行测试）、`赛事开发时间线.md`（真实 commit）、`参赛标的与合规声明.md`（规则 02 逐条回应）。大网表与源文件留本地比较，历史通过结论只对应历史修订。
+返回变更摘要、核验结果、未验证项与证据路径。见 `evidence/`、`tests/`、`赛事开发时间线.md` 和 `参赛标的与合规声明.md`。大网表与源文件留本地比较，历史通过结论只对应历史修订。

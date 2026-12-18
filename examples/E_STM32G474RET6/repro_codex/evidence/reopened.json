@@ -1,0 +1,53 @@
+{
+  "time": "2026-12-18T13:20:03.366530+08:00",
+  "before": {
+    "page": {
+      "COMPONENT": 57,
+      "WIRE": 271,
+      "LINE": 271,
+      "RECT": 16
+    },
+    "board": {
+      "COMPONENT": 57,
+      "LINE": 789,
+      "VIA": 128,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 210,
+      "PAD_NET": 283
+    },
+    "sch": [],
+    "pcb": [],
+    "rat": 0
+  },
+  "after": {
+    "page": {
+      "COMPONENT": 57,
+      "WIRE": 271,
+      "LINE": 271,
+      "RECT": 16
+    },
+    "board": {
+      "COMPONENT": 57,
+      "LINE": 789,
+      "VIA": 128,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 210,
+      "PAD_NET": 283
+    },
+    "sch": [],
+    "pcb": [],
+    "rat": 0
+  },
+  "equal": true,
+  "sch_sha256": "fe7aeffbac22c4c18e67c8651562920696dabe3620d6bc55208c8d5379f732d5",
+  "pcb_sha256": "e127348933d882fe335e1601146a1a2c4e27752475255c0ec7f336acb098d4c6",
+  "project": "4a1b3887621f289de369e7347fd691899d664ffcde7172bca09aeb9a3d64427f",
+  "mode": {
+    "mode": "HALF_OFFLINE"
+  },
+  "tool": "lceda-pro 4.1.128.eafc08c8",
+  "method": "open --headless / invoke / check(true,false,true) / rebuildAllCopperRegions / save / getRatlines",
+  "gif_manifest_sha256": "2fe70bc93aa7c86ae74852974494742b81612cd9f87daa5342089cd024da4af4"
+}

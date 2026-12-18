@@ -1,0 +1,32 @@
+{
+  "page": {
+    "COMPONENT": 7,
+    "WIRE": 4,
+    "LINE": 24,
+    "RECT": 3
+  },
+  "board": {
+    "COMPONENT": 6,
+    "LINE": 9,
+    "VIA": 6,
+    "POUR": 2,
+    "POURED": 2,
+    "TEARDROP": 8,
+    "PAD_NET": 14
+  },
+  "sch": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "cb65165ef57e7db8",
+          "sheet": "cd8f86700d560089",
+          "name": "J1($1I7)"
+        }
+      ]
+    }
+  ],
+  "pcb": [],
+  "rat": 0
+}

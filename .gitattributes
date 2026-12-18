@@ -1,0 +1,7 @@
+# Native source and recorded hashes are byte-sensitive, including line endings.
+examples/**/repro_codex/** -text whitespace=cr-at-eol
+evidence/contest-audit/results.json -text whitespace=cr-at-eol
+*.mp4 binary
+*.gif binary
+*.png binary
+*.jpg binary

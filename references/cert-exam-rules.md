@@ -23,6 +23,7 @@
 | CERT-SCH-04 | 网络标识符、网络标签、非连接标识符与参考图一致 | 不得改名、增删；按 PDF 未用脚补 NC 标记。例子 E：47 网络、累计补标 50+ 脚 |
 | CERT-SCH-05 | DRC 门禁 **0 error + 0 warning**，设计规则用默认规则 | 比 G-06 更严；未压零的 warn 必须逐条分类并写入验收记录的「已知限制」，不得用「零错误」代替电气正确性 |
 | CERT-SCH-06 | 指定器件符号按参考图改绘 | 例子 E：AMS1117-3.3（C347222）需按 PDF 第 2 页前后对照图改绘；用库符号代替须明确标为未验证项 |
+| CERT-SCH-07 | **一个 WIRE 组恰好一个网名**；连线写入后立即回读校验 | 用 `sch_PrimitiveWire.create/add(..., net)` 合并进既有 WIRE 组时，`net` 是「追加候选名」而非重命名：同名重复多次仍会在源层生成多个 `ATTR key=NET`（画布 `Name`），DRC 报 `ONENETNAME`（即使 3 个都是 GND），并使 PCB 导入后 GND 焊盘错网。校验：`tools/check_sch_netname_uniqueness.js`；修复：保留 1 个 `Name`，其余用 `sch_SourcePrimitiveAttribute.removeNetLabel({projectId,schematicName,pageName,primitiveId})` 删除，需改名用 `updateNetLabel`。禁止把不同网名传给会并入同一组的线段；不同网走线不得共线重叠（会静默短接）。网名标签/端点用 5 源单位整数网格，半格坐标会触发 `NETOBJECTONGRID`。 |
 
 ## 2. CERT-PCB：PCB 考证口径
 
@@ -51,16 +52,25 @@
 | CERT-SCH-01 | 通过（26/26 C 编号命中） | `evidence/project_identity.json` |
 | CERT-SCH-02 | 通过（16 分框 / 16 中文标题） | `evidence/原理图阶段验收.json` |
 | CERT-SCH-03/04 | 通过（47 网络、NC 补标 50+ 脚） | `evidence/网络表.json`、`evidence/引脚几何.json` |
-| CERT-SCH-05 | **部分**：0 error/0 fatal，168 warn 未压零 | `evidence/原理图阶段验收.json` |
+| CERT-SCH-05 | **部分**：2026-12-16 网名修复后 0 error/0 fatal/0 ONENETNAME，剩 6 条单端预留网线 `SHOWDANDLING`（原 168 warn 已消除 162 条） | `evidence/最终原理图核验.json` |
 | CERT-SCH-06 | **未验证**（用 C347222 库符号） | `evidence/原理图阶段验收.json` |
+| CERT-SCH-07 | **通过（2026-12-16 修复后）**：181/181 导线恰好 1 个网名，ONENETNAME 0；修复前 181 条导线共 679 个重复网名 | `evidence/最终原理图核验.json`、`evidence/网名修复计划.json`、CERT-SCH-07 规则正文 |
 | CERT-PCB-01 | 部分（PWR 规则已保存，PWR_Class Track 回读仍 default） | `evidence/tmp/rule_cfg_detail.js` |
 | CERT-PCB-02/03 | 通过（板框 45×70 R3 锁定；USB1 已修正到 30,5） | `evidence/PCB最终验收.json`、`evidence/tmp/fix_usb1_pos.js` |
 | CERT-PCB-04/05/06 | 通过（57 器件全顶层、1729 走线/208 过孔/2 铺铜、飞线 0） | `evidence/PCB最终验收.json` |
 | CERT-PCB-07 | 部分（接口丝印提示未逐项核验） | —— |
-| CERT-PCB-08 | **部分**：Clearance 5（USB Slot Region）、Netlist Error 1（Import Changes 标记） | `evidence/PCB最终验收.json` |
+| CERT-PCB-08 | **部分**：网名修复并重导后 Netlist Error 0、双面铺铜均为 GND、GND 焊盘 53；剩 Clearance 16、Connection 2、飞线 1（未清零，不宣称通过） | `evidence/最终PCB核验.json` |
 | CERT-WORKFLOW-01/02 | 通过 / 见 `evidence/gif_frames/manifest.json` | 本仓库 README 标注复现用途 |
 
-## 5. 边界
+## 5. 重开复核补充（2026-12-18）
+
+以上例子 E 落地表只对应 12 月 16 日的历史工程。新复现副本独立验收，不回写旧结论。
+
+- CERT-PCB-01 写入网络类后必须回读实际成员。例 E 复现副本还包含 `EXT_BAT`，共 7 个电源网络。以 [E 例约束](../profiles/contest-examples.json) 对照父类、子网、PCB 原生选择器及 Track 参数。若成员为空、指向 default、写入后重开丢失，均不能通过。
+- CERT-SCH-07 原生导出 WIRE 的网名属性键为 NET。检查属性数量，同时标出值为空的导线组，逐脚核对自动生成的网络，禁止给空值批量补同名。
+- CERT-WORKFLOW-02 使用 [离线成品复核](../tools/README.md) 核对原理图连线、PCB 布局与布线中间帧。保留真实截图或回放标记、重开前后读数和阶段证据。历史 DRC、当前 DRC、阶段审查和电气正确性分别记录。
+
+## 6. 边界
 
 - 本扩展只覆盖「按考试说明复现并自证」这一场景，不宣称覆盖板厂叠层、阻抗计算、SI/PI 仿真、Gerber 制造核查或样机实测。
 - 考试说明 PDF 第 1/2 页的符号改绘前后对照图、坐标示意图为图片，未逐像素核验；涉及图形细节处需在 EDA 中按页面渲染图复核。

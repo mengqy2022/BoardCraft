@@ -1,0 +1,77 @@
+{
+  "time": "2026-12-18T12:56:54.938518+08:00",
+  "before": {
+    "page": {
+      "COMPONENT": 7,
+      "WIRE": 4,
+      "LINE": 24,
+      "RECT": 3
+    },
+    "board": {
+      "COMPONENT": 6,
+      "LINE": 9,
+      "VIA": 6,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 8,
+      "PAD_NET": 14
+    },
+    "sch": [
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "cb65165ef57e7db8",
+            "sheet": "cd8f86700d560089",
+            "name": "J1($1I7)"
+          }
+        ]
+      }
+    ],
+    "pcb": [],
+    "rat": 0
+  },
+  "after": {
+    "page": {
+      "COMPONENT": 7,
+      "WIRE": 4,
+      "LINE": 24,
+      "RECT": 3
+    },
+    "board": {
+      "COMPONENT": 6,
+      "LINE": 9,
+      "VIA": 6,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 8,
+      "PAD_NET": 14
+    },
+    "sch": [
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "cb65165ef57e7db8",
+            "sheet": "cd8f86700d560089",
+            "name": "J1($1I7)"
+          }
+        ]
+      }
+    ],
+    "pcb": [],
+    "rat": 0
+  },
+  "equal": true,
+  "sch_sha256": "ea815c5b5e87c4bbcd556cc4fb9b966798700959708c21a7c3d4fbd7b9cfed89",
+  "pcb_sha256": "27fc487576eef7fd990d50b8ebe5af5c09f16cf194036766303e7dae517caeeb",
+  "project": "2f9b736390b941d43cd70195231c3fa9a5e825d6c249ddc951246527a2b7c07d",
+  "mode": {
+    "mode": "HALF_OFFLINE"
+  },
+  "tool": "lceda-pro 4.1.128.eafc08c8",
+  "method": "open --headless / invoke / check(true,false,true) / rebuildAllCopperRegions / save / getRatlines",
+  "gif_manifest_sha256": "26d42c9714156aa9651d122aaa0da9ad28ecc9da77c99345e406341d1285f3d6"
+}
