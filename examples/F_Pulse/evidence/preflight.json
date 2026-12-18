@@ -1,0 +1,409 @@
+{
+  "project": "BoardCraft_F_Pulse",
+  "revision": "R1",
+  "production_release": false,
+  "status": "needs_review",
+  "pcb_sha256": "c322bb1a0946d7ae8be82153a350653db2f28f8702db486fe32f7a4c33c33b8e",
+  "bom_sha256": "1ef2799d60a8d9518aa6078ace4d7d38342ec4438a5cfa303b0e0b02ed19d47e",
+  "sources": {
+    "usb": {
+      "file": "C283540.pdf",
+      "page": "1",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/26d9c5bff410f020782d77a1fd4062b2.pdf",
+      "sha256": "e38df7ca56f6fa10a78f0c84ee40d26c90af25a1c6c3a692508e46bee2ee11d1"
+    },
+    "rgb": {
+      "file": "C2843868.pdf",
+      "page": "9 / 4",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/c7b4bb8841da5973ba31f9cd1a1b23d8.pdf",
+      "sha256": "90013a22e93332e0329fac4b2ac6c0a08290e5b4e9828270227f2c4f1ce760a2"
+    },
+    "key": {
+      "file": "C318884.pdf",
+      "page": "1",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf",
+      "sha256": "64b75233cadaceb75ab3f3e33b532af8d04de98821c910ea13eb76c5fd1eed34"
+    },
+    "ldo": {
+      "file": "ap.pdf",
+      "page": "1–2",
+      "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+      "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f"
+    }
+  },
+  "patterns_mm": {
+    "USB1": {
+      "ref": "USB1",
+      "source": "usb",
+      "rows": [
+        {
+          "label": "1–6 脚长度",
+          "key": "length",
+          "actual": 1.2,
+          "target": 1.6,
+          "delta": -0.4,
+          "tolerance": 0.05,
+          "outside": true
+        },
+        {
+          "label": "GND 宽",
+          "key": "GND",
+          "actual": 0.8,
+          "target": 0.9,
+          "delta": -0.1,
+          "tolerance": 0.05,
+          "outside": true
+        },
+        {
+          "label": "GND 中心距",
+          "key": "GND_pitch",
+          "actual": 5.499,
+          "target": 5.5,
+          "delta": -0.001,
+          "tolerance": 0.05,
+          "outside": false
+        },
+        {
+          "label": "VBUS 宽",
+          "key": "VBUS",
+          "actual": 0.76,
+          "target": 0.8,
+          "delta": -0.04,
+          "tolerance": 0.05,
+          "outside": false
+        },
+        {
+          "label": "VBUS 中心距",
+          "key": "VBUS_pitch",
+          "actual": 3.04,
+          "target": 3.04,
+          "delta": 0.0,
+          "tolerance": 0.05,
+          "outside": false
+        },
+        {
+          "label": "CC 宽",
+          "key": "CC",
+          "actual": 0.7,
+          "target": 0.7,
+          "delta": -0.0,
+          "tolerance": 0.05,
+          "outside": false
+        },
+        {
+          "label": "CC 中心距",
+          "key": "CC_pitch",
+          "actual": 1.001,
+          "target": 1.0,
+          "delta": 0.001,
+          "tolerance": 0.05,
+          "outside": false
+        },
+        {
+          "label": "槽宽",
+          "key": "slot_w",
+          "actual": 0.6,
+          "target": 0.5,
+          "delta": 0.1,
+          "tolerance": 0.05,
+          "outside": true
+        },
+        {
+          "label": "槽长",
+          "key": "slot_h",
+          "actual": 1.2,
+          "target": 1.2,
+          "delta": -0.0,
+          "tolerance": 0.05,
+          "outside": false
+        },
+        {
+          "label": "外壳焊盘宽",
+          "key": "w",
+          "actual": 1.1,
+          "target": 1,
+          "delta": 0.1,
+          "tolerance": 0.05,
+          "outside": true
+        },
+        {
+          "label": "外壳焊盘长",
+          "key": "h",
+          "actual": 1.8,
+          "target": 1.7,
+          "delta": 0.1,
+          "tolerance": 0.05,
+          "outside": true
+        },
+        {
+          "label": "外壳孔横距",
+          "key": "pitch_x",
+          "actual": 8.64,
+          "target": 8.64,
+          "delta": 0.0,
+          "tolerance": 0.05,
+          "outside": false
+        },
+        {
+          "label": "外壳孔纵距",
+          "key": "pitch_y",
+          "actual": 3.8,
+          "target": 3.8,
+          "delta": -0.0,
+          "tolerance": 0.05,
+          "outside": false
+        },
+        {
+          "label": "焊盘上沿至上排槽心",
+          "key": "offset",
+          "actual": 0.9,
+          "target": 0.98,
+          "delta": -0.08,
+          "tolerance": 0.05,
+          "outside": true
+        }
+      ],
+      "edge_mm": 1.862
+    },
+    "LED1": {
+      "ref": "LED1",
+      "source": "rgb",
+      "rows": [
+        {
+          "label": "单垫宽",
+          "key": "width",
+          "actual": 2.105,
+          "target": 1.3,
+          "delta": 0.805,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "单垫高",
+          "key": "height",
+          "actual": 0.98,
+          "target": 1.2,
+          "delta": -0.22,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "横向中心距",
+          "key": "pitch_x",
+          "actual": 4.455,
+          "target": 4.4,
+          "delta": 0.055,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "相邻行距",
+          "key": "pitch_y",
+          "actual": 1.6,
+          "target": 1.7,
+          "delta": -0.1,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "外包络宽",
+          "key": "bbox_x",
+          "actual": 6.56,
+          "target": 5.7,
+          "delta": 0.86,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "外包络高",
+          "key": "bbox_y",
+          "actual": 4.18,
+          "target": 4.6,
+          "delta": -0.42,
+          "tolerance": null,
+          "outside": null
+        }
+      ]
+    },
+    "SW1": {
+      "ref": "SW1",
+      "source": "key",
+      "rows": [
+        {
+          "label": "单垫宽",
+          "key": "width",
+          "actual": 1.0,
+          "target": 1.0,
+          "delta": -0.0,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "单垫高",
+          "key": "height",
+          "actual": 0.75,
+          "target": 0.75,
+          "delta": 0.0,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "横向中心距",
+          "key": "pitch_x",
+          "actual": 6.0,
+          "target": 6,
+          "delta": -0.0,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "相邻行距",
+          "key": "pitch_y",
+          "actual": 3.7,
+          "target": 3.75,
+          "delta": -0.05,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "外包络宽",
+          "key": "bbox_x",
+          "actual": 7.0,
+          "target": 7,
+          "delta": -0.0,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "外包络高",
+          "key": "bbox_y",
+          "actual": 4.45,
+          "target": 4.5,
+          "delta": -0.05,
+          "tolerance": null,
+          "outside": null
+        }
+      ]
+    },
+    "SW2": {
+      "ref": "SW2",
+      "source": "key",
+      "rows": [
+        {
+          "label": "单垫宽",
+          "key": "width",
+          "actual": 1.0,
+          "target": 1.0,
+          "delta": -0.0,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "单垫高",
+          "key": "height",
+          "actual": 0.75,
+          "target": 0.75,
+          "delta": 0.0,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "横向中心距",
+          "key": "pitch_x",
+          "actual": 6.0,
+          "target": 6,
+          "delta": -0.0,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "相邻行距",
+          "key": "pitch_y",
+          "actual": 3.7,
+          "target": 3.75,
+          "delta": -0.05,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "外包络宽",
+          "key": "bbox_x",
+          "actual": 7.0,
+          "target": 7,
+          "delta": -0.0,
+          "tolerance": null,
+          "outside": null
+        },
+        {
+          "label": "外包络高",
+          "key": "bbox_y",
+          "actual": 4.45,
+          "target": 4.5,
+          "delta": -0.05,
+          "tolerance": null,
+          "outside": null
+        }
+      ]
+    }
+  },
+  "capacitors": [
+    {
+      "ref": "C1",
+      "rail_v": 5.25,
+      "part": "CL21A475KAQNNNE",
+      "nominal_uf": 4.7,
+      "after_tolerance_uf": 4.23,
+      "budget_uf": 1,
+      "minimum_retention_pct": 23.64,
+      "effective_uf": null
+    },
+    {
+      "ref": "C3",
+      "rail_v": 3.37,
+      "part": "CL21A106KAYNNNE",
+      "nominal_uf": 10.0,
+      "after_tolerance_uf": 9.0,
+      "budget_uf": 1,
+      "minimum_retention_pct": 11.11,
+      "effective_uf": null
+    }
+  ],
+  "issues": [
+    {
+      "title": "USB-C 焊盘与插合",
+      "refs": [
+        "USB1"
+      ],
+      "source": "usb",
+      "action": "按外壳槽心对齐端子图，确认插合深度、焊脚覆盖与电镀后槽宽。向供应商确认 2.60 mm 基线含义。"
+    },
+    {
+      "title": "RGB 焊盘与亮度",
+      "refs": [
+        "LED1"
+      ],
+      "source": "rgb",
+      "action": "核实 1 脚、钢网及焊端覆盖。数据表在 20 mA 测试，需在实际 3.3 V、560 Ω 条件下测三色亮度。"
+    },
+    {
+      "title": "按键焊端重叠量",
+      "refs": [
+        "SW1",
+        "SW2"
+      ],
+      "source": "key",
+      "action": "核对引脚公差及两排焊端覆盖。0.05 mm 的节距差本身不能判定不可焊。"
+    },
+    {
+      "title": "稳压器有效电容",
+      "refs": [
+        "C1",
+        "C3"
+      ],
+      "source": "ldo",
+      "action": "按输入、输出各 1 µF 预算，补齐偏压、温度和老化降容数据，实测负载阶跃。"
+    }
+  ],
+  "unit": "mm",
+  "hardware_tested": false
+}

@@ -134,6 +134,8 @@
     },
     "engineering": {
       "status": "ok",
+      "bom_parts": 36,
+      "wire_groups": 111,
       "assembly_objects": 40,
       "power_pins": 67,
       "physical_paths": 117,

@@ -8,6 +8,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"tools"))
 import project_gate as gate
+import pulse_preflight as preflight
+import live_pulse
 
 
 class PulseGate(unittest.TestCase):
@@ -34,6 +36,71 @@ class PulseGate(unittest.TestCase):
         with patch.object(gate, "load", side_effect=omit):
             with self.assertRaisesRegex(ValueError, "power return"):
                 gate.complete(self.folder, self.policy)
+
+    def test_bad_material_despite_matching_designators(self):
+        read = gate.load
+        for field in ("part","lcsc","footprint","value","x_mil","angle"):
+            def replace(path):
+                v = read(path)
+                if path.name=="bom.json":
+                    v["C9"][field]="wrong"
+                return v
+            with self.subTest(field=field),patch.object(gate,"load",side_effect=replace):
+                with self.assertRaisesRegex(ValueError,"C9"):
+                    gate.complete(self.folder,self.policy)
+
+    def test_mandatory_inputs_and_no_blanket_waiver(self):
+        read = gate.load
+        for filename, failure, edit in (
+            ("stage-final.json","Missing final",lambda v:v["artifacts"].pop("bom")),
+            ("stage-layout.json","Different intent",lambda v:v["artifacts"]["intent"].update(path="../bom.json")),
+            ("stage-final.json","waiver",lambda v:v["checks"]["PCB-R07"].update(status="not_applicable")),
+            ("geometry.json","Placement",lambda v:v["positions"]["USB1"].update(locked=False)),
+            ("names.json","Wire naming",lambda v:v.update(badWires=["WIRE"])),
+        ):
+            def replace(path):
+                v = read(path)
+                if path.name == filename:
+                    edit(v)
+                return v
+            with self.subTest(failure=failure),patch.object(gate,"load",side_effect=replace):
+                with self.assertRaisesRegex(ValueError,failure):
+                    gate.complete(self.folder,self.policy)
+
+    def test_drawings_and_hold(self):
+        report = preflight.verify()
+        self.assertFalse(report["production_release"])
+        usb = report["patterns_mm"]["USB1"]
+        rows = {r["key"]:r for r in usb["rows"]}
+        self.assertEqual(rows["length"]["delta"],-.4)
+        self.assertEqual(rows["slot_w"]["actual"],.6)
+        self.assertTrue(rows["GND"]["outside"])
+        self.assertFalse(rows["VBUS"]["outside"])
+        self.assertIsNone(report["patterns_mm"]["SW2"]["rows"][3]["outside"])
+        self.assertTrue(all(c["effective_uf"] is None for c in report["capacitors"]))
+        report["production_release"] = True
+        with patch.object(preflight,"assess",return_value=report):
+            with self.assertRaisesRegex(ValueError,"Stale"):
+                preflight.verify()
+
+    def test_live_cli_proof(self):
+        data = gate.load(self.folder/"evidence/live-cli.json")
+        self.assertEqual(live_pulse.validate(data)["pins"],140)
+        for change in (lambda r:r["pcb"]["rat"].update(total=1),
+                       lambda r:r["sch"]["drc"].append("error"),
+                       lambda r:r["pcb"]["pins"]["C9"]["pins"].update({"1":"GND"}),
+                       lambda r:r["sources"].clear()):
+            changed = copy.deepcopy(data)
+            change(changed)
+            with self.assertRaises(ValueError):
+                live_pulse.validate(changed)
+
+    def test_cli_closes_own_session_after_failure(self):
+        with patch.object(live_pulse,"cli",side_effect=[{"sessionId":"own"},RuntimeError("busy"),True]) as cli, \
+                patch.object(live_pulse.time,"sleep"):
+            with self.assertRaisesRegex(RuntimeError,"busy"):
+                live_pulse.inspect_copy(self.folder)
+            cli.assert_called_with("session","close","--session","own","--destroy")
 
     def test_netlist_can_agree_and_violate_intent(self):
         policy = copy.deepcopy(self.policy)

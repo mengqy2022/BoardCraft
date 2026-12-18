@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
+from zipfile import BadZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
@@ -15,7 +16,7 @@ from contest_pins import (cli_netlist, connected, inventory_pins, load, native, 
 from contest_evidence import compare_pins, gif_evidence, reopen, track_class
 
 INPUT_ERRORS = (ValueError, TypeError, KeyError, OSError, AttributeError,
-                IndexError, StopIteration, ImportError)
+                IndexError, StopIteration, ImportError, BadZipFile)
 
 
 def checked(fn, *args):

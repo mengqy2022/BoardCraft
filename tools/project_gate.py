@@ -1,7 +1,9 @@
 """Strict, offline design gate. No EDA writes and no hardware release authority."""
 import argparse
+from collections import Counter
 from datetime import datetime
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -9,6 +11,63 @@ from contest_audit import ROOT, checked, review
 from contest_pins import (attrs, connected, inventory_pins, load, native, pad_nets,
                           readback, records, require, sha)
 from route_rules import validate_plan
+
+
+def required_paths(stage):
+    base = "layout/" if stage == "layout" else ""
+    paths = {k: base + v + ".json" for k,v in {
+        "inventory":"stage-inventory", "geometry":"geometry", "sch_drc":"schematic",
+        "pcb_drc":"pcb", "gate":"gate", "plan":"rules", "classification":"inventory",
+        "pins":"pin-check", "names":"names"}.items()}
+    paths.update(design="../DESIGN.md", intent="../intent.json", bom="../bom.json",
+                 schematic="../BoardCraft_F_Pulse/sch/Main/P1.esch2", pcb="layout/layout.epcb2")
+    if stage == "final":
+        paths.update(pcb="../BoardCraft_F_Pulse/pcb/PCB1.epcb2", copper="copper.json", cam="cam.json",
+                     export="../Pulse_R1_Review.zip", native_rules="native-rules.json", first="first_pass.json",
+                     pre_tear="before-teardrops.epcb2", reopened="reopened.json", diff="diff.json",
+                     project="../BoardCraft_F_Pulse/BoardCraft_F_Pulse.eprj3", manifest="../gif_frames/manifest.json",
+                     gif="gif-check.json", layout="stage-layout.json", format_sch="format0.json",
+                     format_pcb="format1.json", pcb_png="pcb.png", sch_png="schematic.png", engineering="../REVIEW.md")
+    return paths
+
+
+def verify_parts(bom, sch_file, pcb_file, positions):
+    """Compare both embedded device libraries and per-instance overrides against the procurement list."""
+    _, page, symbols = native(sch_file, "SCH_PAGE", "DEVICE")
+    _, board, parts = native(pcb_file, "PCB", "DEVICE")
+    def instances(doc):
+        refs = attrs(doc, "Designator")
+        require(len(refs) == len(bom) and set(refs.values()) == set(bom), "BOM reference mismatch")
+        return {r: (i, {v["key"]:v["value"] for v in records(doc, "ATTR").values()
+                       if v["parentId"] == i and v["value"] is not None}) for i,r in refs.items()}
+    sch, pcb = instances(page), instances(board)
+    identities = set()
+    for r, item in bom.items():
+        (i, a), (j, b) = sch[r], pcb[r]
+        c = board["COMPONENT", j]
+        uid = a["Unique ID"]
+        require(uid and uid not in identities and uid == c["attrs"]["Unique ID"], f"Physical UID {r}")
+        identities.add(uid)
+        device = a["Device"]
+        require(device == b["Device"] == json.loads(c["attrs"]["DeviceName"])["uuid"], f"Device ID {r}")
+        lib = symbols[device]["META","META"]["attributes"]
+        require(lib == parts[device]["META","META"]["attributes"], f"Library mismatch {r}")
+        for key in ("Symbol","Footprint","Manufacturer Part","Supplier Part","Supplier Footprint","Value",
+                    "Add into BOM","Convert to PCB"):
+            require(a.get(key, lib.get(key)) == b.get(key, lib.get(key)) == lib.get(key), f"Override {r} {key}")
+        require(a["Symbol"] == lib["Symbol"] and b["Footprint"] == lib["Footprint"]
+                and a["Add into BOM"] == a["Convert to PCB"] == "yes", f"Missing mapping {r}")
+        for field, attr in (("part","Manufacturer Part"), ("lcsc","Supplier Part"), ("footprint","Supplier Footprint")):
+            require(item[field] == lib[attr], f"BOM {r} {field}")
+        if lib.get("Value"):
+            value = re.sub(r"^(\d+)([unk])(\d+)$", r"\1.\3\2", item["value"])
+            require(value == lib["Value"].removesuffix("F").removesuffix("Ω"), f"BOM {r} value")
+        pos = {k:c[k] for k in ("x","y","angle","layerId","locked")}
+        require(positions[r] == dict(pos, footprint=b["Footprint"]) and
+                (item["x_mil"],item["y_mil"],item["angle"]) == (c["x"],c["y"],c["angle"]), f"Placement {r}")
+    for pad in records(board,"PAD").values():
+        require(positions["NPTH"+pad["num"]] == dict(x=pad["centerX"],y=pad["centerY"],locked=pad["locked"])
+                and pad["locked"], "Mounting hole changed")
 
 
 def stage_objects(folder, stage, policy):
@@ -24,6 +83,15 @@ def stage_objects(folder, stage, policy):
         require(sha(path) == artifacts[name]["sha256"], f"Stale {stage} {name}")
         return path
 
+    paths = required_paths(stage)
+    require(set(paths) <= set(artifacts), f"Missing {stage} artifacts {sorted(set(paths)-set(artifacts))}")
+    for key, path in paths.items():
+        artifact(key, ev/path)
+    na = {"PCB-P10","PCB-L18","PCB-R18"}
+    if stage == "final":
+        na.add("PCB-R14/R17")
+    require(all(v["status"] == ("not_applicable" if k in na else "pass")
+                for k,v in report["checks"].items()) and na <= report["checks"].keys(), f"Unexpected {stage} waiver")
     src = artifact("pcb")
     inv = load(artifact("classification", base / "inventory.json"))
     require(inv["revision"] == report["revision"] and inv["project"] == report["project"], stage)
@@ -59,11 +127,19 @@ def stage_objects(folder, stage, policy):
         require(all(item["status"] == "pass" for item in report[category].values()), category)
     sch = load(artifact("sch_drc", base / "schematic.json"))
     pcb = load(artifact("pcb_drc", base / "pcb.json"))
-    require(sch["drc"] == [] and load(artifact("names", base / "names.json"))["pass"] is True,
-            "Schematic warnings or errors")
+    require(sch["drc"] == [], "Schematic warnings or errors")
     require(readback(sch) == readback(pcb) == pad_nets(board), "Full pin map including NC differs")
     require(connected(readback(sch)) == inventory_pins(inv) == policy["expected_pins"], "Design intent changed")
     _, page, symbols = native(artifact("schematic"), "SCH_PAGE")
+    verify_parts(load(folder/"bom.json"), artifact("schematic"), src, geom["positions"])
+    names = load(artifact("names"))
+    wires = records(page, "WIRE")
+    labels = [v for v in records(page, "ATTR").values() if v["key"] == "NET" and v["parentId"] in wires]
+    require(names["pass"] is True and names["wireCount"] == len(wires) and
+            names["nameCountDistribution"] == {"1":len(wires)} and names["badWires"] == [] and
+            names["drcTotal"] == names["onenetname"] == 0 and
+            Counter(v["parentId"] for v in labels) == Counter(wires.keys()) and
+            {v["value"] for v in labels} == set(policy["expected_pins"].values()), "Wire naming mismatch")
     schem_refs = attrs(page, "Designator")
     nc = {v["parentId"] for v in records(page, "ATTR").values()
           if v["key"] == "NO_CONNECT" and v["value"] == "yes"}
@@ -95,7 +171,6 @@ def complete(folder, policy, recompute=False):
     pcb, final, after, board = stage_objects(folder, "final", policy)
     require(before["positions"] == after["positions"], "Placement or locks changed after layout")
     require(load(folder/"intent.json")["expected_pins"] == policy["expected_pins"], "Unbound pin constraints")
-    require(set(load(folder/"bom.json")) == set(attrs(board,"Designator").values()), "BOM reference mismatch")
     require(first["artifacts"]["schematic"]["sha256"] == final["artifacts"]["schematic"]["sha256"],
             "Different schematic between stages")
     require(all(v["status"] == "pass" for v in (final["checks"][k] for k in
@@ -135,7 +210,8 @@ def complete(folder, policy, recompute=False):
         require(measure(layout) == before and measure(pcb) == after, "Assembly replay differs")
         require(copper_review(pcb) == copper, "Copper replay differs")
         require(fabrication(pcb, archive) == cam, "CAM replay differs")
-    return dict(assembly_objects=len(after["positions"]), power_pins=len(final["power_pins"]),
+    return dict(bom_parts=len(records(board,"COMPONENT")), wire_groups=load(ev/"names.json")["wireCount"],
+                assembly_objects=len(after["positions"]), power_pins=len(final["power_pins"]),
                 physical_paths=len(copper["paths"]), loops=len(copper["loops"]),
                 layout_checks=len(first["checks"]), final_checks=len(final["checks"]),
                 recomputed=recompute, cam=archive.name)
