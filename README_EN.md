@@ -1,5 +1,9 @@
 # BoardCraft  ·  Contest edition
 
+[Try the fault lab](review/lab.html) · [42-second walkthrough](assets/pulse-lab.mp4) · [Checks and limitations](docs/故障实验室.md)
+
+Open `review/lab.html` after extraction. Select a fault, click **注入故障** to inject it and **恢复原值** to restore the baseline. Six exercises cover a wrong supply connection, displaced decoupler, touching pads, USB footprint regression, missing local return via and undersized power traces. The browser checks local measurements against Python results. Run `python tools/pulse_lab.py --check` to verify all 18 inputs against the archived designs. No EDA files are edited or live DRC triggered by these exercises.
+
 Start with [Pulse R2](examples/F_Pulse_R2/README.md), an original two-layer STM32 temperature board. Extract the repository and open [review/index.html](review/index.html) locally. Click **对比 ↔** to compare USB1, LED1, SW1 and SW2 at the same scale. The dashed outlines show nominal pad dimensions from the manufacturers’ drawings.
 
 [简体中文](README.md) · [56-second R2 walkthrough](assets/pulse-r2.mp4) · [R1 baseline](examples/F_Pulse/README.md) · [55-second fault demo](assets/boardcraft-contest.mp4) · [Review guide](docs/评审指南.md)
@@ -93,7 +97,7 @@ Use `python tools/contest_audit.py pins netlist.json inventory.json` before layo
 
 ## Offline tests
 
-Run from the repository root with Python 3.10 or later. The full suite contains 72 tests. Geometry replay uses Shapely 2.x.
+Run from the repository root with Python 3.10 or later. The full suite contains 80 tests. Geometry replay uses Shapely 2.x.
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3"
@@ -109,8 +113,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 5 | Contest regression | `python tests/test_contest_audit.py` | 17 cases covering pin roles, stale rules, native readback and animation evidence |
 | 6 | Pulse project checks | `python tests/test_project_gate.py` | 11 cases for parts, stale evidence and CLI cleanup |
 | 7 | Pulse R2 revision | `python tests/test_pulse_r2.py` | 10 cases for slots, pin numbers, purchasing and revision identity |
+| 8 | Interactive fault lab | `python tests/test_pulse_lab.py` | 8 cases covering injection, recovery, boundary conditions and evidence drift |
 
-Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–7 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
+Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–8 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
 
 ## Project history and attribution
 

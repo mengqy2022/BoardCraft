@@ -4,11 +4,21 @@
 
 **让嘉立创 EDA 的工程检查有据可查**
 
-[56 秒看封装修订](assets/pulse-r2.mp4) · [55 秒看错网检测](assets/boardcraft-contest.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
+[42 秒体验故障实验室](assets/pulse-lab.mp4) · [56 秒看封装修订](assets/pulse-r2.mp4) · [55 秒看错网检测](assets/boardcraft-contest.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
 
 `boardcraft-contest v1.0.0`　·　AI Agent 赛道　·　#嘉立创EDA AI生态热身赛
 
 </div>
+
+## 如果原理图和 PCB 同时把地脚接错了呢？
+
+在 [Pulse 故障实验室](review/lab.html) 中点「注入故障」，让 STM32 的 VSS_3 同时出现在两张图的 3V3 网络。两张图仍然一致，独立的引脚要求会指出 U2.47 应接 GND。再点「恢复原值」查看同一项检查如何恢复通过。
+
+[![点击观看六个故障的操作演示](review/lab.png)](assets/pulse-lab.mp4)
+
+完整解压后双击 `review/lab.html`，可尝试电源错网、去耦移位、同网焊盘相碰、USB 封装回退、移除局部地孔和电源降宽。浏览器用本地数据计算选定判据，并与 Python 复算结果对照。支持导出本轮 JSON 记录。原生工程不会被修改。
+
+[六种判据及验证边界](docs/故障实验室.md) · [离线复算程序](tools/pulse_lab.py) · [下一阶段优先级](docs/ROADMAP.md)
 
 ## 同一块板，两版 DRC 都为零，为什么还要改？
 
@@ -33,9 +43,10 @@ python -m pip install Pillow "shapely>=2,<3"
 python tools/project_gate.py examples/F_Pulse_R2 --recompute
 python tools/pulse_preflight.py --r2 --check
 python tools/build_review.py --check
+python tools/pulse_lab.py --check
 ```
 
-这三项检查可离线执行。已安装嘉立创专业版 CLI 时，运行 `python tools/live_pulse.py --r2` 在临时副本重查。使用[封装图纸核对工具](docs/封装图纸核对.md)可为其他 PCB 配置型号和焊盘数据。
+这四项检查可离线执行。已安装嘉立创专业版 CLI 时，运行 `python tools/live_pulse.py --r2` 在临时副本重查。使用[封装图纸核对工具](docs/封装图纸核对.md)可为其他 PCB 配置型号和焊盘数据。
 
 ### F · Pulse R2 分步回放
 
@@ -149,7 +160,7 @@ python tools/judge_demo.py
 
 ## 离线测试
 
-在仓库根目录运行以下命令。完整测试共 72 项，几何复算使用 Shapely 2.x。
+在仓库根目录运行以下命令。完整测试共 80 项，几何复算使用 Shapely 2.x。
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3"
@@ -165,8 +176,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 5 | 参赛版回归 | `python tests/test_contest_audit.py` | 17 项，含错网反例、规则内容过期、成品复核与 GIF |
 | 6 | Pulse 工程门禁 | `python tests/test_project_gate.py` | 11 项，含物料、证据时效与 CLI 清理 |
 | 7 | Pulse R2 修订检查 | `python tests/test_pulse_r2.py` | 10 项，含孔槽、脚号、采购与跨版本证据 |
+| 8 | 故障实验室 | `python tests/test_pulse_lab.py` | 8 项，含恢复、边界、错误原因、过期证据和原文件保护 |
 
-案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～7 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
+案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～8 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
 
 ## 实战与开发资料
 

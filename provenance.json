@@ -4,7 +4,7 @@
   "registration_project_name": "BoardCraft（2026-12-11 报名表单中填写的项目名称）",
   "version": "1.0.0",
   "created": "2026-12-11",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "date_note": "项目层日期一律从 2026-12-11 起计算：本项目立项日 = 报名立项提交日 = 本仓库创建日 = 2026-12-11。继承内容的原始产生日期（2026-12-08 / 2026-12-10）如实保留在 own_contributions[].date，并标注 inherited_on=2026-12-11（立项时纳入项目范围）；不把这些内容日期改写为立项日——改写属规则 03『材料造假』，且与证据文件、EDA 工程、git 历史交叉矛盾。官方赛事窗口 2026-12-03 至 2027-02-12 与底座 v3.0.2 的 2026-11-01/11-19 属外部事实，不随项目日期变更。",
   "origin": "参赛项目 BoardCraft：主体为 STM32F103C8T6 实战工程、纯 CLI 与规则驱动对比实证、离线可复现验证套件。该主体于立项日 2026-12-11 纳入本项目范围（原始产生于 2026-12-08 / 12-10，如实标注）。方法论底座 boardcraft v3.0.2 作为上游依赖，如实标注来源与许可，不作为本作品直接交付内容。官方赛事窗口自 2026-12-03 起，项目立项日 2026-12-11 落在窗口内，满足规则 02-1『赛事期间新立项』。",
   "scope": "独立参赛版 Skill。使用嘉立创EDA 专业版 CLI 执行低压嵌入式原理图与参赛 PCB 复现，提供规则路由和离线证据复核。高压、隔离、DDR 和专项 RF/FPC 需独立审查。",
@@ -141,7 +141,10 @@
     }
   ],
   "public_review": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
+    "lab": "review/lab.html",
+    "lab_verification": "python tools/pulse_lab.py --check",
+    "lab_video": "assets/pulse-lab.mp4",
     "entry": "docs/评审指南.md",
     "verification": "python tools/judge_demo.py",
     "sources": "docs/SOURCES.md",

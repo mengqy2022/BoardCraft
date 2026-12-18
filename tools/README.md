@@ -1,5 +1,9 @@
 # BoardCraft 绘制能力工具（tools/）
 
+## 故障实验室
+
+运行 `python tools/pulse_lab.py --check`，从 R1、R2 和工程约束核对 6 个场景、18 种输入与恢复结果。仅经复核后使用 `--write` 重建 `review/lab-data.js`。[判据、命令与边界](../docs/故障实验室.md)列出每个实验的预期输出。完整仓库可用 `python tools/record_lab.py` 检查浏览器、下载和数据不一致时的阻断；录制参数见[视频说明](../视频说明.md)。
+
 ## 原创 F 的完整工程检查
 
 `python tools/project_gate.py examples/F_Pulse_R2` 检查 R2，省略目录时检查 R1。工具使用 Pillow 核验快照。加入 `--recompute` 后，使用 Shapely 2.x 从原生 PCB 和 Gerber 重算装配、同网焊盘、铜路、回地与制造文件数据。加入 `--report <新文件>` 可保存报告。退出码 1 表示存在失败、阻断或待核。报告复算不调用 EDA。

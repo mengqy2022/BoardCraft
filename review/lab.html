@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>故障实验室 · BoardCraft</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><div class="row"><a class="logo" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07695c"/><g fill="none" stroke="#ecfff5" stroke-width="2.4"><path d="M10 10h10a5 5 0 0 1 0 10H10m4-4h9a5 5 0 0 1 0 10H10"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="26" r="2"/></g></svg> BoardCraft</a><span class="desk">/　工程评审　/　Pulse R2</span><a class="back" href="index.html">← 返回评审</a></div></header>
+<main>
+<section class="intro"><div><small>PULSE R2　 /　 FAULT LAB</small><h1>故障实验室</h1><p>选择场景，注入一处变化，再恢复原值。只检查局部模型，原工程始终保持不变。</p></div>
+<div class="progress"><span id="score">已检出并恢复　0 / 6</span><progress id="meter" max="6" value="0"></progress></div></section>
+<p id="error" role="alert">正在核对 R2 数据。若页面未加载，请完整解压并在浏览器中启用 JavaScript。</p>
+<section id="lab" hidden>
+<nav id="scenarios" aria-label="故障类型"></nav>
+<div class="grid">
+<section class="card">
+<div class="title"><div><small id="place"></small><h2 id="headline"></h2></div><button type="button" id="inject">注入故障</button></div>
+<div class="canvas"><div id="graphic"></div><div class="legend"><i></i>基准对象<i></i>已改动<span id="view"></span></div></div>
+<div class="settings"><b id="param"></b><div id="choices" role="group" aria-labelledby="param"></div><button type="button" id="restore">恢复原值</button></div>
+</section>
+<aside class="card" id="diagnosis">
+<div id="reading" role="status" aria-live="polite"><small id="state"></small><h2 id="finding"></h2><p id="reason"></p></div>
+<div class="detail"><div id="measures"></div><h3>怎么处理</h3><p id="fix"></p>
+<details id="proof"><summary>检查依据与原始输出</summary><p id="method"></p><code id="raw"></code><a id="evidence" target="_blank" rel="noopener">查看项目证据 ↗</a></details>
+</div></aside>
+</div>
+<div class="trail"><div><b>本轮操作</b><p id="history"></p></div><button id="save">导出记录 ↓</button><button id="next">下一项 →</button></div>
+<footer><span id="hash"></span><span>离线局部复算 · 未调用 EDA DRC · 暂缓投板</span><a href="../docs/故障实验室.md">复验方法 ↗</a></footer>
+</section>
+</main>
+<script src="data.js"></script><script src="lab-data.js"></script><script src="lab.js"></script>
+</body></html>

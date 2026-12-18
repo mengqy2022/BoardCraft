@@ -41,7 +41,7 @@ class Page:
     def size(self,w,h):
         self.send("Emulation.setDeviceMetricsOverride",width=w,height=h,mobile=False,deviceScaleFactor=1)
         self.js("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
-        require(self.js("document.body.scrollWidth <= innerWidth && $('panels').scrollWidth <= $('panels').clientWidth"),
+        require(self.js("document.body.scrollWidth <= innerWidth && [...document.querySelectorAll('#panels')].every(p=>p.scrollWidth<=p.clientWidth)"),
                 f"Overflow at {w} px")
 
     def shot(self):
@@ -50,9 +50,9 @@ class Page:
 
 
 @contextmanager
-def browser(exe):
+def browser(exe, name="index.html", ready="!!document.querySelector('#sheet svg')"):
     with tempfile.TemporaryDirectory(prefix="Pulse-Chrome-") as temp:
-        target = (ROOT/"review/index.html").as_uri()
+        target = (ROOT/"review"/name).as_uri()
         args = [exe,"--headless=new","--disable-gpu","--no-first-run","--disable-background-networking",
                 "--no-default-browser-check","--user-data-dir="+temp,"--remote-debugging-port=0",target]
         proc = subprocess.Popen(args,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
@@ -75,7 +75,7 @@ def browser(exe):
                 page = Page(conn)
                 try:
                     for _ in range(60):
-                        if page.js("document.readyState==='complete' && !!document.querySelector('#sheet svg')"):
+                        if page.js("document.readyState==='complete' && ("+ready+")"):
                             break
                         time.sleep(.1)
                     yield page

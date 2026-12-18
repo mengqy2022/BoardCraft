@@ -5,6 +5,7 @@ import hashlib
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from build_review import build
+import pulse_lab
 from project_gate import ROOT, run
 from contest_pins import require
 
@@ -15,12 +16,16 @@ tools/build_review.py tools/contest_audit.py tools/contest_evidence.py
 tools/contest_pins.py tools/project_gate.py tools/pulse_geometry.py
 tools/live_pulse.py tools/pulse_preflight.py tools/pulse_revision.py tools/land_patterns.py
 profiles/pulse-land-patterns.json tests/test_pulse_r2.py
+docs/故障实验室.md tools/pulse_lab.py tests/test_pulse_lab.py assets/pulse-lab.mp4
+review/lab.html review/lab.css review/lab.js review/lab-data.js
 review/index.html review/style.css review/app.js review/pulse.js assets/pulse-review.mp4 assets/pulse-r2.mp4
 """.split()
 
 README = """# BoardCraft · Pulse R1 ↔ R2
 
 解压整个包，打开 [离线评审页](review/index.html)。本包只含原创 F，历史对照工程保留在完整仓库。
+[交互故障实验室](review/lab.html) · [六种错误的核查方法](docs/故障实验室.md) · [42 秒实际操作](assets/pulse-lab.mp4)
+
 [56 秒演示](assets/pulse-r2.mp4) 在完整版评审页录制。本包只显示 F，左侧不含历史导航。
 [封装图纸核对](docs/封装图纸核对.md) · [R2 修订与复核](examples/F_Pulse_R2/README.md) · [R1 案例介绍及编译方法](examples/F_Pulse/README.md) · [设计输入](examples/F_Pulse/DESIGN.md) · [工程评审](examples/F_Pulse/REVIEW.md)
 
@@ -33,6 +38,7 @@ python tools/pulse_preflight.py --check
 python tools/project_gate.py examples/F_Pulse_R2 --recompute
 python tools/pulse_preflight.py --r2 --check
 python tools/build_review.py --check
+python tools/pulse_lab.py --check
 python -m unittest discover -s tests -p "test_*.py"
 ~~~
 
@@ -46,6 +52,7 @@ python -m unittest discover -s tests -p "test_*.py"
 def package(dest):
     require(run(ROOT/"examples/F_Pulse",True)["status"]=="ok","Blocked review")
     require(run(ROOT/"examples/F_Pulse_R2",True)["status"]=="ok","Blocked R2 review")
+    pulse_lab.verify(pulse_lab.replay())
     payload = build(True)
     files = [ROOT/p for p in FILES]
     for directory in ("examples/F_Pulse","examples/F_Pulse_R2","references"):
