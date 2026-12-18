@@ -11,9 +11,14 @@
 <main>
 <nav id="cases" aria-label="选择工程"></nav>
 <section class="workspace">
-<div class="intro"><div><small id="rev"></small><h1 id="name"></h1></div><div class="badge" id="state"></div></div>
+<div class="intro"><div><small id="rev"></small><h1 id="name"></h1></div><div class="status"><div id="versions" aria-label="Pulse 版本"></div><div class="badge" id="state"></div></div></div>
 <div id="alert" role="status"></div>
 <div class="metrics" id="stats"></div>
+<section class="card review-diff" id="comparison" hidden>
+<div class="diff-title"><div><small>REVISION REVIEW　/　F</small><h2>封装修订对比</h2></div><div class="push"></div><button id="leave">返回布线图 ↗</button></div>
+<div class="diff-nav"><div id="targets" class="tabs"></div><label><input id="guide" type="checkbox" checked> 推荐图轮廓</label></div>
+<div class="diff-body"><div><div id="twins"></div><p id="datum"></p><div id="summary"></div></div><div id="values"></div></div>
+</section>
 <div class="grid">
 <div class="viewer card">
 <div class="bar"><div id="modes" class="tabs"></div><div class="push"></div><button id="minus" aria-label="缩小">−</button><button id="fit">适配</button><button id="plus" aria-label="放大">＋</button></div>

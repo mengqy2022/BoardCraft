@@ -51,6 +51,7 @@ def build(pulse_only=False):
         for key,title in names:
             project = "BoardCraft_D_U6_GND" if key=="D′" else f"BoardCraft_{key}_Codex"
             sources.append((key,title,folders[project]))
+    sources.append(("F","Pulse 温度交互板","examples/F_Pulse_R2"))
     profiles = load(ROOT/"profiles/contest-examples.json")
     rows = []
     for key,title,folder in sources:
@@ -82,6 +83,7 @@ def build(pulse_only=False):
             diff = load(ev/"workbuddy.json")
             row["comparison"] = {k:diff[k] for k in ("workbuddy","codex")}
         rows.append(row)
+    rows[0]["r2"]=rows.pop()
     return "window.CASES = " + json.dumps(rows,ensure_ascii=False,separators=(",",":")).replace("<", r"\u003c") + ";\n"
 
 

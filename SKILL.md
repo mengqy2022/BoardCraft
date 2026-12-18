@@ -5,11 +5,15 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 # BoardCraft 板匠 · 赛事实战版
 
-评审可直接打开[离线评审页](review/index.html)。原创 [Pulse R1](examples/F_Pulse/README.md) 用 `python tools/project_gate.py --recompute` 重算双层几何和复核阶段证据。历史工程用 `python tools/judge_demo.py` 复核六套对照记录。新项目先按下文执行各阶段检查，独立保存布局、首次 DRC、泪滴及重开证据。F 的机械和引脚参数只适用于该板。
+打开[离线评审页](review/index.html)，默认显示原创 [Pulse R2](examples/F_Pulse_R2/README.md)。用 `python tools/project_gate.py examples/F_Pulse_R2 --recompute` 重算双层几何和阶段证据，省略工程目录可查 [R1 基线](examples/F_Pulse/README.md)。历史工程用 `python tools/judge_demo.py` 复核六套对照记录。新项目先按下文执行各阶段检查，独立保存布局、首次 DRC、泪滴及重开证据。F 的机械和引脚参数只适用于该板。
 
 本目录是独立的 `boardcraft-contest`。通过嘉立创专业版原生 `lceda-pro` CLI 操作图页与执行 DRC。离线工具只读本地证据。无需另装全局 boardcraft、easyeda-api 或 Bridge。
 
-投板前单独核对订购物料、厂家推荐焊盘、接口配合和电源有效容量。记录图纸版本、页码、定位基准、差值、适用公差及待验证项。禁止将设计档案通过直接写为生产放行。参见 [F 的核验实例](examples/F_Pulse/PREFLIGHT.md)。只对归档 F 使用 `python tools/live_pulse.py` 在临时副本重新执行 CLI 检查，使用 `python tools/pulse_preflight.py --check` 复查尺寸与预算。
+## 封装和投板前复核
+
+1. 导入 PCB 前记录准确采购型号、原厂图纸页码、方向、定位基准及公差。涉及新封装或修订时按[图纸核对指南](docs/封装图纸核对.md)配置对应型号，执行 `python tools/land_patterns.py 板文件.epcb2 --profile 图纸配置.json --require USB1 LED1`。按实际任务替换必检位号。全板核查使用 `--all`，报告已查和未覆盖的位号。
+2. 图纸工具退出 0 表示所选焊盘与标称几何匹配，1 表示证据不足、覆盖不全或执行失败，2 表示存在尺寸或位置差异。按原厂公差、工艺与样件判断差异。保留原版，项目封装另建身份，核对原理图与 PCB 同步、采购映射、焊盘和 CAM 后重跑 DRC。
+3. 单独复核接口插合、装配、钢网及电源有效容量。只对归档 F 运行 `python tools/live_pulse.py --r2` 在临时副本重查 CLI，使用 `python tools/pulse_preflight.py --r2 --check` 复查尺寸与预算。去掉 `--r2` 检查 R1。投板判定命令 `python tools/pulse_preflight.py --r2 --require-ready` 当前返回 2，表示[四组事项仍待核](examples/F_Pulse_R2/PREFLIGHT.md)。设计检查通过不自动放行生产。
 
 **作品身份**：参赛项目 BoardCraft，以 STM32F103C8T6 实战工程与"纯 CLI 裸画 vs 规则驱动"对比实证为主体的增量作品；规则库与自带测试作为作者自有前期底座 boardcraft v3.0.2 的归因依赖（CC BY-SA 4.0），来源见 `provenance.json`，不宣称为本作品新开发内容。**项目立项日 2026-12-11**（= 报名立项提交日 = 仓库创建日），官方赛事窗口 2026-12-03 至 2027-02-12，立项日在窗口内，满足规则 02-1「赛事期间新立项」；即使按内容最早产生日期 2026-12-08 认定，同样在窗口内。继承内容的原始产生日期如实保留，不改写为立项日。**报名状态为主办方审核中，本项目自 2026-12-11 起开发中。**
 

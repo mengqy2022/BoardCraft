@@ -14,17 +14,25 @@ const tabset = (container,items,value,fn) => {
     return b
   }))
 }
-function selectCase(index){
-  current=CASES[index]
+function selectCase(index,revision='R2'){
+  current=index===0&&revision==='R2'?CASES[0].r2:CASES[index]
+  exitCompare()
+  $('versions').hidden=index!==0
+  if(!index){
+    tabset('versions',[['R1','R1 初版'],['R2','R2 修订'],['diff','对比 ↔']],revision,value=>{
+      if(value==='diff'){compareRevisions();return}
+      selectCase(0,value)
+    })
+  }
   const t=current, c=t.checks, f=t.key==='F', result=c.reopened, parity=c.pin_parity
   selected=net=branch=pattern=''
   document.title=t.title+' · BoardCraft'
   $('cases').innerHTML='<h3>原创案例</h3>'+CASES.map((q,i)=>(i===1?'<hr><h3>历史快照</h3>':'')+
     '<button class="'+(index===i?'active':'')+'" aria-pressed="'+(index===i)+'"><b>'+q.key+'</b><div>'+safe(q.title)+
     '<span class="'+(q.state==='failed'?'risk':'')+'">'+q.checks.reopened.layers+' 层　'+(q.state==='ok'?'设计通过':q.state==='failed'?'禁止上电':'资料待补')+'</span></div></button>').join('')
-  $('cases').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{location.hash='case-'+i})
+  $('cases').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(location.hash==='#case-'+i)selectCase(i);else location.hash='case-'+i})
   $('name').textContent=t.title
-  $('rev').textContent='CASE '+t.key+'   /   '+(f?'R1 · 55.88 × 45.72 mm':t.name)
+  $('rev').textContent='CASE '+t.key+'   /   '+(f?t.preflight.revision+' · 55.88 × 45.72 mm':t.name)
   const bad=t.state==='failed', ok=t.state==='ok'
   $('state').className='badge '+(bad?'bad':ok?'':'warn')
   $('state').textContent=bad?'禁止投板与上电':ok?'设计证据通过 · 样机未测':'阶段资料不完整'
@@ -33,6 +41,7 @@ function selectCase(index){
    (f?'':t.key==='D′'?'U6.7 已修正为 GND。仍缺独立布局阶段证据，未放行生产。':'保存的 PCB DRC 为零。缺少完整布局阶段证据，请查看审查项。')
   if(f){
     $('alert').innerHTML='<b>投板前待核 · '+t.preflight.issues.length+' 组</b><span>USB-C、RGB、按键与稳压电容尚未确认，暂不放行生产。</span><button>逐项查看 →</button>'
+    if(t.preflight.revision==='R2')$('alert').querySelector('span').textContent='24 个目标焊盘匹配标称图。插合、亮度、装配与有效电容仍待核。'
     $('alert').querySelector('button').onclick=()=>{showPanel('pre');if(innerWidth<=850)$('viewport').scrollIntoView()}
   }
   $('stats').innerHTML=[['器件',parity.references],['网络',t.nets],['有网引脚',parity.connected_pins],['PCB 错误',result.pcb_drc],['未连飞线',result.ratlines]].map(([s,v])=>'<div><strong class="'+(v===0?'zero':'')+'">'+(v??'—')+'</strong>'+s+'</div>').join('')
@@ -41,11 +50,16 @@ function selectCase(index){
   if(f)links.unshift(['使用说明','README.md'],['设计说明','DESIGN.md'],['工程审查','REVIEW.md'],['完整门禁',t.report],['布局快照','evidence/stage-layout.json'],['终检明细','evidence/stage-final.json'],['铜路','evidence/copper.json'],['固件源码','firmware/pulse.c'],['Gerber 评审包','Pulse_R1_Review.zip'])
   else links.push(['基线比较','evidence/workbuddy.json'])
   if(f)links.splice(1,0,['复查记录','evidence/live-cli.json'],['投板前说明','PREFLIGHT.md'],['尺寸对照','evidence/preflight.json'])
+  if(f&&t.preflight.revision==='R2'){
+    links=links.map(([label,href])=>[label,href.replace('Pulse_R1_','Pulse_R2_').replace('firmware/','../F_Pulse/firmware/')])
+    links.unshift(['采购 BOM','purchase.csv'],['焊盘核对','evidence/patterns.json'])
+  }
   $('files').innerHTML=links.map(([text,file])=>'<a target="_blank" rel="noopener" href="'+t.base+file+'">'+text+'</a>').join('')
   switchMode(f?'map':'PCB')
   showPanel('gate')
 }
 function switchMode(next){
+  exitCompare()
   pause()
   mode=next
   reset()
@@ -95,7 +109,7 @@ function draw(){
   $('sheet').innerHTML='<svg viewBox="36 32 2328 1950" role="img" aria-label="Pulse 双层布线，点选器件查看详情"><g transform="translate(0,2000) scale(1,-1)">'+body+'</g></svg>'
   $('focus').textContent=net?net+' · '+s.pads.filter(p=>p[1]===net).length+' 焊盘':selected?selected+' · '+current.bom[selected].value:'点击器件定位'
   $('caption').textContent='按原生坐标绘制，省略铺铜与泪滴。拖动平移，滚轮缩放。'
-  if(pattern)$('caption').textContent='黄色实心为 R1 铜垫，白色虚线为推荐图尺寸。省略阻焊与钢网。'
+  if(pattern)$('caption').textContent='黄色实心为 '+current.preflight.revision+' 铜垫，白色虚线为推荐图尺寸。省略阻焊与钢网。'
   if(loop){
     $('caption').textContent='黄色为供电，青色为地焊盘、短线与过孔。未绘制平面中的电流分布。'
     $('focus').textContent=loop.cap+' → '+branch
@@ -153,6 +167,7 @@ function entry(name,state,desc){
   return '<details><summary>'+safe(name)+'<span class="pill '+color+'">'+safe(labels[state]||state)+'</span></summary><p>'+safe(desc)+'</p></details>'
 }
 function showPanel(next){
+  exitCompare()
   if((pattern&&next!=='pre')||(branch&&next!=='loops')){
     branch=pattern=selected=''
     if(mode==='map'){reset();draw()}
@@ -222,6 +237,10 @@ function showPanel(next){
     Object.entries({layers:'板层',components:'器件',nets:'网络',lines:'线段',vias:'过孔',tears:'泪滴',length_mm:'线长 mm'}).map(([k,n])=>'<tr><td>'+n+'</td><td>'+a.workbuddy[k]+'</td><td>'+a.codex[k]+'</td></tr>').join('')+'</table>'
   }
 }
-function loadHash(){const i=Number(location.hash.split('-')[1]);selectCase(Number.isInteger(i)&&CASES[i]?i:0)}
+function loadHash(){
+  const i=Number(location.hash.split('-')[1])
+  selectCase(Number.isInteger(i)&&CASES[i]?i:0,location.hash==='#r1'?'R1':'R2')
+  if(location.hash==='#compare')compareRevisions()
+}
 window.onhashchange=loadHash
 loadHash()

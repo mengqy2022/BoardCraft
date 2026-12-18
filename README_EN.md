@@ -1,10 +1,23 @@
 # BoardCraft  ·  Contest edition
 
-Start with [Pulse R1](examples/F_Pulse/README.md), an original two-layer STM32 temperature board. Extract the repository and open [review/index.html](review/index.html) locally for the interactive review. Run `python tools/project_gate.py --recompute` with Pillow and Shapely 2.x to replay the design evidence. The firmware was cross-compiled. Physical operation and production readiness remain unverified.
+Start with [Pulse R2](examples/F_Pulse_R2/README.md), an original two-layer STM32 temperature board. Extract the repository and open [review/index.html](review/index.html) locally. Click **对比 ↔** to compare USB1, LED1, SW1 and SW2 at the same scale. The dashed outlines show nominal pad dimensions from the manufacturers’ drawings.
 
-[简体中文](README.md) · [51-second Pulse walkthrough](assets/pulse-review.mp4) · [55-second fault demo](assets/boardcraft-contest.mp4) · [Review guide](docs/评审指南.md) · [Snapshots](repro_codex/README.md)
+[简体中文](README.md) · [56-second R2 walkthrough](assets/pulse-r2.mp4) · [R1 baseline](examples/F_Pulse/README.md) · [55-second fault demo](assets/boardcraft-contest.mp4) · [Review guide](docs/评审指南.md)
 
-**Fabrication on hold.** The [CLI recheck](examples/F_Pulse/evidence/live-cli.json) matched all 140 logical pins with no schematic or PCB DRC findings and no unrouted connections. The [drawing checks](examples/F_Pulse/PREFLIGHT.md) flag four open groups covering USB-C, RGB, buttons and regulator capacitors. Run `python tools/pulse_preflight.py --check` to verify the comparison. With JLCEDA Pro CLI installed, `python tools/live_pulse.py` rebuilds copper and runs DRC on a temporary copy.
+[![Compare the two USB footprints](review/revisions.png)](assets/pulse-r2.mp4)
+
+**Fabrication on hold.** The [CLI recheck](examples/F_Pulse_R2/evidence/live-cli.json) matched all 140 logical pins with no schematic or PCB DRC findings and no unrouted connections. All 24 targeted pads now match the [drawing profiles](docs/封装图纸核对.md). The other 32 parts are outside that comparison. [Four groups](examples/F_Pulse_R2/PREFLIGHT.md) remain open for USB-C fit, RGB brightness and stencil, switch assembly and effective capacitance. The firmware was cross-compiled. Physical operation is unverified.
+
+```sh
+python -m pip install Pillow "shapely>=2,<3"
+python tools/project_gate.py examples/F_Pulse_R2 --recompute
+python tools/pulse_preflight.py --r2 --check
+python tools/build_review.py --check
+```
+
+With JLCEDA Pro CLI installed, `python tools/live_pulse.py --r2` rebuilds copper and runs DRC on a temporary copy. See the [procurement list](examples/F_Pulse_R2/purchase.csv) for the four custom footprint assignments.
+
+![Pulse R2 schematic and PCB replay](examples/F_Pulse_R2/F_ALL.gif)
 
 **Can the schematic and the PCB agree on the wrong connection?** In example D, all 228 connected pins match and the saved PCB DRC reports zero errors. Comparing symbol pin functions with supply classifications catches VSS/VSSA on +3V3. The corrected copy preserves a separate reference for testing.
 
@@ -80,10 +93,10 @@ Use `python tools/contest_audit.py pins netlist.json inventory.json` before layo
 
 ## Offline tests
 
-Run from the repository root with Python 3.10 or later. Pillow enables GIF decoding.
+Run from the repository root with Python 3.10 or later. The full suite contains 72 tests. Geometry replay uses Shapely 2.x.
 
 ```bash
-python -m pip install Pillow
+python -m pip install Pillow "shapely>=2,<3"
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
@@ -93,9 +106,11 @@ python -m unittest discover -s tests -p "test_*.py"
 | 2 | PCB stage-gate check | `python tests/test_pcb_stage.py` | 1 case OK, exit code 0; correctly fails when evidence is missing |
 | 3 | Schematic DRC evidence | `python tests/test_schematic_drc_evidence.py` | Parses `SCHEMATIC_REVIEW.md`: 0 errors / 0 shorts / 11 warnings, 15 key net names present |
 | 4 | Drawing checks | `python tests/test_design_capabilities.py` | 19 cases including assembly clearance and capture manifests |
-| 5 | Contest regression | `python tests/test_contest_audit.py` | 16 cases covering pin roles, stale rules, native readback and animation evidence |
+| 5 | Contest regression | `python tests/test_contest_audit.py` | 17 cases covering pin roles, stale rules, native readback and animation evidence |
+| 6 | Pulse project checks | `python tests/test_project_gate.py` | 11 cases for parts, stale evidence and CLI cleanup |
+| 7 | Pulse R2 revision | `python tests/test_pulse_r2.py` | 10 cases for slots, pin numbers, purchasing and revision identity |
 
-Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–5 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
+Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–7 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
 
 ## Project history and attribution
 

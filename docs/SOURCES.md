@@ -2,6 +2,7 @@
 
 | 内容 | 署名和来源 | 本次贡献与范围 |
 | --- | --- | --- |
+| [Pulse R2](../examples/F_Pulse_R2/README.md) | 基于自建 R1 的项目内封装修订、独立 CLI 回读、图纸检查器及同尺度叠图。 | [实用料号](../examples/F_Pulse_R2/purchase.csv)和[厂家图纸与页码](../examples/F_Pulse_R2/PREFLIGHT.md)分别列示。[图纸配置](../profiles/pulse-land-patterns.json)记录人工核对的数据与来源，不分发原始 PDF。 |
 | [Pulse R1](../examples/F_Pulse/README.md) | 参赛版自建电路、PCB、固件和交互评审视图。嘉立创器件库型号见 [BOM](../examples/F_Pulse/bom.json)。 | 使用嘉立创 CLI 生成画布回放与复核记录。器件库、厂商规格和工具不计入原创内容。参考资料见[设计输入](../examples/F_Pulse/DESIGN.md)。 |
 | BoardCraft 参赛版 | [mengqy2022/BoardCraft](https://github.com/mengqy2022/BoardCraft) | 将实际工程转换为规则清单、CLI 流程、正反例、离线检查器、证据报告和演示。原创说明指本项工作，电路及库另列。 |
 | 早期 boardcraft v3.0.2 | 作者已有作品，CC BY-SA 4.0。见 [原始时间和继承清单](../provenance.json) | 早期规则与测试保留署名，参赛版扩展了路由、证据和实例。两个版本独立运行。 |

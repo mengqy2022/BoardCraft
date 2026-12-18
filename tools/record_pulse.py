@@ -93,12 +93,19 @@ def smoke(page):
     js = page.js
     for w,h in ((390,844),(1190,850),(1480,1020)):
         page.size(w,h)
-        js("selectCase(0); $('alert').querySelector('button').click()")
+        js("selectCase(0,'R1'); compareRevisions()")
+        require(js("$('summary').innerText.includes('24 / 24') && document.body.scrollWidth <= innerWidth"),
+                "Comparison panel")
+        for i in range(4):
+            js(f"document.querySelectorAll('#targets button')[{i}].click()")
+            require(js("$('twins').querySelectorAll('[data-drawing]').length")==2,"Twin overlays")
+        require(js("$('guide').click();$('twins').querySelectorAll('[data-drawing]').length")==0,"Guide toggle")
+        js("$('guide').click();$('leave').click();$('alert').querySelector('button').click()")
         for i,ref in enumerate(("USB1","LED1","SW1","C1")):
             js(f'document.querySelectorAll(".issues button")[{i}].click()')
-            require(js("selected")==ref and js("!!document.querySelector('[data-drawing]')")==(i<3),ref)
+            require(js("selected")==ref and js("!!document.querySelector('#sheet [data-drawing]')")==(i<3),ref)
             require(js("""(()=>{const box=$('viewport').getBoundingClientRect(),
-                p=document.querySelector('rect[data-ref="'+selected+'"]').getBoundingClientRect();
+                p=document.querySelector('#sheet rect[data-ref="'+selected+'"]').getBoundingClientRect();
                 return p.left>=box.left&&p.right<=box.right&&p.top>=box.top&&p.bottom<=box.bottom})()"""),
                     f"{ref} not framed at {w}")
         js("showPanel('loops')")
@@ -143,9 +150,10 @@ def scenes(page):
     for t in (19,32):
         yield "试试温度交互","偏冷显示蓝色，\n偏热显示红色。\n\n下方为串口文本预览。",frame(f"$('temperature').value={t};$('temperature').oninput()",2)
     yield "传感器开路","模拟 RT1 开路，\nADC 满量程。\n串口提示 FAULT，\n红蓝同时亮。",frame("$('sensor').value='open';$('sensor').onchange()",3.5)
-    yield "核对焊盘","USB-C 焊盘长 1.20 mm，\n图纸推荐 1.60 mm。\n\n白色虚线是推荐图。\n按外壳槽心对齐。",frame("$('alert').querySelector('button').click()",5)
-    yield "核对物料","LED 的焊盘尺寸也有\n差异。复核钢网开口，\n再验证低电流亮度。\n\n本版暂不放行生产。",frame("document.querySelectorAll('.issues button')[1].click()",4.5)
-    yield "复查工程","临时副本重铺后，\n两份 DRC 均为空，\n飞线为零。\n\n仍有 4 组投板前事项\n需要确认。",frame("showPanel('gate');document.querySelectorAll('#detail details')[3].open=true",5)
+    yield "核对焊盘","USB-C 焊盘长 1.20 mm，\n图纸推荐 1.60 mm。\n\n白色虚线是推荐图。\n按外壳槽心对齐。",frame("selectCase(0,'R1');$('alert').querySelector('button').click()",5)
+    yield "对比修订","同一比例下对照两版。\nR2 加长端子焊盘，\n缩小外壳槽宽。\n\n四个位号，24 个焊盘\n与标称图一致。",frame("compareRevisions()",5)
+    yield "核对物料","LED 的焊盘尺寸也有\n差异。复核钢网开口，\n再验证低电流亮度。\n\n本版暂不放行生产。",frame("document.querySelectorAll('#targets button')[1].click()",4.5)
+    yield "复查工程","临时副本重铺后，\n两份 DRC 均为空，\n飞线为零。\n\n仍有 4 组投板前事项\n需要确认。",frame("selectCase(0);document.querySelectorAll('#detail details')[3].open=true",5)
 
 
 def export(page,output,font):
@@ -160,7 +168,7 @@ def export(page,output,font):
             canvas.paste(shot,(414,30))
             pen=ImageDraw.Draw(canvas)
             pen.text((42,54),"BoardCraft",font=fonts[43],fill="#fafefa")
-            pen.text((45,119),"PULSE    /    R1",font=fonts[21],fill="#78e4bf")
+            pen.text((45,119),"PULSE    /    R2",font=fonts[21],fill="#78e4bf")
             pen.line((46,189,365,189),fill="#366460",width=2)
             pen.text((45,315),f"{chapter:02d}",font=fonts[31],fill="#78e4bf")
             pen.text((42,380),title,font=fonts[43],fill="white")

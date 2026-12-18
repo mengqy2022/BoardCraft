@@ -2,11 +2,18 @@
 
 ## 原创 F 的完整工程检查
 
-`python tools/project_gate.py` 使用 Pillow 核验快照。加入 `--recompute` 后，使用 Shapely 2.x 从原生 PCB 和 Gerber 重算装配、同网焊盘、铜路、回地与制造文件数据。加入 `--report <新文件>` 可保存报告。退出码 1 表示存在失败、阻断或待核。报告复算不调用 EDA。
+`python tools/project_gate.py examples/F_Pulse_R2` 检查 R2，省略目录时检查 R1。工具使用 Pillow 核验快照。加入 `--recompute` 后，使用 Shapely 2.x 从原生 PCB 和 Gerber 重算装配、同网焊盘、铜路、回地与制造文件数据。加入 `--report <新文件>` 可保存报告。退出码 1 表示存在失败、阻断或待核。报告复算不调用 EDA。
 
 当前完整几何程序只支持 Pulse 的两层、直线板框和顶面元件。移植到新项目时应替换板级几何参数、引脚约束、NC 处理及制造档案结构。通用入口 `contest_audit.py review` 继续适用于符合其输入结构的单页案例。历史审查证据缺失时不补填。
 
-生成页面索引前，先检查变更并重新取得对应阶段的原生证据。运行 `python tools/project_gate.py --recompute --report examples/F_Pulse/evidence/project-gate.json`，确认成功后执行 `python tools/build_review.py`。只检查索引是否仍匹配时执行 `python tools/build_review.py --check`。
+使用 `python tools/build_review.py --check` 检查页面索引。新修订须另存并取得对应阶段的原生证据，再运行两版工程门禁和 `python tools/build_review.py`。保留历史报告。
+
+### 封装图纸与投板前核对
+
+- [通用图纸工具](../docs/封装图纸核对.md)对照人工核准的 JSON 和单个 PCB 的嵌入封装。R2 有 4 个位号、24 个焊盘匹配。使用 `--all` 会因另 32 个器件缺配置返回 1。
+- `python tools/pulse_preflight.py --r2 --check` 复查 R2 的尺寸记录和电容预算。换为 `--r2 --require-ready` 预期返回 2，表示有未关闭事项。去掉 `--r2` 可检查 R1。
+- `python tools/live_pulse.py --r2` 使用原生 CLI 操作临时副本。它会重铺、执行原理图与 PCB 检查、回读飞线并复查 140 个逻辑脚。
+- `python tools/package_pulse.py ../Pulse-review.zip` 打包两版原生工程、证据、测试、离线评审页及视频。输出必须是新文件名。
 
 ## 参赛版 CLI 证据检查
 

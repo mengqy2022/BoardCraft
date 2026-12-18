@@ -19,3 +19,29 @@
 #detail tr.outside td{border-color:white}
 @media(max-width:850px){#alert:not(:empty){display:grid;grid-template-columns:auto auto;gap:5px;padding:9px 10px}#alert span{grid-row:2;grid-column:span 2;font-size:12px}#panels{padding:9px 6px}}
 @media(max-width:385px){#panels button{padding:6px 4px}#detail{padding:12px}.issues button{white-space:normal}}
+
+.status,#versions,.diff-title,.diff-nav,#summary{display:flex;align-items:center;gap:12px}
+#versions{background:white;border:1px solid #d5e0df;padding:4px;gap:2px;border-radius:11px}
+#versions button{font-size:13px;font-weight:600}
+#versions .active{color:white;background:#09695e}
+.review-diff{padding:21px 24px}
+.diff-title h2{margin:2px 0;font-size:23px}
+.diff-title button{background:#e3f3ed;color:#106453;font-weight:600}
+.diff-nav{justify-content:space-between;border-top:1px solid #e6edec;margin:16px 0;padding-top:12px;flex-wrap:wrap}
+.diff-nav label{font-size:13px;color:#516c6b}
+.diff-body{display:grid;grid-template-columns: minmax(0,1.9fr) minmax(280px,1fr);gap:24px}
+#twins{display:grid;grid-template-columns:1fr 1fr;gap:3px;overflow:hidden;border-radius:12px;background:#446364}
+.twin{padding:20px 10px 24px;background:radial-gradient(#294849 0.8px,transparent 1px) 2px 2px/16px 16px,#0c282d;color:#eef8f7}
+.twin strong{padding-left:12px;color:#ffce89;font-size:14px}
+.twin+.twin strong{color:#74ecd0}
+.twin svg{display:block;width:100%;height:clamp(188px,25vh,320px)}
+#summary{padding:16px;background:#e8f4ef;border-radius:10px;font-size:13px;flex-wrap:wrap;color:#355555}
+#summary b{font-size:16px;color:#07695c}
+#datum{margin:10px 0 16px}
+#values h2{font-size:18px;margin:0 0 4px}
+#values table{font-variant-numeric:tabular-nums;margin:6px 0 12px}
+#values td,#values th{padding:6px}
+.new-dim{color:#07695c;background:#eef9f5;font-weight:650}
+.old-dim{background:#fff3dc;color:#99540e}
+@media(max-width:1100px){.status{flex-wrap:wrap;justify-content:flex-end}.intro{flex-wrap:wrap}.diff-body{grid-template-columns:1fr 300px}}
+@media(max-width:850px){.status{justify-content:flex-start;gap:4px;margin-top:8px}.review-diff{padding:14px}.diff-body{display:block}#values{margin-top:16px}.twin{padding:12px 4px}.twin strong{font-size:12px;padding-left:4px}.twin svg{height:clamp(123px,34vw,220px)}#targets button{padding:5px 9px}.diff-title h2{font-size:19px}}

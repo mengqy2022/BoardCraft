@@ -4,36 +4,44 @@
 
 **让嘉立创 EDA 的工程检查有据可查**
 
-[51 秒体验 Pulse](assets/pulse-review.mp4) · [55 秒看错网检测](assets/boardcraft-contest.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
+[56 秒看封装修订](assets/pulse-r2.mp4) · [55 秒看错网检测](assets/boardcraft-contest.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
 
 `boardcraft-contest v1.0.0`　·　AI Agent 赛道　·　#嘉立创EDA AI生态热身赛
 
 </div>
 
-## 从原创案例 F 开始
+## 同一块板，两版 DRC 都为零，为什么还要改？
 
-**Pulse R1** 是一块 55.88 × 45.72 mm 的双层温度交互板。USB-C 供电，STM32F103 读取热敏电阻，双键调节阈值，RGB 与串口反馈。原理图、PCB、示例固件和工程审查资料可在本仓库复核。
+**Pulse R2** 是原创案例 F 的第二版。两层板，55.88 × 45.72 mm，USB-C 供电。STM32F103 读取热敏电阻，双键调节阈值，RGB 和串口反馈温度状态。两版的 36 个器件位置和 140 个逻辑脚连接一致。用厂家图纸复核时发现，R1 的 USB-C 端子焊盘长 1.20 mm，推荐值为 1.60 mm。R2 改了封装和局部铜线，保留初版供对照。
 
-[案例说明](examples/F_Pulse/README.md) · [评审页文件](review/index.html) · [原理图回放](examples/F_Pulse/F_SCH.gif) · [PCB 回放](examples/F_Pulse/F_PCB.gif) · [工程检查报告](examples/F_Pulse/evidence/project-gate.json)
+[原生工程与使用说明](examples/F_Pulse_R2/README.md) · [采购清单](examples/F_Pulse_R2/purchase.csv) · [逐焊盘数据](examples/F_Pulse_R2/evidence/patterns.json) · [工程门禁](examples/F_Pulse_R2/evidence/project-gate.json) · [CLI 复查](examples/F_Pulse_R2/evidence/live-cli.json)
 
-[![点击观看 Pulse 评审演示](review/preview.png)](assets/pulse-review.mp4)
+[![播放 56 秒视频，查看 USB1 同比例焊盘和槽孔对照](review/revisions.png)](assets/pulse-r2.mp4)
 
-下载并完整解压仓库，双击 `review/index.html`。页面包含 F 和六套历史工程，GitHub 文件预览仅显示 HTML 源码。
+完整解压后双击 [review/index.html](review/index.html)，默认显示 R2。GitHub 文件预览仅显示源码。离线页面可以这样体验。
 
-| 在 F 中尝试 | 能直接检查什么 |
+| 操作 | 可以检查什么 |
 | --- | --- |
-| **投板前** → USB1 | 白色虚线叠加厂家推荐图。实际焊盘长 1.20 mm，图纸推荐 1.60 mm。 |
+| **对比 ↔** → USB1、LED1、SW1、SW2 | 切换白色推荐轮廓。R2 的 24 个目标焊盘均与图纸标称几何相符，另 32 个器件还没有图纸配置。 |
 | **去耦** → C7 → U2.48 | 追踪供电线、两端地焊盘及分别连接到底面地铜的过孔。 |
-| **体验** → 模拟 RT1 开路 | ADC 变为 4095，红蓝同亮，查看串口 FAULT 的计算预览。 |
+| **体验** → 模拟 RT1 开路 | ADC 变为 4095，红蓝同亮。串口 FAULT 来自计算预览。 |
+
+**两版均通过 10 组设计检查，投板仍暂缓。** 原理图和 PCB 的 CLI 复查均为零错误、零警告，飞线为零。仍需确认 [USB-C 插合、RGB 亮度与钢网、按键覆盖、稳压电容有效容量](examples/F_Pulse_R2/PREFLIGHT.md)。固件已编译，样机未测。
 
 ```sh
 python -m pip install Pillow "shapely>=2,<3"
-python tools/project_gate.py --recompute
-python tools/pulse_preflight.py --check
+python tools/project_gate.py examples/F_Pulse_R2 --recompute
+python tools/pulse_preflight.py --r2 --check
 python tools/build_review.py --check
 ```
 
-**设计检查 10 组通过，投板前仍有 4 组待核。** [嘉立创 CLI 副本复查](examples/F_Pulse/evidence/live-cli.json)的两份完整 DRC 均为空，飞线为零，140 个逻辑脚与归档一致。仍需确认 [USB-C、RGB、按键与稳压电容](examples/F_Pulse/PREFLIGHT.md)。固件已编译，样机未测，制造文件仅供评审。上面三条检查命令可离线运行。如已安装嘉立创专业版 CLI，另用 `python tools/live_pulse.py` 在临时副本重查。
+这三项检查可离线执行。已安装嘉立创专业版 CLI 时，运行 `python tools/live_pulse.py --r2` 在临时副本重查。使用[封装图纸核对工具](docs/封装图纸核对.md)可为其他 PCB 配置型号和焊盘数据。
+
+### F · Pulse R2 分步回放
+
+[原理图 11 帧](examples/F_Pulse_R2/F_SCH.gif) · [PCB 12 帧](examples/F_Pulse_R2/F_PCB.gif) · [R1 基线](examples/F_Pulse/README.md) · [R1 演示 51 秒](assets/pulse-review.mp4)
+
+![Pulse R2 原理图和 PCB 原生图元分步回放](examples/F_Pulse_R2/F_ALL.gif)
 
 ## 用 D 案例检查错网
 
@@ -141,10 +149,10 @@ python tools/judge_demo.py
 
 ## 离线测试
 
-在仓库根目录运行以下命令。安装 Pillow 可覆盖 GIF 解码测试。
+在仓库根目录运行以下命令。完整测试共 72 项，几何复算使用 Shapely 2.x。
 
 ```bash
-python -m pip install Pillow
+python -m pip install Pillow "shapely>=2,<3"
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
@@ -154,9 +162,11 @@ python -m unittest discover -s tests -p "test_*.py"
 | 2 | PCB 阶段门槛校验 | `python tests/test_pcb_stage.py` | 1 个用例 OK，退出码 0；缺证据时正确判失败 |
 | 3 | 原理图 DRC 实证核对 | `python tests/test_schematic_drc_evidence.py` | 从 `SCHEMATIC_REVIEW.md` 解析 DRC 记录：0 error / 0 短路 / 11 warn，且 15 个关键网名齐全 |
 | 4 | 绘制能力工具自测 | `python tests/test_design_capabilities.py` | 19 项，含装配间隙、引脚映射、端点、阶段证据和过程帧 |
-| 5 | 参赛版回归 | `python tests/test_contest_audit.py` | 16 项，含错网反例、规则内容过期、成品复核与 GIF |
+| 5 | 参赛版回归 | `python tests/test_contest_audit.py` | 17 项，含错网反例、规则内容过期、成品复核与 GIF |
+| 6 | Pulse 工程门禁 | `python tests/test_project_gate.py` | 11 项，含物料、证据时效与 CLI 清理 |
+| 7 | Pulse R2 修订检查 | `python tests/test_pulse_r2.py` | 10 项，含孔槽、脚号、采购与跨版本证据 |
 
-案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～5 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
+案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～7 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
 
 ## 实战与开发资料
 
