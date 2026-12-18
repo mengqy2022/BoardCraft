@@ -58,6 +58,12 @@ def physical(path):
     return board, positions, pads, bodies
 
 
+def require_pad_gap(a, g, b, h):
+    gap = g.distance(h)
+    require(gap > 1e-9, f"Overlapping pads {a} / {b}")
+    return gap
+
+
 def measure(path):
     board, pos, pads, bodies = physical(path)
     edge, = [v for v in records(board, "POLY").values() if v["layerId"] == 11]
@@ -72,8 +78,7 @@ def measure(path):
     require(len(pos) == 40, "Expected 36 parts and four screw clearances")
     gaps, same, assembly, trials = [], {}, {}, {}
     for (a, (n, _, g)), (b, (m, _, h)) in combinations(pads.items(), 2):
-        gap = g.distance(h)
-        require(gap > 0, f"Overlapping pads {a} / {b}")
+        gap = require_pad_gap(a, g, b, h)
         gaps.append((gap, a, b))
         if n and n == m:
             same[f"{a} {b}"] = round(gap*MM, 4)
@@ -148,6 +153,11 @@ def curve(path):
 
 def copper_review(path):
     board, _, pads, _ = physical(path)
+    return trace_copper(board, pads, sha(path))
+
+
+def trace_copper(board, pads, digest=None):
+    """Check decoded copper, including isolated in-memory fault trials."""
     objects = dict(pads)
     angles, lengths, members = defaultdict(list), defaultdict(float), defaultdict(list)
     necks, layers, right_angles = [], {}, []
@@ -161,7 +171,7 @@ def copper_review(path):
             angles[net,layer,x,y].append((u-x,v-y,width))
         require(layer in {1,2} and width >= 8 and line.length > 0, i)
         if net in ("VBUS", "3V3", "GND"):
-            require(width in (10,20), i)
+            require(width in (10,20), f"Power width {net} {i}: {width} mil")
             if width == 10:
                 near = [k for k,(n,_,g) in pads.items() if k.startswith("U2.") and
                         n == net and g.distance(line) <= 64]
@@ -245,12 +255,12 @@ def copper_review(path):
                           return_vias={k:sorted(x for i in graph[k] for x in graph[i]
                                                if i.startswith("line:") and x.startswith("via:"))
                                        for k in [cap+".2",ground]})
-        require(all(loops[pin]["return_vias"].values()), pin)
+        require(all(loops[pin]["return_vias"].values()), f"Missing local return via {pin}")
         first, last = (loops[pin]["return_vias"][k][0] for k in (cap+".2",ground))
         shared = sorted(f for f in graph[first] & graph[last] if f.startswith("fill:2."))
         require(shared, f"No common ground plane for {pin}")
         loops[pin]["ground_via_pair"] = [first, shared[0], last]
-    return dict(pcb_sha256=sha(path), paths=paths, loops=loops, gnd_mm2=layers,
+    return dict(pcb_sha256=digest, paths=paths, loops=loops, gnd_mm2=layers,
                 track_length_mm={n:round(x,3) for n,x in lengths.items()},
                 neckdowns=necks, right_angles=right_angles,
                 via_count=len(records(board,"VIA")), teardrops=len(records(board,"TEARDROP")))
