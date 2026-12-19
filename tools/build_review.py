@@ -40,12 +40,15 @@ def board_scene(pcb):
     return dict(pads=pads,lines=lines,vias=vias,labels=labels,holes=holes)
 
 
-def build(pulse_only=False):
-    history = [] if pulse_only else load(ROOT/"evidence/contest-audit/results.json")["cases"]
+def build(pulse_only=False, transfer=False):
+    history = [] if pulse_only or transfer else load(ROOT/"evidence/contest-audit/results.json")["cases"]
     sources = [("F","Pulse 温度交互板","examples/F_Pulse")]
     names = [("A","按键指示灯"), ("B","STM32 最小系统"), ("C","GD32E230 开发板"),
              ("D","电流输出 · 原图"),("E","G474 开发板"),("D′","电流输出 · 修正")]
-    if not pulse_only:
+    if transfer:
+        from live_transfer import CASES
+        sources.extend((key,title,CASES[key].relative_to(ROOT).as_posix()) for key,title in names[:2])
+    elif not pulse_only:
         folders = {v["project"]:v["folder"] for v in history}
         require(len(folders) == len(history) == len(names), "Unexpected historical index")
         for key,title in names:
@@ -93,7 +96,8 @@ if __name__ == "__main__":
     parser.add_argument("--pulse-only",action="store_true",help="Standalone F assessment archive")
     args = parser.parse_args()
     out = OUT/"data.js"
-    payload = build(args.pulse_only or (ROOT/"PULSE_ONLY").is_file())
+    payload = build(args.pulse_only or (ROOT/"PULSE_ONLY").is_file(),
+                    not args.pulse_only and (ROOT/"TRANSFER_REVIEW").is_file())
     if args.check:
         require(out.read_text(encoding="utf8")==payload, "Rebuild review/data.js")
     else:

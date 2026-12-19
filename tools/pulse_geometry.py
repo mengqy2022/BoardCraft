@@ -33,7 +33,7 @@ def pad_shape(shape):
 def physical(path):
     _, board, footprints = native(path, "PCB", "FOOTPRINT")
     refs, fps = attrs(board, "Designator"), attrs(board, "Footprint")
-    pads, bodies, positions = {}, {}, {}
+    bodies, positions = {}, {}
     for i, c in records(board, "COMPONENT").items():
         r = refs[i]
         require(c["layerId"] == 1 and c["angle"] % 90 == 0, f"Unsupported placement {r}")
@@ -44,9 +44,18 @@ def physical(path):
         bodies[r] = translate(rotate(g, c["angle"], origin=(0, 0)), c["x"], c["y"])
         positions[r] = {k: c[k] for k in ("x", "y", "angle", "layerId", "locked")}
         positions[r]["footprint"] = fps[i]
+    pads = physical_pads(board, footprints)
+    return board, positions, pads, bodies
+
+
+def physical_pads(board, footprints):
+    """Read only copper pads, independent of board-specific component outlines."""
+    refs, fps = attrs(board, "Designator"), attrs(board, "Footprint")
+    pads = {}
     for key, row in records(board, "PAD_NET").items():
         _, i, n, pid = json.loads(key)
         c = board["COMPONENT", i]
+        require(c["layerId"] == 1 and c["angle"] % 90 == 0, f"Unsupported placement {refs[i]}")
         p = footprints[fps[i]]["PAD", pid]
         require(str(p["num"]) == n, key)
         copper = translate(pad_shape(p["defaultPad"]), p["padOffsetX"], p["padOffsetY"])
@@ -55,7 +64,7 @@ def physical(path):
         name = f"{refs[i]}.{n}" + ("@" + pid if n == "0" else "")
         require(name not in pads, f"duplicate physical pad {name}")
         pads[name] = (row["padNet"], p["layerId"], g)
-    return board, positions, pads, bodies
+    return pads
 
 
 def require_pad_gap(a, g, b, h):
@@ -151,6 +160,48 @@ def curve(path):
     return [(x*10,y*10) for x,y in points]
 
 
+def add_ground_pours(board, objects, ground="GND"):
+    """Expand one solid ground region per copper layer, in native mil units."""
+    layers = {}
+    for i,v in records(board,"POURED").items():
+        pour = board["POUR",json.loads(i)[1]]
+        layer = pour["layerId"]
+        require(pour["netName"] == ground and not pour["keepIsland"], i)
+        require(str(layer) not in layers, "Multiple ground regions on one layer")
+        shapes = []
+        for part in v["pourFill"]:
+            rings = [curve(p) for p in part["path"]]
+            if part["fill"]:
+                g = Polygon(rings[0]).buffer(0)
+                for hole in rings[1:]:
+                    g = g.symmetric_difference(Polygon(hole).buffer(0))
+            else:
+                g = LineString(rings[0]).buffer(part["strokeWidth"]*5)
+            shapes.append(g)
+        fill = union_all(shapes)
+        layers[str(layer)] = round(fill.area * MM**2, 3)
+        for j,g in enumerate(getattr(fill,"geoms",[fill])):
+            objects[f"fill:{layer}.{j}"] = ground,layer,g
+    require(set(layers) == {"1","2"}, "Missing copper")
+    return layers
+
+
+def copper_graph(objects):
+    keys = list(objects)
+    tree = STRtree([objects[k][2] for k in keys])
+    graph = defaultdict(set)
+    for key,(n,l,g) in objects.items():
+        if not n:
+            continue
+        for idx in tree.query(g,predicate="intersects"):
+            other = keys[idx]
+            m,q,h = objects[other]
+            if other != key and n == m and (l == q or 12 in (l,q)):
+                graph[key].add(other)
+
+    return graph
+
+
 def copper_review(path):
     board, _, pads, _ = physical(path)
     return trace_copper(board, pads, sha(path))
@@ -160,7 +211,7 @@ def trace_copper(board, pads, digest=None):
     """Check decoded copper, including isolated in-memory fault trials."""
     objects = dict(pads)
     angles, lengths, members = defaultdict(list), defaultdict(float), defaultdict(list)
-    necks, layers, right_angles = [], {}, []
+    necks, right_angles = [], []
     for i, t in records(board, "LINE").items():
         net, layer, width = t["netName"], t["layerId"], t["width"]
         start, end = [(t[p+"X"], t[p+"Y"]) for p in ("start", "end")]
@@ -198,38 +249,11 @@ def trace_copper(board, pads, digest=None):
         g = Polygon(zip(pts[::2],pts[1::2]))
         require(g.is_valid and g.area > 0 and objects["line:"+t["refs"][0]][2].intersects(g), i)
         objects["tear:"+i] = (t["netName"],t["layerId"],g)
-    for i,v in records(board,"POURED").items():
-        pour = board["POUR",json.loads(i)[1]]
-        layer = pour["layerId"]
-        require(pour["netName"] == "GND" and not pour["keepIsland"], i)
-        shapes = []
-        for part in v["pourFill"]:
-            rings = [curve(p) for p in part["path"]]
-            if part["fill"]:
-                g = Polygon(rings[0]).buffer(0)
-                for hole in rings[1:]:
-                    g = g.symmetric_difference(Polygon(hole).buffer(0))
-            else:
-                g = LineString(rings[0]).buffer(part["strokeWidth"]*5)
-            shapes.append(g)
-        fill = union_all(shapes)
-        layers[str(layer)] = round(fill.area * MM**2, 3)
-        for j,g in enumerate(getattr(fill,"geoms",[fill])):
-            objects[f"fill:{layer}.{j}"] = "GND",layer,g
-    require(set(layers) == {"1","2"}, "Missing copper")
-    keys = list(objects)
-    tree = STRtree([objects[k][2] for k in keys])
-    graph = defaultdict(set)
-    for key,(n,l,g) in objects.items():
-        if not n:
-            continue
-        if key in pads:
+    layers = add_ground_pours(board, objects)
+    graph = copper_graph(objects)
+    for key,(n,_,_) in pads.items():
+        if n:
             members[n].append(key)
-        for idx in tree.query(g,predicate="intersects"):
-            other = keys[idx]
-            m,q,h = objects[other]
-            if other != key and n == m and (l == q or 12 in (l,q)):
-                graph[key].add(other)
 
     def walk(start, target):
         queue = deque([[start]])

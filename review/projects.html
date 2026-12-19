@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打开原生工程 · BoardCraft</title><link rel="stylesheet" href="lab.css">
+<style>
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{padding:20px}.top{display:flex;gap:20px;align-items:center}
+.preview{width:34%;display:block}.preview img{width:100%;height:144px;display:block;object-fit:contain;border:1px solid var(--line);border-radius:8px}
+.top p{font-size:14px;margin:6px 0;color:var(--muted)}
+.refs{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+form{display:flex;gap:8px;margin:16px 0 6px}
+input{font:13px Consolas,monospace;padding:10px;border:1px solid var(--line);background:#f4f8f8;flex:1;min-width:0;border-radius:7px}
+button{background:var(--teal);color:white}button:hover{background:#044f44}
+.status{min-height:22px;font-size:13px;color:var(--teal)}
+.tip{font-size:14px;padding:16px;border-left:4px solid #ba6322;background:#fff3e4;margin-bottom:18px}
+@media(max-width:1050px){.list{grid-template-columns:1fr}}
+@media(max-width:530px){.card{padding:14px}.top{gap:12px}.preview img{height:110px}.refs{gap:8px}.top p{font-size:13px}button{padding:8px}.row{gap:10px}}
+</style></head><body>
+<header><div class="row"><a class="logo" href="index.html">BoardCraft</a><span class="desk">/　原生工程</span><a class="back" href="index.html">工程评审 ↗</a><a href="transfer.html">跨板验证 ↗</a></div></header>
+<main><section class="intro"><div><small>JLCEDA PRO　 /　 LOCAL PROJECTS</small><h1>在嘉立创 EDA 专业版中打开</h1>
+<p>① 完整解压　② 复制下方工程路径　③ 在专业版打开本地工程，粘贴路径并确认。展开工程树即可查看 P1 和 PCB1。</p></div></section>
+<p class="tip">编辑前请复制整个工程目录，保留 .eprj3、sch 和 pcb 的相对位置。图纸链接用于预览。工程已在专业版 4.1.128 复查，均未放行生产。</p>
+<div class="list" id="list"><noscript>请使用支持 JavaScript 的浏览器，或直接在 examples 目录中查找 .eprj3。</noscript></div>
+<footer><span>原理图警告与 PCB 错误分别统计。点击 PCB 图查看原始导出。</span><a href="../docs/跨板验证.md">检查方法 ↗</a></footer></main>
+<script>
+'use strict'
+const entries=[
+ ['F · R2','Pulse 温度交互板','F_Pulse_R2','BoardCraft_F_Pulse_R2','36 个器件，22 条网络。查看 NTC 采样、按键、RGB 与串口反馈。USB-C 仅供电。','原理图和 PCB 均为 0 错误、0 警告'],
+ ['F · R1','Pulse 原始版本','F_Pulse','BoardCraft_F_Pulse','与 R2 电路相同。可对照 USB1、LED1、SW1、SW2 的焊盘变化。','原理图和 PCB 均为 0 错误、0 警告'],
+ ['A','5 V 按键指示灯','A_Button_LED/repro_codex','BoardCraft_A_Codex','6 个器件，4 条网络。适合从供电、按键和 LED 限流开始。','原理图 0 错误、1 警告 · PCB 0 错误'],
+ ['B','STM32F103 最小系统','B_STM32_MinSys/repro_codex','BoardCraft_B_Codex','19 个器件，15 条网络。查看去耦和时钟回路，USB 预留网络仍待复核。','原理图 0 错误、4 警告 · PCB 0 错误']
+]
+for(const [id,title,folder,name,description,status] of entries){
+ const base='../examples/'+folder+'/',pcb=base+'evidence/pcb.png',url=new URL(base+name+'/'+name+'.eprj3',location.href)
+ const card=document.createElement('article')
+ card.className='card'
+ card.innerHTML='<div class="top"><a class="preview" href="'+pcb+'"><img src="'+pcb+'" alt="'+title+' PCB"></a><div><small>'+id+'　/　2 LAYERS</small><h2>'+title+'</h2><p>'+description+'</p><div class="refs"><a href="'+base+'evidence/schematic.png">原理图 ↗</a><a href="'+pcb+'">PCB ↗</a><a href="'+base+'README.md">设计说明 ↗</a>'+(id.startsWith('F')?'<a href="'+base+(id.endsWith('2')?'purchase.csv':'bom.json')+'">BOM ↗</a>':'')+'</div></div></div><form><input aria-label="'+id+' 工程路径" readonly><button>复制路径</button></form><p class="status" role="status">'+status+' · 0 飞线</p>'
+ const input=card.querySelector('input'),note=card.querySelector('.status')
+ const local=url.protocol==='file:'
+ input.value=local?decodeURIComponent(url.pathname).replace(/^\/(?=[A-Za-z]:\/)/,''):decodeURIComponent(url.pathname.split('/examples/').pop())
+ if(local&&/^[A-Za-z]:/.test(input.value))input.value=input.value.replaceAll('/','\\')
+ if(!local)input.value='examples/'+input.value
+ input.title=input.value
+ input.onfocus=()=>input.select()
+ card.querySelector('form').onsubmit=async e=>{
+   e.preventDefault()
+   input.select()
+   try{
+     await navigator.clipboard.writeText(input.value)
+     note.textContent=local?'已复制工程路径。请在专业版的本地工程打开窗口粘贴。':'已复制仓库内相对路径。请先下载并解压完整工程。'
+   }catch{input.focus();input.select();note.textContent='路径已选中，请按 Ctrl+C 或 ⌘C 复制。'}
+ }
+ document.getElementById('list').append(card)
+}
+</script></body></html>

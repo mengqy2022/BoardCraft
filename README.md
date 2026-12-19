@@ -10,6 +10,18 @@
 
 </div>
 
+## 直接打开实际工程
+
+完整解压后打开 [原生工程导航](review/projects.html)，复制工程路径，在嘉立创 EDA 专业版中打开本地 `.eprj3`。请保留相邻的 `sch` 和 `pcb` 文件夹。推荐从 [Pulse R2](examples/F_Pulse_R2/README.md) 开始。另有 [R1](examples/F_Pulse/README.md)、[A 按键指示灯](examples/A_Button_LED/repro_codex/README.md) 和 [B STM32 最小系统](examples/B_STM32_MinSys/repro_codex/README.md)。
+
+四份解压工程均已在专业版 4.1.128 中核对 P1 和 PCB1。PCB 均为 0 错误、0 飞线。A、B 的原理图分别保留 1、4 条警告。所有工程暂缓投板。[打包、打开与复验说明](docs/跨板验证.md)
+
+## 同为 8 mil，为什么只有 B 板报错？
+
+[跨板实验](review/transfer.html) 回放两份临时副本的 20 → 10 → 8 → 20 mil 线宽试验。A 的默认下限是 5 mil，B 的下限是 10 mil。B 的 5 个错误逐条对应修改过的 5V 导线。电源专项要求在两块板都能拦下 8 mil。切换「B 板去耦」检查四条 MCU 支路和未确认的回路。
+
+[![对照两份临时工程的实际 DRC 记录](review/transfer.png)](review/transfer.html)
+
 ## 如果原理图和 PCB 同时把地脚接错了呢？
 
 在 [Pulse 故障实验室](review/lab.html) 中点「注入故障」，让 STM32 的 VSS_3 同时出现在两张图的 3V3 网络。两张图仍然一致，独立的引脚要求会指出 U2.47 应接 GND。再点「恢复原值」查看同一项检查如何恢复通过。
@@ -160,7 +172,7 @@ python tools/judge_demo.py
 
 ## 离线测试
 
-在仓库根目录运行以下命令。完整测试共 80 项，几何复算使用 Shapely 2.x。
+在仓库根目录运行以下命令。完整测试共 92 项，几何复算使用 Shapely 2.x。
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3"

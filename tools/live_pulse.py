@@ -71,7 +71,7 @@ def hashes(directory):
     return {path:sha(directory/path) for path in files(directory)}
 
 
-def inspect_copy(target):
+def inspect_copy(target, pcb_check=None):
     idle_before = cli("doctor").get("connected") is False
     sid = cli("open","--path",target/files(target)[0],"--headless","true")["sessionId"]
     def invoke(js):
@@ -81,6 +81,11 @@ def inspect_copy(target):
         invoke(ACTIVATE.replace("METHOD","dmt_Schematic.getAllSchematicPagesInfo"))
         sch = invoke(SCH)
         invoke(ACTIVATE.replace("METHOD","dmt_Pcb.getAllPcbsInfo"))
+        if pcb_check is not None:
+            session, = [s for s in cli('session','list') if s['sessionId']==sid]
+            require(session['origin']=='cli' and session['headless'] is True and
+                    Path(session['path']).resolve()==(target/files(target)[0]).resolve(), 'Not the isolated CLI session')
+            return sch, pcb_check(invoke)
         return sch, invoke(PCB)
     finally:
         cli("session","close","--session",sid,"--destroy")

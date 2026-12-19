@@ -1,5 +1,11 @@
 # BoardCraft  ·  Contest edition
 
+[Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
+
+Extract the entire archive. In JLCEDA Pro, open the local `.eprj3` file with its sibling `sch` and `pcb` directories intact. Start with Pulse R2. Run `python tools/package_pulse.py --native ../Native.zip` to export four projects, or use `--transfer` for the full A/B and Pulse review. All four extracted projects opened in Pro 4.1.128. PCB DRC errors and ratlines were zero. A and B retain one and four schematic warnings respectively. Fabrication remains on hold.
+
+The [cross-board comparison](docs/跨板验证.md) explains why the same 8 mil power trace passed the 5 mil default on A and triggered five track errors on B. The project power rule rejected both. Run `python tools/transfer.py --check` to verify the saved observations offline.
+
 [Try the fault lab](review/lab.html) · [42-second walkthrough](assets/pulse-lab.mp4) · [Checks and limitations](docs/故障实验室.md)
 
 Open `review/lab.html` after extraction. Select a fault, click **注入故障** to inject it and **恢复原值** to restore the baseline. Six exercises cover a wrong supply connection, displaced decoupler, touching pads, USB footprint regression, missing local return via and undersized power traces. The browser checks local measurements against Python results. Run `python tools/pulse_lab.py --check` to verify all 18 inputs against the archived designs. No EDA files are edited or live DRC triggered by these exercises.
@@ -97,7 +103,7 @@ Use `python tools/contest_audit.py pins netlist.json inventory.json` before layo
 
 ## Offline tests
 
-Run from the repository root with Python 3.10 or later. The full suite contains 80 tests. Geometry replay uses Shapely 2.x.
+Run from the repository root with Python 3.10 or later. The full suite contains 92 tests. Geometry replay uses Shapely 2.x.
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3"

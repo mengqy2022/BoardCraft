@@ -142,6 +142,11 @@
   ],
   "public_review": {
     "date": "2026-12-19",
+    "projects": "review/projects.html",
+    "native_export": "python tools/package_pulse.py --native ../Native.zip",
+    "transfer_review": "review/transfer.html",
+    "transfer_verification": "python tools/transfer.py --check",
+    "transfer_scope": "A/B 电源线宽由嘉立创专业版 CLI 在临时副本验证，其他注入在内存复算。原生交付仅包括 A、B、Pulse R1 和 R2，均未放行生产。",
     "lab": "review/lab.html",
     "lab_verification": "python tools/pulse_lab.py --check",
     "lab_video": "assets/pulse-lab.mp4",

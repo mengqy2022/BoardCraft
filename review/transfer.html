@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨板验证 · BoardCraft</title>
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="transfer.css">
+</head><body>
+<header><div class="row"><a class="logo" href="transfer.html"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07695c"/><g fill="none" stroke="#ecfff5" stroke-width="2.4"><path d="M10 10h10a5 5 0 0 1 0 10H10m4-4h9a5 5 0 0 1 0 10H10"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="26" r="2"/></g></svg>BoardCraft</a><span class="desk">/　跨板验证</span><a class="back" href="projects.html">打开工程 ↗</a><a href="../evidence/transfer-width.json" target="_blank" rel="noopener">CLI 记录 ↗</a></div></header>
+<main>
+<section class="intro"><div><small>BOARDCRAFT　 /　 A × B</small><h1>同为 8 mil，为何只有 B 板报错？</h1>
+<p>在两份临时副本上分别改变整条供电网络的线宽。切换下方步骤，查看每次重铺后的真实 DRC 记录。</p></div></section>
+<p id="error" role="alert">正在核对实验记录。请完整解压后打开网页。</p>
+<div hidden id="results">
+<div class="bar"><div id="steps" role="group" aria-label="线宽实验步骤"></div><span class="desk">嘉立创专业版 4.1.128 · 离线回放</span></div>
+<div class="boards"><section id="A" class="card"></section><section id="B" class="card"></section></div>
+<div class="card takeaway" role="status"><b id="decision"></b><p id="explain"></p></div>
+<section class="card audit">
+<div id="tabs" role="group" aria-label="复核范围"><button>工程证据</button><button>B 板去耦</button><button>反例统计</button></div>
+<div id="detail"></div></section>
+<footer><span>已恢复两份临时副本的原始线宽 · 原工程未改 · 暂缓投板</span><a href="../evidence/transfer-cli.json">两版基准 DRC ↗</a><a href="../docs/跨板验证.md">核验说明 ↗</a></footer>
+</div></main><script src="transfer-data.js"></script><script src="transfer.js"></script></body></html>

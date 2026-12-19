@@ -1,4 +1,4 @@
-"""Build a portable review archive of Pulse R1 and R2. A to E are excluded."""
+"""Build portable Pulse, A/B comparison or native JLCEDA Pro project archives."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -49,27 +49,105 @@ python -m unittest discover -s tests -p "test_*.py"
 """
 
 
-def package(dest):
+TRANSFER_FILES = """
+tools/live_transfer.py tools/width_trial.py tools/transfer.py tests/test_transfer.py
+tools/package_pulse.py tools/live_native.py
+evidence/transfer-cli.json evidence/transfer-width.json docs/跨板验证.md
+review/transfer.html review/transfer.css review/transfer.js review/transfer-data.js
+review/transfer.png review/projects.html
+""".split()
+
+OPEN = """BoardCraft 参赛版 v1.0.0 · 嘉立创 EDA 专业版本地工程
+
+1. 完整解压到可写目录。不要直接从 ZIP 打开，不要单独取出 .eprj3。
+2. 在嘉立创 EDA 专业版中选择打开本地工程，选择任一目录中与目录同名的 .eprj3。
+3. 在工程树中打开原理图 Main / P1 和 PCB1。编辑前先复制整个工程目录。
+4. 每个工程包含 .eprj3、sch/Main/Main.ecfg、sch/Main/P1.esch2、pcb/PCB1.epcb2。
+   SHA256SUMS.txt 可核对原始文件。专业版保存后文件会变化。
+
+BoardCraft_F_Pulse_R2    推荐先看。温度交互板，36 个器件，22 条网络，USB-C 仅取电。
+BoardCraft_F_Pulse       R1 对照版，电路相同，USB、LED、按键焊盘有差异。
+BoardCraft_A_Codex       5 V 按键指示灯，6 个器件，4 条网络。原理图有 1 条警告。
+BoardCraft_B_Codex       STM32F103 最小系统，19 个器件，15 条网络。原理图有 4 条警告。
+
+以上四份工程使用嘉立创 EDA 专业版 4.1.128 检查，原理图和 PCB 均为 0 错误，0 飞线。
+仅供学习和评审。A/B 的独立布局与终检记录待补，B 的晶体脚名、USB 单脚网需核对。
+F 的 USB 插合、LED 亮度、按键实物覆盖和电容有效容量待验证。未进行实板验证或生产放行。
+工程用到的 EDA 库资源按各自条款使用，授权范围见 LICENSE.txt。
+"""
+
+
+def native_files():
+    from live_pulse import files
+    from live_transfer import CASES
+    from contest_pins import load
+    folders = [ROOT/"examples/F_Pulse_R2", ROOT/"examples/F_Pulse", *CASES.values()]
+    for folder in folders:
+        project = folder/load(folder/"evidence/inventory.json")["project"]
+        require(project.parent == folder and project.is_dir(), "Unexpected project root")
+        for name in files(project):
+            yield project/name, project.name+"/"+name
+
+
+def archive_native(z):
+    manifest = []
+    for f, name in native_files():
+        data = f.read_bytes()
+        z.writestr(name, data)
+        manifest.append(hashlib.sha256(data).hexdigest()+"  "+name+"\n")
+    z.writestr("SHA256SUMS.txt", "".join(manifest))
+    z.writestr("打开工程.txt", OPEN.encode("utf-8-sig"))
+    z.write(ROOT/"LICENSE.txt", "LICENSE.txt")
+
+
+def archive_review(z, transfer):
+    files = [ROOT/p for p in FILES]
+    directories = [ROOT/p for p in ("examples/F_Pulse", "examples/F_Pulse_R2", "references")]
+    readme = README
+    if transfer:
+        from live_transfer import CASES
+        files.extend(ROOT/p for p in TRANSFER_FILES)
+        directories.extend(CASES.values())
+        readme = README.replace("Pulse R1 ↔ R2", "A / B / Pulse R1 ↔ R2").replace(
+            "本包只含原创 F，历史对照工程保留在完整仓库。",
+            "在 [工程导航](review/projects.html) 复制路径，使用嘉立创 EDA 专业版打开。\n"
+            "[A / B 跨板实验](review/transfer.html) · [操作与复验](docs/跨板验证.md)\n").replace(
+            "本包只显示 F，左侧不含历史导航。", "本包保留 A、B 和 F 两个版本。").replace(
+            "python tools/pulse_lab.py --check", "python tools/pulse_lab.py --check\npython tools/transfer.py --check")
+    for directory in directories:
+        files.extend(f for f in sorted(directory.rglob("*")) if f.is_file()
+                     and "__pycache__" not in f.parts and f.suffix not in {".pyc",".miora"}
+                     and not (directory.name == "repro_codex" and f.suffix in {".zip",".log",".in",".txt"}))
+    for f in files:
+        z.write(f,f.relative_to(ROOT).as_posix())
+    z.writestr("review/data.js", build(pulse_only=not transfer, transfer=transfer))
+    z.writestr("TRANSFER_REVIEW" if transfer else "PULSE_ONLY", "A B F\n" if transfer else "F_Pulse\n")
+    z.writestr("README.md",readme)
+
+
+def package(dest, transfer=False, native=False):
     require(run(ROOT/"examples/F_Pulse",True)["status"]=="ok","Blocked review")
     require(run(ROOT/"examples/F_Pulse_R2",True)["status"]=="ok","Blocked R2 review")
-    pulse_lab.verify(pulse_lab.replay())
-    payload = build(True)
-    files = [ROOT/p for p in FILES]
-    for directory in ("examples/F_Pulse","examples/F_Pulse_R2","references"):
-        files.extend(f for f in sorted((ROOT/directory).rglob("*")) if f.is_file()
-                     and "__pycache__" not in f.parts and f.suffix not in {".pyc",".miora"})
+    if not native:
+        pulse_lab.verify(pulse_lab.replay())
+    if native or transfer:
+        import transfer as audit
+        require(audit.payload(audit.build()) == audit.OUTPUT.read_text(encoding="utf8"), "Stale transfer index")
     with ZipFile(dest,"x",ZIP_DEFLATED,compresslevel=6) as z:
-        for f in files:
-            z.write(f,f.relative_to(ROOT).as_posix())
-        z.writestr("review/data.js",payload)
-        z.writestr("PULSE_ONLY","F_Pulse\n")
-        z.writestr("README.md",README)
+        if native:
+            archive_native(z)
+        else:
+            archive_review(z,transfer)
     with ZipFile(dest) as z:
-        require(z.testzip() is None, "Archive CRC")
+        require(z.testzip() is None and len(set(z.namelist()))==len(z.namelist()), "Invalid archive")
     print(dest, dest.stat().st_size, hashlib.sha256(dest.read_bytes()).hexdigest())
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path,help="New ZIP destination")
-    package(parser.parse_args().output)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--transfer",action="store_true",help="Include A/B and the cross-board review")
+    group.add_argument("--native",action="store_true",help="Only A, B and both Pulse native projects with instructions")
+    args = parser.parse_args()
+    package(args.output,args.transfer,args.native)

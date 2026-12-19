@@ -1,5 +1,10 @@
 # BoardCraft 绘制能力工具（tools/）
 
+## 原生工程与跨板验证
+
+- `python tools/package_pulse.py --native ../Native.zip` 生成四工程包。用 `python tools/live_native.py ../Native.zip --out ../live.json` 核对解压文件并实际打开工程。须安装嘉立创专业版 CLI。
+- `python tools/package_pulse.py --transfer ../Review.zip` 生成 A/B 与 Pulse 双版本评审包。用 `python tools/transfer.py --check` 离线复核归档。见[验证范围](../docs/跨板验证.md)。
+
 ## 故障实验室
 
 运行 `python tools/pulse_lab.py --check`，从 R1、R2 和工程约束核对 6 个场景、18 种输入与恢复结果。仅经复核后使用 `--write` 重建 `review/lab-data.js`。[判据、命令与边界](../docs/故障实验室.md)列出每个实验的预期输出。完整仓库可用 `python tools/record_lab.py` 检查浏览器、下载和数据不一致时的阻断；录制参数见[视频说明](../视频说明.md)。

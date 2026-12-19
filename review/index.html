@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07695c"/><g fill="none" stroke="#ecfff5" stroke-width="2.4"><path d="M10 10h10a5 5 0 0 1 0 10H10m4-4h9a5 5 0 0 1 0 10H10"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="26" r="2"/></g></svg>BoardCraft</div><span class="slash">/</span>工程评审<span class="push"></span><span class="version">参赛版　v1.0.0</span><a class="lab-link" href="lab.html">故障实验室 ↗</a><a class="repo-link" href="../README.md">项目说明 ↗</a></header>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07695c"/><g fill="none" stroke="#ecfff5" stroke-width="2.4"><path d="M10 10h10a5 5 0 0 1 0 10H10m4-4h9a5 5 0 0 1 0 10H10"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="26" r="2"/></g></svg>BoardCraft</div><span class="slash">/</span>工程评审<span class="push"></span><span class="version">参赛版　v1.0.0</span><span id="transfer-link" hidden></span><a class="lab-link" href="lab.html">故障实验室 ↗</a><a class="repo-link" href="../README.md">项目说明 ↗</a></header>
 <main>
 <nav id="cases" aria-label="选择工程"></nav>
 <section class="workspace">
@@ -32,5 +32,5 @@
 <section class="card files"><h2>工程与证据</h2><div id="files"></div></section>
 <footer>离线证据快照 · 页面不连接 EDA。修改工程后需重新检查和生成索引。<span id="hash"></span></footer>
 </section></main>
-<script src="data.js"></script><script src="pulse.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script>if(CASES.length>1){const links=document.getElementById("transfer-link");links.innerHTML='<a href="projects.html">打开工程 ↗</a> <a class="wide-link" href="transfer.html">跨板验证 ↗</a>';links.hidden=false}</script><script src="pulse.js"></script><script src="app.js"></script>
 </body></html>
