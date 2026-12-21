@@ -2,6 +2,8 @@
 
 ## 原生工程与跨板验证
 
+- `python tools/b_electrical.py --check` 复核 [B R2 电气模型](../examples/B_STM32_R2/ELECTRICAL.md)，`--write` 仅更新派生数据。真实副本检查用 `python tools/live_transfer.py --b-r2 --out ../B-live.json`。
+
 - `python tools/handoff.py ../Boards.zip` 调用专业版 CLI 核对五份工程，通过后写出 ZIP 和同名 JSON。请为两个输出选用新文件名。
 - `python tools/b_revision.py --check` 从原 B、试布及 R2 复算指定焊盘绕行、晶体参考铜与 [B R2 板级证据](../examples/B_STM32_R2/README.md)。
 - `python tools/package_pulse.py --native ../Native.zip` 离线生成五工程包。用 `python tools/live_native.py ../Native.zip --out ../live.json` 核对解压文件并实际打开工程。须安装嘉立创专业版 CLI。

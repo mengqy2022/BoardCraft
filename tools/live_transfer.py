@@ -38,7 +38,7 @@ def validate(folder, data):
 
 def inspect(folder, pcb_check=None):
     project = load(folder/"evidence/inventory.json")["project"]
-    require(project in {"BoardCraft_A_Codex","BoardCraft_B_Codex"}, "Unknown project")
+    require(project in {"BoardCraft_A_Codex","BoardCraft_B_Codex","BoardCraft_B_R2"}, "Unknown project")
     source = folder/project
     original = hashes(source)
     tool = next(s.strip() for s in command("--help").splitlines() if s.strip().startswith("JLCEDA Pro "))
@@ -57,9 +57,12 @@ def inspect(folder, pcb_check=None):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,help="Save new evidence without overwriting any file")
+    parser.add_argument("--b-r2",action="store_true",help="Inspect only the independent STM32 revision")
     args=parser.parse_args()
+    require(not args.out or not args.out.exists(),"Choose a new output file")
+    cases={"B_R2":ROOT/"examples/B_STM32_R2"} if args.b_r2 else CASES
     data={}
-    for key,folder in CASES.items():
+    for key,folder in cases.items():
         data[key]=inspect(folder)
         print(key,validate(folder,data[key]),flush=True)
     if args.out:

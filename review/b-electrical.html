@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoardCraft · B R2 电气评审</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+main,.row{max-width:1320px}nav,.group,.opt,.stats,.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{margin:0 0 16px}nav a{margin-left:auto;font-size:13px}
+button[aria-pressed=true]{background:#075e55;color:white;border-color:#075e55}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+article,aside{background:white;border-radius:15px;border:1px solid var(--line);padding:21px;min-width:0}
+.head{justify-content:space-between;margin-bottom:16px}.stats{gap:0;border-block:1px solid var(--line);padding:13px 0;margin-bottom:13px}
+.stats div{flex:1;min-width:0}.stats span,.lbl,figcaption{font-size:13px;color:var(--muted)}
+.stats b{display:block;font:600 clamp(17px,2vw,26px)/1.5 Consolas,monospace;letter-spacing:-.75px}
+.stats b.danger{color:#ac3926}.stats b.good{color:#006b60}
+figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin-top:12px}
+.opt{margin:5px 0 16px;gap:6px}.opt button{padding:8px 11px}
+aside p,.tip p{font-size:14px;margin-top:7px}.badge{color:#91431a;background:#fff0d9;border-radius:6px;padding:4px 9px;font-size:13px;font-weight:600}
+.tip{padding:14px 16px;margin-top:18px;background:#fff6e8;border-left:4px solid #ac5c1d}
+.tip b{color:#843d1a}.desc{border-top:1px solid var(--line);padding-top:14px}
+.desc b{font-size:16px}footer{flex-wrap:wrap;margin:18px 0 26px;font-size:13px;gap:18px}
+.mono{font-family:Consolas,monospace}#reset{font-weight:400;padding:5px 11px}
+article svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}summary{cursor:pointer;margin-top:16px;color:var(--teal)}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.intro{padding:17px 0}.intro h1{font-size:27px}article,aside{padding:14px}nav a{display:none}}
+@media(max-width:540px){.row{gap:9px}.logo{font-size:18px}.stats{gap:6px}.stats b{font-size:16px;letter-spacing:-.6px}.stats span{font-size:12px}.head h2{font-size:19px}nav button{padding:8px 10px;font-size:13px}.opt button{padding:7px 10px}main,.row{padding-inline:3%}.head{margin-bottom:10px}.tip{margin-top:12px}.intro p{font-size:14px}}
+</style>
+<body>
+<header><div class="row"><a class="logo" href="index.html">BoardCraft</a><span class="desk">/　STM32F103 · B R2</span><a class="back" href="b-revision.html">版图对比 ↗</a><a href="projects.html">打开工程 ↗</a></div></header>
+<main>
+<div class="intro"><div><small>ENGINEERING REVIEW　 /　 B R2</small>
+<h1>这块板能带多大负载？</h1><p>切换工况，查看 U2 的散热风险、Y1 的负载匹配和不同引脚的供电路径。所有调整仅用于估算。</p></div></div>
+<nav aria-label="检查项目"><button id="heat">稳压器温升</button><button id="clock">晶振负载</button><button id="power">供电铜路</button><a href="../examples/B_STM32_R2/ELECTRICAL.md">公式与依据 ↗</a></nav>
+<div class="grid">
+<article><div class="head"><h2 id="name"></h2><span class="badge">工况估算 · 未实测</span></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<figure><div id="chart"></div><figcaption id="caption"></figcaption></figure>
+</article>
+<aside><div class="head"><h2>设置工况</h2><button id="reset">恢复示例</button></div>
+<div id="controls"></div><div class="desc" id="explain" aria-live="polite"></div>
+<details><summary>本项计算假设</summary><p id="assumptions"></p></details></aside></div>
+<div class="tip"><b>暂缓投板</b><p>专业版复查结果为 PCB 0 错误、0 飞线，原理图 0 错误、4 警告。尚需确认晶振负载、实测起振与驱动功率、稳压稳定性、实际负载与回流温升、装配和阶段验收。</p></div>
+<footer><span id="hash"></span><a href="../examples/B_STM32_R2/ELECTRICAL.md">依据与限制 ↗</a><a href="../examples/B_STM32_R2/evidence/electrical.json">逐段数据 ↗</a><a href="../examples/B_STM32_R2/evidence/electrical-cli.json">CLI 记录 ↗</a><a href="../examples/B_STM32_R2/bom.csv">BOM ↗</a></footer>
+</main><script src="b-electrical-data.js"></script><script src="b-electrical.js"></script>
+</body></html>

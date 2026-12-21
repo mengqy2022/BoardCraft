@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-21T14:49:19.453825+00:00",
+  "command": "python -B engineering/tools/check_pcb_rule_gate.py",
+  "sha256": "755688b673e64269a1a4b3598e76b16744d6fc039112932877c2dd9809243280",
+  "exit_code": 0,
+  "output": "PCB rule gate OK: required rule IDs and source-review entry are present in startup and checklist documents; this is not a PCB geometry or DRC check.\r\n",
+  "pcb_sha256": "c70f131770f4a610e013a431ab8f1c846f1ecaecea4d4af8b6f275e8b7012b62"
+}

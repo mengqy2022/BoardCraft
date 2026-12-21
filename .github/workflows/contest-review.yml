@@ -39,6 +39,12 @@ jobs:
       - run: python -B tools/pulse_lab.py --check
       - run: python -B tools/transfer.py --check
       - run: python -B tools/b_revision.py --check
+      - run: python -B tools/b_electrical.py --check
+      - name: Confirm B R2 remains on hold
+        run: |
+          code=0
+          python -B tools/b_electrical.py --require-ready || code=$?
+          test "$code" = 2
       - run: python -B tools/judge_demo.py
       - name: Verify the standalone Pulse archive outside the checkout
         run: |
@@ -61,5 +67,6 @@ jobs:
           python -B tools/build_review.py --check
           python -B tools/transfer.py --check
           python -B tools/b_revision.py --check
+          python -B tools/b_electrical.py --check
           python -B tools/package_pulse.py --native "$RUNNER_TEMP/Native.zip"
           python -m zipfile -t "$RUNNER_TEMP/Native.zip"

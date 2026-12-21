@@ -53,6 +53,8 @@ TRANSFER_FILES = """
 tools/live_transfer.py tools/width_trial.py tools/transfer.py tests/test_transfer.py
 tools/package_pulse.py tools/live_native.py tools/b_revision.py tools/handoff.py tests/test_b_revision.py
 profiles/b-abls.json review/b-revision.html
+profiles/b-electrical.json tools/b_electrical.py tests/test_b_electrical.py
+review/b-electrical.html review/b-electrical.js review/b-electrical-data.js review/b-electrical.gif review/b-electrical.png
 evidence/transfer-cli.json evidence/transfer-width.json docs/跨板验证.md
 review/transfer.html review/transfer.css review/transfer.js review/transfer-data.js
 review/transfer.png review/projects.html
@@ -119,8 +121,8 @@ def archive_review(z, transfer):
             "本包只含原创 F，历史对照工程保留在完整仓库。",
             "在 [工程导航](review/projects.html) 复制路径，使用嘉立创 EDA 专业版打开。\n"
             "[A / B 跨板实验](review/transfer.html) · [操作与复验](docs/跨板验证.md)\n").replace(
-            "本包只显示 F，左侧不含历史导航。", "本包保留 A、原 B、B R2 和 F 两个版本。[查看 B R2 修订](review/b-revision.html)").replace(
-            "python tools/pulse_lab.py --check", "python tools/pulse_lab.py --check\npython tools/transfer.py --check\npython tools/b_revision.py --check")
+            "本包只显示 F，左侧不含历史导航。", "本包保留 A、原 B、B R2 和 F 两个版本。[查看 B R2 修订](review/b-revision.html) · [电气评审](review/b-electrical.html)").replace(
+            "python tools/pulse_lab.py --check", "python tools/pulse_lab.py --check\npython tools/transfer.py --check\npython tools/b_revision.py --check\npython tools/b_electrical.py --check")
     for directory in directories:
         files.extend(f for f in sorted(directory.rglob("*")) if f.is_file()
                      and "__pycache__" not in f.parts and f.suffix not in {".pyc",".miora"}
@@ -139,8 +141,8 @@ def package(dest, transfer=False, native=False):
         pulse_lab.verify(pulse_lab.replay())
     if native or transfer:
         import transfer as audit
-        import b_revision
-        b_revision.verify()
+        import b_electrical
+        b_electrical.check()
         require(audit.payload(audit.build()) == audit.OUTPUT.read_text(encoding="utf8"), "Stale transfer index")
     with ZipFile(dest,"x",ZIP_DEFLATED,compresslevel=6) as z:
         if native:

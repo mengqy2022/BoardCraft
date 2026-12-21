@@ -16,6 +16,16 @@
 
 五份解压工程均已在专业版 4.1.128 中核对 P1 和 PCB1。PCB 均为 0 错误、0 飞线。A 有 1 条原理图警告，B 两版各有 4 条。所有工程暂缓投板。[打包、打开与复验说明](docs/跨板验证.md)
 
+## B R2 · 标称 1 A，为什么先看 500 mA？
+
+[打开电气评审](review/b-electrical.html) · [计算过程与原厂依据](examples/B_STM32_R2/ELECTRICAL.md) · [逐段数据](examples/B_STM32_R2/evidence/electrical.json)
+
+选择 5 V、500 mA、25 °C，按永裕泰手册的无散热片热阻估算，压差余量还有 385 mV，结温却可能达到 137 °C，超过 125 °C 推荐上限。切换到 100 mA 看风险如何变化。负载和散热条件都是示例，样机未测。
+
+切到「晶振负载」，改变假设寄生，观察板上两颗 30 pF 电容的负载偏差。在「供电铜路」点选 U1.9，可追踪 PCB1 上的两处换层。解压后用浏览器打开页面。运行 `python tools/b_electrical.py --check` 可离线复核。
+
+[![B R2 温升、晶振及供电路径的六个交互工况](review/b-electrical.gif)](review/b-electrical.html)
+
 ## B R2 · 零飞线后，供电还有绕行吗？
 
 [拖动对照原 B、试布与 R2](review/b-revision.html) · [原理图动图](examples/B_STM32_R2/B_SCH.gif) · [原生工程与资料依据](examples/B_STM32_R2/README.md) · [检查记录](examples/B_STM32_R2/evidence/comparison.json)
@@ -182,7 +192,7 @@ python tools/judge_demo.py
 
 ## 离线测试
 
-在仓库根目录运行以下命令。完整测试共 104 项，几何复算使用 Shapely 2.x。
+在仓库根目录运行以下命令。完整测试共 119 项，几何复算使用 Shapely 2.x。
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3"
@@ -201,8 +211,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 8 | 故障实验室 | `python tests/test_pulse_lab.py` | 8 项，含恢复、边界、错误原因、过期证据和原文件保护 |
 | 9 | 跨板核对 | `python tests/test_transfer.py` | 12 项，含线宽、铜路和解压核验 |
 | 10 | B R2 修订与交付 | `python tests/test_b_revision.py` | 12 项，含供电旁路、晶体参考铜、BOM、动图和失败保护 |
+| 11 | B R2 电气估算 | `python tests/test_b_electrical.py` | 15 项，含晶振增益、稳压器、铜阻、共享支路和生产阻断 |
 
-案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～10 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
+案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～11 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
 
 ## 实战与开发资料
 

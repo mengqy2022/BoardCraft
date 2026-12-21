@@ -4,6 +4,10 @@
 
 Extract the entire archive. In JLCEDA Pro, open the local `.eprj3` file with its sibling `sch` and `pcb` directories intact. Start with Pulse R2. Run `python tools/package_pulse.py --native ../Native.zip` to export five projects, or use `--transfer` for the full A/B and Pulse review. All five extracted projects opened in Pro 4.1.128. PCB DRC errors and ratlines were zero. A has one schematic warning. Both versions of B have four each. Fabrication remains on hold.
 
+[Try the B R2 electrical review](review/b-electrical.html) · [Models and references](examples/B_STM32_R2/ELECTRICAL.md)
+
+Compare 27 regulator scenarios, 24 crystal load combinations and eight positive supply paths from the native PCB. At 5 V, 500 mA and 25 °C ambient, the datasheet thermal model estimates 137 °C junction temperature. Actual current and thermal resistance remain unverified. Run `python tools/b_electrical.py --check` offline. The production gate still returns 2.
+
 [Compare the three PCB snapshots](review/b-revision.html) · [B R2 evidence and native design](examples/B_STM32_R2/README.md)
 
 The B trial passed PCB DRC but four of eight selected capacitor lands had alternate copper paths. B R2 routes the supply through all eight lands and restores bottom ground coverage under both oscillator traces. The revised board adds four capacitors and five vias over the original. Oscillator startup, effective capacitance and power integrity still need independent checks. Replay the archived geometry with `python tools/b_revision.py --check`. With JLCEDA Pro CLI installed, `python tools/handoff.py ../Boards.zip` creates a verified archive and a matching JSON after reopening all five designs.
@@ -107,7 +111,7 @@ Use `python tools/contest_audit.py pins netlist.json inventory.json` before layo
 
 ## Offline tests
 
-Run from the repository root with Python 3.10 or later. The full suite contains 104 tests. Geometry replay uses Shapely 2.x.
+Run from the repository root with Python 3.10 or later. The full suite contains 119 tests. Geometry replay uses Shapely 2.x.
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3"
@@ -126,8 +130,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 8 | Interactive fault lab | `python tests/test_pulse_lab.py` | 8 cases covering injection, recovery, boundary conditions and evidence drift |
 | 9 | Cross-board evidence | `python tests/test_transfer.py` | 12 cases covering power width, connectivity and export |
 | 10 | STM32 B R2 | `python tests/test_b_revision.py` | 12 cases covering supply paths, crystal reference, BOM and delivery failures |
+| 11 | B R2 electrical review | `python tests/test_b_electrical.py` | 15 cases for HSE, LDO, copper losses, shared sections and archive checks |
 
-Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–10 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
+Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–11 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
 
 ## Project history and attribution
 

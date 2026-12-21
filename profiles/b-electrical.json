@@ -1,0 +1,106 @@
+{
+  "parts": {
+    "C5": {
+      "Manufacturer Part": "0603CG300J500NT",
+      "Supplier Part": "C1658",
+      "Value": "30pF",
+      "Tolerance": "±5%",
+      "Temperature Coefficient": "C0G",
+      "Supplier Footprint": "0603"
+    },
+    "C6": {
+      "Manufacturer Part": "0603CG300J500NT",
+      "Supplier Part": "C1658",
+      "Value": "30pF",
+      "Tolerance": "±5%",
+      "Temperature Coefficient": "C0G",
+      "Supplier Footprint": "0603"
+    },
+    "C8": {
+      "Manufacturer Part": "CL10A106KP8NNNC",
+      "Supplier Part": "C19702",
+      "Value": "10uF",
+      "Tolerance": "±10%",
+      "Temperature Coefficient": "X5R",
+      "Voltage Rating": "10V",
+      "Supplier Footprint": "0603"
+    },
+    "C9": {
+      "Manufacturer Part": "CL10A106KP8NNNC",
+      "Supplier Part": "C19702",
+      "Value": "10uF",
+      "Tolerance": "±10%",
+      "Temperature Coefficient": "X5R",
+      "Voltage Rating": "10V",
+      "Supplier Footprint": "0603"
+    },
+    "U1": {
+      "Manufacturer Part": "STM32F103C8T6",
+      "Supplier Part": "C8734",
+      "Supplier Footprint": "LQFP-48(7x7)"
+    },
+    "U2": {
+      "Manufacturer Part": "AMS1117-3.3",
+      "Supplier Part": "C2891839",
+      "Supplier Footprint": "SOT-223"
+    },
+    "Y1": {
+      "Manufacturer Part": "ABLS-8.000MHZ-20-D-3-H-T",
+      "Supplier Part": "C1986457",
+      "Value": "8MHz",
+      "Supplier Footprint": "HC-49S-SMD"
+    }
+  },
+  "hse": {
+    "cl_pf": 20,
+    "gm_min_ms": 25,
+    "esr_max_ohm": 80,
+    "c0_max_pf": 7,
+    "mhz": 8,
+    "drive_max_uw": 1000,
+    "tolerance_percent": 5,
+    "typical_min_pf": 5,
+    "typical_max_pf": 25
+  },
+  "ldo": {
+    "vin_min": 4.75,
+    "vin_max": 6.5,
+    "vout_min": 3.235,
+    "vout_max": 3.365,
+    "iq_max_ma": 10,
+    "theta_c_w": 120,
+    "tj_limit_c": 125,
+    "dropout_max_v": {
+      "100": 1.2,
+      "500": 1.25,
+      "1000": 1.3
+    }
+  },
+  "assumptions": {
+    "barrel_um": 20,
+    "rho_ohm_m": 1.724137931034483e-08,
+    "copper_c": 20
+  },
+  "sources": {
+    "hse": {
+      "citation": "ST DS5319 Rev 18, pp. 52–53, Table 22, Figure 24",
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/8363ACEC51AD55ECEB84799464F7CB85.pdf",
+      "sha256": "0596dd57693c93d214c9cb69186429883c853bad8650926def57c1ed3cdf2e9f"
+    },
+    "an": {
+      "citation": "ST AN2867 Rev 25, pp. 12–14, 18–19",
+      "url": "https://www.st.com/resource/en/application_note/cd00221665-oscillator-design-guide-for-stm8afals-stm32-mcus-and-mpus-stmicroelectronics.pdf",
+      "sha256": "cc868fd2b301d422bb4f58c11c8d9f7214037ae4414a2da56ab9c55f78b5d578"
+    },
+    "crystal": {
+      "citation": "Abracon ABLS 450669 Rev AD, pp. 1–2",
+      "url": "https://abracon.com/Resonators/ABLS.pdf",
+      "sha256": "649cda5a6e08b2e5a044efc5d1405588ff85cf5428b4e9fe12aae3d1d0c7203e"
+    },
+    "ldo": {
+      "citation": "Yongyutai AMS1117 Series, pp. 1–4, SOT223-3L",
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20210901/A75ADDE6A17DEE0002F2A58A8D1F3634.pdf",
+      "sha256": "837c50a4b704553325350b2d14aab71ce171a101640858de510bff4e43f33cbe"
+    }
+  }
+}

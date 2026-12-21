@@ -1,6 +1,6 @@
 # B R2 · STM32F103 最小系统
 
-[打开工程目录](BoardCraft_B_R2/) · [原理图](evidence/schematic.png) · [PCB](evidence/pcb.png) · [23 项 BOM](bom.csv) · [拖动对比](../../review/b-revision.html) · [逐项测量](evidence/comparison.json)
+[晶振、稳压与铜路计算](ELECTRICAL.md) · [交互电气评审](../../review/b-electrical.html) · [打开工程目录](BoardCraft_B_R2/) · [原理图](evidence/schematic.png) · [PCB](evidence/pcb.png) · [23 项 BOM](bom.csv) · [拖动对比](../../review/b-revision.html) · [逐项测量](evidence/comparison.json)
 
 **仅供设计评审，暂缓投板。** 完整复制 `BoardCraft_B_R2` 目录，用嘉立创 EDA 专业版打开 [BoardCraft_B_R2.eprj3](BoardCraft_B_R2/BoardCraft_B_R2.eprj3)，查看 Main / P1 和 PCB1。原 [B 工程](../B_STM32_MinSys/repro_codex/README.md) 仍可独立打开。两个版本使用不同的板、原理图、图页和 PCB 文档标识。
 
