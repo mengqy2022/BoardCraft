@@ -11,7 +11,9 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 ## 打开与交接原生工程
 
-用户需要实际工程时，提供完整工程目录、`.eprj3` 入口与适用的专业版版本。保留 `sch`、`pcb` 和配置文件。编辑使用独立副本。用 [原生工程导航](review/projects.html) 定位 A、B、Pulse R1 / R2。按[复验说明](docs/跨板验证.md)使用 `--native` 导出并在临时目录用 CLI 重开。分列原理图警告、错误、PCB DRC、飞线、工程证据缺口和生产状态。
+用户需要实际工程时，提供完整工程目录、`.eprj3` 入口与适用的专业版版本。保留 `sch`、`pcb` 和配置文件。编辑使用独立副本。用 [原生工程导航](review/projects.html) 定位 A、原 B、B R2 和 Pulse R1 / R2。按[复验说明](docs/跨板验证.md)使用 `python tools/handoff.py ../Boards.zip` 在临时目录逐份重开并导出这五份工程。仅离线打包用 `--native`，单独标注未执行本次 CLI。分列原理图警告、错误、PCB DRC、飞线、工程证据缺口和生产状态。
+
+核对 [B R2](examples/B_STM32_R2/README.md) 时运行 `python tools/b_revision.py --check`。先验证供电可达，再检查指定电容焊盘是否有绕行，另核对时钟参考铜和真实回地。只在已确认供电拓扑和器件要求的支路使用这个判据。电源平面或多个供电点须另行建模，几何通过不能替代 PI 和起振验证。
 
 迁移到其他板时先核实层数、网络域、引脚意义、真实 Track 分配及单位。使用 `python tools/transfer.py --check` 回放已归档 A/B 数据，另一个兼容快照可用 `--folder` 单独诊断。对未覆盖的结构和缺失的回流证据标明待核。检查器通过仅表明归档结果可重复，不能将故障回放当作工程的本次 DRC 或生产批准。
 

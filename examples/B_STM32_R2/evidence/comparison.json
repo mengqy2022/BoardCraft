@@ -1,0 +1,710 @@
+{
+  "trial_cuts": {
+    "C13": true,
+    "C4": false,
+    "C10": true,
+    "C11": true,
+    "C1": false,
+    "C2": false,
+    "C3": true,
+    "C12": false
+  },
+  "sources": {
+    "BoardCraft_B_R2.eprj3": "fd657cb297e1e59188195e4c848c2f6a4713d8adc01d6ca7efa2315715db3829",
+    "sch/Main/Main.ecfg": "3c8fa2d1caa249fdfbac758548c95369fc6e93f7d470b1af84b6c1e4f810a99c",
+    "sch/Main/P1.esch2": "c6dbf8d6a6232db7c241d22a6f1bd03d4e61d5865fde1406d3c889fb0e48a68b",
+    "pcb/PCB1.epcb2": "c70f131770f4a610e013a431ab8f1c846f1ecaecea4d4af8b6f275e8b7012b62"
+  },
+  "original": "327b79a2345dfe896bbc3a4457fe3bf50317d597ab91d6e2dd4d6d0693e9ca9e",
+  "pins": 110,
+  "retained": 102,
+  "parts": 23,
+  "nets": 15,
+  "width": [
+    {
+      "net": "3V3",
+      "widths": {
+        "10": 34,
+        "20": 22
+      },
+      "bottom": 5,
+      "violations": [],
+      "other": []
+    },
+    {
+      "net": "5V",
+      "widths": {
+        "20": 5
+      },
+      "bottom": 0,
+      "violations": [],
+      "other": []
+    },
+    {
+      "net": "GND",
+      "widths": {
+        "10": 10,
+        "20": 17
+      },
+      "bottom": 0,
+      "violations": [],
+      "other": []
+    }
+  ],
+  "gaps": {
+    "C1": {
+      "closest": [
+        "C1.1",
+        "U1.48"
+      ],
+      "pad_gap_mm": 0.53741
+    },
+    "C10": {
+      "closest": [
+        "C10.1",
+        "U1.1"
+      ],
+      "pad_gap_mm": 0.99691
+    },
+    "C11": {
+      "closest": [
+        "C11.1",
+        "U3.16"
+      ],
+      "pad_gap_mm": 1.21519
+    },
+    "C12": {
+      "closest": [
+        "C12.1",
+        "C1.2"
+      ],
+      "pad_gap_mm": 0.80188
+    },
+    "C13": {
+      "closest": [
+        "C13.1",
+        "C4.2"
+      ],
+      "pad_gap_mm": 1.46732
+    },
+    "C2": {
+      "closest": [
+        "C2.1",
+        "U1.24"
+      ],
+      "pad_gap_mm": 0.88523
+    },
+    "C3": {
+      "closest": [
+        "C3.2",
+        "R2.2"
+      ],
+      "pad_gap_mm": 1.07194
+    },
+    "C4": {
+      "closest": [
+        "C4.1",
+        "U1.9"
+      ],
+      "pad_gap_mm": 1.35735
+    },
+    "C5": {
+      "closest": [
+        "C5.1",
+        "Y1.1"
+      ],
+      "pad_gap_mm": 2.818
+    },
+    "C6": {
+      "closest": [
+        "C6.1",
+        "Y1.2"
+      ],
+      "pad_gap_mm": 2.818
+    },
+    "C7": {
+      "closest": [
+        "C7.1",
+        "R3.2"
+      ],
+      "pad_gap_mm": 0.66463
+    },
+    "C8": {
+      "closest": [
+        "C8.1",
+        "U2.3"
+      ],
+      "pad_gap_mm": 0.39514
+    },
+    "C9": {
+      "closest": [
+        "C9.1",
+        "U2.4"
+      ],
+      "pad_gap_mm": 0.65288
+    },
+    "J1": {
+      "closest": [
+        "J1.2",
+        "U2.1"
+      ],
+      "pad_gap_mm": 2.56026
+    },
+    "J2": {
+      "closest": [
+        "J2.1",
+        "R2.2"
+      ],
+      "pad_gap_mm": 4.08787
+    },
+    "R1": {
+      "closest": [
+        "R1.2",
+        "C1.2"
+      ],
+      "pad_gap_mm": 3.49995
+    },
+    "R2": {
+      "closest": [
+        "R2.2",
+        "C3.2"
+      ],
+      "pad_gap_mm": 1.07194
+    },
+    "R3": {
+      "closest": [
+        "R3.2",
+        "C7.1"
+      ],
+      "pad_gap_mm": 0.66463
+    },
+    "SW1": {
+      "closest": [
+        "SW1.2",
+        "C7.2"
+      ],
+      "pad_gap_mm": 2.35416
+    },
+    "U1": {
+      "closest": [
+        "U1.48",
+        "C1.1"
+      ],
+      "pad_gap_mm": 0.53741
+    },
+    "U2": {
+      "closest": [
+        "U2.3",
+        "C8.1"
+      ],
+      "pad_gap_mm": 0.39514
+    },
+    "U3": {
+      "closest": [
+        "U3.15",
+        "C11.2"
+      ],
+      "pad_gap_mm": 1.21519
+    },
+    "Y1": {
+      "closest": [
+        "Y1.2",
+        "C4.1"
+      ],
+      "pad_gap_mm": 2.1068
+    }
+  },
+  "old_same": {
+    "count": 316,
+    "nearest": [
+      "C1.1",
+      "U1.48"
+    ],
+    "minimum_mm": 0.26353,
+    "contact": []
+  },
+  "same": {
+    "count": 468,
+    "nearest": [
+      "C8.1",
+      "U2.3"
+    ],
+    "minimum_mm": 0.39514,
+    "contact": []
+  },
+  "paths": {
+    "U1.1": {
+      "cap": "C10",
+      "value": "100nF",
+      "supply": [
+        "U1.1",
+        "line:82dae315a50d9d82",
+        "C10.1"
+      ],
+      "ground": "U1.47",
+      "returns": [
+        [
+          [
+            "via:d076d659ebc9606f",
+            "fill:2.0",
+            [
+              "C10.2",
+              "line:32cd4ba2dbfb07b5",
+              "via:d076d659ebc9606f"
+            ]
+          ],
+          [
+            "via:ef762f31dd85a291",
+            "fill:2.0",
+            [
+              "U1.47",
+              "line:ef44017f769e90e4",
+              "via:ef762f31dd85a291"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 2.1004
+    },
+    "U1.24": {
+      "cap": "C2",
+      "value": "100nF",
+      "supply": [
+        "U1.24",
+        "line:6274a3e2829796a7",
+        "C2.1"
+      ],
+      "ground": "U1.23",
+      "returns": [
+        [
+          [
+            "via:f5885dc3a104c9b8",
+            "fill:2.0",
+            [
+              "C2.2",
+              "line:d521d0fa7c78b41e",
+              "via:f5885dc3a104c9b8"
+            ]
+          ],
+          [
+            "via:7a2400d6d5a818df",
+            "fill:2.0",
+            [
+              "U1.23",
+              "line:f74dbacf9d6f2794",
+              "via:7a2400d6d5a818df"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 2.0357
+    },
+    "U1.36": {
+      "cap": "C3",
+      "value": "100nF",
+      "supply": [
+        "U1.36",
+        "line:954a5b35d444cdfe",
+        "line:d74d26c63737eb51",
+        "line:5fb0c821d0b600e4",
+        "C3.1"
+      ],
+      "ground": "U1.35",
+      "returns": [
+        [
+          [
+            "via:6bb6c508c9c7e358",
+            "fill:2.0",
+            [
+              "C3.2",
+              "line:cddd831c50e827f1",
+              "line:545f2e15424f8a5d",
+              "via:6bb6c508c9c7e358"
+            ]
+          ],
+          [
+            "via:2e64c766a16a6d9f",
+            "fill:2.0",
+            [
+              "U1.35",
+              "line:0016e35d05eb703d",
+              "via:2e64c766a16a6d9f"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 2.7623
+    },
+    "U1.48": {
+      "cap": "C1",
+      "value": "100nF",
+      "supply": [
+        "U1.48",
+        "line:a7561739e2083947",
+        "line:ac35910909a664be",
+        "C1.1"
+      ],
+      "ground": "U1.47",
+      "returns": [
+        [
+          [
+            "via:b26945f9ce0d3435",
+            "fill:2.0",
+            [
+              "C1.2",
+              "line:465bfc322eb4b6cc",
+              "via:b26945f9ce0d3435"
+            ]
+          ],
+          [
+            "via:ef762f31dd85a291",
+            "fill:2.0",
+            [
+              "U1.47",
+              "line:ef44017f769e90e4",
+              "via:ef762f31dd85a291"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 1.768
+    },
+    "U1.9": {
+      "cap": "C4",
+      "value": "10nF",
+      "supply": [
+        "U1.9",
+        "line:91516df375b1be21",
+        "C4.1"
+      ],
+      "ground": "U1.8",
+      "returns": [
+        [
+          [
+            "via:2ca69faa51c4a653",
+            "fill:2.0",
+            [
+              "C4.2",
+              "line:23356745135dda75",
+              "via:2ca69faa51c4a653"
+            ]
+          ],
+          [
+            "via:38fa51ab9f17d3fe",
+            "fill:2.0",
+            [
+              "U1.8",
+              "line:89c9cf71821c7ff1",
+              "via:38fa51ab9f17d3fe"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 2.5575
+    },
+    "U3.16": {
+      "cap": "C11",
+      "value": "100nF",
+      "supply": [
+        "U3.16",
+        "line:8f6b9e7b4e19d517",
+        "C11.1"
+      ],
+      "ground": "U3.1",
+      "returns": [
+        [
+          [
+            "via:f289907a0fa76e3a",
+            "fill:2.0",
+            [
+              "C11.2",
+              "line:6f7bd0331c51ac38",
+              "via:f289907a0fa76e3a"
+            ]
+          ],
+          [
+            "via:ef93f5251545081a",
+            "fill:2.0",
+            [
+              "U3.1",
+              "line:710833c3ddd65d9e",
+              "via:ef93f5251545081a"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 2.5377
+    },
+    "U2.3": {
+      "cap": "C8",
+      "value": "10uF",
+      "supply": [
+        "U2.3",
+        "line:b21e35fd37ba6ce7",
+        "C8.1"
+      ],
+      "ground": "U2.1",
+      "returns": [
+        [
+          [
+            "via:3144bdbca924b22a",
+            "fill:2.0",
+            [
+              "C8.2",
+              "line:a303169e370d42f9",
+              "via:3144bdbca924b22a"
+            ]
+          ],
+          [
+            "via:1ae2570afab13dc4",
+            "fill:2.0",
+            [
+              "U2.1",
+              "line:7e580555122d4094",
+              "via:1ae2570afab13dc4"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 2.0657
+    },
+    "U2.4": {
+      "cap": "C9",
+      "value": "10uF",
+      "supply": [
+        "U2.4",
+        "line:a646bfd0e91aaca3",
+        "C9.1"
+      ],
+      "ground": "U2.1",
+      "returns": [
+        [
+          [
+            "via:5c3c7bfd4cbac5a7",
+            "fill:2.0",
+            [
+              "C9.2",
+              "line:ad717380421d05df",
+              "via:5c3c7bfd4cbac5a7"
+            ]
+          ],
+          [
+            "via:1ae2570afab13dc4",
+            "fill:2.0",
+            [
+              "U2.1",
+              "line:7e580555122d4094",
+              "via:1ae2570afab13dc4"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 2.223
+    },
+    "C1.1": {
+      "cap": "C12",
+      "value": "4.7uF",
+      "supply": [
+        "C1.1",
+        "line:036f78083cb9769e",
+        "line:1d0e49ed982f00ec",
+        "C12.1"
+      ],
+      "ground": "U1.47",
+      "returns": [
+        [
+          [
+            "via:1f0bcc26f5e2c261",
+            "fill:2.0",
+            [
+              "C12.2",
+              "line:8d921d35d2899645",
+              "via:1f0bcc26f5e2c261"
+            ]
+          ],
+          [
+            "via:ef762f31dd85a291",
+            "fill:2.0",
+            [
+              "U1.47",
+              "line:ef44017f769e90e4",
+              "via:ef762f31dd85a291"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 3.4592
+    },
+    "C4.1": {
+      "cap": "C13",
+      "value": "1uF",
+      "supply": [
+        "C4.1",
+        "line:cca785633f255e23",
+        "line:3801e623414a456e",
+        "C13.1"
+      ],
+      "ground": "U1.8",
+      "returns": [
+        [
+          [
+            "via:582d880ce014ff27",
+            "fill:2.0",
+            [
+              "C13.2",
+              "line:1025f1ba92e3fb31",
+              "via:582d880ce014ff27"
+            ]
+          ],
+          [
+            "via:38fa51ab9f17d3fe",
+            "fill:2.0",
+            [
+              "U1.8",
+              "line:89c9cf71821c7ff1",
+              "via:38fa51ab9f17d3fe"
+            ]
+          ]
+        ]
+      ],
+      "distance_mm": 3.81
+    }
+  },
+  "footprint": [
+    {
+      "code": "C1986457",
+      "part": "ABLS-8.000MHZ-20-D-3-H-T",
+      "footprint": "0448c61a2e1b06da",
+      "pads": [
+        {
+          "pin": "1",
+          "shape": "RECT",
+          "actual": {
+            "x": -4.499991,
+            "y": 0.0,
+            "w": 5.499989,
+            "h": 1.399997
+          },
+          "target": {
+            "x": -4.75,
+            "y": 0,
+            "w": 5.6,
+            "h": 2.1
+          },
+          "delta": {
+            "x": 0.250009,
+            "w": -0.100011,
+            "h": -0.700003
+          }
+        },
+        {
+          "pin": "2",
+          "shape": "RECT",
+          "actual": {
+            "x": 4.499991,
+            "y": 0.0,
+            "w": 5.499989,
+            "h": 1.399997
+          },
+          "target": {
+            "x": 4.75,
+            "y": 0,
+            "w": 5.6,
+            "h": 2.1
+          },
+          "delta": {
+            "x": -0.250009,
+            "w": -0.100011,
+            "h": -0.700003
+          }
+        }
+      ],
+      "differences": 2
+    },
+    {
+      "code": "C1986457",
+      "part": "ABLS-8.000MHZ-20-D-3-H-T",
+      "footprint": "ce5e97c20ea036e8",
+      "pads": [
+        {
+          "pin": "1",
+          "shape": "RECT",
+          "actual": {
+            "x": -4.750001,
+            "y": 0.0,
+            "w": 5.599999,
+            "h": 2.100001
+          },
+          "target": {
+            "x": -4.75,
+            "y": 0,
+            "w": 5.6,
+            "h": 2.1
+          },
+          "delta": {}
+        },
+        {
+          "pin": "2",
+          "shape": "RECT",
+          "actual": {
+            "x": 4.750001,
+            "y": 0.0,
+            "w": 5.599999,
+            "h": 2.100001
+          },
+          "target": {
+            "x": 4.75,
+            "y": 0,
+            "w": 5.6,
+            "h": 2.1
+          },
+          "delta": {}
+        }
+      ],
+      "differences": 0
+    }
+  ],
+  "drawing": "695a235d828c22fb10bfe9409eac4929ef55cf080547bb18d62f00a9710db108",
+  "cuts": {
+    "C13": true,
+    "C4": true,
+    "C10": true,
+    "C11": true,
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C12": true
+  },
+  "clock_before": {
+    "OSC_IN": {
+      "total_mm": 13.9499,
+      "gap_mm": 1.5547,
+      "uncovered_mm2": 0.384907
+    },
+    "OSC_OUT": {
+      "total_mm": 12.593,
+      "gap_mm": 0.9703,
+      "uncovered_mm2": 0.246818
+    }
+  },
+  "clock": {
+    "OSC_IN": {
+      "total_mm": 13.9068,
+      "gap_mm": 0.0,
+      "uncovered_mm2": 0.0
+    },
+    "OSC_OUT": {
+      "total_mm": 12.2744,
+      "gap_mm": 0.0,
+      "uncovered_mm2": 0.0
+    }
+  },
+  "teardrops": 38,
+  "dangling": [
+    "USBFS_DM",
+    "USB_DM",
+    "USB_DP"
+  ],
+  "labels": 23,
+  "production_release": false
+}

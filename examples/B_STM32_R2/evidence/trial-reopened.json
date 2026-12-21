@@ -1,0 +1,165 @@
+{
+  "time": "2026-12-19T10:30:05.121799+00:00",
+  "before": {
+    "page": {
+      "COMPONENT": 23,
+      "WIRE": 72,
+      "LINE": 72,
+      "RECT": 5
+    },
+    "board": {
+      "COMPONENT": 23,
+      "LINE": 151,
+      "VIA": 28,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 35,
+      "PAD_NET": 110
+    },
+    "sch": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "d1994cc1019801d2",
+            "sheet": "a935ac49b344ed97",
+            "name": "$1N39"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "227561057e2138cf",
+            "sheet": "a935ac49b344ed97",
+            "name": "$1N59"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "a170336820bc8ed6",
+            "sheet": "a935ac49b344ed97",
+            "name": "$1N58"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "629a2540d3bbc90f",
+            "sheet": "a935ac49b344ed97",
+            "name": "J1($1I1)"
+          },
+          {
+            "primitiveId": "b6e356090194e66f",
+            "sheet": "a935ac49b344ed97",
+            "name": "Y1($1I6)"
+          },
+          {
+            "primitiveId": "4f372a6e8b2df314",
+            "sheet": "a935ac49b344ed97",
+            "name": "J2($1I19)"
+          }
+        ]
+      }
+    ],
+    "pcb": [],
+    "rat": 0
+  },
+  "after": {
+    "page": {
+      "COMPONENT": 23,
+      "WIRE": 72,
+      "LINE": 72,
+      "RECT": 5
+    },
+    "board": {
+      "COMPONENT": 23,
+      "LINE": 151,
+      "VIA": 28,
+      "POUR": 2,
+      "POURED": 2,
+      "TEARDROP": 35,
+      "PAD_NET": 110
+    },
+    "sch": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "d1994cc1019801d2",
+            "sheet": "a935ac49b344ed97",
+            "name": "$1N39"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "227561057e2138cf",
+            "sheet": "a935ac49b344ed97",
+            "name": "$1N59"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "a170336820bc8ed6",
+            "sheet": "a935ac49b344ed97",
+            "name": "$1N58"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "629a2540d3bbc90f",
+            "sheet": "a935ac49b344ed97",
+            "name": "J1($1I1)"
+          },
+          {
+            "primitiveId": "b6e356090194e66f",
+            "sheet": "a935ac49b344ed97",
+            "name": "Y1($1I6)"
+          },
+          {
+            "primitiveId": "4f372a6e8b2df314",
+            "sheet": "a935ac49b344ed97",
+            "name": "J2($1I19)"
+          }
+        ]
+      }
+    ],
+    "pcb": [],
+    "rat": 0
+  },
+  "equal": true,
+  "sch_sha256": "204fa64ad0fa53954cbfbc123ce2d06d73c7390b172c640d466112833da3d45b",
+  "pcb_sha256": "1566a9f0c526f39edcdf156e922859afabaac3e388f0f38d69a60a1e08503988",
+  "project": "53599dfcb96fd4a01c08c9c9218697b56be4ec8669744ebf55aa00d322f5417e",
+  "tool": "lceda-pro 4.1.128.eafc08c8",
+  "method": "open --headless / invoke / rebuildAllCopperRegions / save / reopen / rebuildAllCopperRegions / check(true,false,true) / getRatlines",
+  "sources": {
+    "BoardCraft_B_R2.eprj3": "53599dfcb96fd4a01c08c9c9218697b56be4ec8669744ebf55aa00d322f5417e",
+    "sch/Main/Main.ecfg": "039fc47da2a2251a432bc09d73c93cec0faaf2acd7e9bf667f4a72ea5c9a1f04",
+    "sch/Main/P1.esch2": "204fa64ad0fa53954cbfbc123ce2d06d73c7390b172c640d466112833da3d45b",
+    "pcb/PCB1.epcb2": "1566a9f0c526f39edcdf156e922859afabaac3e388f0f38d69a60a1e08503988"
+  }
+}

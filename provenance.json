@@ -138,15 +138,23 @@
       "item": "参赛版规则引用、引脚语义及重开证据复核",
       "detail": "扩展上游规则路由，绑定适用参考及清单摘要。补充本地参考及专项转交。新增独立 CLI 网表预检、原生文件与回读对照、网络类参数检查、分步 GIF 和阶段证据复核。六份本地快照保留未关闭项，原样 D 的 U6.7 接错电源，禁止投板。未重新执行 EDA DRC，未发布新版本。",
       "evidence": ["tools/contest_audit.py", "tests/test_contest_audit.py", "evidence/contest-audit/results.json"]
+    },
+    {
+      "date": "2026-12-19",
+      "item": "STM32 案例 B 独立修订与同尺度对照",
+      "detail": "沿用原 B 的板框、芯片和接口位置与全部旧逻辑脚连接。新增四只旁路电容，修订晶体符号和封装，在本板上验证指定焊盘绕行和振荡线参考铜。保留试布反例、原理图警告与阶段阻断。",
+      "evidence": ["examples/B_STM32_R2/evidence/comparison.json", "review/b-revision.html", "tools/b_revision.py", "tests/test_b_revision.py"]
     }
   ],
   "public_review": {
     "date": "2026-12-19",
     "projects": "review/projects.html",
+    "live_handoff": "python tools/handoff.py ../Boards.zip",
+    "b_revision": "python tools/b_revision.py --check",
     "native_export": "python tools/package_pulse.py --native ../Native.zip",
     "transfer_review": "review/transfer.html",
     "transfer_verification": "python tools/transfer.py --check",
-    "transfer_scope": "A/B 电源线宽由嘉立创专业版 CLI 在临时副本验证，其他注入在内存复算。原生交付仅包括 A、B、Pulse R1 和 R2，均未放行生产。",
+    "transfer_scope": "A/B 电源线宽由嘉立创专业版 CLI 在临时副本验证，其他注入在内存复算。原生交付包括 A、原 B、B R2、Pulse R1 和 R2，均未放行生产。",
     "lab": "review/lab.html",
     "lab_verification": "python tools/pulse_lab.py --check",
     "lab_video": "assets/pulse-lab.mp4",

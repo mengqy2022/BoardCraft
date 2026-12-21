@@ -1,0 +1,130 @@
+{
+  "schema_version": 2,
+  "skill_version": "1.0.0",
+  "skill": "boardcraft-contest",
+  "reference_sha256": {
+    "references/power-ground.md": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+    "references/verification.md": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+    "references/design-workflow.md": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+    "references/evidence-loop.md": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+    "references/task-routing-lite.md": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+    "references/differential-crystal.md": "85d5e1ff1e2dbf83b606934d54e3ca58cb4e81c40d6e4b293497d14aeff2d00d",
+    "references/schematic-style.md": "3642dfb176ec7dcf012ef239a6ee74ce82a084bafb0289b884d11b7376db60a8",
+    "references/easyeda-schematic.md": "3141344ad0431308d929fbd58aae85806218f46914401f2025ca24b1f896eaa3",
+    "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+    "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7"
+  },
+  "inventory_sha256": "aa0acd9ea87c91f4ef49c52a9021bac1730167fd1aee83ad5c75e2d1c00d9210",
+  "project": "BoardCraft_B_R2",
+  "revision": "c70f131770f4a610",
+  "source_sha256": "c70f131770f4a610e013a431ab8f1c846f1ecaecea4d4af8b6f275e8b7012b62",
+  "stage": "schematic",
+  "modules": {
+    "analog": {
+      "references": [
+        "references/power-ground.md",
+        "references/verification.md"
+      ],
+      "rules": [
+        "PCB-V09"
+      ],
+      "trigger": "sensitive analog signal path",
+      "evidence_required": true
+    },
+    "common": {
+      "references": [
+        "references/design-workflow.md",
+        "references/evidence-loop.md",
+        "references/task-routing-lite.md"
+      ],
+      "rules": [
+        "HW-01–07"
+      ],
+      "trigger": "all hardware tasks",
+      "evidence_required": true
+    },
+    "crystal": {
+      "references": [
+        "references/differential-crystal.md"
+      ],
+      "rules": [
+        "PCB-L18/L19"
+      ],
+      "trigger": "oscillator sensitive loop",
+      "evidence_required": true
+    },
+    "high-speed": {
+      "references": [
+        "references/differential-crystal.md"
+      ],
+      "rules": [
+        "PCB-R14/R17"
+      ],
+      "trigger": "edge/timing/interface-qualified high speed",
+      "evidence_required": true
+    },
+    "power": {
+      "references": [
+        "references/power-ground.md"
+      ],
+      "rules": [
+        "PCB-L01/L17/L20/L22",
+        "PCB-G06/G08",
+        "PCB-R11/R12"
+      ],
+      "trigger": "PCB supply and complete return review",
+      "evidence_required": true
+    },
+    "schematic": {
+      "references": [
+        "references/schematic-style.md",
+        "references/easyeda-schematic.md",
+        "references/eda-cli-driving.md",
+        "references/cert-exam-rules.md"
+      ],
+      "rules": [
+        "SCH-01–34"
+      ],
+      "trigger": "schematic editing/review",
+      "evidence_required": true
+    }
+  },
+  "classification": {
+    "analog": {
+      "state": "present",
+      "evidence": "inventory.json / MCU 模拟供电"
+    },
+    "crystal": {
+      "state": "present",
+      "evidence": "inventory.json / OSC_IN, OSC_OUT"
+    },
+    "differential": {
+      "state": "present",
+      "evidence": "U1/U3 的两组 USB 信号仅作预留。无 USB 插座，三条单脚网，未组成物理链路。"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "high_speed": {
+      "state": "present",
+      "evidence": "inventory.json / SWCLK, SWDIO"
+    },
+    "power": {
+      "state": "present",
+      "evidence": "inventory.json / 3V3, 5V"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    },
+    "switching_power": {
+      "state": "absent",
+      "evidence": "inventory.json / 逐器件/接口/网络初筛，无专项对象"
+    }
+  },
+  "unresolved": [],
+  "routing_status": "classified",
+  "evidence_status": "not_checked",
+  "note": "Classification is not electrical, DRC or stage approval."
+}

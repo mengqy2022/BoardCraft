@@ -1,0 +1,13 @@
+{
+  "unit": "mm",
+  "parts": {
+    "C1986457": {
+      "part": "ABLS-8.000MHZ-20-D-3-H-T",
+      "url": "https://abracon.com/Resonators/ABLS.pdf",
+      "sha256": "649cda5a6e08b2e5a044efc5d1405588ff85cf5428b4e9fe12aae3d1d0c7203e",
+      "page": "Abracon drawing 450669 revision AD, p. 3, Recommended land pattern",
+      "datum": "Midpoint of two contacts. Maintain original 1 left, 2 right. Passive crystal.",
+      "pads": [["1", "RECT", -4.75, 0, 5.6, 2.1], ["2", "RECT", 4.75, 0, 5.6, 2.1]]
+    }
+  }
+}

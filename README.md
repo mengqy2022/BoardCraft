@@ -12,9 +12,19 @@
 
 ## 直接打开实际工程
 
-完整解压后打开 [原生工程导航](review/projects.html)，复制工程路径，在嘉立创 EDA 专业版中打开本地 `.eprj3`。请保留相邻的 `sch` 和 `pcb` 文件夹。推荐从 [Pulse R2](examples/F_Pulse_R2/README.md) 开始。另有 [R1](examples/F_Pulse/README.md)、[A 按键指示灯](examples/A_Button_LED/repro_codex/README.md) 和 [B STM32 最小系统](examples/B_STM32_MinSys/repro_codex/README.md)。
+完整解压后打开 [原生工程导航](review/projects.html)，复制工程路径，在嘉立创 EDA 专业版中打开本地 `.eprj3`。请保留相邻的 `sch` 和 `pcb` 文件夹。推荐从 [Pulse R2](examples/F_Pulse_R2/README.md) 开始。另有 [R1](examples/F_Pulse/README.md)、[A 按键指示灯](examples/A_Button_LED/repro_codex/README.md)、[原 B](examples/B_STM32_MinSys/repro_codex/README.md) 和 [B R2 最小系统](examples/B_STM32_R2/README.md)。
 
-四份解压工程均已在专业版 4.1.128 中核对 P1 和 PCB1。PCB 均为 0 错误、0 飞线。A、B 的原理图分别保留 1、4 条警告。所有工程暂缓投板。[打包、打开与复验说明](docs/跨板验证.md)
+五份解压工程均已在专业版 4.1.128 中核对 P1 和 PCB1。PCB 均为 0 错误、0 飞线。A 有 1 条原理图警告，B 两版各有 4 条。所有工程暂缓投板。[打包、打开与复验说明](docs/跨板验证.md)
+
+## B R2 · 零飞线后，供电还有绕行吗？
+
+[拖动对照原 B、试布与 R2](review/b-revision.html) · [原理图动图](examples/B_STM32_R2/B_SCH.gif) · [原生工程与资料依据](examples/B_STM32_R2/README.md) · [检查记录](examples/B_STM32_R2/evidence/comparison.json)
+
+试布和 R2 的 PCB DRC 都为零。沿 U2 的 3V3 铜路检查，试布有 4 处指定电容焊盘可被绕过，修订后 8 处全部通过。两条晶振线下方的地铜投影缺口均降至 0 mm。代价是相对原 B 新增 4 只电容、5 个过孔，3V3 含分支总线长增加约 40 mm。晶振起振裕量与供电性能仍需验证。
+
+[![原 B、试布与 R2 的真实阶段截图](examples/B_STM32_R2/B_PCB.gif)](review/b-revision.html)
+
+离线复算用 `python tools/b_revision.py --check`。已安装嘉立创专业版 CLI 时，执行 `python tools/handoff.py ../Boards.zip` 可打包五份工程，逐份重开复查，并在 ZIP 旁生成同名 JSON。请使用新文件名。
 
 ## 同为 8 mil，为什么只有 B 板报错？
 
@@ -172,7 +182,7 @@ python tools/judge_demo.py
 
 ## 离线测试
 
-在仓库根目录运行以下命令。完整测试共 92 项，几何复算使用 Shapely 2.x。
+在仓库根目录运行以下命令。完整测试共 104 项，几何复算使用 Shapely 2.x。
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3"
@@ -189,8 +199,10 @@ python -m unittest discover -s tests -p "test_*.py"
 | 6 | Pulse 工程门禁 | `python tests/test_project_gate.py` | 11 项，含物料、证据时效与 CLI 清理 |
 | 7 | Pulse R2 修订检查 | `python tests/test_pulse_r2.py` | 10 项，含孔槽、脚号、采购与跨版本证据 |
 | 8 | 故障实验室 | `python tests/test_pulse_lab.py` | 8 项，含恢复、边界、错误原因、过期证据和原文件保护 |
+| 9 | 跨板核对 | `python tests/test_transfer.py` | 12 项，含线宽、铜路和解压核验 |
+| 10 | B R2 修订与交付 | `python tests/test_b_revision.py` | 12 项，含供电旁路、晶体参考铜、BOM、动图和失败保护 |
 
-案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～8 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
+案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～10 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
 
 ## 实战与开发资料
 

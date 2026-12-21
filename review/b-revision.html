@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从 B 到 B R2 · BoardCraft</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+main,.row{max-width:1370px}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:16px}
+h2{font-size:20px}.title{padding:15px 20px}.title div{display:flex;gap:4px}
+button{font-size:14px;padding:7px 14px}button[aria-pressed=true]{background:var(--teal);color:white}
+figure{margin:0;position:relative;aspect-ratio:605/394;overflow:hidden;background:#07141c}
+figure img{width:104.3%;position:absolute;left:-3.96%;top:-24.37%;height:auto;display:block}
+#mask{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 50% 0 0)}
+#divider{height:100%;width:2px;background:#8df9d2;position:absolute;left:50%;box-shadow:0 0 6px #091f34}
+input{width:100%;margin:0;accent-color:#07695c;cursor:ew-resize}
+figure input{position:absolute;inset:0;height:100%;opacity:0}
+figure:focus-within{outline:3px solid #d7932b;outline-offset:-4px}
+.slide{display:flex;align-items:center;padding:14px 18px;gap:14px;font-size:13px;font-weight:600;white-space:nowrap}
+aside{padding:22px}.metric{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.metric strong{font:600 15px Consolas,"Microsoft YaHei",monospace}
+aside p,.note p{font-size:14px;margin-top:11px}.note{margin-top:16px;padding:16px 20px;background:#fff6e8;border-left:4px solid #c27720}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;font-size:14px}
+.badge{color:var(--teal);letter-spacing:1px;font-size:13px;font-weight:600}
+@media(max-width:960px){.hero{grid-template-columns:1fr}.intro{padding-top:14px}.title{flex-wrap:wrap}h1{font-size:26px}}
+@media(max-width:520px){.row{gap:10px}.title{gap:10px}aside{padding:16px}button{padding:6px 10px}.links{font-size:13px}.metric strong{font-size:14px}}
+</style></head>
+<body><header><div class="row"><a class="logo" href="index.html">BoardCraft</a><span class="desk">/　案例 B · STM32F103</span><a class="back" href="projects.html">打开工程 ↗</a><a href="transfer.html">线宽实验 ↗</a></div></header>
+<main>
+<section class="intro"><div><small>STM32F103C8T6　 /　 REVISION 02</small><h1>同样是零飞线，去耦回路变了吗？</h1>
+<p>拖动分隔线查看同一位置的两版 PCB。切换到「试布」可以看到首次通过 DRC 后仍需优化的供电路径。</p></div></section>
+<div class="hero">
+<section class="card">
+<div class="title"><strong>双层板 · 55.88 × 35.56 mm</strong><div><button id="original" aria-pressed="false">原 B</button><button id="trial" aria-pressed="true">试布</button><button id="r2" aria-pressed="false">完整 R2</button></div></div>
+<figure>
+<img src="../examples/B_STM32_R2/evidence/pcb.png" alt="B R2 最终布线">
+<div id="mask"><img id="before" src="../examples/B_STM32_R2/evidence/trial-pcb.png" alt="试布版"></div><div id="divider"></div>
+<input type="range" min="0" max="100" value="50" aria-label="拖动图片分隔线" id="surface">
+</figure>
+<div class="slide"><span id="first">试布</span><input id="slider" type="range" aria-label="左图占比" min="0" max="100" value="50"><span>R2</span></div>
+</section>
+<aside class="card" aria-live="polite">
+<div class="badge" id="kind">试布 → R2</div><h2 id="title">检查供电线有没有绕过焊盘</h2>
+<div id="metrics"></div><p id="desc"></p>
+<div class="links"><a href="../examples/B_STM32_R2/evidence/comparison.json">逐项证据 ↗</a><a href="../examples/B_STM32_R2/evidence/pcb.json">PCB DRC ↗</a><a href="../examples/B_STM32_R2/evidence/schematic.png">原理图 ↗</a><a href="../examples/B_STM32_R2/bom.csv">BOM ↗</a></div>
+</aside></div>
+<div class="note"><b>仅供设计评审，暂缓投板</b>
+<p>几何测试从 U2 输出跟踪 3V3 铜路，再逐个去掉目标电容电源焊盘覆盖的铜，检查能否绕行。真实电容仍并联接地。几何结果无法替代阻抗、偏压与样机测试。三条 USB 单脚网及一条供应商属性警告已保留。</p></div>
+<footer><span>嘉立创 EDA 专业版 4.1.128 · 同比例原始截图</span><a href="../examples/B_STM32_R2/README.md">依据与限制 ↗</a><a href="../examples/B_STM32_R2/evidence/reopened.json">重开记录 ↗</a></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+function move(value){
+ $('slider').value=$('surface').value=value
+ $('mask').style.clipPath='inset(0 '+(100-value)+'% 0 0)'
+ $('divider').style.left=value+'%'
+}
+const info={
+ original:['原 B → R2','复位线离开晶振下方','原 B 的 Y1.2 被命名为 GND，实际连接 OSC_OUT。R2 保留连接，按 Abracon 图纸修正项目符号和焊盘。蓝色区域显示顶层让出的晶振窗口，底层保留 GND。',[['器件数量','19 → 23'],['Y1 中心距','9.00 → 9.50 mm'],['OSC_IN 参考缺口','1.555 → 0 mm'],['OSC_OUT 参考缺口','0.970 → 0 mm'],['NRST 铜线总长','42.86 → 32.51 mm']]],
+ trial:['试布 → R2','检查供电线有没有绕过焊盘','试布的 C1、C2、C4、C12 四个位置仍有绕行。R2 调整 3V3 分支，让电源经过 C12、C1 的焊盘到 VDD_3，经过 C13、C4 的焊盘到 VDDA。代价是多用一个过孔。',[['PCB DRC 错误','0 → 0'],['飞线','0 → 0'],['指定焊盘检查','4 / 8 → 8 / 8'],['过孔','28 → 29'],['逻辑脚','110 → 110']]],
+ r2:['B R2 · 当前设计','保存后，重新打开检查','新增 C10、C11、C12、C13，调整 C4。原有 102 个逻辑脚网络保持一致。U3 的 USB 端未接插座，当前板无法直接作为 USB 转串口设备。',[['器件 / 网络','23 / 15'],['原理图错误 / 警告','0 / 4'],['PCB 错误 / 飞线','0 / 0'],['泪滴 / 可见位号','38 / 23'],['同网焊盘相碰','0 / 468']]]
+}
+function choose(key){
+ for(const k in info)$(k).setAttribute('aria-pressed',key===k)
+ const [kind,title,desc,rows]=info[key]
+ $('kind').textContent=kind
+ $('title').textContent=title
+ $('desc').textContent=desc
+ $('metrics').innerHTML=rows.map(([a,b])=>'<div class="metric"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')
+ if(key!=='r2'){
+  $('before').src=key==='original'?'../examples/B_STM32_MinSys/repro_codex/evidence/pcb.png':'../examples/B_STM32_R2/evidence/trial-pcb.png'
+  $('first').textContent=$('before').alt=key==='original'?'原 B':'试布'
+ }
+ move(key==='r2'?0:50)
+}
+for(const k in info)$(k).onclick=()=>choose(k)
+for(const k of ['slider','surface'])$(k).oninput=e=>move(e.target.value)
+choose('trial')
+</script></body></html>

@@ -51,7 +51,8 @@ python -m unittest discover -s tests -p "test_*.py"
 
 TRANSFER_FILES = """
 tools/live_transfer.py tools/width_trial.py tools/transfer.py tests/test_transfer.py
-tools/package_pulse.py tools/live_native.py
+tools/package_pulse.py tools/live_native.py tools/b_revision.py tools/handoff.py tests/test_b_revision.py
+profiles/b-abls.json review/b-revision.html
 evidence/transfer-cli.json evidence/transfer-width.json docs/跨板验证.md
 review/transfer.html review/transfer.css review/transfer.js review/transfer-data.js
 review/transfer.png review/projects.html
@@ -70,18 +71,23 @@ BoardCraft_F_Pulse       R1 对照版，电路相同，USB、LED、按键焊盘�
 BoardCraft_A_Codex       5 V 按键指示灯，6 个器件，4 条网络。原理图有 1 条警告。
 BoardCraft_B_Codex       STM32F103 最小系统，19 个器件，15 条网络。原理图有 4 条警告。
 
-以上四份工程使用嘉立创 EDA 专业版 4.1.128 检查，原理图和 PCB 均为 0 错误，0 飞线。
+BoardCraft_B_R2          B 的独立优化版。23 个器件，15 条网络，原理图有 4 条警告。
+
+以上五份工程使用嘉立创 EDA 专业版 4.1.128 检查，原理图和 PCB 均为 0 错误，0 飞线。
 仅供学习和评审。A/B 的独立布局与终检记录待补，B 的晶体脚名、USB 单脚网需核对。
 F 的 USB 插合、LED 亮度、按键实物覆盖和电容有效容量待验证。未进行实板验证或生产放行。
 工程用到的 EDA 库资源按各自条款使用，授权范围见 LICENSE.txt。
 """
 
 
-def native_files():
+def native_files(legacy=False):
     from live_pulse import files
     from live_transfer import CASES
     from contest_pins import load
     folders = [ROOT/"examples/F_Pulse_R2", ROOT/"examples/F_Pulse", *CASES.values()]
+    if not legacy:
+        from b_revision import FOLDER
+        folders.append(FOLDER)
     for folder in folders:
         project = folder/load(folder/"evidence/inventory.json")["project"]
         require(project.parent == folder and project.is_dir(), "Unexpected project root")
@@ -108,12 +114,13 @@ def archive_review(z, transfer):
         from live_transfer import CASES
         files.extend(ROOT/p for p in TRANSFER_FILES)
         directories.extend(CASES.values())
+        directories.append(ROOT/"examples/B_STM32_R2")
         readme = README.replace("Pulse R1 ↔ R2", "A / B / Pulse R1 ↔ R2").replace(
             "本包只含原创 F，历史对照工程保留在完整仓库。",
             "在 [工程导航](review/projects.html) 复制路径，使用嘉立创 EDA 专业版打开。\n"
             "[A / B 跨板实验](review/transfer.html) · [操作与复验](docs/跨板验证.md)\n").replace(
-            "本包只显示 F，左侧不含历史导航。", "本包保留 A、B 和 F 两个版本。").replace(
-            "python tools/pulse_lab.py --check", "python tools/pulse_lab.py --check\npython tools/transfer.py --check")
+            "本包只显示 F，左侧不含历史导航。", "本包保留 A、原 B、B R2 和 F 两个版本。[查看 B R2 修订](review/b-revision.html)").replace(
+            "python tools/pulse_lab.py --check", "python tools/pulse_lab.py --check\npython tools/transfer.py --check\npython tools/b_revision.py --check")
     for directory in directories:
         files.extend(f for f in sorted(directory.rglob("*")) if f.is_file()
                      and "__pycache__" not in f.parts and f.suffix not in {".pyc",".miora"}
@@ -132,6 +139,8 @@ def package(dest, transfer=False, native=False):
         pulse_lab.verify(pulse_lab.replay())
     if native or transfer:
         import transfer as audit
+        import b_revision
+        b_revision.verify()
         require(audit.payload(audit.build()) == audit.OUTPUT.read_text(encoding="utf8"), "Stale transfer index")
     with ZipFile(dest,"x",ZIP_DEFLATED,compresslevel=6) as z:
         if native:
@@ -148,6 +157,6 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path,help="New ZIP destination")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--transfer",action="store_true",help="Include A/B and the cross-board review")
-    group.add_argument("--native",action="store_true",help="Only A, B and both Pulse native projects with instructions")
+    group.add_argument("--native",action="store_true",help="A, B, B R2 and both Pulse revisions with instructions")
     args = parser.parse_args()
     package(args.output,args.transfer,args.native)

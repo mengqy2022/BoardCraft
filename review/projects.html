@@ -28,13 +28,14 @@ const entries=[
  ['F · R2','Pulse 温度交互板','F_Pulse_R2','BoardCraft_F_Pulse_R2','36 个器件，22 条网络。查看 NTC 采样、按键、RGB 与串口反馈。USB-C 仅供电。','原理图和 PCB 均为 0 错误、0 警告'],
  ['F · R1','Pulse 原始版本','F_Pulse','BoardCraft_F_Pulse','与 R2 电路相同。可对照 USB1、LED1、SW1、SW2 的焊盘变化。','原理图和 PCB 均为 0 错误、0 警告'],
  ['A','5 V 按键指示灯','A_Button_LED/repro_codex','BoardCraft_A_Codex','6 个器件，4 条网络。适合从供电、按键和 LED 限流开始。','原理图 0 错误、1 警告 · PCB 0 错误'],
+ ['B · R2','STM32F103 去耦与时钟修订','B_STM32_R2','BoardCraft_B_R2','23 个器件，15 条网络。查看独立旁路、晶振封装和回流路径。','原理图 0 错误、4 警告 · PCB 0 错误'],
  ['B','STM32F103 最小系统','B_STM32_MinSys/repro_codex','BoardCraft_B_Codex','19 个器件，15 条网络。查看去耦和时钟回路，USB 预留网络仍待复核。','原理图 0 错误、4 警告 · PCB 0 错误']
 ]
 for(const [id,title,folder,name,description,status] of entries){
  const base='../examples/'+folder+'/',pcb=base+'evidence/pcb.png',url=new URL(base+name+'/'+name+'.eprj3',location.href)
  const card=document.createElement('article')
  card.className='card'
- card.innerHTML='<div class="top"><a class="preview" href="'+pcb+'"><img src="'+pcb+'" alt="'+title+' PCB"></a><div><small>'+id+'　/　2 LAYERS</small><h2>'+title+'</h2><p>'+description+'</p><div class="refs"><a href="'+base+'evidence/schematic.png">原理图 ↗</a><a href="'+pcb+'">PCB ↗</a><a href="'+base+'README.md">设计说明 ↗</a>'+(id.startsWith('F')?'<a href="'+base+(id.endsWith('2')?'purchase.csv':'bom.json')+'">BOM ↗</a>':'')+'</div></div></div><form><input aria-label="'+id+' 工程路径" readonly><button>复制路径</button></form><p class="status" role="status">'+status+' · 0 飞线</p>'
+ card.innerHTML='<div class="top"><a class="preview" href="'+pcb+'"><img src="'+pcb+'" alt="'+title+' PCB"></a><div><small>'+id+'　/　2 LAYERS</small><h2>'+title+'</h2><p>'+description+'</p><div class="refs"><a href="'+base+'evidence/schematic.png">原理图 ↗</a><a href="'+pcb+'">PCB ↗</a><a href="'+base+'README.md">设计说明 ↗</a>'+(id==='B · R2'?'<a href="b-revision.html">对比修订 ↗</a><a href="'+base+'bom.csv">BOM ↗</a>':id.startsWith('F')?'<a href="'+base+(id.endsWith('2')?'purchase.csv':'bom.json')+'">BOM ↗</a>':'')+'</div></div></div><form><input aria-label="'+id+' 工程路径" readonly><button>复制路径</button></form><p class="status" role="status">'+status+' · 0 飞线</p>'
  const input=card.querySelector('input'),note=card.querySelector('.status')
  const local=url.protocol==='file:'
  input.value=local?decodeURIComponent(url.pathname).replace(/^\/(?=[A-Za-z]:\/)/,''):decodeURIComponent(url.pathname.split('/examples/').pop())

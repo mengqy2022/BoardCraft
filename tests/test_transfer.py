@@ -140,9 +140,9 @@ class TransferTests(unittest.TestCase):
             package_pulse.archive_native(z)
         with ZipFile(data) as z, tempfile.TemporaryDirectory() as tmp:
             names=live_native.unpack(z,Path(tmp))
-            self.assertEqual(len(names),4)
-            self.assertEqual(len(list(Path(tmp).rglob("*.epcb2"))),4)
-            self.assertEqual(len(list(Path(tmp).rglob("*.esch2"))),4)
+            self.assertEqual(len(names),5)
+            self.assertEqual(len(list(Path(tmp).rglob("*.epcb2"))),5)
+            self.assertEqual(len(list(Path(tmp).rglob("*.esch2"))),5)
 
     def test_portal_points_to_real_files(self):
         html=(tr.ROOT/"review/projects.html").read_text("utf8")

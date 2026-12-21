@@ -1,0 +1,615 @@
+{
+  "stage": "final",
+  "schema_version": 1,
+  "revision": "c70f131770f4a610",
+  "project": "BoardCraft_B_R2",
+  "checks": {
+    "INVENTORY": {
+      "status": "pass",
+      "rationale": "23 个器件及 15 个网络已从双层板提取。",
+      "evidence": [
+        "routing",
+        "geometry"
+      ]
+    },
+    "RULE_GATE": {
+      "status": "pass",
+      "rationale": "工作区规则入口检查通过。",
+      "evidence": [
+        "gate"
+      ]
+    },
+    "PCB-P11": {
+      "status": "pass",
+      "rationale": "板框、接口、开关和三颗 IC 位置与原 B 一致。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "NETLIST": {
+      "status": "pass",
+      "rationale": "原理图与 PCB 逐脚一致。保留三条 USB 单脚网和供应商属性警告，另列人工审查。",
+      "evidence": [
+        "sch_drc",
+        "pcb_drc"
+      ]
+    },
+    "CONNECTIVITY": {
+      "status": "pass",
+      "rationale": "完整 PCB DRC 和飞线为零，复验单脚网不作为已布通的接口。",
+      "evidence": [
+        "pcb_drc",
+        "reopened"
+      ]
+    },
+    "DRC": {
+      "status": "pass",
+      "rationale": "重铺后重开，完整 PCB DRC 0。",
+      "evidence": [
+        "pcb_drc",
+        "reopened"
+      ]
+    },
+    "PCB-V06": {
+      "status": "pass",
+      "rationale": "首检无泪滴，后续生成 38 处，再重铺并复查。",
+      "evidence": [
+        "before",
+        "reopened",
+        "geometry"
+      ]
+    },
+    "EMC": {
+      "status": "pending",
+      "rationale": "已检查振荡铜线参考，未覆盖外接线束及发射。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "FAB": {
+      "status": "pending",
+      "rationale": "需装配实物、公差、钢网及 CAM 验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-G06/G08": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-L01/L17/L20": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-L18": {
+      "status": "pending",
+      "rationale": "标称焊盘与回流投影已复查。30 pF 负载值及起振裕量待确认。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-L21": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-P01": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-P09": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-P10": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-P12": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-R07": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-R11/R12": {
+      "status": "pending",
+      "rationale": "宽度只有 10 或 20 mil，局部降宽、压降及温升仍需签核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-R14/R17": {
+      "status": "pending",
+      "rationale": "两组 USB 未形成实际收发链路。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-R18": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-V02": {
+      "status": "pending",
+      "rationale": "已核 23 个 Arial 位号与顶层走线投影，未完成 1:1 实物可读性复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PCB-V04": {
+      "status": "pending",
+      "rationale": "局部修订覆盖部分对象，缺少该项完整独立验收。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "PI": {
+      "status": "pending",
+      "rationale": "待核 LDO 稳定性、MLCC 有效容量及最坏负载压降。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "SI": {
+      "status": "pending",
+      "rationale": "USB 为预留，SWD 与晶体起振裕量待查。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "THERMAL": {
+      "status": "pending",
+      "rationale": "尚无最大电流与环境温度边界。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    }
+  },
+  "artifacts": {
+    "pcb": {
+      "path": "../BoardCraft_B_R2/pcb/PCB1.epcb2",
+      "sha256": "c70f131770f4a610e013a431ab8f1c846f1ecaecea4d4af8b6f275e8b7012b62"
+    },
+    "schematic": {
+      "path": "../BoardCraft_B_R2/sch/Main/P1.esch2",
+      "sha256": "c6dbf8d6a6232db7c241d22a6f1bd03d4e61d5865fde1406d3c889fb0e48a68b"
+    },
+    "inventory": {
+      "path": "stage-inventory.json",
+      "sha256": "25a8c071042376c310bfde8e4d0fea9e610487db6157918e1dfb3c4dea0d856d"
+    },
+    "sch_drc": {
+      "path": "schematic.json",
+      "sha256": "11b00622121c482536dcdf17a4cb81a8f16d793b4500cb57c21bf781bfbe6249"
+    },
+    "pcb_drc": {
+      "path": "pcb.json",
+      "sha256": "c7be63b4aa0803457ddeb3eb0df1f317f2ea41173d266f209a79d4f15e065ed6"
+    },
+    "reopened": {
+      "path": "reopened.json",
+      "sha256": "7b157414fee8631ace6a17b56d54c23deb687f538e0ae9a181ab4337ee708b42"
+    },
+    "geometry": {
+      "path": "comparison.json",
+      "sha256": "008639bdf1b249b89ee2f20e11515ebff2a6b1eb7cf321e8ff0b6e11014381b1"
+    },
+    "gate": {
+      "path": "gate.json",
+      "sha256": "619f2c5cf1566775091a5901413037f58dd421c4755ac62f010ce68ef91fc108"
+    },
+    "routing": {
+      "path": "rules-final.json",
+      "sha256": "0497924bcabbd91acc9fe7547e38d19ae482fa9d02786346e8edc91d9ef08566"
+    },
+    "before": {
+      "path": "first_pass.json",
+      "sha256": "719284b6bb7da704ff7f19399f516d4ee0df9d9256117af0df301a6cb09c9f6e"
+    },
+    "bom": {
+      "path": "../bom.csv",
+      "sha256": "d99de8700093b171075fe84ac8d765bd969b85f3aca7ee1426f8d6db0ecc75d3"
+    },
+    "image": {
+      "path": "pcb.png",
+      "sha256": "c0326906e04e2a287d11f4543cc464036b1f51844c907147b584254436b75d42"
+    }
+  },
+  "components": {
+    "C1": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.53741 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C10": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.99691 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C11": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 1.21519 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C12": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.80188 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C13": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 1.46732 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C2": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.88523 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C3": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 1.07194 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C4": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 1.35735 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C5": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 2.818 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C6": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 2.818 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C7": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.66463 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C8": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.39514 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "C9": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.65288 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "J1": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 2.56026 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "J2": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 4.08787 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "R1": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 3.49995 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "R2": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 1.07194 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "R3": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.66463 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "SW1": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 2.35416 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "U1": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.53741 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "U2": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 0.39514 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "U3": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 1.21519 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    },
+    "Y1": {
+      "status": "pending",
+      "rationale": "最近异件铜垫边距 2.1068 mm。还需本体、公差和工具空间复核。",
+      "evidence": [
+        "geometry",
+        "image"
+      ]
+    }
+  },
+  "power_pins": {
+    "J1.1": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "J1.2": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.1": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.23": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.24": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.35": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.36": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.47": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.48": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.8": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U1.9": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U2.1": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U2.2": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U2.3": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U2.4": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U3.1": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U3.16": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    },
+    "U3.4": {
+      "status": "pending",
+      "rationale": "已核对供电或接地网络，完整有效容量、阻抗及电流仍需复核。",
+      "evidence": [
+        "geometry",
+        "pcb_drc"
+      ]
+    }
+  },
+  "layer_decision": {
+    "baseline_layer_count": 2,
+    "selected_layer_count": 2,
+    "baseline_basis": "原版双层。",
+    "selection_rationale": "当前双层完成布线，晶体铜线在底层地铜投影内。",
+    "cost_tradeoff": "沿用双层，不新增层数或特殊孔工艺。",
+    "candidates": [
+      {
+        "layer_count": 2,
+        "status": "feasible",
+        "evidence": [
+          "pcb_drc",
+          "geometry"
+        ]
+      }
+    ]
+  }
+}

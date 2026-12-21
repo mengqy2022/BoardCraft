@@ -1,0 +1,90 @@
+{
+  "name": "BoardCraft_B_R2",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-19 18:39:34",
+  "updated_at": "2026-12-19 18:39:34",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "BoardCraft · B R2 · STM32F103 / 去耦与时钟复核",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "a935ac49b344ed97",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "128f872120de6c79": {
+        "uuid": "128f872120de6c79",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "7762fab064e40d28": {
+        "uuid": "7762fab064e40d28",
+        "name": "Main",
+        "board": "128f872120de6c79",
+        "source": "",
+        "version": "1797676774651",
+        "updateTime": 1797676774651
+      }
+    },
+    "sheets": {
+      "a935ac49b344ed97": {
+        "uuid": "a935ac49b344ed97",
+        "title": "P1",
+        "schematic_uuid": "7762fab064e40d28",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797676774651",
+        "updateTime": 1797676774651
+      }
+    },
+    "pcbs": {
+      "f06e1e5d56f78797": {
+        "uuid": "f06e1e5d56f78797",
+        "title": "PCB1",
+        "board": "128f872120de6c79",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797676827621",
+        "updateTime": 1797676827621
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "a935ac49b344ed97",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

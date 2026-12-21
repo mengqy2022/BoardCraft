@@ -1,5 +1,7 @@
 # Native source and recorded hashes are byte-sensitive, including line endings.
 examples/**/repro_codex/** -text whitespace=cr-at-eol
+examples/B_STM32_R2/** -text whitespace=cr-at-eol
+profiles/b-abls.json -text whitespace=cr-at-eol
 examples/F_Pulse/** -text whitespace=cr-at-eol
 examples/F_Pulse_R2/** -text whitespace=cr-at-eol
 profiles/pulse-land-patterns.json -text whitespace=cr-at-eol

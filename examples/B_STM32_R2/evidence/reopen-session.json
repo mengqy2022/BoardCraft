@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-19T10:40:58.470264+00:00",
+  "before": {
+    "BoardCraft_B_R2.eprj3": "fd657cb297e1e59188195e4c848c2f6a4713d8adc01d6ca7efa2315715db3829",
+    "sch/Main/Main.ecfg": "3c8fa2d1caa249fdfbac758548c95369fc6e93f7d470b1af84b6c1e4f810a99c",
+    "sch/Main/P1.esch2": "c6dbf8d6a6232db7c241d22a6f1bd03d4e61d5865fde1406d3c889fb0e48a68b",
+    "pcb/PCB1.epcb2": "c70f131770f4a610e013a431ab8f1c846f1ecaecea4d4af8b6f275e8b7012b62"
+  },
+  "after": {
+    "BoardCraft_B_R2.eprj3": "a164db4e691a0de31f04d3257598502a88ecf81edbbd263f180dca96ed50986c",
+    "sch/Main/Main.ecfg": "3c8fa2d1caa249fdfbac758548c95369fc6e93f7d470b1af84b6c1e4f810a99c",
+    "sch/Main/P1.esch2": "c6dbf8d6a6232db7c241d22a6f1bd03d4e61d5865fde1406d3c889fb0e48a68b",
+    "pcb/PCB1.epcb2": "bada5940b6326d40e6cb8e2d1531375889d5ca2f2cd7c0b5acce17ea583bc66b"
+  },
+  "match": true
+}

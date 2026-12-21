@@ -38,6 +38,7 @@ jobs:
       - run: python -B tools/build_review.py --check
       - run: python -B tools/pulse_lab.py --check
       - run: python -B tools/transfer.py --check
+      - run: python -B tools/b_revision.py --check
       - run: python -B tools/judge_demo.py
       - name: Verify the standalone Pulse archive outside the checkout
         run: |
@@ -59,5 +60,6 @@ jobs:
           python -B -m unittest discover -s tests -p "test_*.py"
           python -B tools/build_review.py --check
           python -B tools/transfer.py --check
+          python -B tools/b_revision.py --check
           python -B tools/package_pulse.py --native "$RUNNER_TEMP/Native.zip"
           python -m zipfile -t "$RUNNER_TEMP/Native.zip"
