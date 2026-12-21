@@ -50,6 +50,10 @@ python -m unittest discover -s tests -p "test_*.py"
 
 
 TRANSFER_FILES = """
+tools/electrical.py tools/electrical_math.py tools/ground_sheet.py tools/ground_gerber.py tools/electrical-view.html
+tests/test_electrical.py profiles/electrical-parts.json profiles/b-demo-loads.json
+review/electrical-suite.html review/electrical-suite.gif review/b-return-neck.png docs/跨工程电气评审.md
+evidence/electrical-suite.json evidence/electrical-suite-cli.json evidence/electrical-suite-gate.json
 tools/live_transfer.py tools/width_trial.py tools/transfer.py tests/test_transfer.py
 tools/package_pulse.py tools/live_native.py tools/b_revision.py tools/handoff.py tests/test_b_revision.py
 profiles/b-abls.json review/b-revision.html
@@ -117,12 +121,15 @@ def archive_review(z, transfer):
         files.extend(ROOT/p for p in TRANSFER_FILES)
         directories.extend(CASES.values())
         directories.append(ROOT/"examples/B_STM32_R2")
+        directories.append(ROOT/"evidence/electrical-planes")
         readme = README.replace("Pulse R1 ↔ R2", "A / B / Pulse R1 ↔ R2").replace(
             "本包只含原创 F，历史对照工程保留在完整仓库。",
+            "[五份工程的电气评审](review/electrical-suite.html) · [检查自己的工程](docs/跨工程电气评审.md)\n\n"
             "在 [工程导航](review/projects.html) 复制路径，使用嘉立创 EDA 专业版打开。\n"
             "[A / B 跨板实验](review/transfer.html) · [操作与复验](docs/跨板验证.md)\n").replace(
             "本包只显示 F，左侧不含历史导航。", "本包保留 A、原 B、B R2 和 F 两个版本。[查看 B R2 修订](review/b-revision.html) · [电气评审](review/b-electrical.html)").replace(
-            "python tools/pulse_lab.py --check", "python tools/pulse_lab.py --check\npython tools/transfer.py --check\npython tools/b_revision.py --check\npython tools/b_electrical.py --check")
+            "python tools/pulse_lab.py --check", "python tools/pulse_lab.py --check\npython tools/transfer.py --check\npython tools/b_revision.py --check\npython tools/b_electrical.py --check\npython tools/electrical.py --check"
+        ).replace("pip install Pillow", "pip install Pillow scipy")
     for directory in directories:
         files.extend(f for f in sorted(directory.rglob("*")) if f.is_file()
                      and "__pycache__" not in f.parts and f.suffix not in {".pyc",".miora"}
@@ -144,6 +151,10 @@ def package(dest, transfer=False, native=False):
         import b_electrical
         b_electrical.check()
         require(audit.payload(audit.build()) == audit.OUTPUT.read_text(encoding="utf8"), "Stale transfer index")
+    if transfer:
+        import electrical
+        db=electrical.load(electrical.LIB)
+        electrical.suite_check(electrical.build(electrical.suite(db),db,True))
     with ZipFile(dest,"x",ZIP_DEFLATED,compresslevel=6) as z:
         if native:
             archive_native(z)

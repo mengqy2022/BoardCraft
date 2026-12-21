@@ -2,6 +2,8 @@
 
 ## 原生工程与跨板验证
 
+- `python tools/electrical.py --check` 复算[五份电气报告](../review/electrical-suite.html)，需要 Shapely 2.x、SciPy 和 Pillow。使用 `python tools/electrical.py 工程目录 --out ../新报告` 检查自己的工程。[单工程实查、并发负载、有效容量与地铜模型说明](../docs/跨工程电气评审.md)。
+
 - `python tools/b_electrical.py --check` 复核 [B R2 电气模型](../examples/B_STM32_R2/ELECTRICAL.md)，`--write` 仅更新派生数据。真实副本检查用 `python tools/live_transfer.py --b-r2 --out ../B-live.json`。
 
 - `python tools/handoff.py ../Boards.zip` 调用专业版 CLI 核对五份工程，通过后写出 ZIP 和同名 JSON。请为两个输出选用新文件名。

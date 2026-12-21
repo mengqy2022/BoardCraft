@@ -9,6 +9,12 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 本目录是独立的 `boardcraft-contest`。通过嘉立创专业版原生 `lceda-pro` CLI 操作图页与执行 DRC。离线工具只读本地证据。无需另装全局 boardcraft、easyeda-api 或 Bridge。
 
+## 跨工程电气筛查
+
+拿到单板单页的专业版原生工程，先读取当前工程身份、器件库、板层和网络，运行 `python tools/electrical.py 工程.eprj3 --out 新报告目录`。输出目录放在工程外。按[适用范围](docs/跨工程电气评审.md)为支持的目录结构加 `--live`，以独立副本实查。双层底面地铜可用 `--live --plane` 核对重铺后导出的底层 Gerber。区分已保存的填充区与含轮廓描边的成图铜宽。缺失模型、独立电池、未知电源域、停用层遗留线段及网格不稳定项单列。按设备型号、脚名和连接选择模型，不能套用固定的 U1、U2 或案例负载。
+
+查看[跨工程评审](review/electrical-suite.html)并用 `python tools/electrical.py --check` 复算五份归档。将电气筛查、规则分类、阶段验收、专业版实查与实物验证分开记录。只有归档复算时，明确说明没有本次在线 DRC。
+
 ## 打开与交接原生工程
 
 用户需要实际工程时，提供完整工程目录、`.eprj3` 入口与适用的专业版版本。保留 `sch`、`pcb` 和配置文件。编辑使用独立副本。用 [原生工程导航](review/projects.html) 定位 A、原 B、B R2 和 Pulse R1 / R2。按[复验说明](docs/跨板验证.md)使用 `python tools/handoff.py ../Boards.zip` 在临时目录逐份重开并导出这五份工程。仅离线打包用 `--native`，单独标注未执行本次 CLI。分列原理图警告、错误、PCB DRC、飞线、工程证据缺口和生产状态。

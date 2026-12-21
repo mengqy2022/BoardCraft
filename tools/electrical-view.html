@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>BoardCraft · 跨工程电气评审</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f3d;background:#f2f6f5;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{max-width:1380px;padding:0 4%;margin:auto}header>div,.bar,nav,.stats,.tabs,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid #d7e2e1}header>div{min-height:64px;font-size:13px;color:#536976}header b{font-size:22px;color:#123040;letter-spacing:-1px}
+header strong{margin-left:auto;color:#984d16;background:#fff2dc;padding:4px 11px;border-radius:6px}
+h1,h2,h3,p{margin:0}h1{font-size:31px;overflow-wrap:anywhere;line-height:1.38;margin:2px 0 7px}
+h2{font-size:20px}h3{font-size:17px}p,.muted,footer{color:#526b77}p{font-size:14px}
+main{padding-bottom:32px}.bar{justify-content:space-between;margin:22px 0 17px}
+.bar>div{min-width:0}small{color:#096a60;letter-spacing:1.4px;font:600 12px/1.4 Consolas,monospace}
+button,select{font:600 14px/1.5 inherit;font-family:inherit;font-size:14px;color:#173847;background:white;border:1px solid #d4e1e0;border-radius:8px;cursor:pointer;padding:10px 14px}
+button[aria-pressed=true]{color:#fff;background:#07695c;border-color:#07695c}button:hover{border-color:#07695c}
+nav{margin:18px 0 0;gap:7px}nav button{font-weight:600}.wrap{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px}
+article,aside,.stats{background:white;border:1px solid #d7e2e1;border-radius:14px;padding:20px;min-width:0}
+.stats{padding:16px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stats div{border-left:3px solid #b1d9d1;padding:0 12px}.stats span{font-size:13px;color:#4f6875}
+.stats b{display:block;font:600 25px/1.4 Consolas,monospace;letter-spacing:-.7px}.stats div:last-child{border-color:#de984d}
+.tabs{gap:6px;margin-bottom:16px}.tabs button{padding:7px 12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:11px 0;line-height:1.5}
+td,th{padding:10px 7px;text-align:left;border-bottom:1px solid #e2ebea;overflow-wrap:anywhere}
+th{font-weight:500;color:#536b78;background:#f2f7f6;font-size:13px}td:first-child{font:600 14px/1.5 Consolas,monospace}td:last-child{color:#075f56}
+table tr:hover td{background:#f4faf9}aside p,article>p{margin-top:7px}aside h3{margin-top:13px}.review{padding:10px 0;border-bottom:1px solid #e2ebea}
+.review b{font:600 14px Consolas,monospace;color:#964414}.review p{margin-top:1px;color:#3f5865}.review,.desc,summary{overflow-wrap:anywhere}
+.therm{display:grid;grid-template-columns:76px 1fr 78px;align-items:center;gap:6px;margin:14px 0;font-family:Consolas,monospace}
+.therm>div{background:#e6efed;border-radius:4px;overflow:hidden;height:13px}.therm i{display:block;background:#087569;height:100%}
+.therm i.hot{background:#c64e2b}.therm b{text-align:right}
+.alert{margin:14px 0 0;padding:12px 15px;background:#fff6e8;border-left:3px solid #c27b2f;color:#774121;font-size:14px}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600;color:#08695e}details p{margin:6px 0;font-size:13px}
+footer{margin-top:16px;justify-content:space-between;font-size:12px}
+.mono{font-family:Consolas,monospace}#notes{max-height:640px;overflow:auto}
+@media(max-width:870px){.wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#notes{max-height:none}h1{font-size:26px}main,header>div{padding-inline:3%}}
+@media(max-width:570px){header span{display:none}article,aside,.stats{padding:13px}h1{font-size:22px}nav button{padding:8px 9px;font-size:13px}nav,.tabs{gap:5px}.tabs button{padding:6px 8px;font-size:13px}.stats div{padding-left:8px}.stats b{font-size:21px}.stats span{font-size:12px}table{font-size:12px;table-layout:fixed}td,th{padding:8px 3px;font-size:12px}td:first-child{font-size:12px}.bar{margin:15px 0 12px}h2{font-size:18px}#stats{gap:9px}}
+</style>
+<body>
+<header><div><b>BoardCraft</b><span> /　跨工程电气评审</span><strong>设计筛查 · 暂缓投板</strong></div></header>
+<main><nav id="boards" aria-label="选择工程"></nav>
+<div class="bar"><div><small id="stamp"></small><h1 id="project"></h1><p id="summary"></p></div></div>
+<div class="stats" id="stats"></div>
+<div class="wrap"><article>
+<div class="tabs" id="tabs" aria-label="审查类别"></div>
+<div id="view" aria-live="polite"></div>
+</article>
+<aside><h2>需要复核的项目</h2><p>这里列出模型限制与电气风险。EDA 的检查结果单独统计。</p><div id="notes"></div></aside></div>
+<div class="alert">所有工况均为估算。原理图连接一致性以绑定同一版源文件的专业版读回为准。正向压降不含完整回流。有效容量、实际热阻与起振还需独立确认。</div>
+<details><summary>计算依据与输入摘要</summary><div id="sources" class="desc"></div></details>
+<footer><span>BoardCraft Contest · 本地报告</span><span>仅供设计评审　/　无网络请求</span></footer>
+</main>
+<script type="application/json" id="payload">@@REPORT@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), data=JSON.parse($('payload').textContent)
+const labels={bypass:'逐脚去耦',ldo:'稳压器',crystal:'晶振',paths:'供电与回地',parts:'器件'}
+const roles={ldo:'稳压器',mcu:'微控制器',crystal:'晶体',rail_capacitor:'电源并联电容',bridge:'接口芯片',clock_capacitor:'晶体负载电容',other_capacitor:'其他电容',unmodeled:'未建模'}
+const explanation={
+ INACTIVE_TRACKS:'停用铜层仍有线段。已排除，启用该层前需复查。',PLANE_REVIEW:'底层铜皮超出网格模型范围，请人工检查。',PLANE_UNSTABLE:'两种网格下的接触连通性或阻值不稳定，复核回流瓶颈。不能据此判为开路。',VBAT_MODE:'VBAT 与 VDD 不同网，需核对电池方案。',LOW_GAIN:'标称增益裕量偏低。',NO_CLI:'尚未用专业版重开，当前只读 PCB 网络与符号。',EDA_ERRORS:'专业版报告错误或飞线，先处理原始连接。',NO_TARGET:'没有已覆盖的主控或稳压器，跳过对应模型。',NO_MODEL:'缺少准确型号或模型，保留人工核对。',PART_ID:'型号对应的厂家、订货号或封装不一致。',PIN_ROLE:'符号脚名与器件模型不一致，未应用该模型。',GROUND_DOMAIN:'无法唯一确认公共地，已停止相关计算。',GEOMETRY_REVIEW:'铜层、焊盘或铺铜结构超出当前路径模型。',
+ LDO_DOMAINS:'输入、输出和地的网络冲突或未接。',OUTPUT_ALIAS:'同一输出端的焊盘网络不一致。',ENABLE_REVIEW:'使能端或 NC 脚需确认，未套用默认偏置。',LDO_TEST:'有效电容、实际散热与负载阶跃仍需确认。',CAP_BUDGET:'电容低于当前有效容量预算。',TOLERANCE:'缺少可确认的容差。',NO_CAP:'缺少合适的电源电容候选。',AMBIGUOUS:'存在等距电容，需确认实际配对。',SHARED:'多个电源脚指向同一颗直连电容，复核共享回路。',NO_DIRECT_COPPER:'未找到到候选电容的同层直连铜路。',RETURN_UNPROVEN:'未证实两端经独立过孔到达同一底层地铜。',VALUE_REVIEW:'最近电容值与此引脚的设计参考有差异。',SOURCE_UNKNOWN:'供电源不唯一或型号未确认，已跳过压降计算。',SUPPLY_DOMAIN:'供电脚或地脚接法待核。',V3_MODE:'接口芯片 V3 供电模式需单独确认。',PATH_REVIEW:'供电网络存在未支持的拓扑或断开，已停止估算。',
+ NO_CRYSTAL_MODEL:'未找到唯一匹配的无源晶体。',OSC_NETWORK:'晶振端点、支路或负载数量不符合模型。',OSC_LOAD:'负载不对称或寄生预算不足，跳过增益计算。',TYPICAL_LOAD:'外接电容超出 ST 常见 5–25 pF 范围。',MEASURE_CLOCK:'仍需确认板上寄生、冷启动、负阻及晶体驱动功率。',FREQUENCY:'频率与晶体订货型号不一致。'
+}
+function add(parent,tag,text,cls){
+ const n=document.createElement(tag);if(text!==undefined)n.textContent=text
+ if(cls)n.className=cls
+ parent.append(n);return n
+}
+let board=data.boards[0],tab='bypass'
+const view=$('view')
+function table(head,rows){
+ const t=add(view,'table'),header=add(t,'thead'),tr=add(header,'tr')
+ for(const h of head)add(tr,'th',h)
+ const body=add(t,'tbody')
+ for(const row of rows){const r=add(body,'tr');for(const c of row)add(r,'td',c)}
+}
+function buttons(dest,choices,active,select){
+ dest.replaceChildren()
+ for(const [key,name] of choices){
+  const b=add(dest,'button',name)
+  b.setAttribute('aria-pressed',active===key)
+  b.onclick=()=>{select(key);draw();dest.children[choices.findIndex(x=>x[0]===key)].focus({preventScroll:true})}
+ }
+}
+function draw(){
+ const b=board,c=b.cli
+ const panel=Object.entries(b.components)
+ buttons($('boards'),data.boards.map((r,i)=>[i,r.project.replace(/^BoardCraft_/,'').replaceAll('_',' ')]),data.boards.indexOf(b),i=>board=data.boards[i])
+ buttons($('tabs'),Object.entries(labels),tab,k=>tab=k)
+ $('project').textContent=b.project
+ $('stamp').textContent='ELECTRICAL REVIEW　 /　 '+b.layers.length+' LAYERS　 /　 '+panel.length+' PARTS　 /　 '+b.nets.length+' NETS'
+ $('summary').textContent=panel.filter(([,o])=>['mcu','ldo','bridge','crystal'].includes(o.role)).map(([r,o])=>r+' · '+o.mpn).join('　 /　 ')||'未匹配到受支持的有源器件'
+ $('stats').replaceChildren()
+ for(const [name,v] of [['逻辑脚',b.pin_count],['正向供电路径',Object.keys(b.paths).length],['PCB 报错 / 飞线',c?c.pcb+' / '+c.rat:'未复验'],['原理图错误 / 警告',c?c.errors+' / '+c.warnings.length:'未复验']]){
+  const d=add($('stats'),'div');add(d,'span',name);add(d,'b',v)
+ }
+ $('notes').replaceChildren()
+ for(const [code,id] of b.issues){const a=add($('notes'),'div',undefined,'review');add(a,'b',id);add(a,'p',explanation[code]||code)}
+ if(c?.warnings.length)add($('notes'),'p','专业版警告类型　'+[...new Set(c.warnings)].join(' / '),'desc')
+ view.replaceChildren()
+ if(tab==='bypass'){
+  add(view,'h2','电源脚和同层最近的电容')
+  if(b.bypass.length){
+   table(['电源脚','候选 / nF','中心距','回地脚','检查结果'],b.bypass.map(r=>[r.pin+' '+r.role,r.candidate?r.candidate+' / '+r.nf:'—',r.mm?r.mm.toFixed(2)+' mm':'—',r.ground+(r.proxy?' *':''),r.issues.length?'需复核':'铜路可追踪']))
+   add(view,'p','* VBAT 以邻近 VSS 作为回路核对点。候选需要同电源域、同层、正端有可追踪铜线，回地需独立过孔接至同一块底层地铜。距离仅用于排序。')
+  }else add(view,'p','没有可适用的供电脚模型或缺少铜路证据，未计算。')
+ }else if(tab==='ldo'){
+  for(const reg of b.regulators){
+   add(view,'h2',reg.ref+' · '+b.components[reg.ref].mpn)
+   add(view,'p',reg.vin+' → '+reg.vout+'　/　假设输入脚 5 V，环境 25 °C')
+   if(!reg.cases.length){add(view,'p','端点条件未满足。');continue}
+   for(const r of reg.cases){
+    const row=add(view,'div',undefined,'therm');add(row,'span',r.current_ma+' mA')
+    const line=add(add(row,'div'),'i',undefined,r.over_limit?'hot':'')
+    line.style.width=Math.min(100,r.estimate_c/2.6)+'%'
+    add(row,'b',r.estimate_c.toFixed(1)+' °C')
+   }
+   add(view,'p','按无散热片热阻估算结温。橙色表示超过'+(reg.limit_type==='absolute'?'绝对':'推荐')+'上限 '+reg.limit_c+' °C。超温值仅作风险提示。')
+   if(reg.test_note)add(view,'p',reg.test_note)
+   if(reg.bypass.length)table(['引脚','储能候选','标称 µF','所需保留率'],reg.bypass.map(r=>[r.pin,r.candidate||'—',r.nf?r.nf/1000:'—',r.retention_pct?r.retention_pct.toFixed(2)+'%':'待核']))
+   for(const row of reg.bypass)for(const p of row.points||[])add(view,'p',p.ref+' · '+p.voltage_v+' V / '+p.temperature_c+' °C　'+p.min_effective_uf+' µF　'+(p.below_budget===null?'预算待核':p.below_budget?'低于预算':'此点达到预算')+'　'+p.conditions+'　'+p.source,'desc')
+   add(view,'p','保留率按单颗电容扣除负公差后估算。缺少偏压曲线时不推定真实有效容量。')
+  }
+  if(!b.regulators.length)add(view,'p','没有匹配的稳压器模型。')
+ }else if(tab==='crystal'){
+  add(view,'h2','外部高速时钟 HSE')
+  for(const r of b.clocks){
+   add(view,'h3',r.controller+'　'+r.pins.join(' ↔ '))
+   if(r.state==='unconnected')add(view,'p','两个外部晶振引脚均未接网，跳过外接晶体计算。')
+   else if(r.gain){
+    table(['无源晶体','负载电容','所需寄生','标称增益'],[[r.crystal+' · '+r.cl_pf+' pF',r.cap_pins.join(' / ')+' · '+r.load_pf[0]+' pF',r.needed_stray_pf+' pF',r.gain.ratio.toFixed(2)]])
+    add(view,'p','所需寄生来自标称负载反推。增益只对应标称匹配条件。未测量实际板上寄生和负阻。')
+   }else add(view,'p','器件或连接未确认，未应用标称增益模型。')
+  }
+  if(!b.clocks.length)add(view,'p','未找到可识别的时钟引脚。')
+ }else if(tab==='paths'){
+  add(view,'h2','供电路径与回流证据')
+  if(Object.keys(b.paths).length){
+   table(['源 → 终点','线长 mm','过孔','电阻 mΩ','回流证据'],Object.entries(b.paths).map(([pin,r])=>[r.source+' → '+pin,r.mm.toFixed(2),r.vias,r.r_mohm.toFixed(2),r.ground_pair.length?'同片地铜':'待核']))
+   if(b.forward_mv)table(['引脚','假设 mA','正向压降 mV'],Object.entries(b.forward_mv).map(([p,v])=>[p,b.loads_ma[p],v.toFixed(4)]))
+   add(view,'p','从稳压器输出沿实际线宽和过孔追踪，20 °C，假设孔铜 20 µm。回流按两端独立过孔和相同底层地铜核对。')
+   if(b.plane?.paths){
+    add(view,'h3','Gerber 底层地铜 · 两端孔盘间的独立直流估算')
+    table(['对应电源脚','接地引脚','地铜 mΩ','网格差异'],Object.entries(b.plane.paths).map(([p,r])=>[p,b.paths[p].ground_pins.join(' ↔ '),r.stable?r.mohm[1].toFixed(3):'待复核',r.difference_pct===null?'未收敛':r.difference_pct+'%']))
+    for(const [p,r] of Object.entries(b.plane.paths))if(r.neck){
+     const n=r.neck
+     add(view,'p',p+' 回流 · '+(n.nearby_pads.length?n.nearby_pads.join(' / ')+' 附近，':'')+'已保存的填充区宽约 '+n.width_mil+' mil。'+(n.gerber_width_mil?'计入 Gerber 描边后约 '+n.gerber_width_mil+' mil。':'Gerber 局部宽度待核。')+'坐标 '+n.xy_mil.join(', ')+' mil。','alert')
+    }
+    add(view,'p','用 '+b.plane.pitches_mil.join(' / ')+' mil 网格分别估算。两次均连通且相差不超过 10% 才显示细网格值。未计孔壁、引出线及并联层，不能直接与正向压降相加。')
+   }
+  }else add(view,'p','没有可确认的单源树形供电网。')
+ }else{
+  add(view,'h2','原生器件库与模型覆盖')
+  table(['位号','料号','数值','模型'],panel.map(([r,o])=>[r,o.mpn||o.code||'—',o.value||'—',roles[o.role]]))
+ }
+ $('sources').replaceChildren()
+ add($('sources'),'p',c?c.tool+' · '+c.utc:'未进行专业版复查')
+ if(b.plane?.gbl_sha256)add($('sources'),'p','GBL · '+b.plane.utc+'　SHA-256 '+b.plane.gbl_sha256)
+ for(const [key,val] of Object.entries(b.rules||{}))add($('sources'),'p',(key==='final'?'终检':'原理图')+'适用模块　'+Object.keys(val.modules).join(' / ')+'。这里只记录分类，未判定阶段验收。')
+ for(const [key,val] of Object.entries(b.sources))add($('sources'),'p',key+'　'+val,'mono')
+ for(const e of Object.values(data.evidence))add($('sources'),'p',e.citation+'　'+e.url+'　SHA-256 '+e.sha256)
+}
+draw()
+</script></body></html>

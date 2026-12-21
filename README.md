@@ -16,6 +16,16 @@
 
 五份解压工程均已在专业版 4.1.128 中核对 P1 和 PCB1。PCB 均为 0 错误、0 飞线。A 有 1 条原理图警告，B 两版各有 4 条。所有工程暂缓投板。[打包、打开与复验说明](docs/跨板验证.md)
 
+## 同样通过 DRC，供电回路有什么区别？
+
+[打开五份工程的电气评审](review/electrical-suite.html) · [检查你自己的工程](docs/跨工程电气评审.md) · [原生 CLI 记录](evidence/electrical-suite-cli.json)
+
+在「逐脚去耦」中从 B Codex 切换到 B R2。原 B 的 VBAT 和 VDD_3 都指向 C1，B R2 的 VBAT 有独立的 C10。再看「供电与回地」，两版的 U1.36 回流估算均对网格敏感。[查看 J2 两脚间的剖面](review/b-return-neck.png)，底层填充区约 0.94 mil，计入 Gerber 描边后约 8.94 mil。
+
+[![在 B、B R2 与 Pulse R2 之间切换，查看去耦、晶振、稳压器和回流](review/electrical-suite.gif)](review/electrical-suite.html)
+
+解压后可直接打开 HTML。要检查其他单板单页工程，安装下方依赖后执行 `python tools/electrical.py 你的工程.eprj3 --out ../新报告`。加 `--live` 可在专业版临时副本中复查支持的目录结构。配合 `--plane` 使用重铺后导出的底层 Gerber 估算地铜两端电阻。
+
 ## B R2 · 标称 1 A，为什么先看 500 mA？
 
 [打开电气评审](review/b-electrical.html) · [计算过程与原厂依据](examples/B_STM32_R2/ELECTRICAL.md) · [逐段数据](examples/B_STM32_R2/evidence/electrical.json)
@@ -71,7 +81,7 @@
 **两版均通过 10 组设计检查，投板仍暂缓。** 原理图和 PCB 的 CLI 复查均为零错误、零警告，飞线为零。仍需确认 [USB-C 插合、RGB 亮度与钢网、按键覆盖、稳压电容有效容量](examples/F_Pulse_R2/PREFLIGHT.md)。固件已编译，样机未测。
 
 ```sh
-python -m pip install Pillow "shapely>=2,<3"
+python -m pip install Pillow "shapely>=2,<3" scipy
 python tools/project_gate.py examples/F_Pulse_R2 --recompute
 python tools/pulse_preflight.py --r2 --check
 python tools/build_review.py --check
@@ -192,10 +202,10 @@ python tools/judge_demo.py
 
 ## 离线测试
 
-在仓库根目录运行以下命令。完整测试共 119 项，几何复算使用 Shapely 2.x。
+在仓库根目录运行以下命令。完整测试共 144 项，几何与地铜复算使用 Shapely 2.x 和 SciPy。
 
 ```bash
-python -m pip install Pillow "shapely>=2,<3"
+python -m pip install Pillow "shapely>=2,<3" scipy
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
@@ -212,8 +222,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 9 | 跨板核对 | `python tests/test_transfer.py` | 12 项，含线宽、铜路和解压核验 |
 | 10 | B R2 修订与交付 | `python tests/test_b_revision.py` | 12 项，含供电旁路、晶体参考铜、BOM、动图和失败保护 |
 | 11 | B R2 电气估算 | `python tests/test_b_electrical.py` | 15 项，含晶振增益、稳压器、铜阻、共享支路和生产阻断 |
+| 12 | 跨工程电气评审 | `python tests/test_electrical.py` | 25 项，含位号与网络改名、器件匹配、地铜开槽、证据绑定和报告保护 |
 
-案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～11 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
+案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～12 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
 
 ## 实战与开发资料
 

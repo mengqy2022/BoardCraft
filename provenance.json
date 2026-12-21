@@ -150,10 +150,18 @@
       "item": "B R2 电气模型与交互评审",
       "detail": "复用 B R2 原生资料，增加 HSE 负载与标称增益、AMS1117 压差与结温、供电直流路径与共享负载估算。设计保持不变，工程仍待验收。",
       "evidence": ["tools/b_electrical.py", "tests/test_b_electrical.py", "examples/B_STM32_R2/evidence/electrical-cli.json", "examples/B_STM32_R2/evidence/electrical.json"]
+    },
+    {
+      "date": "2026-12-21",
+      "item": "跨工程电气评审与单板报告",
+      "detail": "五份原生工程逐一在专业版临时副本复核。增加精确器件匹配、供电与地铜估算、有效容量点、报告和反例测试。未更改原始工程，未放行生产。",
+      "evidence": ["evidence/electrical-suite-gate.json", "evidence/electrical-suite-cli.json", "evidence/electrical-suite.json", "evidence/electrical-planes/", "tests/test_electrical.py"]
     }
   ],
   "public_review": {
     "date": "2026-12-21",
+    "suite_review": "review/electrical-suite.html",
+    "suite_verification": "python tools/electrical.py --check",
     "electrical_review": "review/b-electrical.html",
     "electrical_verification": "python tools/b_electrical.py --check",
     "projects": "review/projects.html",

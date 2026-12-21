@@ -4,6 +4,16 @@
 
 Extract the entire archive. In JLCEDA Pro, open the local `.eprj3` file with its sibling `sch` and `pcb` directories intact. Start with Pulse R2. Run `python tools/package_pulse.py --native ../Native.zip` to export five projects, or use `--transfer` for the full A/B and Pulse review. All five extracted projects opened in Pro 4.1.128. PCB DRC errors and ratlines were zero. A has one schematic warning. Both versions of B have four each. Fabrication remains on hold.
 
+## What does a clean DRC miss?
+
+[Compare five native projects](review/electrical-suite.html) · [Inputs and engineering limits](docs/跨工程电气评审.md) · [Archived CLI checks](evidence/electrical-suite-cli.json)
+
+Switch between the original B and B R2 to see which capacitor serves VBAT. Both revisions have a mesh-sensitive return near U1.35. The report flags it for review. It also distinguishes the AP2112 on Pulse from the AMS1117 on B and skips the crystal calculation when HSE is unconnected.
+
+[![Capacitors, HSE, thermal estimates and return paths](review/electrical-suite.gif)](review/electrical-suite.html)
+
+Run `python tools/electrical.py --check` to replay all five reports. Use `python tools/electrical.py path/to/board.eprj3 --out ../new-report` for a single-board, single-sheet project. Add `--live` to recheck a compatible Main/P1 and PCB1 project through the professional CLI. Use `--live --plane` for a DC sheet estimate based on its bottom Gerber. All reports remain on hold for fabrication.
+
 [Try the B R2 electrical review](review/b-electrical.html) · [Models and references](examples/B_STM32_R2/ELECTRICAL.md)
 
 Compare 27 regulator scenarios, 24 crystal load combinations and eight positive supply paths from the native PCB. At 5 V, 500 mA and 25 °C ambient, the datasheet thermal model estimates 137 °C junction temperature. Actual current and thermal resistance remain unverified. Run `python tools/b_electrical.py --check` offline. The production gate still returns 2.
@@ -27,7 +37,7 @@ Start with [Pulse R2](examples/F_Pulse_R2/README.md), an original two-layer STM3
 **Fabrication on hold.** The [CLI recheck](examples/F_Pulse_R2/evidence/live-cli.json) matched all 140 logical pins with no schematic or PCB DRC findings and no unrouted connections. All 24 targeted pads now match the [drawing profiles](docs/封装图纸核对.md). The other 32 parts are outside that comparison. [Four groups](examples/F_Pulse_R2/PREFLIGHT.md) remain open for USB-C fit, RGB brightness and stencil, switch assembly and effective capacitance. The firmware was cross-compiled. Physical operation is unverified.
 
 ```sh
-python -m pip install Pillow "shapely>=2,<3"
+python -m pip install Pillow "shapely>=2,<3" scipy
 python tools/project_gate.py examples/F_Pulse_R2 --recompute
 python tools/pulse_preflight.py --r2 --check
 python tools/build_review.py --check
@@ -111,10 +121,10 @@ Use `python tools/contest_audit.py pins netlist.json inventory.json` before layo
 
 ## Offline tests
 
-Run from the repository root with Python 3.10 or later. The full suite contains 119 tests. Geometry replay uses Shapely 2.x.
+Run from the repository root with Python 3.10 or later. The full suite contains 144 tests. Geometry and DC sheet replay use Shapely 2.x and SciPy.
 
 ```bash
-python -m pip install Pillow "shapely>=2,<3"
+python -m pip install Pillow "shapely>=2,<3" scipy
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
@@ -131,8 +141,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 9 | Cross-board evidence | `python tests/test_transfer.py` | 12 cases covering power width, connectivity and export |
 | 10 | STM32 B R2 | `python tests/test_b_revision.py` | 12 cases covering supply paths, crystal reference, BOM and delivery failures |
 | 11 | B R2 electrical review | `python tests/test_b_electrical.py` | 15 cases for HSE, LDO, copper losses, shared sections and archive checks |
+| 12 | Cross-project electrical review | `python tests/test_electrical.py` | 25 cases for renamed devices, topology, slot handling, evidence and output integrity |
 
-Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–11 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
+Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–12 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
 
 ## Project history and attribution
 
