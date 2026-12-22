@@ -4,7 +4,7 @@
 
 ## 一句话结论
 
-**easyeda-cli 不要求离线或半离线。** 客户端三种运行模式（ONLINE / HALF_OFFLINE / OFFLINE）**全部支持 CLI**（桌面客户端 v4.1.70+）。"进入半离线模式"从来不是 CLI 前提；`open --headless true` 可以在后台无界面运行。本机之所以需要人为打开一次客户端，是**安全策略导致的冷启动阻断**，不是技能设计约束。
+桌面版支持原生 CLI。保留当前模式即可，检查无需切到半离线。客户端是否已运行与能否创建无界面会话需要分别验证。两种宿主的复测记录见第 3 节，后续开发见 [P0.3](workbuddy-same-project/P0.3.md)。
 
 ## 1. 官方"运行模式"：只有 3 种
 
@@ -28,8 +28,8 @@
 
 | 字段 | 含义 |
 | --- | --- |
-| `connected:true` | 至少有一个编辑器窗口在跑 |
-| `connected:false` | 无编辑器窗口 |
+| `connected:true` | 当前 CLI 服务可达，具体窗口另查 session list |
+| `connected:false` | 本次未连上服务，尚未测试能否启动 |
 
 **不需要窗口也能跑的命令**：`--help`、`doctor`、`doc api`、`doc format`、`format validate`。
 本项目 `tools/eda_cli.py` 的原生格式门禁就属于这一类，客户端未连接时照样可用。
@@ -54,7 +54,9 @@
 
 见 2.1。这一层是"完全不打开客户端也能干活"的真实边界——能做格式校验、文档查询、帮助，不能做 DRC/网表/画布类 invoke。
 
-## 3. 本机实测（2026-12-22 09:43）
+## 3. 同一台电脑的两次实测
+
+### WorkBuddy · 2026-12-22 09:43
 
 ```
 lceda-pro doctor        → {"ok":true,"value":{"endpoint":"JLCEDAPro77507ed2","connected":false,...}}
@@ -63,27 +65,19 @@ lceda-pro mode query    → SPAWN_OWNER_FAILED: Failed to spawn the server copy:
 lceda-pro session list  → []
 ```
 
-同时 `mode query` 触发：`PROGRAM BLOCKED BY SECURITY POLICY — WMIC.exe (C:\WINDOWS\System32\wbem\WMIC.exe)` 在 Program Blacklist，工具明确提示"cannot be approved or bypassed from the current command"，需用户到 **Security Center → Command Security → Program Blacklist** 自行移除。
+这次 WorkBuddy 的 `mode query` 同时出现了 WMIC.exe 被宿主策略拒绝的提示。保留原始观察，现有证据不足以断言所有 CLI 命令都依赖该程序。客户端已运行时，WorkBuddy 此前已完成临时无界面会话的 P0.2 检查。
 
-**结论**：CLI 冷启动需要 spawn server copy（内部调用 WMIC.exe），在本机被安全策略硬拦，因此 `open --headless true` 这条"零人为操作"路径当前走不通。用户手动开一次 GUI 客户端后，`doctor` 变 `connected:true`，此后 `open --headless true` 与全部 `invoke` 均可后台静默执行——P0.2 的两次首检 DRC、泪滴重建、重铺、保存关闭、重开终检、Gerber 导出共 6 次以上 invoke 全部无界面完成，无需任何中途人为操作。
+### Codex · 2026-12-22 09:51
 
-## 4. 纠正此前交接口径
+使用 JLCEDA Pro 4.1.128.eafc08c8 原生 CLI 和 [临时副本流程](../tools/live_pulse.py)。起始 doctor.connected=false，完成源文件格式检查后，直接用 open --path 指向临时工程入口并指定 --headless true。候选 26 原理图和 PCB 均无报错，零飞线。清理后 doctor.connected=false。未运行 mode switch，未调整任何安全策略。这只验证了 Codex 的运行环境。
 
-此前多份状态说明把"打开客户端 + 进入半离线模式"写成 CLI 的必要条件，**不准确**，准确口径为：
+## 4. WorkBuddy 复测
 
-1. "半离线模式"不是 CLI 前提，只影响数据目录与云/团队服务可用性。
-2. "打开客户端"是**本机环境兜底**（WMIC 黑名单 + EPERM），不是技能要求。
-3. 只要客户端进程在跑或 headless 冷启动可用，全流程可无人值守。
+1. 在共享工作区打开 `engineering/notes/workbuddy-p03/README.md`，先进行版本、依赖和格式预检。未连接时，按宿主允许的方式测试正常的 open 命令。无需先调用 mode query。
+2. 若宿主拒绝启动，记录命令、错误码及运行环境，标记该项 BLOCKED。可在已有客户端上另开自己的无界面副本，单独记录已有服务下的结果。保留现有安全策略，不循环重试。
+3. 回报实际启动状态、版本、受检项目摘要、DRC 及飞线、证据路径和会话清理结果。配置可复用，宿主权限不会随配置移交。
 
-## 5. 若要实现真正零人为操作（按代价排序）
-
-| 方案 | 操作 | 代价/风险 |
-| --- | --- | --- |
-| A（推荐，零策略改动） | 保持客户端进程常驻一次（登录即可），其余全部 `open --headless true` + `invoke` | 仅一次人为；已验证可用 |
-| B（完全无人） | 用户到 Security Center → Command Security → Program Blacklist 移除 `WMIC.exe`，之后 `lceda-pro open --path <...> --headless true` 冷启动 | 放宽本机安全策略，WMIC 为系统组件，需用户自行权衡 |
-| C（换宿主） | 在不受该黑名单约束的环境跑 CLI（如 CI 容器/另一台机器） | 需另配 EDA 客户端与授权 |
-
-## 6. 操作口径速查
+## 5. 操作口径速查
 
 ```bash
 CLI="E:/Software/lceda-pro/lceda-pro.exe"

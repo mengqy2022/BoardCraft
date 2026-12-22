@@ -1,5 +1,10 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · P0.3 自动验收可靠性与反例验证交接
+
+- Codex 复核候选 26 的几何、原生 DRC 和底层 Gerber，确认局部收益。新增 [WorkBuddy 任务书](handoff/workbuddy-same-project/P0.3.md)，明确错版首检、过孔漏检和空返回值的反例及回归要求。修复待执行。
+- 更新 [CLI 运行说明](handoff/CLI运行模式口径.md)，分别记录 Codex 冷启动和 WorkBuddy 已连接时的实测。生产继续 HOLD。
+
 ## 2026-12-22 · P0-Pulse-R2-BLUE · P0.1 修复 + P0.2 完整 EDA 验收（回交 Codex）
 
 - 合入 Codex 验证的原生格式修复补丁；新增 `tools/eda_cli.py`（原生格式强制门禁、headless 冷启动、invoke/session，检查嵌套 `value.ok` 与 `summary.error`）与 7 项回归。
