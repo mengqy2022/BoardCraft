@@ -1,5 +1,14 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · P0.3-04 关闭 `counts_collision_mutated_pcb`（上游首检内容摘要契约）
+
+- 用户指令「把 counts_collision_mutated_pcb 也一起修了」。根因确认：上游 `eda_first_pass.js` 的 `value` 只有 `pcb_uuid / counts / drc / rat / ok`，无内容摘要；`bind` 的外层 `pcb_sha256` 由工具自算，故「改一条 LINE 坐标、计数不变」后旧首检可重新绑定内容已变的 PCB（红队 T2 记为 FALSE_PASS）。
+- 上游契约：新增 `tools/first_pass_probe.py` 宿主侧 **seal**，CLI 返回后把被检查 PCB 字节的 SHA-256 写入 `value.pcb_sha256`（先核 uuid/counts，已有摘要时拒绝异版或畸形值，幂等）；EDA 内 `getDocumentSource()` 是裁剪视图，摘要由宿主侧产出而非 JS。
+- 门禁：`tools/blue_teardrop_rebuild.py` 的 `_verify_envelope` 强制 `value.pcb_sha256` 为 64 位小写 hex 且等于输入 PCB 摘要，否则 `inner_sha_missing` / `inner_sha_mismatch`；bind/validate 双向生效。`SCHEMA` 仍 `p03-first-pass-v1`，该字段现为必需。
+- 回归：两个首检夹具注入合法摘要；`tests/test_p03_gates.py` 新增 10 项（counts_collision 反例、摘要缺失/错值/格式、seal 正例及 `FirstPassSealGate` 5 项）。全套 **231 项 OK**，独立副本 231 项 OK、0 ERROR；规则门禁、`quality.py --check`（83/83、veto []、HOLD）、`electrical.py --check`（140 pins、5 paths、HOLD）通过。
+- 新契约探针 `runs/P0-Pulse-R2-BLUE/20261222-1650-counts-collision/`：`counts_collision_mutated_pcb` 由 FALSE_PASS 转 **rejected `inner_sha_mismatch`**，未 seal 的历史捕获被 `inner_sha_missing` 拒绝，合法 seal→bind→rebuild 正例通过，`overall=PASS`、`false_pass=[]`。旧红队脚本使用未 seal 的历史捕获，新契约下 teardrop 段被阻断，属预期，未改写历史证据。
+- 边界：本轮为自测、非独立复核；CLI live 仍被 `WMIC.exe` 黑名单阻断，未取得真实 EDA 首检/live DRC；V07/V09、`ranking_blockers`、preflight 四组、共同制造条件、BLUE 场求解与实测未验证。生产 HOLD、不排名、分差 null；候选 26、原版、全局 Skill、安全策略未改。
+
 ## 2026-12-22 · 实例 E evidence 全目录行尾对齐（用户授权把其余 21 个一起改）
 
 - 用户指令「先按行尾对齐，把 21 个也一起改」。动手前扫描仓库内 121 处文件名引用，**无一处包含这些文件的 SHA-256**（均为路径/描述性引用），唯一哈希锚点 `verification-1216.json` 的两个核验文件已在上一轮修复集合内，故改行尾不会破坏已入库校验。

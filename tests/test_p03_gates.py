@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import eda_cli
 import gerber_consistency as gc
 import blue_teardrop_rebuild as bt
+import first_pass_probe as fp
 from contest_pins import sha
 
 # All evidence lives inside this repository so the suite also runs in a
@@ -322,6 +323,123 @@ class TeardropGate(unittest.TestCase):
         self.assertFalse(out.exists())
         r = bt.rebuild(PCB_PRE, self.bound, out, project=PRJ_C26)
         self.assertEqual(r["added"], 5)
+
+    def _mutated_pcb(self):
+        """Same feature counts, different content (redteam T2 construction)."""
+        p = self.tmp / "mutated.epcb2"
+        lines = PCB_PRE.read_text(encoding="utf-8-sig").splitlines()
+        for i, l in enumerate(lines):
+            if '"type":"LINE"' in l and "||" in l:
+                head, body = l.split("||", 1)
+                b = json.loads(body.rstrip("|"))
+                if "startX" in b:
+                    b["startX"] = b["startX"] + 1
+                    lines[i] = head + "||" + json.dumps(b, separators=(",", ":")) + "|"
+                    break
+        else:
+            self.fail("no LINE record found in fixture")
+        p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        self.assertEqual(bt._counts(p), bt._counts(PCB_PRE))  # counts collision
+        self.assertNotEqual(sha(p), sha(PCB_PRE))
+        return p
+
+    def test_counts_collision_mutated_pcb_bind_rejected(self):
+        """P0.3-04: old first pass cannot be re-bound to a content-mutated PCB."""
+        p = self._mutated_pcb()
+        with self.assertRaises(bt.GateBlocked) as ex:
+            bt.bind_first_pass(p, FP_B, PRJ_C26, self.tmp / "launder2.json")
+        self.assertEqual(ex.exception.code, "inner_sha_mismatch")
+        self.assertFalse((self.tmp / "launder2.json").exists())
+        with self.assertRaises(bt.GateBlocked):
+            bt.validate_first_pass(p, self.bound, project=PRJ_C26)
+        out = self.tmp / "mutated_out.epcb2"
+        with self.assertRaises(bt.GateBlocked):
+            bt.rebuild(p, self.bound, out, project=PRJ_C26)
+        self.assertFalse(out.exists())
+
+    def test_missing_inner_sha_blocked(self):
+        p = self._tamper("nosha", lambda v: v.pop("pcb_sha256", None))
+        with self.assertRaises(bt.GateBlocked) as ex:
+            bt.validate_first_pass(PCB_PRE, p, project=PRJ_C26)
+        self.assertEqual(ex.exception.code, "inner_sha_missing")
+
+    def test_inner_sha_mismatch_blocked(self):
+        p = self._tamper("wrongsha", lambda v: v.update(pcb_sha256=sha(PCB_A)))
+        with self.assertRaises(bt.GateBlocked) as ex:
+            bt.validate_first_pass(PCB_PRE, p, project=PRJ_C26)
+        self.assertEqual(ex.exception.code, "inner_sha_mismatch")
+
+    def test_inner_sha_bad_format_blocked(self):
+        for name, bad in (("shortsha", "abc"), ("uppersha", "A" * 64),
+                          ("prefixsha", "sha256:" + sha(PCB_PRE))):
+            with self.subTest(name=name):
+                p = self._tamper(name, lambda v, b=bad: v.update(pcb_sha256=b))
+                with self.assertRaises(bt.GateBlocked) as ex:
+                    bt.validate_first_pass(PCB_PRE, p, project=PRJ_C26)
+                self.assertEqual(ex.exception.code, "inner_sha_missing")
+
+    def test_sealed_envelope_binds_cleanly(self):
+        """Recovered input: a properly sealed envelope still binds and rebuilds."""
+        sealed = self.tmp / "sealed.json"
+        r = fp.seal(PCB_PRE, FP_B, sealed)
+        self.assertEqual(r["pcb_sha256"], sha(PCB_PRE))
+        bound = self.tmp / "bound_sealed.json"
+        bt.bind_first_pass(PCB_PRE, sealed, PRJ_C26, bound, utc="2026-12-22T02:00:00Z")
+        out = self.tmp / "sealed_out.epcb2"
+        self.assertEqual(bt.rebuild(PCB_PRE, bound, out, project=PRJ_C26)["added"], 5)
+
+
+class FirstPassSealGate(unittest.TestCase):
+    """The upstream producer of value.pcb_sha256 must not seal a wrong revision."""
+
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.tmp = Path(self.td.name)
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def _capture(self, name, mutate=None):
+        raw = FP_B.read_text(encoding="utf-8-sig").splitlines()
+        idx = next(i for i, l in enumerate(raw) if l.startswith('{"ok"'))
+        d = json.loads(raw[idx])
+        if mutate:
+            mutate(d["value"])
+        raw[idx] = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+        p = self.tmp / name
+        p.write_text("\n".join(raw) + "\n", encoding="utf-8")
+        return p
+
+    def test_seal_produces_matching_digest(self):
+        out = self.tmp / "sealed.json"
+        r = fp.seal(PCB_PRE, self._capture("raw.json", lambda v: v.pop("pcb_sha256", None)), out)
+        self.assertEqual(r["pcb_sha256"], sha(PCB_PRE))
+        d = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(d["value"]["pcb_sha256"], sha(PCB_PRE))
+        with self.assertRaises(bt.GateBlocked):
+            bt.validate_first_pass(PCB_PRE, out, project=PRJ_C26)  # unbound, not a bind record
+
+    def test_seal_idempotent_on_already_sealed(self):
+        out = self.tmp / "again.json"
+        r = fp.seal(PCB_PRE, FP_B, out)
+        self.assertEqual(r["pcb_sha256"], sha(PCB_PRE))
+
+    def test_seal_rejects_wrong_revision(self):
+        with self.assertRaises(bt.GateBlocked) as ex:
+            fp.seal(PCB_A, FP_B, self.tmp / "wrong.json")
+        self.assertIn("counts", ex.exception.code)
+
+    def test_seal_refuses_foreign_existing_digest(self):
+        cap = self._capture("foreign.json", lambda v: v.update(pcb_sha256=sha(PCB_A)))
+        with self.assertRaises(bt.GateBlocked) as ex:
+            fp.seal(PCB_PRE, cap, self.tmp / "no.json")
+        self.assertEqual(ex.exception.code, "inner_sha_mismatch")
+
+    def test_seal_refuses_malformed_existing_digest(self):
+        cap = self._capture("bad.json", lambda v: v.update(pcb_sha256="xyz"))
+        with self.assertRaises(bt.GateBlocked) as ex:
+            fp.seal(PCB_PRE, cap, self.tmp / "no.json")
+        self.assertEqual(ex.exception.code, "inner_sha_format")
 
 
 if __name__ == "__main__":

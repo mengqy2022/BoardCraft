@@ -18,14 +18,23 @@ A bound record is the CLI envelope wrapped with an identity block::
      "pcb_sha256": "<sha256 of the PCB bytes that were checked>",
      "cli_version": "4.1.128.eafc08c8",
      "envelope": {"ok": true, "value": {"ok": true, "drc": [],
-                                         "rat": {"total": 0, "listed": 0}, ...}}}
+                                         "rat": {"total": 0, "listed": 0},
+                                         "pcb_sha256": "<same digest>", ...}}}
 
-The input SHA-256 is what distinguishes two revisions that share a PCB UUID.
+The outer SHA-256 is what distinguishes two revisions that share a PCB UUID.
+Since P0.3-04 the *inner* ``value.pcb_sha256`` is mandatory as well: it is
+produced by ``first_pass_probe.seal`` from the exact bytes the CLI checked.
+Aggregate ``counts`` cannot express "same counts, different content", so
+bind/validate cross-check the inner digest in both directions to close the
+``counts_collision_mutated_pcb`` hole (an old envelope re-bound to a mutated
+PCB).  The outer digest alone is insufficient because ``bind`` computes it
+from whatever PCB it is handed.
 """
 import argparse
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
@@ -34,6 +43,7 @@ from contest_pins import attrs, native, records, require, sha
 SCHEMA = "p03-first-pass-v1"
 STAGE = "first_pass_before_teardrop"
 CLI_VERSION = "4.1.128.eafc08c8"
+SHA_RE = re.compile(r"[0-9a-f]{64}")
 
 
 class GateBlocked(Exception):
@@ -127,9 +137,11 @@ def _verify_utc(utc):
 def _verify_envelope(pcb, env, project=None):
     """Make sure the CLI result itself describes the PCB we are about to edit.
 
-    The outer binding block is only a label; the inner uuid and feature counts
-    are the evidence produced by the CLI.  Cross-checking both directions is
-    what stops a raw first pass from A being relabelled as B.
+    The outer binding block is only a label; the inner uuid, content digest
+    and feature counts are the evidence produced by the CLI.  Cross-checking
+    both directions is what stops a raw first pass from A being relabelled as
+    B, or an old first pass being re-bound to a PCB whose content changed
+    without changing any count (counts_collision_mutated_pcb).
     """
     if not isinstance(env, dict) or env.get("ok") is not True:
         raise GateBlocked("CLI envelope top-level not ok", "envelope_not_ok")
@@ -143,6 +155,16 @@ def _verify_envelope(pcb, env, project=None):
         raise GateBlocked("missing inner pcb_uuid in CLI result", "inner_uuid_missing")
     if inner != ident["pcb_uuid"]:
         raise GateBlocked("inner pcb_uuid does not match input PCB", "inner_uuid_mismatch")
+
+    digest = value.get("pcb_sha256")
+    if not isinstance(digest, str) or not SHA_RE.fullmatch(digest):
+        raise GateBlocked(
+            "missing/malformed CLI pcb_sha256: first pass must be sealed by "
+            "first_pass_probe", "inner_sha_missing")
+    if digest != ident["pcb_sha256"]:
+        raise GateBlocked(
+            "CLI pcb_sha256 does not match input PCB bytes (wrong revision)",
+            "inner_sha_mismatch")
 
     declared = value.get("counts")
     if not isinstance(declared, dict):
