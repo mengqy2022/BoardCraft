@@ -1,5 +1,96 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 23:20 · P0-4 提交推送与全套回归环境闭合
+
+- 用户「交接工作，并且完成下一步的优化」。按 23:08 交接段与 ROADMAP「下一阶段建议（P1-1 后更新）」判定本轮做 **P0-4 提交推送积压交付**，并闭合 22:40 起悬置的全套回归复现缺口；**不进入 P1 功能开发**。
+- **回归环境根因与固化口径**：默认 `python` 3.13.14 不含 shapely，`E:/Temp/BoardCraftGeometry` 的扩展是 `cp314-win_amd64`（ABI 不匹配，此前 7 个 loader ImportError + 2 个 FAIL）；`D:/software/FreeCAD 1.1/bin/python.exe` 为 Python 3.11.14 + shapely 2.2.0（P0 离线复算原环境）。用它复放 `unittest discover -s tests -p "test_*.py"`：**244 项 OK、0 ERROR（84.708s）**，未改任何工具/测试源码即闭合「全套 244 项回归未复现」。后续接手统一用该解释器跑几何/质量/电气类门禁，勿用 `PYTHONPATH=E:/Temp/BoardCraftGeometry` 配 3.13 解释器。
+- **同环境门禁复放**：规则门禁 OK、V09 六类门禁 OK、closure 门禁 OK（4 组 16 项 `{'closed':6,'partial':2,'blocked':8}`、无伪造关闭、expected exit 2）、`pulse_preflight.py --r2 --require-ready` 实测退出 **2**、`quality.py --check` 与 `electrical.py --check` 通过且 `production HOLD`。V07/V09 证据包、`PCB_STAGE_FINAL.json` 与 `preflight_closure.json` 的字节与 SHA 未改。
+- **提交推送**：代码笔 `0814a03` 合入 `tools/check_v09_review.py`、`tools/check_preflight_closure.py` 与两份自包含回归测试（4 文件 960 行）；本笔文档笔（CHANGELOG、ROADMAP）一并推送到 `origin/main`。根仓库按约定仅本地提交（无 remote）。21:42～23:08 积压的文档口径与新工具全部落盘。
+- 边界不变：生产 HOLD、不排名、分差 null；U1/U2 仍 `awaiting_original`、C1b 严格口径；preflight 四组实质关闭需 6 类责任方输入，BLUE 近端回流场求解、实测/EMC 认证/热实测/DFM、共同制造条件、材料授权与 `SOURCES.md` 澄清、组织意义独立复核仍待处理。未改候选 26/原版/工程 PCB/`preflight.json`/全局 Skill/安全策略，未调 EDA 写操作、未构造 attestation。
+- 下一步：责任方原件入 `inbox/U1|U2/` 并照 `inbox/ATTESTATION_GUIDE.md` 填 `attestation.json` → `apply_batch1.py` dry-run → `--apply`；之后批次 2（③ ④）、批次 3（⑤）；证据齐全前不排名、不计算分差、不放行生产。
+
+## 2026-12-22 22:40 · 批次 1 外部输入补齐（① ② ⑥，U1/U2/C1b 未伪造关闭）
+
+- 用户「先执行批次 1，①②⑥ 先关 U1/U2/C1b」。正在使用 boardcraft-contest v1.0.0（底座 boardcraft v3.0.2）；适用制造核验与证据归档 / P1-1 批次 1。证据入口 `../../../runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/README.md`、`verdict.json`（`EXECUTED_NO_FABRICATED_CLOSURE`）。
+- **U1 / U2 不能由执行方关闭**：两者 `evidence_type=supplier_confirmation` 属高信任类，关闭需责任方原件 + `attestation{signer,date,original_sha256}`，`blocked` 不得携带 attestation；代签、用 OCR/公开器件页/设计复算冒充书面确认或把 partial 写 closed 均为契约禁止捷径。本轮改为产出三份可直接发出的正式请求作业单（① 厂家 2.60 mm 基线定义与配合尺寸 4 问；② 板厂镀后成品槽宽公差与能力版本 4 问；⑥ 剩余缺口与关闭口径）、`batch1_inputs_manifest.json` 槽位、`inbox/` 收件目录与 `apply_batch1.py`（dry-run 默认；`--apply` 校验原件 SHA 与 attestation 后回填契约、重放门禁、失败回滚原字节）。
+- **⑥ 实质进展**：从 Samsung 官方 weblib 规格书页内嵌 `datasheetData` 抽取两个精确 BOM 料号族的**逐点**曲线——`CL21A475KAQNNNE`（族 `CL21A475KAQNNN`，DCBias 111 点，0–25 V，5.25 V 插算 DeltaC 约 **-33.96%**）与 `CL21A106KAYNNNE`（121 点，3.37 V 约 **-31.40%**），另含 TCC/ACVolt/RippleCurr/|Z|_R；条件 1 kHz/1 Vrms/25 °C、DeltaC(%)。源页面 HTML、抽取脚本 `extract_official_curves.py` 与 `c1b_official_curves.json` 留 SHA-256，检索过程与能证明/不能证明写入 `web_search_results.json`。第三方托管规格书 PDF 的 DC Bias 是 "Sample: X5R 10uF, 6.3V" 示例曲线，已明确不能用于本 BOM 插算。
+- **C1b 仍不擅自 closed**：缺独立老化（aging）逐点系列、精确封装码 `...E` 归属族数据的官方确认，且官方页标注族级典型数据、仅供设计参考、可变更；按验收口径需用户当次决策是否接受「族级官方逐点数据 + 老化项列为 open caveat」（接受则 `--apply --accept-c1b` 一键关闭，datasheet 类不需 attestation）。铁律不变：不得用该数据直接填 `preflight.json` 的 `effective_uf`，不得据此关闭 `C1c` 等 measurement 类判据。
+- 验证：closure 门禁 OK（4 组 16 项、`{'blocked': 8, 'closed': 6, 'partial': 2}`、无伪造关闭、expected exit 2）、规则门禁 OK、`pulse_preflight.py --r2 --require-ready` 实测退出 2、dry-run `can_close` 三项全 false、纯标准库定向单测 10/10 与 3/3 OK。**全套 244 项回归本轮未复现**：当前 `python` 3.13.14 与 `E:/Temp/BoardCraftGeometry` 的 `cp314` shapely 扩展 ABI 不匹配（7 个 loader ImportError、2 个 FAIL，quality/electrical `--check` 报 `No module named shapely`），属环境问题非代码回归；本轮未改 `contest/BoardCraft` 任何工具/测试源码，待恢复匹配 Python 3.14 环境后重跑。
+- 边界（22:56 更新）：按用户「C1b 严格口径」决策，22:56 仅向 `preflight_closure.json` 追加 C1b 官方曲线 evidence、收窄 `remaining` 与 `batch1_updates`（status 仍 partial、status_counts 6/2/8、expected exit 2 不变，契约 SHA `bfec9775…` → `bb922d51…`），并同步 manifest binding 与 verdict 的 `closure_change`；`register_c1b_evidence.py` 幂等可复放、门禁失败回滚，改前快照留存。未改 `preflight.json`、`bom.json`、`purchase.csv`、工程 PCB、工具源码、全局 Skill 与安全策略；未调 EDA 写操作、未构造任何 attestation；设计复算、公开资料入口与厂家典型数据不构成共同制造条件或实测。生产 HOLD、不排名、分差 null、**未提交、未推送**。下一步：① ② 签署原件入 `inbox/` 后回填；⑥ 保持严格口径继续补老化逐点系列与精确封装码归属确认；之后才批次 2（③ ④）、批次 3（⑤），或先做 P0-4 提交推送（需当次确认）。**23:05 补（U1/U2 attestation 模板）**：新增 `inbox/U1/attestation.template.json`、`inbox/U2/attestation.template.json` 与 `inbox/ATTESTATION_GUIDE.md`（4 步填写、`sha256sum` 求法、字段校验规则、报错对照、铁律）；发现并修正 `apply_batch1.py` 槽位口径不一致——原按输入 id 查 `inbox/1|2/`，与 manifest/作业单/README/HANDOFF 全写 `inbox/U1|U2/` 冲突，改为按判据 id，`--apply` 逻辑未改，改前快照 `probes/apply_batch1_before_inbox_fix.py.bak`（SHA `ef9df5a7…`→`356a23f4…`）。`probes/probe_attestation_template.py` 复用真实 `validate_inbox` 做正反探针 PASS（占位符拒绝 2/2、填好接受 2/2，隔离临时目录）；复放 dry-run 三项 `can_close=false`、closure 门禁 OK、规则门禁 OK、`--require-ready` 退出 2，契约 SHA `bb922d51…` 与 `preflight.json` 未变。U1/U2 仍 `awaiting_original`，未构造任何 attestation。
+
+## 2026-12-22 22:18 · P1-1 preflight 四组收敛为验收契约（未关闭，生产 HOLD）
+
+- 用户「先做 P1-1 的 preflight 四组收敛」。正在使用 boardcraft-contest v1.0.0（底座 boardcraft v3.0.2）；适用制造核验与证据归档 / P1-1。证据入口 `../../../runs/P0-Pulse-R2-BLUE/20261222-2218-p1-1-preflight-closure/README.md`、`verdict.json`（`CONVERGED_WITH_BLOCKED_INPUTS`）。
+- **不冒充关闭**：四组关闭条件全是外部输入（供应商确认、1:1 贴装图与样件、钢网文件、实测、准确料号降容曲线）；`production_release`/`hardware_tested` 在 `pulse_preflight.py` 中硬编码 false 且 `verify()` 逐字段比对，改成 true 或填 `effective_uf` 即伪造实测。本轮把模糊待办收敛为逐项可判定验收契约 + 机器门禁，并做掉可离线闭环与可外部查证的部分。
+- `preflight_closure.json`：16 项判据（closed 6 全为 design_recheck / partial 2 / blocked 8），逐项含 `criterion`/`evidence_type`/`owner`/`status`/`evidence`/`acceptance_test`/`remaining`；6 类 `external_inputs_required` 与 4 条禁止捷径；`--require-ready` 退出 0 需全部 closed 且高信任类带 attestation。
+- `offline_recheck.json` 全部从当前 PCB 重算：USB1 槽心到板边 1.862 mm 与发布值一致、`patterns.json` 24 焊盘/0 差异/matched、2.60 基线含义未确认；LED1 angle=180、公共阴极 1–3 脚、22 处 Arial 丝印、无钢网层；SW 净距 7.0104/4.0386 mm；C1/C3 4.23 µF/23.64% 与 9.00 µF/11.11% 复算吻合，`effective_uf` 仍 null。
+- `external_sources.json`：韩荣厂家图纸 OCR 同图出现 `PCB EDGE` 与 `2.60±0.1`/`3.80±0.1`，能证明图纸有 2.60 基线但不能证明箭头对应与板边含义；Samsung 官方 `CL21A106KAYNNN` 页确认 DC Bias/Bias TCC 图表与测量条件（1kHz 1Vrms / 12.5Vdc），未取得逐点曲线数值。WebFetch 取厂家 PDF 原文失败，未重试、未绕过，逐条写明 `cannot_prove`。
+- 新增 `tools/check_preflight_closure.py`（纯标准库）与 `tests/test_check_preflight_closure.py`（自包含合成夹具 10 项）。核心防伪造：`measurement`/`physical_sample`/`supplier_confirmation`/`assembly_document` 类不得由设计复算或资料页冒充 closed，关闭需带 signer/date/original_sha256 的 attestation；`expected_exit_now` 与关闭状态绑定；未全 closed 时生产状态必须 false；外部输入须覆盖所有 partial/blocked。注册进 `AGENTS.md`、`HARDWARE_RULE_ROUTING.md`、`PCB_STAGE_REVIEW.md` 与 `engineering/tools/check_pcb_rule_gate.py`（缺项报错）。
+- 验证：真实契约 PASS；16/16 反例 + 正对照、11/11 规则门禁反例 + 正对照、全套 244 项单测 OK（70.810s）；规则门禁、V07 stage final、V09 门禁、closure 门禁、`pulse_preflight --r2 --check`、quality/electrical `--check` 全通过；`--r2 --require-ready` 实测退出 2；`doctor connected:true`。
+- 边界：未改 `preflight.json`/`bom.json`/`purchase.csv`/工程 PCB/`pulse_preflight.py`/候选 26/全局 Skill/安全策略，未调 EDA 写操作；设计复算与公开资料入口不构成共同制造条件；四组实质关闭、BLUE 场求解、实测/EMC 认证/热实测/DFM、`ranking_blockers`、材料授权与 `SOURCES.md` 澄清、组织意义独立复核仍待处理。生产 HOLD、不排名、分差 null。**未提交、未推送**。
+
+## 2026-12-22 · P0-3 完成：两处门禁注册进规则门禁/规则路由，v2 登记进 artifacts
+
+- 用户「进行下一步」。正在使用 boardcraft-contest v1.0.0（底座 boardcraft v3.0.2）；适用规则维护 / P0.4 证据硬化 P0-3。证据入口 `../../../runs/P0-Pulse-R2-BLUE/20261222-2206-p0-3-registration/README.md`。
+- **5 处最小必要改动**：`PCB_STAGE_FINAL.json` artifacts 追加 `equivalence_v2`（`evidence/equivalence-v2.json`，实测 SHA `b7fa9e81…`，25→26，纯追加）；`engineering/tools/check_pcb_rule_gate.py` 追加 P0-3 检查段（`check_v09_review.py`/回归测试/evidence/阶段记录 4 文件存在，`AGENTS.md`/`HARDWARE_RULE_ROUTING.md`/`PCB_STAGE_REVIEW.md` 三处必须含 `check_v09_review.py` 与 `equivalence-v2.json` 入口，artifacts 登记的 path 与 SHA-256 实测一致）；三处规范/约定文档补门禁命令、回归入口、v2 登记要求与「不跑 EDA/不测几何/不证明性能合规」边界。缺项报错而非静默通过。
+- **契约变更显式留证**：登记改写阶段记录 `9b7cc0eb…` → `40d12bcb…`，v2 `inputs.stage_record.sha256` 是 21:42 历史快照、现不匹配；写入 `stage_record_change.json`，**不改写任何历史证据**，另三份 v2 inputs 仍字节一致且为当前值，grep 确认无常驻门禁把该快照当当前值校验；v2 文件本身未改。
+- **9/9 反例探针 + 1 正对照**：`probe_negative.py` 在隔离临时骨架上跑真实规则门禁，逐项删 V09 工具/测试/v2 证据、抹三处文档入口、删登记/改 SHA/改 path，均退出码 1 命中预期报错标签；未变异骨架返回 0。结果落 `negative_probes.json`。真实工作区全程只读。
+- 回归 234 项单测 OK（84.309s）；新版规则门禁、`check_pcb_stage.py --stage final`（26 artifacts）、V09 门禁、quality/electrical `--check` 全通过，veto [] production HOLD。
+- 已知边界：规则门禁新增检查引用本机 `runs/` 与 `contest/BoardCraft/` 证据/工具，干净 clone 需先取回证据包（缺项报错即预期行为）；门禁只做静态注册检查，不在其中跑 V09 子进程。本轮未改 v2/equivalence.json/两份 PCB/候选 26/原版/`check_v09_review.py`/全局 Skill/安全策略，未调 EDA 写操作。
+- 边界不变：P0-1～P0-3 落地 ≠ 组织意义独立复核；生产 HOLD、不排名、分差 null、preflight 退出 2；`ranking_blockers`、共同制造条件、材料授权与 `SOURCES.md` 澄清、BLUE 场求解、实测/DFM 待处理。**未提交、未推送**；下一步 P0-4（确认后提交推送）。
+
+## 2026-12-22 · P0-2 完成：V09 六类机器门禁（关闭自行复核 P1-2）
+
+- 用户「接着做 P0-2，check_v09_review.py 加 ≥5 反例探针」。正在使用 boardcraft-contest v1.0.0（底座 boardcraft v3.0.2）；适用核验与证据归档 / P0.4 证据硬化 P0-2。证据入口：`../../../runs/P0-Pulse-R2-BLUE/20261222-2155-p0-2-v09-gate/README.md`。
+- 新增 `tools/check_v09_review.py`（纯标准库，无需 shapely/几何工具链）：校验信封绑定、审查文件必须是阶段记录注册的 `engineering` artifact、25 个 artifacts 实测 SHA 新鲜度、六类 8 文本 + 3 列表字段完整、evidence 键可解析且与 checks evidence 有交集、`checks_keys` 并集恰为 8 必需键、**27 个数值锚点**由 geometry/copper/gerber/pin_check 重算并逐类比对 result/margin、open_items 与假通过措辞/THERMAL 估算声明/na 分类依据纪律。门禁明确不跑 EDA、不测几何、不证明样机性能/仿真/合规。
+- 新增 `tests/test_check_v09_review.py`：仓库内自包含合成夹具（不依赖 `runs/`），3 个测试含 16 个负例子测试与 PCB SHA 绑定改动/恢复；纳入 `unittest discover` 回归入口（**未改 `quality.py --check`**，避免把仓库外路径硬编码进产品工具，网关注册属 P0-3）。
+- 真实证据包探针：`probe_negative.py` baseline PASS、**15/15 反例按预期拒绝**、2/2 正对照放行；结果落 `negative_probes.json`、`gate_result.json`（`status=PASS`）、`verdict.json`。探针暴露并修复一处判定范围过宽：THERMAL「估算」声明原覆盖 `acceptance`，已收紧为只查 `result`/`margin`。
+- 回归：`unittest discover` 231→**234 项 OK**（66.424s）；`check_pcb_rule_gate.py`、`check_pcb_stage.py --stage final`、新 V09 门禁、`quality.py --check`、`electrical.py --check` 全通过，veto [] production HOLD。
+- 边界：P1-2 关闭的是机器门禁缺失，**不等于组织意义独立复核**；本轮未调 EDA 写操作，未改历史证据/候选 26/原版/工具源码/全局 Skill/安全策略；生产 HOLD、不排名、分差 null 不变。下一步 P0-3 注册 v2 与 V09 门禁进规则路由/规则门禁并登记 v2 进 artifacts。**未提交、未推送**。
+
+## 2026-12-22 · P0-1 完成：补 equivalence-v2.json（证据硬化）
+
+- 用户「先做 P0-1，把 equivalence-v2.json 补上」。追加 `../../../runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/equivalence-v2.json`；脚本与探针在 `../../../runs/P0-Pulse-R2-BLUE/20261222-2142-p0-1-equivalence-v2/`（`build_equivalence_v2.py`、`negative_probes.json`、`README.md`）。使用 boardcraft-contest v1.0.0（底座 boardcraft v3.0.2）；适用核验与证据归档。**只追加不重写**：`equivalence.json`、`PCB_STAGE_FINAL.json`、两份 PCB、工具源码、安全策略未改。
+- 数值规范化全字段签名：canonical = `[type, header(除 ticket), attrs(全字段)]`，逐类排序 SHA-256；覆盖 8 类 529 条记录，含 `path`/`pourFill` 数值轮廓/`refs`/`attrs`/`footprintPrimitives`/`padNet`；排除 `ticket`、`DOCHEAD.client/updateTime/version`、`pourFill[].id`；浮点 `.15g`。候选 26 与当前 EDA 等价态签名完全一致 `d0c95b3ce68cc4a4…`，补上旧签名（POUR/POURED 只签 netName+layerId）无法检出铺铜轮廓改写的缺口。
+- 8 行差异归因表：5 行 TEARDROP `ticket` 重编号、1 行 DOCHEAD 元数据、2 行 POURED `pourFill[].id` 重生成；数值序列 2748/605 个数 `max_abs_diff=0.0`、`sequence_equal=true`。`corrigendum` 更正 `equivalence.json` 的 "save/repour metadata" 措辞为非铺铜几何变化的元数据 + 段 id 再生。
+- 反例/对照探针 **7/7 通过**：4 类几何改动（pourFill 坐标、泪滴 path、LINE.startX、COMPONENT.x）签名变化被拒；3 类元数据噪声（ticket、DOCHEAD.client、pourFill 段 id）签名不变放行。`check_pcb_stage.py --stage final` 复验 OK。
+- v2 `inputs` 双向记录四份实测 SHA 与 `supersedes_nothing` 声明；**尚未登记进 `PCB_STAGE_FINAL.json` 的 artifacts**，登记与规则路由一并放 P0-3。边界不变：生产 HOLD、不排名、分差 null、preflight 退出 2、独立复核缺位；实测/DFM/共同制造条件/材料授权与 `SOURCES.md` 澄清待处理。下一步 P0-2 `tools/check_v09_review.py` + 反例探针、P0-3 注册门禁。**未提交、未推送**。
+
+## 2026-12-22 · Codex 复核缺位后的自行复核与下一阶段建议（只读自检）
+
+- 用户「Codex 已经无法复核，你先自行复核，给出下一步阶段开发的建议」。只读自检落到 `../../../runs/P0-Pulse-R2-BLUE/20261222-2057-self-review/`：`SELF-REVIEW.md`、`verdict.json`（`SELF_REVIEW_PASS_WITH_FINDINGS`）、`self_review_probe.py`（不 import 生成脚本、独立解析 epcb2）、`diff_forensics.py`。**不冒称 Codex/第三方组织意义上的独立复核**；未改候选 26、工具源码与安全策略。
+- 26/27 独立复算通过：25 artifacts SHA、12 份 CLI 捕获 SHA+字节、两份 PCB SHA 与不字节相同、发布 7 类弱签名可复现、2563 条/35 类直方图、measure/copper 复算 == 发布证据、235.208 mm / 55.56 mV / 81.36 mV / BLUE 14.142 mm / 0.7797 mm / 0.5588 mm 等全部重算复现、25/40/67 覆盖与 evidence 键可解析；常数出处可追（REVIEW.md:8、DESIGN.md:28、result.json:19），非编造。
+- 唯一失败为增强检查：全字段签名下 `POURED` 不一致。逐字段定位 8 行差异为 5 行 TEARDROP `ticket` 重编号、1 行 DOCHEAD 元数据、2 行 POURED 的 `pourFill` 段 `id` 重生成而数值序列完全一致（2748/605 个数，max abs diff 0.0）。几何数值相同、等价性结论成立，但差异归因不准确。
+- **P1-1**：`equivalence.json` 的 POUR/POURED 签名只取 netName/layerId、TEARDROP 不含 path，无法单独证明铺铜轮廓一致；若轮廓被改写而网名/层不变仍会误判等价。建议追加 `equivalence-v2.json`（数值规范化全字段签名 + 差异归因表 + 反例），不重写历史。**P1-2**：`check_pcb_stage.py` 只校验覆盖与哈希新鲜度，V09 六类无机器门禁、属自证，建议新增 `tools/check_v09_review.py` + ≥5 反例探针并纳入回归。P2：THERMAL/PI 均明确"估算非实测"、14 项 open_items 与 4 项 na 有依据，措辞诚实。
+- 真实阻塞态：`pulse_preflight.py --r2 --require-ready` 退出码 2、`production_release=false`，四组未关闭；生产 HOLD、不排名、分差 null 不变。
+- **下一阶段建议 `P0.4 证据硬化与制造条件收敛`**：P0-1 等价性 v2 → P0-2 V09 门禁 → P0-3 注册进规则路由/规则门禁 → P0-4 用户确认后提交推送 → P1-1 关闭 preflight 四组与共同制造条件 → P1-2 BLUE 近端回流场求解与实测计划 → P1-3 才谈分差与 P1 功能。P0-1～P0-3 落地前不排名、不计算分差、不放行生产。独立复核替代方案（另一会话重放/第三方签署/明示接受门禁替代）留给用户决策，本轮不代决。**未提交、未推送**。
+
+## 2026-12-22 · 候选 26 V07 final 阶段记录与 V09 六类证据（门禁 PASS）
+
+- 用户「先给候选 26 建 V07 stage 记录，补齐 V09 六类证据」。新目录 `../../../runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/`：`build_v07_v09.py`（可复现、SHA 全实测）、`PCB_STAGE_FINAL.json`、`verdict.json`、`README.md`、候选 26 PCB 字节副本与 8 份 `evidence/`。使用 boardcraft v3.0.2；适用 PCB-V07 final 与 PCB-V09 六类。
+- `artifacts.pcb` 与 `--pcb` 同指 `0343af426f904608…`（`20261222-0915-r2/result.json` 的 `after.source_sha256`），关闭历史 BLOCKED 项 `pcb artifact must be the current source passed with --pcb`。当前 EDA 等价态 `241079ca…` 的适用性由 `evidence/equivalence.json` 的逐类几何签名与复算报告比对支撑；**两者不字节相同被显式记录，未替换摘要**（CLI 捕获属 20:20 A/B 终检等价态）。
+- 证据按当前铜路重算而非复制原版 stage-final：`measure` 40 装配对象/1126 对同网焊盘/7 组试布；`copper_review` 117 铜路/7 去耦回流/0 直角/48 过孔/55 泪滴/13 处 10 mil 降宽；inventory 从当前 PCB 原生属性导出 40 对象并按同工程分类与 `pin-check.json` 脚名导出 67 电源脚、逐项覆盖比较。25 项 checks、40 项 components、67 项 power_pins 的 rationale 均由重算结果生成。
+- V09 六类（`evidence/engineering-review.json`）：电气 140/140、飞线 0、sch/pcb DRC 空、格式 0/0；PI 235.208 mm / 55.56 mV 主项 / 约 81.36 mV < 100 mV 预算 / 7/7 回流；SI BLUE 14.142 mm（基线 14.320985）、0 直角；EMC 线性电源无 SW、CC 保护先于下拉；THERMAL 沿用 31 °C 温升 / 81 °C 结温估算；FAB 0.7797 mm 工具净距 / 0.5588 mm 板边距 / 9.044 mil 焊盘间隙、GBL `pass_gate=true`、failures/pending 空。每类列对象/修订/依据/方法/验收值/结果裕量/证据/未关闭项；`not_applicable` 仅 4 项有分类依据者。
+- 门禁 `check_pcb_stage.py --stage final` OK（退出码 0）；5/5 反例探针按预期拒绝（过期哈希、PI 未通过、缺逐器件记录、pcb 与 --pcb 不一致、错阶段）；231 项单测 OK、规则门禁 PASS、`quality.py --check`、`electrical.py --check` 通过、`production HOLD`。
+- 边界：关闭的是 V07 证据门禁与 V09 六类当前修订设计审查证据，**不等于 P0.3 关闭**；仍缺 Codex/第三方组织意义上的独立复核，BLUE 近端回流场求解、实测/EMC 认证/热实测/DFM、共同制造条件、`ranking_blockers`、preflight 四组、材料归属授权确认与 `SOURCES.md` 澄清均待处理。生产 HOLD、不排名、分差 null；候选 26、原版、工具源码、全局 Skill、安全策略未改；**未提交、未推送**。
+
+## 2026-12-22 · P0.3 第 10 项完整 A/B 终检链路复验 PASS（新契约）
+
+- 用户「接着跑完整 A/B 终检链路」。落盘可复现编排 `../../../runs/P0-Pulse-R2-BLUE/20261222-2020-ab-terminal/run_ab_terminal.py`：串行两侧、每侧单 headless 会话、全部 `session close --destroy`、历史目录只读；`verdict.json overall=PASS`。
+- 三个环境坑与解法：① headless 会话刚打开时 `getAllPcbsInfo`/`getAllSchematicPagesInfo`/`getAllSchematicsInfo` 全返回 `undefined`（`diagnose.py` 实测约 3 秒就绪），补 `activate.js` 轮询 + 激活文档，否则业务脚本 `pcbs[0]` 报 `EXECUTION_ERROR`；② `eda_first_pass.js` 的 `rebuildAllCopperRegions()` 经 `.eprj3` 目录工程双向同步改写副本 PCB（A `0f8c4bad…`→`dfc59441…`，聚合 counts 不变，即 `counts_collision` 现实版），故**首检前冻结输入快照**，seal/bind/rebuild 以快照为唯一输入；③ `sys_FileSystem.saveFile` 报告 saved 但不落盘，改用 `eda_gerber.js` 取 Gerber zip 的 base64 由宿主侧写 GBL。两次中间失败与两次编排失败均留证，未改写历史证据。
+- 链路结果：A 快照 `0f8c4bad…`、B 快照 `3961f7fc…`（加泪滴前 50 泪滴）；两侧首检 DRC 0/飞线 0；seal+bind 均 `p03-first-pass-v1`（旧未 seal 捕获全部作废并真实重跑）；**B rebuild 新增 5 个 BLUE 泪滴**；重铺+保存 DRC 0/飞线 0；关闭重开终检 sch 140 / pcb 140、`pins_match=true`、飞线 0；GBL A 11,448 B / B 11,516 B，Gerber 一致性两侧 `pass_gate=true`、failures/pending 空（A 27 线段、B 26 线段、48 过孔）。`pcb_uuid=3f1ac29b33a177de`、CLI `4.1.128.eafc08c8`。
+- 回归：全套 **231 项 OK**（64.167s）、规则门禁 PASS、`quality.py --check` 与 `electrical.py --check` 五份归档复算 PASS、production HOLD；`session list` 仅用户窗口 alive，其余 CLI 会话全 `closed`。
+- 边界：关闭的是第 10 项 A/B 终检链路本身，**不等于 P0.3 关闭**，仍缺 Codex/第三方组织意义上的独立复核；V07 仍 BLOCKED（候选 26 stage 记录未绑定、装配净空与逐电源脚依据缺），V09 六类当前修订证据、BLUE 场求解、共同制造条件与分差仍 pending；`ranking_blockers` 非空、preflight 四组、材料归属授权确认与 `SOURCES.md` 澄清仍为独立决策项。生产 HOLD、不排名、分差 null；候选 26、原版、工具源码、全局 Skill、安全策略未改；**未提交、未推送**。
+
+## 2026-12-22 · CLI live 黑名单根因查明，选 A 后复跑真实 live DRC
+
+- 用户先问「CLI live 被黑名单怎么绕过，先查下原因」。只读排查定位到打包 CLI 源 `E:/Software/lceda-pro/resources/app/cli-node.js`：`z9()` 分发先 `EA(endpoint)` 探测桥接，`J6=new Set([...])` 仅 5 个命令免 bootstrap；连不上则 `t.bootstrap()`→`W9()`→`Bh()`，Windows 上硬编码 `spawn(C:\Windows\System32\wbem\WMIC.exe, ["process","call","create",cmdline], {windowsHide:true,stdio:"ignore"})` 拉起 `--no-sandbox` 的 server copy，`H9()` 把 `spawn EPERM` 包成 `SPAWN_OWNER_FAILED`。EPERM 指 WMIC 自身，不是 EDA 进程。CLI 内置 `Yh()` 两级回退（PowerShell `Invoke-CimMethod Win32_Process Create` → `X9()` detached spawn），但宿主明文禁止「launch it through another shell or script, or attempt an equivalent workaround」，这些回退属被禁的等价绕过，未触发。
+- 用户选 A（手动开一次 GUI 客户端，不改安全策略）。`doctor` 返回 `connected:true / bridgeVersion:4.1.128.eafc08c8 / versionMatch:true / resultChannel:true` → `EA` 直接成功、不进 bootstrap、WMIC 零调用，黑名单不再成为触发条件。`check_cli.py` 预检 PASS；`check_cli.py --live` 返回 `C26 verified on a temporary copy. Production HOLD.`。
+- 新证据目录 `../../../runs/P0-Pulse-R2-BLUE/p03-cli-20261222T115413477580Z/`：`method=CLI copy / rebuildAllCopperRegions / check(true,false,true) / getRatlines`、`utc=2026-12-22T11:54:39.015630+00:00`；`sch.drc=[]`、`pcb.drc=[]`、`pcb.rat.total=0`；`sch.pins==pcb.pins`（36 器件 UID/逐脚网表一致）、140 逻辑脚、22 网、199 线、48 过孔；四文件 `sources` 与 `cli-profile.json` 完全一致；`gbl_sha256=6fcb24af…`；`quality.json` 的 `boards[0].cli`=`{pcb:0,rat:0,errors:0,warnings:[]}`，51/51 点、coverage 51.0%、veto []、HOLD。会话：自建 headless `origin:cli, status:closed` 已 destroy，用户窗口 `origin:user, alive` 未动，因 `idle_before=false` 未调 `stop`。
+- 离线 `quality.py --check`、`electrical.py --check` 带 `PYTHONPATH=E:/Temp/BoardCraftGeometry` 通过（首次漏带报 `ModuleNotFoundError: shapely`，环境问题非回归）。入口与机器可读结论：`../../../runs/P0-Pulse-R2-BLUE/20261222-1954-live-drc/README.md`、`verdict.json`。
+- **范围边界**：本轮是 `electrical.sample()`→`live_pulse.inspect_copy()` 的单板连通性复测，按 `engineering/notes/workbuddy-p03/README.md` **不能替代 P0.3 第 10 项 A/B 验收**（首检/适用泪滴/重铺/保存/关闭重开/终检）。只读复现候选 26 的 stage-final 门禁仍 BLOCKED `pcb artifact must be the current source passed with --pcb`；V07 缺候选 26 绑定的 stage 记录与装配/逐电源脚依据，V09 六类当前修订证据、A/B live 对照、BLUE 场求解、共同制造条件与分差仍 pending。
+- 边界不变：生产 HOLD、不排名、分差 null；`ranking_blockers` 非空、preflight 四组未关闭；新契约下历史未 seal 首检捕获不再可用，A/B 终检须重跑首检并 seal；材料归属授权确认与 `SOURCES.md` 澄清、组织意义上的独立复核仍待处理。本轮未改工具源码/候选 26/原版/全局 Skill/安全策略，**未提交、未推送**。下一步：在已连接环境跑完整 A/B 终检链路，再为候选 26 新建 V07 stage 记录并补齐 V09 六类证据。
+
 ## 2026-12-22 · P0.3-04 关闭 `counts_collision_mutated_pcb`（上游首检内容摘要契约）
 
 - 用户指令「把 counts_collision_mutated_pcb 也一起修了」。根因确认：上游 `eda_first_pass.js` 的 `value` 只有 `pcb_uuid / counts / drc / rat / ok`，无内容摘要；`bind` 的外层 `pcb_sha256` 由工具自算，故「改一条 LINE 坐标、计数不变」后旧首检可重新绑定内容已变的 PCB（红队 T2 记为 FALSE_PASS）。
