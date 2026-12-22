@@ -1,5 +1,12 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · 实例 E evidence 字节一致性加固（用户授权加 -text 规则并重提 7 文件）
+
+- 用户指令「加那条 -text whitespace=cr-at-eol 规则，重新提交这 7 个文件」。影响面先评估：`examples/E_STM32G474RET6/evidence/` 下 36 个已跟踪 JSON 中 **28 个处于 worktree CRLF / blob LF**（`core.autocrlf=true` 既有状态）；若按 `*.json` 通配加规则，这 28 个会全部变 M 并可能被误提交，超出授权。故**收窄为 7 条精确路径**并加注释说明，对照组 `verification-1216.json` 的 `check-attr` 仍为 `unspecified`。
+- `git add --renormalize` 按新属性重写索引：7 个 blob 与 worktree 原始字节逐字节一致；`最终PCB核验.json`（`2667bf7cd8d5…`）、`最终原理图核验.json`（`f20bb247d44c…`）的 blob SHA-256 与 `verification-1216.json` 的 `source_sha256` **完全吻合（ANCHOR_MATCH=True）**；另 5 个 SHA 与最初清单一致。
+- 提交 `c2accd2`「fix(evidence): 加 -text 规则并以原始字节重新提交 7 件实例 E 证据」（8 文件 / +840 −830），推送 `5bae887..c2accd2`。验证：`git archive HEAD` 干净导出 1675 条目，7 文件与 worktree 逐字节一致（`CLEAN_CHECKOUT_BYTE_EXACT=True`），`checks.py:109` 仍解析出 46 nets；无登录 raw 取 `最终PCB核验.json` http 200 / 424 B / sha `2667bf7cd8d5…`、`规则清单_final.json` 3673 B / sha `5058de49b1ac…`，均与 worktree 完全相同。前述 SHA 漂移边界已闭环。
+- 边界不变：生产 HOLD、不排名、分差 null；CLI live、V07/V09 仍 BLOCKED；`counts_collision` 残留未修；候选 26、原版、工具源码、安全策略未改。材料归属授权确认与 `SOURCES.md` 声明澄清仍为独立决策项。
+
 ## 2026-12-22 · ROADMAP 第 4 项：补交实例 E 历史 evidence JSON（用户指定 1+4，第 4 项）
 
 - 用户指令「先补交那 7 个实例 E evidence JSON」。按显式路径补交为一笔独立提交 `3fc0962`「evidence: 补交实例 E 规则清单与核验证据 7 件（历史遗漏）」，7 文件 / 833 insertions；未用 `git add -A`、未跳 hooks。补交前复核 7 文件时间戳仍为 2026-12-16、合计 261,207 B、SHA-256 与上一轮清单完全一致，其中 `最终PCB核验.json`=`2667bf7c…`、`最终原理图核验.json`=`f20bb247…` 与已入库 `verification-1216.json` 的 `source_sha256` 吻合。
