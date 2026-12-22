@@ -36,7 +36,8 @@ class Wrapper(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "x.epcb2"
             p.write_text("{}", encoding="utf-8")
-            result = env({"ok": True, "summary": {"error": 0, "warning": 1}})
+            result = env({"ok": True, "input": {"path": str(p)},
+                          "summary": {"error": 0, "warning": 1}})
             with mock.patch.object(eda_cli, "run", return_value=(result, "", "")) as r:
                 with self.assertRaisesRegex(RuntimeError, "format warning"):
                     eda_cli.validate_source(p)
