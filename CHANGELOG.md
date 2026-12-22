@@ -1,5 +1,14 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 23:42 · Codex 无法接手后的三项离线优化（不进 P1-3）
+
+- 用户说明 Codex 暂时无法接手并要求执行后续一系列优化。判定 **P1 功能开发 / 排名 / 分差仍不能进**：`pulse_preflight.py --r2 --require-ready` 退出 2、四组未关闭、共同制造条件与组织意义独立复核缺位；Codex 无法接手不改变硬阻断。本轮只做离线、可复放、不需外部责任方输入的优化，不降门槛、不伪造关闭、不代决独立复核替代方案。
+- **优化 1 · 一键证据重放包**：[入口](../../../runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/README.md) · [第二方指南](../../../runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/REPLAY_GUIDE.md)。`replay_all.py` 只读复放 26 artifacts SHA 新鲜度、9 份关键证据、7 个门禁（规则门禁 / V07 stage final / V09 六类 / closure 契约门禁退出 0，`--r2 --require-ready` 必须退出 2，quality/electrical `--check` 退出 0）与生产 HOLD 断言；基线 `PASS_REPLAY_ONLY`。`probe_negative.py` **10/10**（3 正对照 + 7 类篡改：artifact SHA 不符 / 文件缺失 / 证据缺失 / 伪造 `production_release` / 伪造 require-ready 退出 0 / 伪造全 closed / 伪造 `effective_uf`），隔离临时夹具、真实工作区只读。这是「机器门禁 + 可重放证据」的机器侧准备，**不等于组织意义独立复核**；替代方案仍留用户/第三方明示决定并写入 HANDOFF 与 `SOURCES.md`。
+- **优化 2 · 批次 2/3 外部输入补齐路径打通（未伪造关闭）**：[入口](../../../runs/P0-Pulse-R2-BLUE/20261222-2340-batch23-inputs/README.md)。3 份可直接发出的正式请求作业单（③ 贴片厂/钢网厂 → `L2`；④ 样件装配/结构 → `U3` `U4b` `S2`；⑤ 样机实测 → `L3` `C1c` `C1d`）+ `batch23_inputs_manifest.json` + `apply_batch23.py`（复用 `apply_batch1.validate_inbox`，dry-run 默认，`--apply` 校验原件 SHA 与 attestation 后回填判据、重放门禁、失败回滚原字节；不碰 `preflight.json`/`effective_uf`/生产状态）+ `inbox/3|4|5/` 槽位与 attestation 模板。至此契约 `external_inputs_required` 的 6 类责任方全部有作业单与收件槽位。实测 dry-run 三槽 `can_close=false`、契约 SHA `bb922d51…` 未变、**6/6 探针**（占位符 / attestation 缺失 / SHA 占位 / 原件 SHA 不符被拒，完整填写接受，dry-run 不改契约）。
+- **优化 3 · P1-2 计划与 BLUE 近端回流离线可复放基线**：[入口](../../../runs/P0-Pulse-R2-BLUE/20261222-2350-p1-2-plan/README.md)。`PLAN.md` 把阶段 A 输入准备 / B 场求解与收敛 / C 实测 & DFM 计划展开为逐阶段输入、验收、责任方与依赖；`blue_return_baseline.py` 从 6 份当前证据重算并校验 `pcb_sha256` 跨证据一致，自检 **3/3**。数值口径已避免两套差值：`copper.json` 的 BLUE 为舍入值 14.142，精确候选长度取 `selected_c26.json` = **14.142438 mm**，基线 14.320985，差 **0.178547 mm / 1.2468%（约 1.25%）**；0 直角、117 paths、7 loops、GND 1771.498/2208.52 mm²、48 过孔、55 泪滴、13 neckdowns、最小焊盘间距 9.044 mil。**7 个 loops 全是电源脚去耦回路、`loops_mentioning_blue` 为空**，当前证据无 BLUE 近端回流专用路径/过孔与层叠材料/激励/边界条件/网格收敛/场分布数值，故**场求解本身、实测与 DFM 未执行**，不构成 P1-2 关闭。
+- 验证：`unittest discover` **244 项 OK（70.993s）**、重放包 `PASS_REPLAY_ONLY`（26 artifacts / 9 证据 / 7 门禁 / hold=OK）、规则门禁 / V07 stage final / V09 门禁 / closure 门禁全通过、`--require-ready` 退出 2、quality/electrical `--check` 通过且 production HOLD。本轮**未改产品工具/测试源码**，未改候选 26、原版、工程 PCB、`preflight.json`、`preflight_closure.json`、全局 Skill 与安全策略，未调 EDA 写操作、未构造 attestation。
+- 边界不变：生产 HOLD、不排名、分差 null、`ranking_blockers` 非空；四组实质关闭需 6 类责任方输入，共同制造条件、材料授权与 `SOURCES.md` 澄清、组织意义独立复核、P1-2 场求解/实测/EMC/热/DFM 仍未解除，**P1-3 未进入**。下一步按 `PLAN.md` 与批次作业单补齐外部输入，证据齐全前不排名、不算分差、不放行生产。
+
 ## 2026-12-22 23:20 · P0-4 提交推送与全套回归环境闭合
 
 - 用户「交接工作，并且完成下一步的优化」。按 23:08 交接段与 ROADMAP「下一阶段建议（P1-1 后更新）」判定本轮做 **P0-4 提交推送积压交付**，并闭合 22:40 起悬置的全套回归复现缺口；**不进入 P1 功能开发**。
