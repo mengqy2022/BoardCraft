@@ -1,5 +1,14 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · 实例 E evidence 全目录行尾对齐（用户授权把其余 21 个一起改）
+
+- 用户指令「先按行尾对齐，把 21 个也一起改」。动手前扫描仓库内 121 处文件名引用，**无一处包含这些文件的 SHA-256**（均为路径/描述性引用），唯一哈希锚点 `verification-1216.json` 的两个核验文件已在上一轮修复集合内，故改行尾不会破坏已入库校验。
+- 规则升级：因 gitattributes 的 `*` 不跨目录，根层 `*.json` 只覆盖 19 个；改为递归 `examples/E_STM32G474RET6/evidence/**/*.json -text whitespace=cr-at-eol`，`check-attr` 确认 **36/36 为 `text: unset`**（根层 19 + `gif_frames/` 1 + `stage3/` 5 + `tmp/` 11），不误伤同目录 257 个非 JSON 文件。
+- `git add --renormalize` 全部 36 个后，实际变化恰为 **21 个 JSON + `.gitattributes`**（+32925/−32930），即原本 blob LF / worktree CRLF 的全部文件；索引与 worktree 36/36 逐字节一致，7 件原始证据 SHA 与 `verification-1216.json` 的 `source_sha256` 仍吻合。
+- 提交前回归：6 个 `tmp/` CLI 原始捕获信封（空行 + Electron `NODE_OPTIONs` 报错行 + `{"ok":…}`）改前即非标准 JSON，信封行解析保持一致，非本次回归；规则门禁 PASS，`quality.py --check`（83/83、veto []、HOLD）与 `electrical.py --check`（140 pins、5 paths、HOLD）通过。
+- 提交 `9569408`，推送 `8c4bada..9569408`。验证：`git archive HEAD` 干净导出 1675 条目、36 个 JSON 全部字节一致、`checks.py:109` 仍解析 46 nets；无登录 raw 抽查 `tmp/rules.json` http 200 / 7175 B 与 worktree 完全相同。
+- 边界不变：生产 HOLD、不排名、分差 null；CLI live、V07/V09 仍 BLOCKED；`counts_collision` 残留未修；候选 26、原版、工具源码、安全策略未改。材料归属授权确认与 `SOURCES.md` 声明澄清仍为独立决策项。
+
 ## 2026-12-22 · 实例 E evidence 字节一致性加固（用户授权加 -text 规则并重提 7 文件）
 
 - 用户指令「加那条 -text whitespace=cr-at-eol 规则，重新提交这 7 个文件」。影响面先评估：`examples/E_STM32G474RET6/evidence/` 下 36 个已跟踪 JSON 中 **28 个处于 worktree CRLF / blob LF**（`core.autocrlf=true` 既有状态）；若按 `*.json` 通配加规则，这 28 个会全部变 M 并可能被误提交，超出授权。故**收窄为 7 条精确路径**并加注释说明，对照组 `verification-1216.json` 的 `check-attr` 仍为 `unspecified`。
