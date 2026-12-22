@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "skill_version": "3.0.2",
+  "project": "孟庆瑶-10887693A-STM32G474RET6开发板",
+  "revision": "2026-12-16-E-网名修复前基线",
+  "source_sha256": "83e8062a4efde342bcd56912418be9c5174d829e806a46212ab819b954f8e8ea",
+  "stage": "final",
+  "modules": {
+    "analog": {
+      "references": [
+        "references/power-ground.md",
+        "references/verification.md"
+      ],
+      "rules": [
+        "PCB-V09"
+      ],
+      "trigger": "sensitive analog signal path",
+      "evidence_required": true
+    },
+    "common": {
+      "references": [
+        "references/design-workflow.md"
+      ],
+      "rules": [
+        "HW-01–07"
+      ],
+      "trigger": "all hardware tasks",
+      "evidence_required": true
+    },
+    "crystal": {
+      "references": [
+        "references/differential-crystal.md"
+      ],
+      "rules": [
+        "PCB-L18/L19"
+      ],
+      "trigger": "oscillator sensitive loop",
+      "evidence_required": true
+    },
+    "high-speed": {
+      "references": [
+        "references/differential-crystal.md"
+      ],
+      "rules": [
+        "PCB-R14/R17"
+      ],
+      "trigger": "edge/timing/interface-qualified high speed",
+      "evidence_required": true
+    },
+    "pcb": {
+      "references": [
+        "references/layout-manufacturing.md",
+        "references/pcb-stage-review.md",
+        "references/verification.md"
+      ],
+      "rules": [
+        "PCB-V07",
+        "PCB-V08",
+        "PCB-V09",
+        "PCB-P11",
+        "PCB-V04"
+      ],
+      "trigger": "PCB layout/routing/final",
+      "evidence_required": true
+    },
+    "power": {
+      "references": [
+        "references/power-ground.md"
+      ],
+      "rules": [
+        "PCB-L01/L17/L20/L22",
+        "PCB-G06/G08",
+        "PCB-R11/R12"
+      ],
+      "trigger": "PCB supply and complete return review",
+      "evidence_required": true
+    },
+    "silkscreen": {
+      "references": [
+        "references/pcb-silkscreen.md"
+      ],
+      "rules": [
+        "PCB-V02"
+      ],
+      "trigger": "PCB text and manufacturing output",
+      "evidence_required": true
+    }
+  },
+  "classification": {
+    "analog": {
+      "state": "present",
+      "evidence": "U5 的 VREF+/VDDA(A3V3)/VSSA(AGND) 与 H1 A3V3/AGND 引脚，见 PDF 主电路/扩展排针块"
+    },
+    "crystal": {
+      "state": "present",
+      "evidence": "X1 8MHz 接 OSC_IN/OSC_OUT，X2 32.768kHz 接 OSC32_IN/OSC32_OUT，见 PDF 晶振电路块"
+    },
+    "differential": {
+      "state": "present",
+      "evidence": "USB1/USB2 的 USB_D+/USB_D- 与 U6 的 UD+/UD- 成对差分走线，见 PDF 第1页接口块与网络表.json"
+    },
+    "fpc": {
+      "state": "absent",
+      "evidence": "连接器为 Type-C/排针/排母，无 FPC 座与弯折材料说明"
+    },
+    "high_speed": {
+      "state": "absent",
+      "evidence": "U6 CH340N 与 USB1/USB2 均为 USB2.0 全速；无边沿/时序或高速接口证据；考试说明未要求高速规则"
+    },
+    "power": {
+      "state": "present",
+      "evidence": "U3 AMS1117-3.3 与 USB VBUS/+5V/+3V3/A3V3 网络，见 PDF 第1页与网络表.json"
+    },
+    "rf": {
+      "state": "absent",
+      "evidence": "BOM 与 PDF 无天线/RF 器件及射频走线"
+    },
+    "switching_power": {
+      "state": "absent",
+      "evidence": "U3 为 AMS1117 线性稳压，BOM 无开关电源控制器/功率电感"
+    }
+  },
+  "unresolved": [],
+  "routing_status": "classified",
+  "evidence_status": "not_checked",
+  "note": "Classification is not electrical, DRC or stage approval."
+}

@@ -1,0 +1,21 @@
+{
+  "project": "孟庆瑶-10887693A-STM32G474RET6开发板",
+  "project_uuid": "854a3cb86c0de82f8ac01d7852dc8262f70eb9a6106261e3b8fd7162524dbb7e",
+  "schematic": "Schematic2",
+  "page": "P1",
+  "page_uuid": "3466274dc7be43fd",
+  "pcb": "PCB2",
+  "pcb_uuid": "00c562fbbb6d3c77",
+  "source_file": "E:\\LCEDA-Pro\\projects\\孟庆瑶-10887693A-STM32G474RET6开发板\\sch\\Schematic2\\P1.esch2",
+  "source_file_sha256": "3b924e144d365ab5f2078be119f4314a05834cf9da7d3a49a04d01ea947500d7",
+  "component_count": 57,
+  "net_count": 47,
+  "copper_layers": 2,
+  "evidence_files": [
+    "evidence/引脚几何.json",
+    "evidence/网络表.json",
+    "evidence/PCB最终验收.json",
+    "输入资料/_extract/sch_pages/page-0001.png",
+    "输入资料/_extract/考试说明.md"
+  ]
+}
