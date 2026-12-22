@@ -1,5 +1,11 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · P0-Pulse-R2-BLUE 接手：只读候选与离线对照完成，CLI 阻断
+
+- WorkBuddy 接手同工程单网优化。新增只读候选生成器 `tools/blue_route_candidate.py`、副本应用器 `tools/blue_route_apply.py`、前后差异渲染器 `tools/blue_route_diff.py`，以及候选配置 `handoff/workbuddy-same-project/blue_config.json` 与 9 项回归测试。
+- 两份同源副本空白对照几何差为零；408 候选、38 个短于基线，最优 BLUE 走线 13.785342 mm（较 14.320985 mm 缩短 3.7%），确定性重跑一致、基线六段两孔反检通过。仅对 after 副本替换 6 线+2 孔、删除 4 泪滴，其他 194 条线与 46 个过孔逐项不变。
+- 规则门禁 OK、质量与电气归档复算通过、全套 178 项单测绿。嘉立创专业版 CLI 端点未连接、无进程与会话，本轮两侧 DRC/飞线/重铺/重开/泪滴重建/V07-V09/回流与同工艺证据均未取得。按口径标 blocked：不排名、不采纳候选、不放行生产。结果见 `runs/P0-Pulse-R2-BLUE/20261222-0831/result.json`。
+
 ## 2026-12-22 · 同工程优化计划交接
 
 - 向 WorkBuddy 提供 [Pulse R2 单网试点](handoff/workbuddy-same-project/README.md)、源文件摘要、允许改动范围和回交模板。首个目标为 BLUE，原版保持只读。
