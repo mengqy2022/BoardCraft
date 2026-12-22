@@ -20,11 +20,6 @@ evidence/contest-audit/results.json -text whitespace=cr-at-eol
 *.jpg binary
 # E 实例 evidence 原始证据：CLI 捕获含混合行尾，规则清单类由 Windows 生成含 CRLF；
 # verification-1216.json 的 source_sha256 以原始字节为准，禁止行尾转换。
-# 仅列 7 件，不用 *.json 通配：同目录另有 29 个已跟踪 JSON 处于 blob LF / worktree CRLF 的既有状态。
-examples/E_STM32G474RET6/evidence/原理图网表_最终_raw.json -text whitespace=cr-at-eol
-examples/E_STM32G474RET6/evidence/最终PCB核验.json -text whitespace=cr-at-eol
-examples/E_STM32G474RET6/evidence/最终原理图核验.json -text whitespace=cr-at-eol
-examples/E_STM32G474RET6/evidence/规则清单_final.json -text whitespace=cr-at-eol
-examples/E_STM32G474RET6/evidence/规则清单_schematic.json -text whitespace=cr-at-eol
-examples/E_STM32G474RET6/evidence/规则路由inventory.json -text whitespace=cr-at-eol
-examples/E_STM32G474RET6/evidence/规则路由快照.json -text whitespace=cr-at-eol
+# 递归覆盖该目录及 gif_frames/ stage3/ tmp/ 下全部 36 个已跟踪 JSON，统一按原始字节入库，
+# 消除 core.autocrlf 造成的 blob LF / worktree CRLF 漂移；** 不误伤同目录 257 个非 JSON 文件。
+examples/E_STM32G474RET6/evidence/**/*.json -text whitespace=cr-at-eol
