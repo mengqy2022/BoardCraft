@@ -1,5 +1,21 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · ROADMAP 第 4 项：补交实例 E 历史 evidence JSON（用户指定 1+4，第 4 项）
+
+- 用户指令「先补交那 7 个实例 E evidence JSON」。按显式路径补交为一笔独立提交 `3fc0962`「evidence: 补交实例 E 规则清单与核验证据 7 件（历史遗漏）」，7 文件 / 833 insertions；未用 `git add -A`、未跳 hooks。补交前复核 7 文件时间戳仍为 2026-12-16、合计 261,207 B、SHA-256 与上一轮清单完全一致，其中 `最终PCB核验.json`=`2667bf7c…`、`最终原理图核验.json`=`f20bb247…` 与已入库 `verification-1216.json` 的 `source_sha256` 吻合。
+- 修复目标已验证：`repro_codex/checks.py:109` 依赖 `evidence/最终PCB核验.json` 的 `{"ok"` 信封行。用 `git archive HEAD` 等价干净 checkout 导出 1675 条目后，成功解析出 `baseline_drc`（46 nets / 53 gndPins / 双面 GND 铺铜 / 1 ratline / Clearance 16 + Connection 2），不再缺文件。
+- **新发现（待授权，未擅自处理）**：本机 `core.autocrlf=true`，`.gitattributes` 已有大量 `-text whitespace=cr-at-eol` 保护字节敏感文件，但未覆盖 `examples/E_STM32G474RET6/evidence/`。3 个 CLI 原始捕获为混合行尾，入库 blob 被规范化为 LF（如 `最终PCB核验.json` 422 B），干净导出又转 CRLF（425 B）；语义与 `checks.py` 读取正常，但**仓库 blob 的 SHA-256 与 `verification-1216.json` 记录的原始 `source_sha256` 不再逐字节一致**。若要严格对齐，需在该目录加 `-text` 规则并重新提交这 7 个文件；属额外契约改动，留待用户决策。
+- 边界不变：生产 HOLD、不排名、分差 null；CLI live、V07/V09 仍 BLOCKED；`counts_collision` 残留未修；候选 26、原版、工具源码、安全策略未改。材料归属授权确认与 `SOURCES.md` 声明澄清仍为独立决策项。
+
+## 2026-12-22 · ROADMAP P0「确认材料归属与评审可访问性」核对（只读，未改仓库文件）
+
+- 用户判定暂不进入下一开发阶段后指定 1+4，先做材料归属核对。入口 `../../../runs/P0-Pulse-R2-BLUE/20261222-1607-material-provenance/README.md`；本轮未修改参赛仓库任何文件、未提交未推送。
+- 取得[赛事 FAQ](https://oshwhub.com/article/article_lmhssouw) 原文：四·10「赛事不指定某一种开源协议，但不接受仅以闭源形式交付的作品」、五·05「知识产权归作者所有」、五·07「不允许部分闭源」。结论：规则约束参赛作品 GitHub 公开交付，**未提供 D/E 练习题与考试原题包的再分发授权条款**，`docs/SOURCES.md` 的谨慎声明继续成立。
+- 待确认的口径差异：`SOURCES.md` 写「未将原题包、供应商 PDF 或私人备份作为发布包提供」，但公开 `main` 跟踪 `examples/E_STM32G474RET6/输入资料/` 9 个文件（2 原题 PDF、1 BOM XLSX 与 `_extract/` 派生物）。未删除文件、未改写合规声明，需提交人/主办方确认再分发范围。
+- 材料分类（`git ls-files` 1668）：约 135 个原生工程文件、约 337 个截图/演示产物、9 个第三方原题包；`LICENSE.txt` 为 CC-BY-SA-4.0，GitHub API 返回 `Other/NOASSERTION`。
+- 定稿提交 SHA `9413a8c5dba4aabd062ef87d903a44a3e465bf58`。无登录客户端：raw 演示视频 http 200 且 sha256 与本地一致、`ftypisom` 有效；GitHub archive ZIP 188,795,848 B 解压 1846 条目后运行 `tools/judge_demo.py` 退出 0（`Demo verified. PCB-V07 blocked on all six. No live DRC.`），本地副本同结果；仓库元数据 `private=false`。首次 curl 被 Windows schannel 吊销检查阻断，改 `--ssl-no-revoke` 成功，未改宿主安全策略。
+- 判定 PARTIAL：可核验部分完成；原题包授权范围、声明澄清、视频画面实际播放仍未验证。下一步按用户 1+4 做第 4 项补交 7 个实例 E evidence JSON。生产 HOLD、不排名、CLI live/V07/V09 仍 BLOCKED。
+
 ## 2026-12-22 · P0.3 成果提交与推送完成（用户确认后执行）
 
 - 用户先要求列出待提交/待推送清单，确认后执行。BoardCraft 落 2 笔：`b432942` 门禁修复与自包含回归（13 文件，含 `tests/fixtures/p03/` 8 个夹具）、`ae5349e` 文档同步；工作区根另落 `e300ef9` 交接记录。
