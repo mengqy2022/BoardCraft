@@ -10,6 +10,16 @@
 
 </div>
 
+## 两块板都没有飞线，怎样判断布局和布线？
+
+[打开质量评估页](review/quality.html) · [29 项判据与计算方法](docs/PCB质量评估.md) · [完整数据](evidence/quality.json) · [本次专业版复查](evidence/quality-cli.json)
+
+从「线宽实验」选择 8 mil。A 的原生 DRC 显示 0 错误，B 触发 5 个错误，项目的 10 mil 电源下限在两块板上都触发否决。再切换「总览」，选中 3V3 可查看真实电源走线，点选任一维度查看依据。涉及不同封装、网表或证据范围时只展示设计差异。
+
+[![八维评估、三次网格估算和真实线宽实验](review/quality.gif)](review/quality.html)
+
+解压后打开 HTML 即可使用。执行 `python tools/quality.py --check` 离线复算。检查自己的工程可使用 `python tools/quality.py 工程.eprj3 --live --out ../新评审`。
+
 ## 直接打开实际工程
 
 完整解压后打开 [原生工程导航](review/projects.html)，复制工程路径，在嘉立创 EDA 专业版中打开本地 `.eprj3`。请保留相邻的 `sch` 和 `pcb` 文件夹。推荐从 [Pulse R2](examples/F_Pulse_R2/README.md) 开始。另有 [R1](examples/F_Pulse/README.md)、[A 按键指示灯](examples/A_Button_LED/repro_codex/README.md)、[原 B](examples/B_STM32_MinSys/repro_codex/README.md) 和 [B R2 最小系统](examples/B_STM32_R2/README.md)。
@@ -202,7 +212,7 @@ python tools/judge_demo.py
 
 ## 离线测试
 
-在仓库根目录运行以下命令。完整测试共 144 项，几何与地铜复算使用 Shapely 2.x 和 SciPy。
+在仓库根目录运行以下命令。完整测试共 169 项，几何与地铜复算使用 Shapely 2.x 和 SciPy。
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3" scipy
@@ -223,8 +233,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 10 | B R2 修订与交付 | `python tests/test_b_revision.py` | 12 项，含供电旁路、晶体参考铜、BOM、动图和失败保护 |
 | 11 | B R2 电气估算 | `python tests/test_b_electrical.py` | 15 项，含晶振增益、稳压器、铜阻、共享支路和生产阻断 |
 | 12 | 跨工程电气评审 | `python tests/test_electrical.py` | 25 项，含位号与网络改名、器件匹配、地铜开槽、证据绑定和报告保护 |
+| 13 | PCB 质量评估 | `python tests/test_quality.py` | 25 项，含缺证、否决、几何反例、网格平移与可比性 |
 
-案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～12 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
+案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～13 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
 
 ## 实战与开发资料
 

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoardCraft · PCB 布局与布线评审</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153040;background:#f1f5f6;font:15px/1.6 Arial,"Microsoft YaHei",sans-serif}
+header{background:#112e3d;color:white}header div,main{max-width:1270px;margin:auto;padding:16px 30px}
+header div,.row,nav,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header b{font-size:21px;letter-spacing:-.7px}
+header span{font-size:13px;color:#b2cad0}header em{margin-left:auto;color:#f9d197;font:600 13px Arial;border:1px solid #926e40;padding:5px 12px;border-radius:20px}
+main{padding-block:24px 50px}h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.4}h2{font-size:19px}h3{font-size:15px}
+small,p{color:#506876}small{font-size:13px}p{font-size:14px;line-height:1.75;margin-top:6px}
+button,select{border:1px solid #cdd9dd;border-radius:8px;padding:8px 12px;background:white;color:#234252;cursor:pointer;font:inherit;max-width:100%}
+button:hover{border-color:#158b79}button[aria-pressed=true]{background:#096958;color:white;border-color:#096958}
+button:focus-visible,select:focus-visible{outline:3px solid #d39843}
+.row{justify-content:space-between}.row>*{min-width:0}#boards{display:flex;flex-wrap:wrap;gap:6px}
+#boards button{font-size:14px}nav{margin:20px 0 16px;border-bottom:1px solid #d5e0e3;gap:14px}
+nav button,nav button[aria-pressed=true]{background:none;color:#425f6d;border:none;padding:9px 5px;border-radius:0;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{color:#066754;border-color:#0a8a72;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stats div,article,.note{padding:18px 21px;border-radius:13px;background:white;border:1px solid #dbe5e7;min-width:0}
+.stats b{display:block;font:600 29px/1.45 Consolas,monospace;letter-spacing:-1px}.stats div:first-child b,.ok{color:#087561}
+.stats div:nth-child(3) b,.warn{color:#975100}.bad{color:#b83e24}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:16px}article+article{margin-top:14px}.grid article{margin-top:0}
+.legend{display:flex;flex-wrap:wrap;gap:13px;font-size:12px;color:#415963;margin:14px 0}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--c);margin-right:5px;border-radius:2px}
+.bar{display:flex;align-items:center;gap:14px;width:100%;border-radius:0;border:none;background:white;padding:10px 0;border-top:1px solid #edf1f2;font-size:14px}
+.bar:hover{background:#f2f8f7}.bar strong{font-weight:500;min-width:3em}.bar b{min-width:70px;text-align:right;font-family:Consolas,monospace}
+.track{display:flex;flex:1;height:11px;overflow:hidden;border-radius:3px;background:#dfe6e9}.track i{display:block}
+.track i:last-child{background:repeating-linear-gradient(120deg,#ebeff1,#ebeff1 3px,#cbd4d9 3px,#cbd4d9 5px)}
+.note{background:#fff7e8;border-color:#f0d8ad;margin-top:15px;font-size:14px;color:#764413}.note p{color:inherit}
+figure{margin:12px 0 2px}svg{display:block;width:100%;height:310px;border-radius:9px;background:#102d39}
+.filters{margin-top:12px;gap:7px}.filters select,.filters button{padding:6px 10px;font-size:14px}
+.filters select{min-width:0}.filters label{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:13px 0;line-height:1.6}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e1eaed;overflow-wrap:anywhere}
+th{background:#f0f6f7;color:#496573;font-size:13px;font-weight:500}th:first-child{border-radius:6px 0 0 0}
+td:first-child{font-weight:600}tbody tr:hover{background:#f5f9f9}
+.check{display:grid;grid-template-columns:90px 1fr 1fr;gap:16px;align-items:baseline;border-bottom:1px solid #e5ecee;padding:14px 0}
+.check p{margin:0;font-size:13px}.chip{font-size:13px;font-weight:600}.check b{font-size:14px}
+details{margin-top:16px;overflow-wrap:anywhere}summary{cursor:pointer;color:#096958;font-weight:bold}details p{font-family:Consolas,monospace;font-size:12px}
+footer{margin-top:18px;font-size:13px;color:#516776}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){header div,main{padding:14px}header span{display:none}h1{font-size:22px}h2{font-size:17px}
+nav{gap:6px;margin:12px 0;flex-wrap:wrap}nav button{font-size:14px;padding:6px 4px}
+#boards button{padding:6px 9px;font-size:13px}.stats{gap:7px;margin:12px 0}.stats b{font-size:22px}.stats div,article,.note{padding:12px}
+small{font-size:12px}.bar{gap:9px}.bar b{min-width:60px}svg{height:225px}
+table{font-size:12px;table-layout:fixed}td,th{padding:7px 3px;font-size:12px}
+.check{grid-template-columns:64px 1fr;gap:6px}.check>p{grid-column:2}.filters{gap:5px}.filters button{padding:5px 8px}}
+</style>
+<header><div><b>BoardCraft</b><span> /　PCB QUALITY　·　参赛版</span><em>设计评审　/　暂缓投板</em></div></header>
+<main>
+<div class="row"><h1>布局与布线质量评估</h1><div id="boards"></div></div>
+<div id="intro"></div><section class="stats" id="stats"></section>
+<nav id="tabs" aria-label="评审项目"></nav><section id="content" aria-live="polite"></section>
+<details><summary>计分方法与证据来源</summary>
+<p>29 个检查项分为 8 组。不适用项从分母剔除，待核项不计入已核得分。证据覆盖率 = 已判定权重 ÷ 适用权重。下限假设所有待核项均未通过，上限假设全部通过。区间仅说明缺失证据的影响。出现否决项后隐藏总分。</p>
+<p>已核得分只对应明确列出的检查范围。分值与 10 mil 下限为本项目评审策略，制造商、接口与工程要求需另审。待核、警告和实测结果不得互相替代。</p><div id="evidence"></div></details>
+<footer>离线评审报告　·　图中仅显示直线、过孔与器件焊盘。完整铺铜、丝印和制造细节以原生文件及生产输出为准。</footer>
+</main>
+<script type="application/json" id="payload">@@QUALITY@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),D=JSON.parse($('payload').textContent),root=$('content')
+let ix=0,tab='总览',group='全部',status='全部',peer=1,trial=2
+const name=b=>b.project.replace(/^BoardCraft_/,'').replaceAll('_',' ')
+function add(p,t,s,c){let n=document.createElement(t);if(s!==undefined)n.textContent=s;if(c)n.className=c;p.append(n);return n}
+function buttons(p,choices,active,fn){
+ p.replaceChildren()
+ choices.forEach(([k,v],i)=>{let n=add(p,'button',v);n.setAttribute('aria-pressed',k===active)
+ n.onclick=()=>{fn(k);render();p.children[i]?.focus({preventScroll:true})}})
+}
+function select(p,title,choices,current,fn){
+ let s=add(p,'select');s.setAttribute('aria-label',title)
+ for(let [k,v] of choices){let opt=add(s,'option',v);opt.value=k;opt.selected=k===current}
+ s.onchange=()=>fn(s.value);return s
+}
+function legend(p,items){let ul=add(p,'div',undefined,'legend');for(const [t,c] of items)add(ul,'span',t).style.setProperty('--c',c)}
+function table(p,heads,rows){
+ const t=add(p,'table'),h=add(add(t,'thead'),'tr'),body=add(t,'tbody')
+ heads.forEach(k=>add(h,'th',k))
+ for(const vals of rows){let r=add(body,'tr');for(const v of vals)add(r,'td',v??'—')}
+}
+function preview(p,b){
+ add(p,'h2','原生铜线与焊盘')
+ const sc=b.scene
+ if(!sc){add(p,'p','当前板框或器件几何暂不支持绘图。');return}
+ let controls=add(p,'div',undefined,'filters'),ns='http://www.w3.org/2000/svg'
+ let layer=select(controls,'板层',[['all','全部铜层'],['1','Top'],['2','Bottom']],'all',paint)
+ const nets=[...new Set([...sc.lines.map(l=>l[6]),...sc.pads.map(l=>l[1])].filter(Boolean))].sort()
+ let net=select(controls,'网络',[['','全部网络'],['*','电源与地'],...nets.map(v=>[v,v])],'',paint)
+ let info=add(p,'small')
+ const svg=document.createElementNS(ns,'svg');add(p,'figure').append(svg)
+ const xs=sc.edge.map(a=>a[0]),ys=sc.edge.map(a=>a[1])
+ const low=Math.min(...xs),top=Math.min(...ys),w=Math.max(...xs)-low,h=Math.max(...ys)-top,m=Math.max(w,h)*.04
+ svg.setAttribute('viewBox',[low-m,top-m,w+2*m,h+2*m].join(' '));svg.setAttribute('role','img');svg.setAttribute('aria-label','PCB 铜路顶视图')
+ function shape(t,obj,title){
+  const n=document.createElementNS(ns,t);for(const [k,v] of Object.entries(obj))n.setAttribute(k,v)
+  if(title){const tip=document.createElementNS(ns,'title');tip.textContent=title;n.append(tip)}
+  svg.append(n)
+ }
+ function paint(){
+  let count=0,length=0
+  svg.replaceChildren()
+  let on=n=>net.value==='*'?sc.rails.includes(n):!net.value||n===net.value
+  shape('polygon',{points:sc.edge.join(' '),fill:'#153c48',stroke:'#8ba8ad','stroke-width':3})
+  for(let [x1,y1,x2,y2,d,l,n] of sc.lines){
+   if(layer.value!=='all'&&layer.value!==String(l))continue
+   if(on(n)){count++;length+=Math.hypot(x2-x1,y2-y1)}
+   shape('line',{x1,y1,x2,y2,stroke:l===1?'#53dfb9':'#8eb9ff','stroke-width':d,'stroke-linecap':'round',opacity:on(n)?1:.09},n+' / '+d+' mil')
+  }
+  for(let [x,y,d,n] of sc.vias)shape('circle',{cx:x,cy:y,r:d*.38,stroke:'#9fc3d0',fill:'#102d39','stroke-width':d*.23,opacity:on(n)?1:.16},n)
+  for(let [pin,n,points] of sc.pads)shape('polygon',{points:points.join(' '),fill:'#ffc673',opacity:on(n)?.98:.16},pin+' · '+n)
+  info.textContent='选中 '+count+' 段　/　'+(length*.0254).toFixed(2)+' mm'
+ }
+ controls.append(info);paint()
+ legend(p,[['顶层','#26af8c'],['底层','#75a5ea'],['焊盘投影','#eaa34a']])
+ add(p,'p','选择网络可突出显示供电或信号路径。长度按选中直线中心线求和，未计过孔和铜皮。')
+}
+function overview(b){
+ const grid=add(root,'div',undefined,'grid'),a=add(grid,'article')
+ add(a,'h2','八维检查　·　已获 / 适用权重')
+ legend(a,[['通过','#098671'],['未通过','#c94d35'],['待核','#e7ac59'],['不适用','#cbd4d9']])
+ for(const [g,r] of Object.entries(b.summary.groups)){
+  const row=add(a,'button',undefined,'bar')
+  add(row,'strong',g);let tr=add(row,'span',undefined,'track')
+  for(const [v,color] of [[r.earned,'#098671'],[r.assessed-r.earned,'#c94d35'],[r.applicable-r.assessed,'#e7ac59'],[r.total-r.applicable,'']]){
+   let i=add(tr,'i');i.style.width=100*v/r.total+'%';if(color)i.style.background=color
+  }
+  add(row,'b',r.earned+' / '+r.applicable)
+  row.onclick=()=>{tab='逐项核对';group=g;status='全部';render()}
+ }
+ add(a,'p','点选维度查看依据。各维度原始权重见逐项核对。')
+ preview(add(grid,'article'),b)
+ const alert=add(root,'div',undefined,'note')
+ const all=Object.entries(b.checks),fail=all.filter(([k,r])=>r.status==='fail')
+ add(alert,'b',fail.length?'优先复核　'+fail.map(([k])=>D.checks[k][2]).join('　·　'):'仍需独立确认')
+ if(Object.keys(b.stats.widths).length)add(alert,'p','电源与地铜线　'+Object.entries(b.stats.widths).map(([w,n])=>w+' mil × '+n+' 段').join('　/　'))
+ add(alert,'p',b.holds.join('　·　')||'检查缺失的阶段证据、实际负载与制造资料。完成设计评审仍需单独办理生产验收。')
+}
+const states={pass:'通过',fail:'未通过',pending:'待核',na:'不适用'}
+function checks(b){
+ let card=add(root,'article'),f=add(card,'div',undefined,'filters')
+ const g=select(f,'维度',[['全部','全部维度'],...Object.entries(D.groups).map(([k,v])=>[k,k+' · '+v])],group,v=>{group=v;list()})
+ const s=select(f,'状态',[['全部','全部状态'],...Object.entries(states)],status,v=>{status=v;list()})
+ let area=add(card,'div')
+ function list(){
+  area.replaceChildren()
+  for(const [k,[g,w,title,todo,critical]] of Object.entries(D.checks)){
+   const r=b.checks[k]
+   if((status!=='全部'&&status!==r.status)||(group!=='全部'&&group!==g))continue
+   let item=add(area,'div',undefined,'check')
+   add(item,'span',critical&&r.status==='fail'?'否决':states[r.status],'chip '+({pass:'ok',fail:'bad',pending:'warn'}[r.status]||''))
+   let desc=add(item,'div');add(desc,'b',g+'　'+title+' · '+w);add(desc,'p',r.detail)
+   add(item,'p',r.status==='pass'||r.status==='na'?'—':todo)
+  }
+  if(!area.children.length)add(area,'p','当前筛选无匹配项。')
+ }
+ list()
+}
+function compare(b){
+ let a=add(root,'article'),f=add(a,'div',undefined,'filters')
+ add(f,'h2','对比工程')
+ select(f,'对比工程',D.boards.map((v,i)=>[i,name(v)]).filter(([i])=>i!==ix),peer,v=>{peer=Number(v);render()})
+ let t=D.boards[peer],c=D.pairs[ix+'/'+peer]
+ add(a,'div',c.reasons.length?'仅看差异，暂停排名　/　'+c.reasons.join('、'):'同条件已核得分差（右减左）　'+c.delta,'note')
+ let items=[['元件','parts'],['网络','nets'],['活动直线段','lines'],['总线长 mm','line_mm'],['过孔数','vias'],['焊盘最小净距 mm','gap_mm'],['焊盘至板边 mm','edge_mm'],['装配最小包络距 mm','assembly_mm']]
+ table(a,['指标',name(b),name(t)],items.map(([l,k])=>[l,b.stats[k],t.stats[k]]))
+ const rows=Object.entries(b.checks).filter(([k,r])=>r.status!==t.checks[k].status).map(([k,r])=>[D.checks[k][2],states[r.status],states[t.checks[k].status]])
+ if(rows.length)table(a,['判定有变化的项目',name(b),name(t)],rows)
+ else add(a,'p','两份工程的逐项判定一致。')
+ add(a,'p','网表、封装、叠层、板框、规则、制造依据和核验范围影响可比性。不能仅凭总线长或过孔数判断优劣。')
+}
+function mesh(b){
+ const a=add(root,'article');add(a,'h2','底层回流　·　网格敏感性')
+ const rows=Object.entries(b.mesh?.paths||{})
+ if(!rows.length){add(a,'p','当前报告没有可用的底层地铜求解结果。需要同版 CLI 和 GBL、支持的供电树与独立回地孔。');return}
+ add(a,'p','两端地孔盘间的直流估算，单位 mΩ。比较 6 mil、4 mil 和横纵各平移 2 mil 的 4 mil 网格。')
+ table(a,['电源脚','6 mil','4 mil','平移后','极差比','判定'],rows.map(([k,v])=>[k,...v.mohm,v.shifted_mohm,v.spread_pct===null?'—':v.spread_pct+'%',v.stable?'一致':'待核']))
+ for(const [pin,r] of rows)if(!r.stable){
+  let n=r.neck
+  add(a,'div',pin+'　网格结果不稳定，保留原始读数，不采用单一阻值。'+(n?' '+n.nearby_pads.join(' / ')+' 附近填充区约 '+n.width_mil+' mil，Gerber 含描边约 '+(n.gerber_width_mil??'待核')+' mil。':''),'note')
+ }
+ add(a,'p','极差比为三次读数的极差除以原 4 mil 结果。全部连通且极差比不超过 10% 仅表示此次数值筛查一致。未计完整并联回流、孔壁、引出线或高频效应。')
+}
+function trials(){
+ const a=add(root,'article');add(a,'h2','相同工程，只改变一组电源线宽')
+ add(a,'p','回放两份归档 CLI 实验。每次操作都核对线段 ID、引脚、过孔及飞线。这里只判断被复查的两项。')
+ const f=add(a,'div',undefined,'filters')
+ for(const [i,t] of ['20 mil 初始','10 mil','8 mil','恢复 20 mil'].entries()){
+  let btn=add(f,'button',t);btn.setAttribute('aria-pressed',i===trial);btn.onclick=()=>{trial=i;render()}
+ }
+ table(a,['工程','网络','修改段数','DRC 错误','两项检查'],D.trials.map(r=>{let s=r.steps[trial];return [r.project.replace('BoardCraft_',''),r.net,s.count,s.errors,s.veto.length?'否决 · '+s.veto.map(x=>x==='width'?'线宽':'DRC').join(' / '):'未触发否决']}))
+ add(a,'div',trial===2?'A 的 VCC 在 8 mil 下仍为 0 个 DRC 错误，项目 10 mil 线宽下限触发否决。B 的 5V 同时触发原生 DRC 与线宽下限。':'10 mil 是局部受限下限。实际使用还需给出降宽原因、载流及温升依据。','note')
+ add(a,'p','此页使用原始试验记录，独立于顶部当前工程。切换按钮不会写入 PCB 或再次调用 EDA。')
+}
+function render(){
+ let b=D.boards[ix],r=b.summary,c=b.cli
+ buttons($('boards'),D.boards.map((x,i)=>[i,name(x)]),ix,i=>{ix=i;peer=i===peer?(i===0?1:0):peer;group=status='全部'})
+ $('intro').replaceChildren()
+ add($('intro'),'p',name(b)+'　/　'+b.stats.parts+' 个器件　·　'+b.stats.nets+' 个网络　·　'+b.stats.vias+' 个过孔　/　'+(c?'PCB 报错组 '+c.pcb+'　飞线 '+c.rat+'　原理图警告 '+c.warnings.length:'无专业版实查'))
+ $('stats').replaceChildren()
+ for(const [t,value,s] of [['已获 / 已核权重',r.veto.length?'已否决':r.earned+' / '+r.assessed,'适用权重 '+r.applicable+'，满权重 100'],['证据覆盖率',r.coverage+'%','待核权重 '+(r.applicable-r.assessed)],['可能得分区间',r.bounds?r.bounds.join(' – '):'暂停计分','仅反映待核项的影响'],['硬性否决',r.veto.length+' 项','生产验收独立保留']]){
+  let box=add($('stats'),'div');add(box,'small',t);add(box,'b',value);add(box,'small',s)
+ }
+ let views={'总览':overview,'逐项核对':checks,'回流估算':mesh}
+ if(D.boards.length>1)views['设计对比']=compare
+ if(D.trials.length)views['线宽实验']=trials
+ buttons($('tabs'),Object.keys(views).map(k=>[k,k]),tab,k=>{tab=k;group=status='全部'})
+ root.replaceChildren();views[tab](b)
+ $('evidence').replaceChildren()
+ if(c)add($('evidence'),'p',c.tool+'　'+c.utc)
+ if(b.basis['制造验收依据'])add($('evidence'),'p','制造依据摘要　'+b.basis['制造验收依据'])
+ for(const [k,v] of Object.entries({...b.sources,...D.sources}))add($('evidence'),'p',k+'　'+v)
+}
+render()
+</script></html>

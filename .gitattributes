@@ -5,6 +5,7 @@ profiles/b-abls.json -text whitespace=cr-at-eol
 profiles/b-electrical.json -text whitespace=cr-at-eol
 profiles/electrical-parts.json -text whitespace=cr-at-eol
 evidence/electrical-suite*.json -text whitespace=cr-at-eol
+evidence/quality*.json -text whitespace=cr-at-eol
 evidence/electrical-planes/*.json -text whitespace=cr-at-eol
 evidence/electrical-planes/*.GBL binary
 examples/F_Pulse/** -text whitespace=cr-at-eol

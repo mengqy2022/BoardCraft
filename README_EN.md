@@ -4,6 +4,16 @@
 
 Extract the entire archive. In JLCEDA Pro, open the local `.eprj3` file with its sibling `sch` and `pcb` directories intact. Start with Pulse R2. Run `python tools/package_pulse.py --native ../Native.zip` to export five projects, or use `--transfer` for the full A/B and Pulse review. All five extracted projects opened in Pro 4.1.128. PCB DRC errors and ratlines were zero. A has one schematic warning. Both versions of B have four each. Fabrication remains on hold.
 
+## PCB layout and routing assessment
+
+[Open the interactive report](review/quality.html) · [Scoring criteria and limits](docs/PCB质量评估.md) · [Evidence](evidence/quality.json)
+
+Explore eight dimensions and 29 checks, highlight individual nets and replay the 8 mil power trace experiment. A's native DRC reported zero errors while B's reported five. Both triggered the project width veto. The report separates verified points from unknowns and withholds rankings when design constraints or evidence differ.
+
+[![BoardCraft quality review](review/quality.gif)](review/quality.html)
+
+Run `python tools/quality.py --check` to replay archived evidence. Use `python tools/quality.py path/to/board.eprj3 --live --out ../quality-report` to inspect a supported project in an isolated CLI copy.
+
 ## What does a clean DRC miss?
 
 [Compare five native projects](review/electrical-suite.html) · [Inputs and engineering limits](docs/跨工程电气评审.md) · [Archived CLI checks](evidence/electrical-suite-cli.json)
@@ -121,7 +131,7 @@ Use `python tools/contest_audit.py pins netlist.json inventory.json` before layo
 
 ## Offline tests
 
-Run from the repository root with Python 3.10 or later. The full suite contains 144 tests. Geometry and DC sheet replay use Shapely 2.x and SciPy.
+Run from the repository root with Python 3.10 or later. The full suite contains 169 tests. Geometry and DC sheet replay use Shapely 2.x and SciPy.
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3" scipy
@@ -142,8 +152,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 10 | STM32 B R2 | `python tests/test_b_revision.py` | 12 cases covering supply paths, crystal reference, BOM and delivery failures |
 | 11 | B R2 electrical review | `python tests/test_b_electrical.py` | 15 cases for HSE, LDO, copper losses, shared sections and archive checks |
 | 12 | Cross-project electrical review | `python tests/test_electrical.py` | 25 cases for renamed devices, topology, slot handling, evidence and output integrity |
+| 13 | PCB quality | `python tests/test_quality.py` | 25 cases covering vetoes, geometry, mesh shifts and comparability |
 
-Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–12 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
+Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–13 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
 
 ## Project history and attribution
 

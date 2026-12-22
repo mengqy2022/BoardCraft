@@ -12,7 +12,7 @@ jobs:
   verify:
     name: Replay saved evidence and check the fabrication holds
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +41,7 @@ jobs:
       - run: python -B tools/b_revision.py --check
       - run: python -B tools/b_electrical.py --check
       - run: python -B tools/electrical.py --check
+      - run: python -B tools/quality.py --check
       - name: Confirm B R2 remains on hold
         run: |
           code=0
@@ -70,5 +71,6 @@ jobs:
           python -B tools/b_revision.py --check
           python -B tools/b_electrical.py --check
           python -B tools/electrical.py --check
+          python -B tools/quality.py --check
           python -B tools/package_pulse.py --native "$RUNNER_TEMP/Native.zip"
           python -m zipfile -t "$RUNNER_TEMP/Native.zip"

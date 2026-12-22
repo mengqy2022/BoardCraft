@@ -9,7 +9,7 @@ from electrical_math import stack
 from pulse_geometry import add_ground_pours
 
 
-def solve(region, contacts, pairs, pitch, sheet_mohm):
+def solve(region, contacts, pairs, pitch, sheet_mohm, offset=(0.5,0.5)):
     """Uniform square mesh, one sheet resistance per link, equal current at each contact node."""
     import numpy as np
     import shapely
@@ -21,8 +21,9 @@ def solve(region, contacts, pairs, pitch, sheet_mohm):
     x0,y0,x1,y1=region.bounds
     from math import ceil
     require(ceil((x1-x0)/pitch)*ceil((y1-y0)/pitch)<=260000,"Mesh too large")
-    x=np.arange(x0+pitch/2,x1,pitch)
-    y=np.arange(y0+pitch/2,y1,pitch)
+    require(len(offset)==2 and all(0<=v<1 for v in offset),"Bad mesh offset")
+    x=np.arange(x0+pitch*offset[0],x1,pitch)
+    y=np.arange(y0+pitch*offset[1],y1,pitch)
     xx,yy=np.meshgrid(x,y)
     shapely.prepare(region)
     inside=shapely.contains_xy(region,xx,yy)
@@ -106,7 +107,7 @@ def neck(region,left,right,high=2.0):
     return dict(width_mil=round(low+high,2),xy_mil=[round(mid.x,1),round(mid.y,1)])
 
 
-def estimate(board, report, assumptions, pads, raw, pitches=(6,4)):
+def estimate(board, report, assumptions, pads, raw, pitches=(6,4), shifted=False):
     from ground_gerber import bottom
     contacts,pairs={},{}
     vias=records(board,"VIA")
@@ -133,12 +134,18 @@ def estimate(board, report, assumptions, pads, raw, pitches=(6,4)):
             and region.area/core.area<1.15,"Gerber and saved pour differ")
     sheet=assumptions["rho_ohm_m"]*1e9/stack(board)["copper_um"][1]
     values=[solve(region,contacts,pairs.values(),pitch,sheet) for pitch in pitches]
+    extra=solve(region,contacts,pairs.values(),pitches[-1],sheet,(0,0)) if shifted else {}
     rows={}
     for pin,pair in pairs.items():
         a,b=[v[pair] for v in values]
         delta=round(abs(a-b)/b*100,2) if a and b else None
         rows[pin]=dict(mohm=[a,b],difference_pct=delta,
                        stable=delta is not None and delta<=10)
+        if shifted:
+            c=extra[pair]
+            spread=round((max(a,b,c)-min(a,b,c))/b*100,2) if a and b and c else None
+            rows[pin].update(shifted_mohm=c,spread_pct=spread,
+                             stable=spread is not None and spread<=10)
         if mark:=neck(core,contacts[pair[0]],contacts[pair[1]]):
             printed=neck(region,contacts[pair[0]],contacts[pair[1]],high=6)
             if printed and Point(*printed["xy_mil"]).distance(Point(*mark["xy_mil"]))<4:

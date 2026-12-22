@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-21T23:54:42.012945+00:00",
+  "command": "python -B engineering/tools/check_pcb_rule_gate.py",
+  "exit_code": 0,
+  "output": "PCB rule gate OK: required rule IDs and source-review entry are present in startup and checklist documents; this is not a PCB geometry or DRC check.",
+  "sha256": "755688b673e64269a1a4b3598e76b16744d6fc039112932877c2dd9809243280",
+  "pcbs": {
+    "BoardCraft_F_Pulse_R2": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "BoardCraft_F_Pulse": "c322bb1a0946d7ae8be82153a350653db2f28f8702db486fe32f7a4c33c33b8e",
+    "BoardCraft_A_Codex": "27fc487576eef7fd990d50b8ebe5af5c09f16cf194036766303e7dae517caeeb",
+    "BoardCraft_B_Codex": "327b79a2345dfe896bbc3a4457fe3bf50317d597ab91d6e2dd4d6d0693e9ca9e",
+    "BoardCraft_B_R2": "c70f131770f4a610e013a431ab8f1c846f1ecaecea4d4af8b6f275e8b7012b62"
+  }
+}
