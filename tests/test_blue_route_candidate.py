@@ -63,6 +63,34 @@ class Generate(unittest.TestCase):
         cfg["via2_candidates"] = [[2, 2]]
         self.assertEqual(generate(PCB, cfg)["candidate_count"], 0)
 
+    @unittest.skipUnless(PCB.is_file() and CFG.is_file(), "native/config fixture required")
+    def test_clearance_never_degrades(self):
+        r = generate(PCB, config())
+        self.assertAlmostEqual(r["baseline_min_gap_mil"], 9.217, places=3)
+        for c in r["candidates"]:
+            self.assertTrue(c["clearance_non_degrading"])
+            self.assertGreaterEqual(c["min_gap_mil"] + 0.001, r["baseline_min_gap_mil"])
+            for net, gap in r["baseline_per_net_gap_mil"].items():
+                if gap < 80.0:
+                    self.assertGreaterEqual(
+                        c["per_net_gap_mil"].get(net, float("inf")) + 0.001, gap)
+        # The formerly preferred 13.785342 mm route lost 0.76 mil clearance.
+        self.assertFalse(any(c["length_mm"] == 13.785342 for c in r["candidates"]))
+
+    @unittest.skipUnless(PCB.is_file() and CFG.is_file(), "native/config fixture required")
+    def test_via_drill_never_sits_on_pad(self):
+        for c in generate(PCB, config())["candidates"]:
+            self.assertFalse(c["via_on_pad"])
+
+    @unittest.skipUnless(PCB.is_file() and CFG.is_file(), "native/config fixture required")
+    def test_codex_recommended_route_survives(self):
+        hits = [c for c in generate(PCB, config())["candidates"]
+                if c["via1"] == [1254, 1414] and c["via2"] == [1520, 1514]
+                and c["bottom"] == [[1254, 1414], [1420, 1414], [1520, 1514]]]
+        self.assertEqual(len(hits), 1)
+        self.assertAlmostEqual(hits[0]["length_mm"], 14.142438, places=6)
+        self.assertAlmostEqual(hits[0]["min_gap_mil"], 9.217, places=3)
+
 
 if __name__ == "__main__":
     unittest.main()

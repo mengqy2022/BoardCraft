@@ -1,5 +1,12 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · P0-Pulse-R2-BLUE · P0.1 修复 + P0.2 完整 EDA 验收（回交 Codex）
+
+- 合入 Codex 验证的原生格式修复补丁；新增 `tools/eda_cli.py`（原生格式强制门禁、headless 冷启动、invoke/session，检查嵌套 `value.ok` 与 `summary.error`）与 7 项回归。
+- 修复候选器三类几何缺陷：圆形线端、按真实边距计算间距、邻网间距不退化优先、同网过孔孔口不得压焊盘；候选 0 因 9.217→8.456 mil 退化被拒，修复后 56 个安全候选，其中 10 个短于基线。新增 `tools/blue_teardrop_rebuild.py`、`tools/gerber_consistency.py`。
+- 候选 26（v1=(1254,1414)、v2=(1520,1514)、5 段、14.142438 mm、间距 9.217 mil）在仓库外独立副本完成首检 DRC 0/0、5 个 BLUE 泪滴重建、重铺、保存关闭、headless 重开终检（原理图 0/0、PCB 0、飞线 0、140 脚一致）、Gerber 端点覆盖 1.0、6/4 mil 回流网格五路径稳定（A/B 差异 ≤0.011%）。194 条其他线与 46 个其他过孔逐项不变；整板走线 516.946239→516.767691 mm。
+- 全套 188 项单测绿；规则门禁与质量/电气归档复算通过。状态 `ready_for_review`，生产 HOLD；V07 装配净空/物料依据与 V09 的 PI/SI/EMC/thermal/FAB 仍 pending，未降低门槛。运行目录 `../../runs/P0-Pulse-R2-BLUE/20261222-0915-r2/`，`result.json` 与 `V07_V08_V09_核验.json` 已填。原工程未改。交回 Codex 独立复核。
+
 ## 2026-12-22 · P0-Pulse-R2-BLUE 接手：只读候选与离线对照完成，CLI 阻断
 
 - WorkBuddy 接手同工程单网优化。新增只读候选生成器 `tools/blue_route_candidate.py`、副本应用器 `tools/blue_route_apply.py`、前后差异渲染器 `tools/blue_route_diff.py`，以及候选配置 `handoff/workbuddy-same-project/blue_config.json` 与 9 项回归测试。

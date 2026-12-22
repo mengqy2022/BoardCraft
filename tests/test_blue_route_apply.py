@@ -41,6 +41,11 @@ class Apply(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "after.epcb2"
             rec = apply(PCB, candidate(), out)
+            stream = out.read_text(encoding="utf-8").splitlines()
+            for line in stream[:-1]:
+                self.assertTrue(line.endswith("|") and not line.endswith("||"), line[:80])
+            for line in stream:
+                self.assertFalse(line.endswith("||"), line[:80])
             b = counts(out)
             self.assertEqual(PCB.read_bytes(), before, "source must stay read-only")
             self.assertEqual(rec["output_sha256"], __import__("hashlib").sha256(out.read_bytes()).hexdigest())

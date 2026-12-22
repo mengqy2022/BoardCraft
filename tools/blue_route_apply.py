@@ -1,7 +1,7 @@
 """Apply one selected BLUE candidate to an editable copy of a native PCB.
 
-Operates on the record stream in place: deletes the six original BLUE traces,
-two vias and four affected teardrops by emitting tombstone records, then
+Rebuilds the Pulse R2 snapshot without the six original BLUE traces,
+two vias and four affected teardrops, then
 appends the candidate traces and vias. Never touches the input file.
 """
 import argparse
@@ -41,13 +41,15 @@ def apply(pcb, candidate, out, start_ticket=9000):
         h = json.loads(head)
         if h.get("id") in ids and raw.strip().rstrip("|"):
             removed.append((h["type"], h["id"], json.loads(raw.rstrip("|"))))
-            # Native record stream marks deletion with an empty payload.
-            kept.append(head + "||")
+            # Omit these unique records. A bare || line is not a valid terminator.
         else:
             kept.append(line)
     require(len(removed) == len(ids), f"Expected {len(ids)} removals, got {len(removed)}")
     require({t for t, _, _ in removed} == set(ORIGINAL), "Unexpected record types removed")
 
+    # The original last record may omit its terminator only while it is last.
+    if kept and not kept[-1].endswith("|"):
+        kept[-1] += "|"
     ticket = start_ticket
     added = []
     for layer, key in ((1, "top_in"), (2, "bottom"), (1, "top_out")):

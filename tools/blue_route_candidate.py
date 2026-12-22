@@ -94,6 +94,8 @@ def _obstacles(b, fps, refs, fpattr, comps, net, width, clearance, via_d):
 
     A via is wider than a trace, so its clearance must be expanded by the via
     radius, not the trace radius. Both radii are kept separate deliberately.
+    Line ends are ROUND (cap_style=1): a flat cap lets a candidate terminate
+    inside the forbidden radius of an obstacle endpoint.
     """
     line = {1: [], 2: []}
     pad = {1: [], 2: []}
@@ -105,9 +107,9 @@ def _obstacles(b, fps, refs, fpattr, comps, net, width, clearance, via_d):
             continue
         ln = LineString([(v["startX"], v["startY"]), (v["endX"], v["endY"])])
         line[v["layerId"]].append(prep(ln.buffer(
-            v["width"] / 2.0 + clearance + width / 2.0, cap_style=2)))
+            v["width"] / 2.0 + clearance + width / 2.0, cap_style=1)))
         line_via[v["layerId"]].append(prep(ln.buffer(
-            v["width"] / 2.0 + clearance + via_d / 2.0, cap_style=2)))
+            v["width"] / 2.0 + clearance + via_d / 2.0, cap_style=1)))
     for _, n, layer, g in _pad_geoms(b, fps, refs, fpattr, comps):
         if n == net or layer not in (1, 2):
             continue
@@ -124,6 +126,95 @@ def _obstacles(b, fps, refs, fpattr, comps, net, width, clearance, via_d):
         for _, v in records(b, "VIA").items() if v.get("netName") != net]
     return dict(line=line, pad=pad, line_via=line_via, pad_via=pad_via,
                 via=via, via_site=via_site)
+
+
+def _raw_copper(b, fps, refs, fpattr, comps, net):
+    """Unbuffered foreign copper by layer: (layer, net, geometry, radius_mil).
+
+    Used to measure the ACTUAL edge-to-edge clearance of a route, instead of
+    reusing the binary pass/fail expansion. Pad polygons carry radius 0.
+    """
+    out = []
+    for _, v in records(b, "LINE").items():
+        n = v.get("netName") or ""
+        if n == net or v["layerId"] not in (1, 2):
+            continue
+        out.append((v["layerId"], n, LineString([
+            (v["startX"], v["startY"]), (v["endX"], v["endY"])]), v["width"] / 2.0))
+    for _, n, layer, g in _pad_geoms(b, fps, refs, fpattr, comps):
+        if n == net or layer not in (1, 2):
+            continue
+        out.append((layer, n, g, 0.0))
+    for _, v in records(b, "VIA").items():
+        if v.get("netName") == net:
+            continue
+        out.append((1, v.get("netName") or "",
+                    Point(v["centerX"], v["centerY"]), v["viaDiameter"] / 2.0))
+        out.append((2, v.get("netName") or "",
+                    Point(v["centerX"], v["centerY"]), v["viaDiameter"] / 2.0))
+    return out
+
+
+def _pieces(candidate):
+    """Route copper as (layers, geometry, radius_mil), with ROUND line ends."""
+    pieces = []
+    if "segments" in candidate:
+        for layer, a, b in candidate["segments"]:
+            pieces.append(((layer,), LineString([tuple(a), tuple(b)]),
+                           candidate["width_mil"] / 2.0))
+    else:
+        for layer, key in ((1, "top_in"), (2, "bottom"), (1, "top_out")):
+            for a, b in zip(candidate[key], candidate[key][1:]):
+                pieces.append(((layer,), LineString([tuple(a), tuple(b)]),
+                               candidate["width_mil"] / 2.0))
+    for pt in (candidate["via1"], candidate["via2"]):
+        pieces.append(((1, 2), Point(tuple(pt)), candidate["via_diameter_mil"] / 2.0))
+    return pieces
+
+
+def _gap_metrics(candidate, raw):
+    """Minimum edge clearance overall and per foreign net, in mil."""
+    best = float("inf")
+    per_net = {}
+    for layers, geom, radius in _pieces(candidate):
+        for layer, net, other, other_r in raw:
+            if layer not in layers:
+                continue
+            gap = geom.distance(other) - radius - other_r
+            if gap < best:
+                best = gap
+            if gap < per_net.get(net, float("inf")):
+                per_net[net] = gap
+    return round(max(best, 0.0), 6), {k: round(max(v, 0.0), 6) for k, v in per_net.items()}
+
+
+def _baseline_route(b):
+    """Original BLUE route as a candidate-shaped dict for gap comparison."""
+    lines = [v for v in records(b, "LINE").values() if v.get("netName") == "BLUE"]
+    vias = [v for v in records(b, "VIA").values() if v.get("netName") == "BLUE"]
+    require(len(vias) == 2, "Baseline BLUE route must have two vias")
+    segs = [(v["layerId"], (v["startX"], v["startY"]),
+             (v["endX"], v["endY"])) for v in lines]
+    v1, v2 = sorted(vias, key=lambda v: (v["centerX"], v["centerY"]))
+    return dict(width_mil=lines[0]["width"], via_diameter_mil=v1["viaDiameter"],
+                segments=segs,
+                via1=[v1["centerX"], v1["centerY"]],
+                via2=[v2["centerX"], v2["centerY"]])
+
+
+def _via_on_pad(b, candidate, fps, refs, fpattr, comps, hole_d):
+    """True when a via drill opening sits on ANY pad copper, including same net.
+
+    Drilling through a pad is a fabrication/assembly defect even when the net
+    matches; this check is deliberately independent of the clearance check.
+    """
+    pads = _pad_geoms(b, fps, refs, fpattr, comps)
+    for pt in (candidate["via1"], candidate["via2"]):
+        p = Point(tuple(pt))
+        for _, _, _, g in pads:
+            if g.contains(p) or g.distance(p) < hole_d / 2.0:
+                return True
+    return False
 
 
 def _segment_ok(pts, layer, obs):
@@ -171,6 +262,10 @@ def generate(pcb, config):
     end = (round(end[0]), round(end[1]))
 
     obs = _obstacles(b, fps, refs, fpattr, comps, net, width, clearance, via_d)
+    raw = _raw_copper(b, fps, refs, fpattr, comps, net)
+    baseline = _baseline_route(b)
+    base_gap, base_per_net = _gap_metrics(baseline, raw)
+    hole_d = float(config.get("hole_mil", 12))
     candidates = []
     seen = set()
     for v1 in config["via1_candidates"]:
@@ -204,14 +299,32 @@ def generate(pcb, config):
                             continue
                         seen.add(key)
                         total = _length(s1) + _length(s2) + _length(s3)
-                        candidates.append(dict(
+                        cand = dict(
                             via1=list(v1), via2=list(v2),
                             top_in=[list(p) for p in s1],
                             bottom=[list(p) for p in s2],
                             top_out=[list(p) for p in s3],
                             length_mm=round(total * MM, 6),
-                            vias=2,
-                        ))
+                            vias=2, width_mil=width, via_diameter_mil=via_d,
+                        )
+                        # Edge-to-edge clearance uses round line ends and full
+                        # via annular rings. A shorter route is not a candidate
+                        # if it gives up any existing neighbour clearance.
+                        gap, per_net = _gap_metrics(cand, raw)
+                        eps = 0.001
+                        degrading = gap < base_gap - eps or any(
+                            per_net.get(n, float("inf")) < v - eps
+                            for n, v in base_per_net.items() if v < 80.0)
+                        cand["min_gap_mil"] = gap
+                        cand["per_net_gap_mil"] = per_net
+                        cand["clearance_non_degrading"] = not degrading
+                        cand["via_on_pad"] = _via_on_pad(
+                            b, cand, fps, refs, fpattr, comps, hole_d)
+                        candidates.append(cand)
+    # Clearance non-degradation is a hard gate, not a tie-break: a shorter
+    # route with a smaller minimum gap is rejected before ranking.
+    candidates = [c for c in candidates
+                  if c["clearance_non_degrading"] and not c["via_on_pad"]]
     # Stable ordering: length, via count, then coordinate tuple.
     candidates.sort(key=lambda c: (c["length_mm"], c["vias"],
                                    c["via1"], c["via2"],
@@ -219,7 +332,9 @@ def generate(pcb, config):
     return dict(
         net=net, pins=[a, z], endpoints=[list(start), list(end)],
         width_mil=width, clearance_mil=clearance, via_diameter_mil=via_d,
-        via_budget=vias, modes=config["modes"],
+        hole_mil=hole_d, via_budget=vias, modes=config["modes"],
+        baseline_min_gap_mil=base_gap,
+        baseline_per_net_gap_mil=base_per_net,
         candidate_count=len(candidates), candidates=candidates,
     )
 
