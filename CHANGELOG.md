@@ -1,5 +1,12 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · P0.3 成果提交与推送完成（用户确认后执行）
+
+- 用户先要求列出待提交/待推送清单，确认后执行。BoardCraft 落 2 笔：`b432942` 门禁修复与自包含回归（13 文件，含 `tests/fixtures/p03/` 8 个夹具）、`ae5349e` 文档同步；工作区根另落 `e300ef9` 交接记录。
+- `git push origin main` 成功：`5f3044e..ae5349e`，累计 23 笔推送（历史积压 21 + 本轮 2），`origin/main` 现为 `ae5349e`。
+- 7 个 `examples/E_STM32G474RET6/evidence/` 中文名 JSON（2026-12-16 实例 E 历史产物）按用户确认不纳入本轮，仍保持未跟踪；清单与边界见 `../../../runs/P0-Pulse-R2-BLUE/20261222-1535-commit-plan/README.md`。
+- 生产 HOLD、不排名、分差 null；CLI live、V07/V09、共同制造条件、BLUE 场求解及 `counts_collision` 结构性残留状态不变。
+
 ## 2026-12-22 · P0.3 CLI live 启动尝试 + V07/V09 验证启动（BLOCKED）
 
 - 用户要求先开 CLI live 再跑 V07/V09。检测 JLCEDA Pro 4.1.128、doctor.connected=false、无 EDA 进程；执行一次 `lceda-pro activate` 返回 `SPAWN_OWNER_FAILED / EPERM`，底层 `WMIC.exe` 被 Program Blacklist 拦截。按策略停止，不重试不绕过，入口 `../../../runs/P0-Pulse-R2-BLUE/20261222-1522-live-v07-v09/README.md`。
