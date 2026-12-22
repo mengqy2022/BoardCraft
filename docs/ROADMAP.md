@@ -4,7 +4,7 @@
 
 ## 当前交接 · 同一工程的自动优化与前后对照
 
-**P0.3 · 待 WorkBuddy 接手。** [任务与十项验收要求](../handoff/workbuddy-same-project/P0.3.md) · [CLI 双宿主实测](../handoff/CLI运行模式口径.md) · [原始实验](../handoff/workbuddy-same-project/README.md)。Codex 已复现候选 26 的几何收益与原生 DRC。自动验收需要修正错版首检、缺失过孔和空格式结果三个误放行问题。保持当前候选与生产 HOLD，暂不排名。
+**P0.3 · 第二轮修复后 Codex 断额度，WorkBuddy 完成第三轮红队自测（非独立复核）。** [任务与十项验收要求](../handoff/workbuddy-same-project/P0.3.md) · [CLI 双宿主实测](../handoff/CLI运行模式口径.md) · [第二轮回交](../../../runs/P0-Pulse-R2-BLUE/20261222-1500-r2/README.md) · [第三轮自测](../../../runs/P0-Pulse-R2-BLUE/20261222-1530-redteam/README.md)。Codex 断额度后无法担任第二方复核，修复方自用 12 个新反例攻击自己的门禁（**自测，不替代独立复核**）。挖出并修复 2 个真漏洞：Gerber 焊盘只核坐标不核孔径/形状（新增 `pad_aperture_mismatch`）、CLI `summary=null` 被放行。3 个 FALSE_PASS 经核实为测试构造错误非漏洞；1 项结构性残留（首检聚合计数无内容摘要，改内容不改计数可重新绑定）需上游 CLI 首检脚本契约变更，未臆造方案。P0.3 反例回归 33 项、全套单测 221 项全绿；独立副本复跑 33/33 OK、0 ERROR。候选 26 保留、未重布、门槛未降低、生产 HOLD、不排名；CLI live 仍被安全策略阻断。第二方复核流程已恢复：隔离副本 + 独立探针对两个修复门禁重跑 PASS（[证据](../../../runs/P0-Pulse-R2-BLUE/second-party-20261222-1517/README.md)），定向 5 项与全套 221 项 OK；执行主体仍是 WorkBuddy，若需 Codex/第三方跨主体独立复核仍需另行安排。`counts_collision` 若要关闭须变更上游首检契约（加内容摘要），另行决策。CLI live 再次启动仍 BLOCKED（`WMIC.exe` 黑名单），V07/V09 对候选 26 当前修订仍 BLOCKED（[证据](../../../runs/P0-Pulse-R2-BLUE/20261222-1522-live-v07-v09/README.md)）：离线门禁只能证明历史记录一致与设计数据范围，不能替代 live DRC、候选 26 绑定的装配/逐电源脚与 V09 六类当前修订证据。下一步需用户手动开客户端或移除黑名单后重试。
 
 ### 前期记录
 

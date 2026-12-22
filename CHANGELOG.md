@@ -1,5 +1,42 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-22 · P0.3 CLI live 启动尝试 + V07/V09 验证启动（BLOCKED）
+
+- 用户要求先开 CLI live 再跑 V07/V09。检测 JLCEDA Pro 4.1.128、doctor.connected=false、无 EDA 进程；执行一次 `lceda-pro activate` 返回 `SPAWN_OWNER_FAILED / EPERM`，底层 `WMIC.exe` 被 Program Blacklist 拦截。按策略停止，不重试不绕过，入口 `../../../runs/P0-Pulse-R2-BLUE/20261222-1522-live-v07-v09/README.md`。
+- 离线检查：规则门禁 PASS；原始 F R2 layout/final stage 门禁 PASS；候选 26 stage 门禁 BLOCKED（阶段记录未绑定当前 PCB）；`project_gate.py --recompute` PASS；quality/electrical `--check` PASS；候选 26 离线 quality 31/31 coverage 31.0% veto [] HOLD，electrical 140 pins / 5 bypass / 5 paths / 2 review items HOLD。
+- V07/V09 对候选 26 仍 BLOCKED：原始 stage-final 六类 pass 只绑定原版，不可移植；候选 26 缺 live DRC、装配/逐电源脚依据、PI/SI/EMC/THERMAL/FAB 当前修订证据与场求解。生产 HOLD、不排名、未改工具源码/候选 26/原版/全局配置、未提交未推送。
+
+## 2026-12-22 · P0.3 第二方复核流程恢复（两个修复门禁重跑）
+
+- 用户要求恢复第二方复核并重跑两个门禁。按隔离副本 + 独立探针执行，入口 `../../../runs/P0-Pulse-R2-BLUE/second-party-20261222-1517/README.md`；执行主体仍是 WorkBuddy，不冒称 Codex 跨主体独立复核。
+- 隔离副本 `/e/Temp/BC-secondparty-jI7wH8/BoardCraft`；工具与夹具 SHA-256 和源目录一致，副本无 `runs/` 依赖。独立探针不复用 `tests/test_p03_gates.py` 断言。
+- Gerber 门禁：干净基线 PASS（48 via、20 pad flash 对 20 native pad），4 个 aperture/shape/size 单变量反例全部被 `pad_aperture_mismatch` 拒绝。CLI 门禁：`summary=null` 被明确拒绝，合法零计数 summary 放行。探针 `overall=PASS`。
+- 定向单测 5 项 OK；独立副本全套 221 项 OK。本轮未改工具源码、未改候选 26 或原版；`counts_collision` 结构性残留未修（需上游首检契约加内容摘要）。生产 HOLD、不排名、未提交未推送。
+
+## 2026-12-22 · P0.3 第三轮红队自测（Codex 断额度后 WorkBuddy 接手；非独立复核）
+
+- Codex 断额度，无法担任第二方复核。修复方自用 12 个新反例攻击三个门禁（**自测，不替代独立复核**），入口 `../../../runs/P0-Pulse-R2-BLUE/20261222-1530-redteam/README.md`。
+- 修复 2 个真漏洞：①`gerber_consistency.py` 焊盘此前只核坐标不核孔径/形状——`_apertures` 扩展解析 C/O/R 三形状宽高，`_flash_events` 返回形状+双尺寸，新增 `_pad_spec`/`_match_pads` 按坐标一对一后再核形状+尺寸，新增失败项 `pad_aperture_mismatch`；aperture 替换、形状替换、坐标互换三类篡改全检出，真实候选 26 仍通过。②`eda_cli.py` 声明的 `summary=null` 此前被跳过——`check` 在 `expect.fields` 含 summary 时强制其为 dict。
+- 3 个 FALSE_PASS 经核实为测试构造错误非漏洞：`doctor_connected_false`（读回 false 合法）、`envelope_suffix_injection`（取末行 JSON 是设计且 check 会拒）、`input_path_other_file`（路径核对在 validate_source 不在 check）。
+- 1 项结构性残留未修：`counts_collision_mutated_pcb`——首检信封无内容摘要字段，聚合计数无法表达"内容变而数量不变"，修复需在上游 CLI 首检脚本加被检查文件 SHA-256 并改 bind/validate 契约，超出本轮工具范围，未臆造方案。
+- `tests/test_p03_gates.py` 新增 3 项回归（null summary、焊盘 aperture 替换、焊盘尺寸篡改）。P0.3 反例回归 33 项、全套单测 221 项全绿；独立副本复跑 33/33 OK、0 ERROR；规则门禁与 quality/electrical --check PASS。生产 HOLD，不排名。
+
+## 2026-12-22 · P0.3 第二轮修复（回应 Codex 14:41 独立复核退回）
+
+- Codex `codex-p03-review-20261222-1441/adversarial-checks.json` 用新对抗样本打穿上一轮修复：A 原始首检重新绑成 B（counts.lines 200 vs 199）、负飞线计数、非法 UTC、内层 UUID 错误仍生成泪滴；删焊盘闪、多一条走线、删铜区、缺钻孔文件仍 `pass_gate=true`；CLI 缺 `input.path` 仍通过。独立副本跑 `tests.test_p03_gates` 时另有 14 项 FileNotFoundError ERROR。
+- `blue_teardrop_rebuild.py` 新增 `_counts`/`_verify_envelope`/`_verify_utc`，bind 与 validate 双向核对信封内 `pcb_uuid` 与 `counts.(lines,vias,pours,pads)` 对真实 PCB；UTC 必须合法带时区且不在未来；飞线计数器非负。A 原始信封绑 B 被 `counts_mismatch:lines` 拒绝。
+- `gerber_consistency.py`：缺钻孔判失败；底层 16 SMD + 4 安装孔共 20 焊盘坐标双向核对；Track 双向核对；Copper region=底层 POUR 数、TearDrop region=底层 TEARDROP 数（8）。四类新反例全部检出。
+- `eda_cli.py`：`FORMAT_EXPECT` 必填 `input`，`validate_source` 强制 `input.path` 非空且与目标文件一致。
+- `tests/test_p03_gates.py` 扩到 30 项（新增 Codex 9 类反例）；证据样本收进仓库内 `tests/fixtures/p03/`（8 文件 / 3.3 MB），脱离工作区 `runs/` 依赖。`test_eda_cli.py` 夹具补 `input.path`，语义不变。
+- 独立副本（仅仓库内容）复跑 30/30 OK、0 ERROR；全套 218 项单测绿、规则门禁与 quality/electrical --check PASS。回交入口 `../../../runs/P0-Pulse-R2-BLUE/20261222-1500-r2/README.md`。生产 HOLD，不排名。
+
+## 2026-12-22 · P0.3 反例修复完成（WorkBuddy 开发，回交 Codex）
+
+- 修复三个优先误放行：`eda_cli.py` 按命令类型校验返回结构，空 value/缺计数/非整数/内部失败/输入不符/非零退出码均拒绝，缺项不默认为 0；`gerber_consistency.py` 按 Pad/Via/Track/Copper 分段逐坐标+孔径核对 48 过孔并另对钻孔文件、逐线段+线宽核对 26 底铜线、保留铜区配对，删孔/平移/改宽/断中段四类反例全部检出；`blue_teardrop_rebuild.py` 新增 `p03-first-pass-v1` 绑定记录与 `bind` 子命令，A 首检用于 B、失败信封、缺 drc、未算完飞线、真实 DRC、版本不符全部拒绝且不产出文件，干净绑定记录在加泪滴前副本生成 5 个 BLUE 泪滴。
+- 新增 `tests/test_p03_gates.py` 21 项反例回归（正常/单一错误/恢复后三组）；全套 209 项单测绿，规则门禁与 quality/electrical --check PASS。
+- 单一判定数据驱动 `result.json`/`report.html`/`report.md`：`ranking_blockers` 非空、分差 null、无排名、生产 HOLD；补 F R2 历史布局复核（36/143/60/112/18）与 BLUE 回流边界说明。
+- 本宿主 CLI 预检 PASS，live 因 `WMIC.exe` 被安全策略阻断（error exit 3），未重试未绕过；候选 26、原版、旧运行目录只读。证据 `../../../runs/P0-Pulse-R2-BLUE/20261222-1000-dev/README.md`。
+
 ## 2026-12-22 · P0.3 自动验收可靠性与反例验证交接
 
 - Codex 复核候选 26 的几何、原生 DRC 和底层 Gerber，确认局部收益。新增 [WorkBuddy 任务书](handoff/workbuddy-same-project/P0.3.md)，明确错版首检、过孔漏检和空返回值的反例及回归要求。修复待执行。
