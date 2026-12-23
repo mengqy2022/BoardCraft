@@ -1,5 +1,13 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-23 09:28 · P1-2 阶段 A 离线准备（A2 完成、A3 登记、A1 如实 BLOCKED）
+
+- 用户说明 Codex 无法使用、要求替代其工作；判定 Codex 的活分三类：① B 组「同等条件复现实例 D」对照实验自变量是执行宿主/模型，WorkBuddy/Hy4 同宿主代跑即实验失效，不代跑；② 组织意义独立复核不能由同一主体自证，替代方案仍不代决；③ 接手方工程执行可替。用户在决策项中选「先做阶段 A 离线准备（推荐）」，本轮据此执行 `PLAN.md` 阶段 A 中**不依赖责任方原件**的部分，不进 P1-3、不改任何结论或生产状态。
+- **A2 几何细化**：[入口](../../../runs/P0-Pulse-R2-BLUE/20261223-0920-p1-2-stage-a/README.md) · [机器结论](../../../runs/P0-Pulse-R2-BLUE/20261223-0920-p1-2-stage-a/verdict.json) · [几何结果](../../../runs/P0-Pulse-R2-BLUE/20261223-0920-p1-2-stage-a/stage_a_geometry.json)。`stage_a_geometry.py` 从候选 26 当前 PCB 重算，6 份输入逐份记 SHA，`pcb_sha256` 五方（PCB 实测 / stage.artifacts.pcb / copper / geometry / 离线基线）一致才通过。结果：BLUE 5 段 / 2 过孔 / 2 焊盘网，总长 **14.142438 mm**（与 `selected_c26.json` 精确值一致）；近端窗口半径 200 mil；窗口内 8 过孔（GND 3，最近 74 mil）、同层异网 LINE 对 BLUE 最小边缘距 **10.0 mil**、对面层 GND 参考铜缺口 **6.747318 mm（265.64 mil）**、最低覆盖率 0.192049。三条诚实边界：邻近 GND 过孔 `proven_return_for_blue=false`（与基线 `loops_mentioning_blue` 为空一致）；参考铜覆盖比例只是轮廓与中心线几何相交，不是回流路径/平面完整性/场求解结论；10.0 mil 是同层异网 LINE 局部口径，不含焊盘/过孔，与发布全局最小异网间距 9.217 mil 不冲突、不替换。
+- **A3 来源登记**：`SOURCES_REGISTERED_NO_VALUES_FILLED`，`filled_values=0`。激励波形/频率/上升沿、端口定义、边界条件与求解域、求解器与网格收敛 4 项全部 `missing_sourced_value`/`not_executed`；唯一线索是 `PCB_STAGE_FINAL.json` 的整板 SI 条件「SWD ≤1 MHz / I²C 100 kHz，实测与仿真未做」，明示不可用作 BLUE 专用激励定义。**A1 层叠与材料** `BLOCKED_EXTERNAL_INPUT`：需板厂能力版本 + 责任方原件与 attestation，设计侧复算不得冒充。故 `stage_a_status=PARTIAL_A2_A3_REGISTERED_ONLY`，**阶段 A 未关闭**。
+- 探针 **6/6**（改基线 SHA / 改 copper SHA / 改发布舍入长度 / 删一段 BLUE 走线 / 改近端半径 / 未变异基线），隔离副本、真实 PCB 与证据只读。全量复放：`unittest discover` **244 项 OK（72.795s）**、一键重放包 `PASS_REPLAY_ONLY`（26/9/7、hold=OK）、规则门禁 OK、`--r2 --require-ready` 退出 2、production HOLD。
+- 边界：纯离线几何重算与来源登记，不跑 EDA、不做场求解、不测样机、不证明仿真/合规；几何改动需重跑脚本生成新基线、不得改写候选 26 正式字节。未改产品工具/测试源码、V09 六类结论、契约、`preflight.json`、`effective_uf`、生产状态、全局 Skill、安全策略；未调 EDA 写操作、未构造 attestation。下一步 A1 原件入槽位 → A3 设计侧给来源 → 阶段 B 求解器与两档网格收敛 → 阶段 C 实测/DFM；阶段 B/C 未执行前不进入 P1-3。独立复核替代方案仍留用户决策、不代决。
+
 ## 2026-12-22 23:42 · Codex 无法接手后的三项离线优化（不进 P1-3）
 
 - 用户说明 Codex 暂时无法接手并要求执行后续一系列优化。判定 **P1 功能开发 / 排名 / 分差仍不能进**：`pulse_preflight.py --r2 --require-ready` 退出 2、四组未关闭、共同制造条件与组织意义独立复核缺位；Codex 无法接手不改变硬阻断。本轮只做离线、可复放、不需外部责任方输入的优化，不降门槛、不伪造关闭、不代决独立复核替代方案。
