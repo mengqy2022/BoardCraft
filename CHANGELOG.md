@@ -1,5 +1,12 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-23 10:17 · 复放通过；责任方原件入槽位判定为外部动作
+
+- 复放：`replay_all.py` → `PASS_REPLAY_ONLY`（26 artifacts / 9 证据 / 7 门禁 / hold=OK），`--r2 --require-ready` 退出 2，规则门禁 OK、`verify` 469/469、244 项单测 OK；契约 `6/2/8`、SHA `bb922d51…` 未改。
+- **判定**：「把责任方原件入槽位」是 6 类外部责任方产生签署文件的动作，执行方无原件且铁律禁止代签、禁止构造 `signer`/`date`/`original_sha256`。机器判定 5 槽全 `EMPTY_ORIGINAL`，`apply_batch1.py` / `apply_batch23.py` dry-run 全 `can_close=false`（`attestation.json missing`），C1b 另需 `--accept-c1b` 明示口径决策。
+- 新增（[作业单入口](../../../runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/INTAKE_STATUS.md)）：`intake_precheck.py` 纯只读四态预检（`EMPTY_ORIGINAL`/`ATTESTATION_MISSING`/`ATTESTATION_INVALID`/`READY_FOR_DRY_RUN`），列原件 SHA、按 `validate_inbox` 同套规则验 4 字段、给每槽下一步；`--self-test` **6/6 PASS**，主运行 `{'EMPTY_ORIGINAL': 5}`。探针检出 `validate_inbox` 对 `signer` 只判非空、模板占位符会被放行，预检器**加严**拒绝 `<填：…>`/尖括号值（加严非放宽，`READY_FOR_DRY_RUN` 仅表示可跑 dry-run）。
+- 边界：预检器不写 `attestation.json`、不代签、不改契约与生产状态；未改产品工具/测试源码、`preflight.json`、`effective_uf`、候选 26 正式字节、全局 Skill、安全策略；未调 EDA 写操作、未进 P1-3、未代决独立复核替代方案。生产 HOLD、不排名、分差 null 不变。
+
 ## 2026-12-23 10:05 · 可验证证据包清单（判定不能进下一阶段后的离线优化）
 
 - 用户「继续优化，还是可以先进入下一阶段？」。判定 **P1-3 / P1 功能开发 / 排名 / 分差不能进**：`pulse_preflight.py --r2 --require-ready` 退出 2、契约 6/2/8、preflight 四组未关闭、共同制造条件与组织意义独立复核缺位。按 ROADMAP 边界继续做离线可复放优化。

@@ -40,6 +40,13 @@
 
 **2026-12-23 10:05 进展 · 判定不能进下一阶段，补齐可验证证据包清单**：[指南](../../../runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/REPLAY_GUIDE.md) · [清单](../../../runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/evidence_pack_manifest.json)。用户问「继续优化，还是可以先进入下一阶段」，判定 **P1-3 / P1 功能开发 / 排名 / 分差不能进**：`--require-ready` 退出 2、契约 6/2/8、四组未关闭、共同制造条件与组织意义独立复核缺位。本轮把方案①「干净环境取回证据包」从口头说明变成机器可判定：新增 `evidence_pack_manifest.py`（自动发现门禁 import 链、契约 evidence、原生工程与案例证据，输出相对根路径 + SHA-256）与 `verify_evidence_pack.py`（按清单校验缺项/字节一致性，`--self-test` 在隔离骨架上跑真实 `replay_all.py`）。**完备性逐轮由机器检出**：初版 60 文件 5/6，暴露 4 个门禁缺依赖；补齐后 **469 文件、6/6 探针**，`skeleton_replay_pass` 证明只含清单文件的骨架能跑出 `PASS_REPLAY_ONLY`。探针另含缺文件/SHA 篡改被拒、无关文件不误伤。清单是当前字节状态快照，证据更新后需重生成，否则 `verify` 报 `sha_mismatch`（预期）。全套 244 项单测 OK、重放包 PASS、规则门禁 OK、production HOLD；未改产品工具/契约/候选 26/生产状态，未调 EDA 写操作、未进 P1-3。**下一阶段建议顺序不变**：新会话复放 → 责任方原件 → 16 项 closed 后改写 `preflight.json` → P1-2 阶段 B/C → 才谈 P1-3；门禁铁律与独立复核替代方案不代决口径不变。
 
+## 2026-12-23 10:17 进展：复放通过；入槽位为外部动作，预检管道落地
+
+- 复放一遍：`replay_all.py` → `PASS_REPLAY_ONLY`（26/9/7、hold=OK）、7 门禁全对（`--r2 --require-ready` 退出 2）、规则门禁 OK、`verify_evidence_pack.py` 469/469、全套 244 项单测 OK；契约 `6/2/8`、SHA `bb922d51…` 未改。
+- 用户要求「把责任方原件入槽位」。判定为**外部主体动作、执行方不得代签**：5 个槽位经 `intake_precheck.py` 机器判定全 `EMPTY_ORIGINAL`，两个 dry-run 全 `can_close=false`（`attestation.json missing`），无原件可入。硬构造 attestation 属契约禁止捷径。
+- 新增 `intake_precheck.py`（只读四态预检 + 6/6 自测探针）与 `INTAKE_STATUS.md`（5 槽位责任方速查、原件到位后三步命令），把「入槽位」从口头动作变成可判定管道；探针检出并加严了 `validate_inbox` 对 `signer` 只判非空的占位符缺口（加严非放宽，权威判定仍以 dry-run 为准）。
+- 边界不变：生产 HOLD、不排名、分差 null、`ranking_blockers` 非空、P1-3 未进入；未改产品工具/契约/`preflight.json`/`effective_uf`/候选 26/全局 Skill/安全策略，未调 EDA 写操作、未构造 attestation、未代决独立复核替代方案。下一阶段建议不变：责任方原件入槽位 → dry-run → 人工确认后 `--apply` → 16 项全 closed → 由提交人改写 `preflight.json` 复放至退出 0 → P1-2 阶段 B/C → 才谈 P1-3。
+
 ### 前期记录
 
 - **2026-12-22 进展**：空白对照通过（几何差为零、31/31/100）；新增只读候选生成器与差异渲染器，408 候选中 38 个短于基线，最优 13.785342 mm（较基线 14.320985 mm 缩短 3.7%，确定性重跑一致、基线反检通过）；仅对 after 副本应用，冻结项逐项一致（194 条其他线、46 个其他过孔不变）。全套 178 项单测绿，规则门禁与质量/电气归档复算通过。
