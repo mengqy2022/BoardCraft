@@ -72,6 +72,86 @@
 - 上下文隔离的新会话按 `MESSAGE_TO_NEW_SESSION.md` 完成复放并回填 `second_session_result.json`：`context_isolated_new_conversation=true`、`independent_second_session=false`、`PASS_REPLAY_ONLY`、命令 `[0,0,2,0]`、26/9/7、10/10、6/6；本会话独立核验 470/470 ok、契约 `bb922d51…` / preflight `63707777…` / PCB `0343af42…` 不变、根 tracked 0、内层 clean ahead 0。
 - `p1_readiness.py` 新增 `option_1_session_isolation=CLOSED_CONTEXT_ISOLATED_CONVERSATION`（不阻断），与 `organizational_independent_review=PASS_REPLAY_ONLY_NOT_INDEPENDENT`（仍阻断）并列，探针 7/7。**方案①会话隔离部分闭环，但组织意义独立复核仍缺位**，替代方案留用户明示；`BLOCKED`、6/2/8、`--require-ready` 退出 2 不变。
 
+### 2026-12-23 13:08 进展 · 用户明示定案方案③（接受机器门禁替代组织独立复核）
+
+- 用户「走 ③，接受机器门禁替代，先按这个定」。已把决定写入 `docs/SOURCES.md` 与工作区 `HANDOFF.md`（对外口径，改回须用户再次明示并留痕）；`p1_readiness.py` 同步为 `independent_review_decision=OPTION_3_ACCEPT_MACHINE_GATE`、`organizational_independent_review=ACCEPTED_BY_EXPLICIT_DECLARATION`（`blocks_p1_gate=false`），探针 9/9。
+- **只解除复核主体独立性一项**：16 项契约仍 6/2/8（6 类责任方原件 + 签署 attestation）、`--require-ready` 退出 2、共同制造条件、材料授权与 `SOURCES.md` 澄清、P1-2 A1/A3 与阶段 B/C、B 组对照实验须用户明示 waive；`verdict=BLOCKED`、生产 HOLD、不排名、分差 null 均不变。下一步顺序不变：责任方原件入槽位 → dry-run → 人工确认后 `--apply` → 16 项全 closed → 提交人改写 `preflight.json` 复放至退出 0 → P1-2 阶段 B/C → 才谈 P1-3。
+
+### 2026-12-23 13:13 进展 · 责任方原件优先：只读入槽管道与人工确认门槛
+
+- 用户「先按责任方原件走，dry-run 后人工确认 `--apply`」。实跑 5 槽全 `EMPTY_ORIGINAL`、两批 dry-run 6 项全 `can_close=false`，无原件可入槽；未执行 `--apply`、未构造 attestation、未刷新 binding。
+- 新增只读 `intake_pipeline.py`（4/4 探针，输出 `WAITING_EXTERNAL_ORIGINALS`）一键合并预检、两批 dry-run 与 batch23 manifest binding 判定，并打印人工确认后的逐条命令（含 batch1 `--apply` 后刷新 binding 的显式步骤）；`INTAKE_STATUS.md` 同步修正笔误并补刷新步骤。契约 `bb922d51…`、6/2/8、生产 HOLD、`--require-ready` 退出 2 均不变。
+
+### 2026-12-23 14:53 进展 · 正式拆分为「开发线」与「投板/排名线」
+
+- 用户指出「不是开发阶段？为什么现在需要责任方原件」，据此更正口径混淆：`pulse_preflight.py --require-ready` 的说明是 `Exit 2 if manufacturing review is pending`，只查 `production_release`，属**投板/制造放行门禁**，不是开发门禁；`preflight.json` 的 `production_release=false` / `hardware_tested=false` / `status=needs_review` / `effective_uf=null` 本来就是投板前待确认清单。责任方原件只在「关闭具体高信任判据（每槽一次）」与「宣布可投板/解除 HOLD/排名分差」时需要，不是每次开发工作都要提供。
+- **两条线判定落地**（`p1_readiness.py` 升级为 `p1-readiness-v2`，探针 **11/11**）：
+  - **开发线** `READY_FOR_OFFLINE_DEVELOPMENT`：只以离线可复放门禁、反例探针、证据包 SHA 完整性与生产 HOLD 完整性（`production_release=false`、`hardware_tested=false`、`--require-ready` 退出 2）为准，**不以责任方原件或退出 0 为前提**；证明基础设施正常且 HOLD 未被破坏，不证明可投板、可排名、场求解/实测结论或共同制造条件。可继续推进：P1-2 阶段 A 离线几何/来源登记、阶段 B 场求解方法学与参数化准备、阶段 C 实测/DFM 计划、候选器/门禁/重放包硬化、证据包与交接整理。任务级外部输入（如 A1 层叠材料原件、A3 激励/边界）按具体任务排期，如实列在 `external_inputs_pending`。
+  - **投板/排名线** `BLOCKED`（兼容字段 `verdict` 仍代表本线）：死守 16 项契约全 closed（6 类责任方原件 + attestation）、提交人改写 `preflight.json` 使 `--require-ready` 退出 0、共同制造条件、材料授权与 `SOURCES.md` 澄清、P1-2 A1/A3 与阶段 B/C；生产 HOLD、不排名、分差 null 原封不动。额外探针 `development_cannot_bypass_production_hold` 验证篡改 `production_release=true` 会直接判开发线异常，防止两条线互串。
+- 方案③与方案①口径不变；B 组对照实验仍须用户明示 waive。本轮只改判定口径与记录，未改契约、`preflight.json`、`effective_uf`、生产状态、候选 26、证据、工具源码或安全策略。
+
+### 2026-12-23 15:18 进展 · 用户明示 GND 结构口径，A3 参数槽位与 B 场求解骨架开工
+
+- 用户明示两条 GND 结构口径：① 节点连线阶段不刻意使用过孔连接 GND 节点；② 两层板顶/底层均铺 GND 铜，过孔缝合两面铜片即可完成设备 GND 布局。登记为 `DESIGN_TOPOLOGY_POLICY`，作为阶段 B 的参考面建模假设（双面 GND 铺铜 + 缝合过孔，非逐信号专用回流过孔；不得据此直接判定 BLUE 回流失效）。该口径只解决拓扑/直流连续性，**不证明**高频回流阻抗/回路面积/EMC，**不豁免** A1 原件、A3 有依据数值、B 两档网格收敛、C 实测/DFM 与 16 项契约。
+- 开发线新产出 [`20261223-1518-p1-2-a3-b-skeleton`](../../../runs/P0-Pulse-R2-BLUE/20261223-1518-p1-2-a3-b-skeleton/README.md)：A3 四项参数槽位全 `null`（`filled_values=0`）+ 来源登记与校验规则；B 求解器契约、输入 SHA 绑定、两档网格收敛计划、输出留痕要求及 `validate_solve_result` 严格结果校验器，状态 `NOT_EXECUTED`、不含任何场量数值。探针 **21/21 PASS**；全套门禁复验通过，关键哈希不变，生产 HOLD、不排名、分差 null、P1-3 未进入均不变。
+
+### 2026-12-23 16:18 进展 · 复用本地工具链编译 Elmer 26.2.1（工具链就绪，BLUE 两档网格未开跑）
+
+- 按用户「优选查找本地已安装的软件，如果没有安装在工作目录下」落地：命中 Rtools45 GCC 14.3.0 + gfortran + 静态 OpenBLAS 0.3.30 + cmake 3.31.8、Espressif ninja 1.12.1、FreeCAD gmsh 4.15.0，**未安装 MSYS2**（备用安装器仅下载于 `.toolchain/`，未执行）；全部产物在工作目录 `.toolchain/elmer/`，不写系统目录。
+- `release-26.2.1` 源码（SHA `729809851d07b0ee…`）编译安装成功：`ElmerSolver.exe`（SHA `5c482392e575b732…`）、`ElmerGrid.exe`、`libelmersolver.dll`、141 个求解器模块，版本 `26.2-main (Rev: b9ae2cf)`；MinGW 链接需 `-Wl,--exclude-libs,ALL` 隔离静态运行时符号。官方 `AnalyticalTest` 标准算例 PASSED（相对误差 `2.185219e-08`），溯源见 `.toolchain/elmer/build_provenance.json`。
+- 边界不变：该验证只证明求解器可用，**不代表 BLUE 场求解完成**。A1 原件与 A3 有依据数值仍未落盘，B 仍 `NOT_EXECUTED`；未写 A3-4、未生成 BLUE 输入/两档网格/场量。契约 `bb922d51…`、PCB `0343af42…`、6/2/8、生产 HOLD、不排名、分差 null、`--require-ready` 退出 2 不变。
+
+### 2026-12-23 16:35 进展 · 两档网格输入与自检（离线前置，未跑场求解）
+
+- 新增 `../../../runs/P0-Pulse-R2-BLUE/20261223-1625-p1-2-mesh-inputs/`：A2 几何（`5e36f70b…` / PCB `0343af42…`）→ 两档 `gmsh 4.15` 网格 + `ElmerGrid 26.2-main (Rev: b9ae2cf)` 转换 + `.sif` 空模板；coarse 0.254 mm（25,558 单元 / 580 边界元）、fine 0.127 mm（100,100 单元 / 1,160 边界元），探针 **19/19 PASS**（含模板拒解实证 rc=1）。
+- 边界：仅 2D 单层视图与格式/质量自检，不含 A1 层叠厚度与 A3 物理数值，未写 A3-4、未求场量；`field_solve_executed=false`、`proven_return_for_blue=false`。契约 `bb922d51…`、PCB `0343af42…`、6/2/8、生产 HOLD、不排名、分差 null、`--require-ready` 退出 2 不变。
+
+### 2026-12-23 16:36 进展 · 阶段 C 实测 / DFM 计划框架（开发线离线前置）
+
+- 新增 `runs/P0-Pulse-R2-BLUE/20261223-1636-p1-2-stage-c-plan/`：计划主体 `stage_c_plan.json`、`stage_c_plan.py`（含未来成果验收器 `validate_stage_c_result`）、`stage_c_probes.json`、`README.md` 与三份空白责任方作业单模板。绑定 PCB `0343af42…`、A2 `5e36f70b…` 等 11 份输入 SHA，探针 **28/28 PASS**。
+- 三类条目按 `PLAN.md` 阶段 C 展开：`C1_fab_assembly_dfm` 与 preflight 输入②③及 `inbox/U2|3|4`、阶段 A1 共用能力版本并要求共同制造条件双方确认；`C2_prototype_measurement` 六个 BLUE 测量点全部锚定 A2 实测坐标（源端/负载端波形、两个换层孔近场、对面参考铜最低覆盖段近场、3V3 控制变量），与 `inbox/5`、`inbox/4` 只读交叉；`C3_emc_thermal` 须 A1/A3/B/C1/C2 五项前置冻结后才允许执行。
+- 采样/带宽/触发与 A3 激励条件全 `null`，不预设频率或上升沿；GND 结构口径只作模型假设，不豁免实测。所有实测值与 DFM/EMC/热结论为 `null`，`status=PLANNING_ONLY_NOT_EXECUTED`，作业单模板显式标注非原件非 attestation。
+- 只解除开发线可推进范围；投板/排名线仍 `BLOCKED`：16 项契约 6/2/8、5 槽空、生产 HOLD、不排名、分差 null、`--require-ready` 退出 2 不变，阶段 A/B/C 未全关闭不进 P1-3。
+
+### 2026-12-23 16:47 进展 · A/B/C 三阶段总准入检查（只读编排）
+
+- 新增 `runs/P0-Pulse-R2-BLUE/20261223-1647-p1-2-stage-gate/`：`p1_2_stage_gate.py` / `.json` / `gate_probes.json` / `README.md`，探针 **17/17 PASS**。
+- 把三阶段现有验收器串成一条只读准入链：全链 SHA 绑定 + A 阶段 verdict/6 探针 + B 的 `mesh_input_generator.validate_inputs` / `a3_b_skeleton.validate_solve_result` + C 的 `stage_c_plan.validate_inputs` / `validate_stage_c_result` + 生产 HOLD 完整性；不重写、不放宽任何底层判据。
+- 当前 `ABC_NOT_ADMITTED`、阻断 10 项（A 3 / B 2 / C 5）、绑定链与生产 HOLD 完整、`can_enter_p1_3=false`。
+- 边界：`stage_abc_admitted=true` 仅表示 P1-2 三阶段自身齐备，不等于 P1-3 可进；投板/排名线仍 `BLOCKED`，16 项契约 6/2/8、5 槽空、生产 HOLD、不排名、分差 null、`--require-ready` 退出 2 不变。
+
+### 2026-12-23 17:10 进展 · A3-4 求解器/网格/容差锁定与阶段 B 参数化 .sif 模板
+
+- 用户选「锁 A3-4 并出 sif 模板」。新增 `runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/`：`stage_b_sif.py`、`a3_4_lock.json`、`sif/{coarse,fine}/case.sif`、`sif_template_manifest.json`、`sif_template_probes.json`、`sif_refusal_check.json`、`README.md`。
+- A3-4 锁定于独立证据文件，不改动 15:18 骨架 `a3_b_skeleton.json`（`filled_values=0`、SHA `9615a183…`），原有哈希绑定链不断裂。锁定内容：`ElmerSolver 26.2-main (Rev: b9ae2cf)`、二进制 SHA `5c482392…`、GPL-2.0、`.sif` 输入格式、两档网格 coarse 0.254 mm / fine 0.127 mm、官方 `AnalyticalTest` 误差 2.185219e-08；三项关键量收敛容差各 10.0%，明示为工程预设且 `owner_confirmed=false`，待求解责任人确认。
+- 两档 `.sif` 各含 20 个 `<REQUIRED_A1_*>` / `<REQUIRED_A3_*>` 占位符，无任何物理数值或场量。探针 **14/14 PASS**；隔离目录真实调用 `ElmerSolver.exe` 拒解（退出 1、无结果文件）。全套复验：骨架 21/21、网格 19/19、C 计划 28/28、A/B/C 总准入 `ABC_NOT_ADMITTED`（10 项阻断）、`p1_readiness` 11/11、重放包 `PASS_REPLAY_ONLY`、证据包 472/472。
+- 边界：A1 原件与 A3-1..A3-3 有来源数值仍缺，阶段 B `NOT_EXECUTED`、阶段 C `PLANNING_ONLY_NOT_EXECUTED`；投板/排名线仍 `BLOCKED`，16 项契约 6/2/8、5 槽空、生产 HOLD、不排名、分差 null、`--require-ready` 退出 2 不变。
+
+### 2026-12-23 22:07 进展 · 「需现实依据延后到正式测试」只读口径记录
+
+- 用户明示「跳过需要现实依据的内容，正式测试时再提供」，并授权落盘。新增 `runs/P0-Pulse-R2-BLUE/20261223-2207-deferred-to-formal-test/`：`deferred_to_formal_test.py` / `.json` / `deferred_probes.json` / `README.md`，探针 **11/11 PASS**。
+- 开发线 `READY_FOR_OFFLINE_DEVELOPMENT`：13 项需现实依据判据统一标 `DEFERRED_TO_FORMAL_TEST`（A1、A3-1..3、A3-4 容差确认、5 槽原件与 attestation、C1b、阶段 C 实测/DFM、B 组 waive），逐项记责任方、现状、恢复条件与作业单路径；9 份作业单可并行发出，不要求开发阶段回填。
+- 未延后 5 项：接口与 `<REQUIRED_A1_*>` / `<REQUIRED_A3_*>` 占位符、机器门禁、生产 HOLD、已完成离线成果、禁止捷径清单。投板/排名线仍 `BLOCKED`，`ABC_NOT_ADMITTED`（10 项阻断）、6/2/8、生产 HOLD、不排名、分差 null、`--require-ready` 退出 2 不变。
+
+### 2026-12-23 22:42 进展 · 全项目勘察与下一阶段开发判定
+
+- 实测 `p1_readiness`=`READY_FOR_OFFLINE_DEVELOPMENT | BLOCKED`（10 项非 closed、5 槽空）、`replay_all`=`PASS_REPLAY_ONLY`（26/9/7、hold=OK、`--require-ready` 退出 2）、`ABC_NOT_ADMITTED`（10 项阻断、`can_enter_p1_3=false`）。
+- **可进**：P1-2 开发线的离线机器主体开发，首选阶段 B「参数化场求解执行器 + 两档网格收敛自动跑通」（Elmer 26.2.1、两档网格、A3-4 锁、20 占位符 `.sif`、`validate_solve_result` 已就绪，缺执行器主体），次选阶段 C 成果包校验器主体；A1/A3 保持 `null`/占位符，未填时真实拒解留证，合成夹具不得冒充场量结论。
+- **不可进**：P1-3、排名/分差、共同制造条件确认与投板放行；A 3 项与 C 4 项需现实依据已按 22:06 用户明示 `DEFERRED_TO_FORMAL_TEST`，方案③不替代现实依据；生产 HOLD、不排名、分差 null 不变。备选 P0.4 提交推送需当次确认。
+
+### 2026-12-23 22:49 进展 · 阶段 B 求解执行器主体落盘（未跑真实场求解）
+
+- 新增 `runs/P0-Pulse-R2-BLUE/20261223-2250-p1-2-stage-b-runner/`：`stage_b_runner.py` 把绑定 SHA 校验 → 20 占位符来源值/引文/A1 attestation/A3 来源文件/容差确认 → 占位符渲染 → 真调 ElmerSolver 两档收原始输出与日志 SHA → 关键量出处校验（执行器绝不生成数值）→ `a3_b_skeleton.validate_solve_result` 串成可复放主线；通过才写 `solve_result.json`，不写回骨架。
+- 探针 **26/26 PASS**（真实拒解 + 隔离合成全链 + 21 类负例）；空白模板 `--run` 实测退出 2 拒解；`replay_all` `PASS_REPLAY_ONLY`、规则门禁 OK、`ABC_NOT_ADMITTED` 10 项阻断不变（主体就绪 ≠ 场求解已执行）。A1/A3 仍缺、A3-4 容差未确认、骨架仍 `NOT_EXECUTED`、生产 HOLD、不排名、分差 null；因 `HANDOFF.md` SHA 更新同步重生成证据包清单并复放 `verify_evidence_pack.py`/`p1_readiness.py`。
+
+### 2026-12-23 23:02 进展 · 阶段 C 成果包执行器主体落盘（48/48 探针，未产出真实成果包）
+
+- 用户「继续开发！」。新增 `../../../runs/P0-Pulse-R2-BLUE/20261223-2302-p1-2-stage-c-result-runner/`，对应 `p1_2_stage_gate.json` 的 `c_validate_result_called` 无主体；与 22:49 阶段 B 执行器对称，补齐「责任方成果包 → 门禁执行 → 显式确认落盘」编排，直接委派 `stage_c_plan.validate_stage_c_result`，不放宽任何判据。实测 48/48 探针 PASS、空白模板 `--run` 退出 2（28 错）、真实 `stage_c_results/` 不存在、`ABC_NOT_ADMITTED` 10 项阻断不变、阶段 C 计划 28/28、规则门禁 OK。执行器绝不生成实测/DFM/attestation、不写回计划/契约/preflight/生产状态；生产 HOLD、不排名、分差 null、未提交未推送。至此 A/B/C 三阶段离线机器主体齐备，剩余 10 项阻断需责任方原件/实测或有来源数值后按正式流程回填，之后才谈 A/B/C 总准入与 P1-3。
+
+### 2026-12-23 23:16 进展 · 正式回填顺序 SOP 与只读就绪判定（等待责任方原件与实测）
+
+- 用户决策「等责任方原件和实测到位，按正式顺序执行 A/B/C 回填」。新增 `../../../runs/P0-Pulse-R2-BLUE/20261223-2315-p1-2-formal-backfill-sop/`（只读 `check_formal_backfill_readiness.py` + README/verdict/9 探针），固化 8 步正式顺序：① U1/U2 原件+attestation（C1b 严格口径单独确认）→ ② inbox/3,4,5 → ③ 阶段 A（A1/A3-1..3/A3-4）→ ④ 阶段 B 求解执行器 → ⑤ 阶段 C 成果包执行器 → ⑥ 阶段 C 计划 c_items → ⑦ 16 项全 closed 后提交人改 `preflight.json` 并同步 binding SHA、`--require-ready` 退 0 → ⑧ 总准入 admitted + `ranking_blockers` 清零 + B 组 waive 明示后才谈 P1-3。只读判定 `FORMAL_BACKFILL_WAITING_EXTERNAL`（5 槽 0/5、B/C 输入 0/3），9/9 探针 PASS、关键 SHA 未变。本轮未执行回填、未代签、未填 `effective_uf`；生产 HOLD、不排名、分差 null、10 项阻断不变、未提交未推送。
+
 ### 前期记录
 
 - **2026-12-22 进展**：空白对照通过（几何差为零、31/31/100）；新增只读候选生成器与差异渲染器，408 候选中 38 个短于基线，最优 13.785342 mm（较基线 14.320985 mm 缩短 3.7%，确定性重跑一致、基线反检通过）；仅对 after 副本应用，冻结项逐项一致（194 条其他线、46 个其他过孔不变）。全套 178 项单测绿，规则门禁与质量/电气归档复算通过。
