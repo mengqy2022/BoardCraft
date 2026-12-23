@@ -61,6 +61,12 @@
 - 重放包新增 `p1_readiness.py`（只读，`--self-test` 6/6），按「Codex 专属 / 非 Codex 硬阻断」输出 `BLOCKED` 与缺口清单。**判定**：B 组对照实验与 `pulse_preflight` 正交，跳过不影响 P1 门禁；组织意义独立复核非 Codex 专属，跳过 Codex 后需用户明示 ② 第三方只读签署 或 ③ 明示接受机器门禁并写入 HANDOFF 与 `docs/SOURCES.md`；P1 真正阻断仍是 16 项契约 6/2/8（6 类责任方原件）、共同制造条件、材料授权与 `SOURCES.md` 澄清、P1-2 A1/A3 与阶段 B/C —— 均与 Codex 无关。
 - **下一阶段建议（11:19 后更新）**：离线可继续做只读硬化与就绪判定复放；真正进入 P1 的触发条件是上述硬阻断逐项清零且 `--r2 --require-ready` 退出 0，不取决于日历时间或 Codex 是否恢复。
 
+### 2026-12-23 11:33 进展 · 方案①复放实跑与回填（会话隔离未成立）
+
+- 四条命令实跑全过：`replay_all` 0 / `PASS_REPLAY_ONLY`（26/9/7）、`probe_negative` 0 / 10/10、`--r2 --require-ready` 2、`stage_a --self-test` 0 / 6/6；关键 SHA 前后一致，除 5 个结果文件外零改动。
+- `second_session_result.json` 已按模板回填，但 `session_identity` 如实标注为编写重放包的同一会话、`independent_second_session=false`；**不构成方案①所需的「另一会话」隔离**，须新会话按 `MESSAGE_TO_NEW_SESSION.md` 重跑并覆盖回填才算闭环。
+- `p1_readiness.py` 复判 `BLOCKED`（`organizational_independent_review=PASS_REPLAY_ONLY_NOT_INDEPENDENT`，仍阻断）；生产 HOLD、6/2/8、不排名不变。
+
 ### 前期记录
 
 - **2026-12-22 进展**：空白对照通过（几何差为零、31/31/100）；新增只读候选生成器与差异渲染器，408 候选中 38 个短于基线，最优 13.785342 mm（较基线 14.320985 mm 缩短 3.7%，确定性重跑一致、基线反检通过）；仅对 after 副本应用，冻结项逐项一致（194 条其他线、46 个其他过孔不变）。全套 178 项单测绿，规则门禁与质量/电气归档复算通过。

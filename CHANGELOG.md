@@ -1,5 +1,10 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-23 11:33 · 方案①复放实跑与回填
+
+- 按 `SECOND_SESSION_REQUEST.md` 实跑四条命令全过（26/9/7、10/10、`--require-ready` 退出 2、阶段 A 6/6），关键 SHA 前后一致、除结果文件外零字节改动。
+- `second_session_result.json` 如实回填为 `PASS_REPLAY_ONLY`，并显式标注 `independent_second_session=false`（执行主体为编写重放包的同一会话）；`p1_readiness` 复判仍 `BLOCKED`，方案①仍待新会话按 `MESSAGE_TO_NEW_SESSION.md` 覆盖回填闭环。
+
 ## 2026-12-23 11:19 · 下一阶段就绪只读判定与失效指令标注
 
 - 新增 `p1_readiness.py`（重放包只读脚本，6/6 反例探针）：枚举 16 项契约、5 槽位、`--require-ready` 退出码、B 组对照实验与独立复核决策、P1-2 A1/A3，输出 `BLOCKED` / `READY_FOR_P1` 与按责任归属分组的缺口清单；同步纳入证据包清单（470 文件）。
