@@ -1,5 +1,11 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-23 11:19 · 下一阶段就绪只读判定与失效指令标注
+
+- 新增 `p1_readiness.py`（重放包只读脚本，6/6 反例探针）：枚举 16 项契约、5 槽位、`--require-ready` 退出码、B 组对照实验与独立复核决策、P1-2 A1/A3，输出 `BLOCKED` / `READY_FOR_P1` 与按责任归属分组的缺口清单；同步纳入证据包清单（470 文件）。
+- 判定：B 组对照实验与 P1 门禁正交，跳过不影响 P1；组织意义独立复核非 Codex 专属，需用户明示处置；真正阻断是 6 类责任方原件与共同制造条件、材料授权与 `SOURCES.md` 澄清、P1-2 A1/A3 与阶段 B/C。
+- 原地标注 `HANDOFF.md` 4 处已失效的行动指令；门禁复放全绿（244 项单测 OK、`PASS_REPLAY_ONLY`、规则门禁 OK、`--require-ready` 退出 2、470/470）。未改产品工具/测试源码、契约、`preflight.json`、生产状态或候选 26。
+
 ## 2026-12-23 10:41 · 6 槽位 dry-run 判定与隔离副本演练
 
 - 真实 dry-run 6 项全 `can_close=false`（`attestation.json missing`；C1b 另需 `--accept-c1b` 明示口径决策），预检 `{'EMPTY_ORIGINAL': 5}`。
