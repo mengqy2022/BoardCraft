@@ -47,6 +47,13 @@
 - 新增 `intake_precheck.py`（只读四态预检 + 6/6 自测探针）与 `INTAKE_STATUS.md`（5 槽位责任方速查、原件到位后三步命令），把「入槽位」从口头动作变成可判定管道；探针检出并加严了 `validate_inbox` 对 `signer` 只判非空的占位符缺口（加严非放宽，权威判定仍以 dry-run 为准）。
 - 边界不变：生产 HOLD、不排名、分差 null、`ranking_blockers` 非空、P1-3 未进入；未改产品工具/契约/`preflight.json`/`effective_uf`/候选 26/全局 Skill/安全策略，未调 EDA 写操作、未构造 attestation、未代决独立复核替代方案。下一阶段建议不变：责任方原件入槽位 → dry-run → 人工确认后 `--apply` → 16 项全 closed → 由提交人改写 `preflight.json` 复放至退出 0 → P1-2 阶段 B/C → 才谈 P1-3。
 
+## 2026-12-23 10:41 进展：6 槽位 dry-run 机器判定与隔离副本演练
+
+- 真实 dry-run：`apply_batch1.py` → `{'U1': False, 'U2': False, 'C1b': False}`，`apply_batch23.py` → `{'3': False, '4': False, '5': False}`；`intake_precheck.py` → `{'EMPTY_ORIGINAL': 5}`。**6 项现在全不能过**，缺口 `attestation.json missing`，C1b 另需 `--accept-c1b` 明示口径决策。
+- 新增 `dryrun_proof.py`：复用 469 文件清单在临时根构造隔离副本，副本 5 槽放明确标注的演练占位原件与合规 attestation，沙箱结束删除、不碰真实 inbox。**7/7 探针**：沙箱 6 项全 true、两 batch 各自 `--apply` 退出 0 且 `gate_exit=0`、真实工作区未扰动；并**实测**顺序 `--apply` 时第二个 batch 因 `manifest binding stale` 被拒（真实回填两 batch 之间须刷新 `binding.closure_contract.sha256`）。证明的是管道可用性，不是真实判据已关闭。
+- 全量复放：244 项单测 OK、`PASS_REPLAY_ONLY`（26/9/7）、预检探针 6/6、`--require-ready` 退出 2、契约 `6/2/8` 与 SHA `bb922d51…` 未变、production HOLD。
+- 边界不变：生产 HOLD、不排名、分差 null、`ranking_blockers` 非空、P1-3 未进入；演练占位不构成证据，未改产品工具/契约/`preflight.json`/`effective_uf`/候选 26/全局 Skill/安全策略，未调 EDA 写操作、未构造真实 attestation、未代决独立复核替代方案。
+
 ### 前期记录
 
 - **2026-12-22 进展**：空白对照通过（几何差为零、31/31/100）；新增只读候选生成器与差异渲染器，408 候选中 38 个短于基线，最优 13.785342 mm（较基线 14.320985 mm 缩短 3.7%，确定性重跑一致、基线反检通过）；仅对 after 副本应用，冻结项逐项一致（194 条其他线、46 个其他过孔不变）。全套 178 项单测绿，规则门禁与质量/电气归档复算通过。

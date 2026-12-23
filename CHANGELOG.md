@@ -1,5 +1,11 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-23 10:41 · 6 槽位 dry-run 判定与隔离副本演练
+
+- 真实 dry-run 6 项全 `can_close=false`（`attestation.json missing`；C1b 另需 `--accept-c1b` 明示口径决策），预检 `{'EMPTY_ORIGINAL': 5}`。
+- 新增 `dryrun_proof.py`（[作业单入口](../../../runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/INTAKE_STATUS.md)）：用 `evidence_pack_manifest.json` 的 469 文件清单在临时根构造隔离副本，副本 5 槽放**明确标注 `PROBE PLACEHOLDER / NOT A REAL SIGNATURE` 的演练占位原件**与合规 attestation，沙箱结束删除，绝不进入真实 inbox。`dryrun_proof.json` 记录 **7/7 探针**：沙箱 6 项全 true、两 batch 各自 `--apply` 退出 0 且 `gate_exit=0`、真实工作区契约 SHA 与 inbox 未变；并实测顺序 `--apply` 时第二个 batch 因 `manifest binding stale` 被拒（真实回填须刷新 `binding.closure_contract.sha256`）。
+- 演练只证明管道在合规输入下可用，**不关闭任何真实判据**、不构成组织意义独立复核或任何实测/签署证据。全量复放：244 项单测 OK、`PASS_REPLAY_ONLY`、预检 6/6、`--require-ready` 退出 2、契约 `6/2/8`、production HOLD。
+
 ## 2026-12-23 10:17 · 复放通过；责任方原件入槽位判定为外部动作
 
 - 复放：`replay_all.py` → `PASS_REPLAY_ONLY`（26 artifacts / 9 证据 / 7 门禁 / hold=OK），`--r2 --require-ready` 退出 2，规则门禁 OK、`verify` 469/469、244 项单测 OK；契约 `6/2/8`、SHA `bb922d51…` 未改。
