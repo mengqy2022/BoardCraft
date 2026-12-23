@@ -1,5 +1,10 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-23 13:00 · 方案①会话隔离闭环与就绪判定口径补细
+
+- 新会话只读复放回填 `second_session_result.json`（PASS_REPLAY_ONLY、[0,0,2,0]、26/9/7、10/10、6/6），独立核验 470/470、契约/preflight/PCB 哈希未漂移、两仓库干净。
+- `p1_readiness.py` 新增 `option_1_session_isolation` 区分项（7/7 探针）：方案①会话隔离闭环 ≠ 组织意义独立复核，verdict 仍 `BLOCKED`、生产 HOLD、6/2/8。
+
 ## 2026-12-23 11:33 · 方案①复放实跑与回填
 
 - 按 `SECOND_SESSION_REQUEST.md` 实跑四条命令全过（26/9/7、10/10、`--require-ready` 退出 2、阶段 A 6/6），关键 SHA 前后一致、除结果文件外零字节改动。

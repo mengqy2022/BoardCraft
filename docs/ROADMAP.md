@@ -67,6 +67,11 @@
 - `second_session_result.json` 已按模板回填，但 `session_identity` 如实标注为编写重放包的同一会话、`independent_second_session=false`；**不构成方案①所需的「另一会话」隔离**，须新会话按 `MESSAGE_TO_NEW_SESSION.md` 重跑并覆盖回填才算闭环。
 - `p1_readiness.py` 复判 `BLOCKED`（`organizational_independent_review=PASS_REPLAY_ONLY_NOT_INDEPENDENT`，仍阻断）；生产 HOLD、6/2/8、不排名不变。
 
+### 2026-12-23 13:00 进展 · 方案①会话隔离闭环（非组织独立复核）
+
+- 上下文隔离的新会话按 `MESSAGE_TO_NEW_SESSION.md` 完成复放并回填 `second_session_result.json`：`context_isolated_new_conversation=true`、`independent_second_session=false`、`PASS_REPLAY_ONLY`、命令 `[0,0,2,0]`、26/9/7、10/10、6/6；本会话独立核验 470/470 ok、契约 `bb922d51…` / preflight `63707777…` / PCB `0343af42…` 不变、根 tracked 0、内层 clean ahead 0。
+- `p1_readiness.py` 新增 `option_1_session_isolation=CLOSED_CONTEXT_ISOLATED_CONVERSATION`（不阻断），与 `organizational_independent_review=PASS_REPLAY_ONLY_NOT_INDEPENDENT`（仍阻断）并列，探针 7/7。**方案①会话隔离部分闭环，但组织意义独立复核仍缺位**，替代方案留用户明示；`BLOCKED`、6/2/8、`--require-ready` 退出 2 不变。
+
 ### 前期记录
 
 - **2026-12-22 进展**：空白对照通过（几何差为零、31/31/100）；新增只读候选生成器与差异渲染器，408 候选中 38 个短于基线，最优 13.785342 mm（较基线 14.320985 mm 缩短 3.7%，确定性重跑一致、基线反检通过）；仅对 after 副本应用，冻结项逐项一致（194 条其他线、46 个其他过孔不变）。全套 178 项单测绿，规则门禁与质量/电气归档复算通过。
