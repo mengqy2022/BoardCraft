@@ -1,5 +1,13 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-23 10:05 · 可验证证据包清单（判定不能进下一阶段后的离线优化）
+
+- 用户「继续优化，还是可以先进入下一阶段？」。判定 **P1-3 / P1 功能开发 / 排名 / 分差不能进**：`pulse_preflight.py --r2 --require-ready` 退出 2、契约 6/2/8、preflight 四组未关闭、共同制造条件与组织意义独立复核缺位。按 ROADMAP 边界继续做离线可复放优化。
+- **新增**（[指南](../../../runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/REPLAY_GUIDE.md)）：`evidence_pack_manifest.py` 生成 469 文件清单（相对工作区根 + SHA-256 + 分组）；`verify_evidence_pack.py --root <目标根> --self-test` 校验缺项/字节一致性并在隔离骨架上跑真实 `replay_all.py`；`REPLAY_GUIDE.md` 追加「干净环境取回证据包」三步用法。分组：`replay_pack` 8 / `gates` 7 / `gate_modules` 28（门禁源码递归解析 import，含函数内动态 import）/ `evidence` 9 / `rule_gate_deps` 15 / `contract_evidence` 33 / `check_data` 345 / `native_projects` 72 / `artifacts` 26。
+- **完备性由机器逐轮检出**：初版 60 文件 `5/6`，隔离骨架复放暴露 4 个门禁失败；按报错补齐 import 链、契约 evidence、R2 证据目录、`native_files()` 原生工程、`project_gate` 案例 evidence、`profiles/evidence/review/references` 与 F_Pulse/F_Pulse_R2 案例目录，最终 **469 文件、6/6 探针**。`skeleton_replay_pass` 证明只含清单文件的隔离骨架能跑出 `PASS_REPLAY_ONLY`；另含缺文件被拒、SHA 篡改被拒、无关文件不误伤、真实根基线。
+- 口径：清单是**当前工作区字节状态快照**，证据更新后须重生成，否则 `verify` 报 `sha_mismatch`（预期行为）；覆盖 7 门禁在骨架上实际读取的全部文件，不声称覆盖未来新增门禁，新增后 `--self-test` 会检出。
+- 复放：244 项单测 OK、重放包 `PASS_REPLAY_ONLY`（26/9/7、hold=OK）、`verify` 469/469 ok、规则门禁 OK、`--require-ready` 退出 2、production HOLD。边界：未改产品工具/测试源码、契约、`preflight.json`、生产状态、候选 26 正式字节、全局 Skill、安全策略；未调 EDA 写操作、未构造 attestation、未进 P1-3、未代决独立复核替代方案。
+
 ## 2026-12-23 09:40 · 独立复核替代方案选型（推荐方案①，不代决口径不变）
 
 - 用户「独立复核那套，你帮我挑一个最合适的」。从 ROADMAP/HANDOFF 列出的三方案中推荐 **① 另一会话重放探针**：会话隔离、只读、完全可逆、零口径让步、一条命令几十秒；产出正好是将来若走 ③ 的实证输入。明确声明执行主体仍属同一账号/模型体系，**不构成组织意义独立复核**。
