@@ -18,7 +18,7 @@
 ## 复放口径（重要）
 
 - 这些脚本的 `BINDINGS` 使用工作区根绝对路径（`D:/workplace/workplace_Embedded/runs/P0-Pulse-R2-BLUE/...`），因此**本目录是字节级归档副本，不是改路径即可独立复放的镜像**。要复放请回到原工作区根 `runs/P0-Pulse-R2-BLUE/` 执行，或先把 `BINDINGS` 与上游依赖一并迁到新位置。
-- 证据清单 `evidence_pack_manifest.py` 的 474 份 SHA 绑定不包含本目录，本归档为新增文件，不改变既有绑定与门禁口径。
+- 证据清单 `evidence_pack_manifest.py` 自动递归发现 `contest/BoardCraft/evidence/`，本目录 43 个文件已纳入清单（474 → **517 份**），`verify_evidence_pack.py` 复验 **517/517 SHA 一致、零漂移**；既有绑定与门禁口径不变。
 
 ## 边界
 
