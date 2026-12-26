@@ -1,5 +1,15 @@
 # 下一阶段优化与验收建议
 
+## 2026-12-26 18:40 · 软件侧剥离成品资料与样件实测门禁（范围纠偏）
+
+用户明确三条：① 解释为何出现硬件测试（工作区原为嵌入式硬件项目，投板前 16 项判据被接进软件仓库）；② **需要成品资料的功能全部去除，例如 P0-Pulse-R2-BLUE**；③ **不涉及样件实测**。按「软件只提供绘图与静态设计检查」执行本地剥离：
+
+- **删除**：`tools/check_preflight_closure.py`、`tests/test_check_preflight_closure.py`、`evidence/dev/20261226-1440-p1-1-u2-formal-change-request/`（U2 板厂原件变更单）。
+- **移除门禁功能**：`pulse_preflight.py` 的 `--require-ready`；`AGENTS.md` 的 preflight 四组门禁条款改述为「不含投板前实物测试/板厂书面原件/钢网或样件实测」；`engineering/tools/check_pcb_rule_gate.py` 移除契约断言；`replay_all.py` 移除 `preflight_closure_gate` / `pulse_preflight_require_ready` 与契约计数断言；`probe_negative.py` 移除对应 2 项负例；`evidence_pack_manifest.py` 移除 3 项绑定；`offline_regression.py` 移除 6 个用例。
+- **口径同步**：`SKILL.md`、`tools/README.md`、`README.md`、`README_EN.md`、`docs/评审指南.md`、`docs/故障实验室.md`、`docs/SOURCES.md`、`evidence/dev/README.md`、`tools/package_pulse.py`、`tools/record_pulse.py`。
+- **冻结证据兼容**：`PREFLIGHT.md` 与 `preflight.json` 因 `PCB_STAGE_FINAL.json` 的 26 artifacts 与 `quality.json` 硬绑定而保留字节，降级为历史设计记录，不再作为软件功能入口；`runs/` 历史轨迹不物理删除。
+- **验证**：单测 234/234、重放包 5 门禁全过、负例 8/8、证据清单 512/512 SHA 零漂移、全量离线回归 42/42。本轮未推送。
+
 原创 [Pulse R2](../examples/F_Pulse_R2/README.md) 已修订三种封装并在[评审页](../review/index.html#compare)与 R1 同比例对照。旧六份快照继续保留原始状态。以下为后续计划。
 
 ## 当前交接 · 同一工程的自动优化与前后对照

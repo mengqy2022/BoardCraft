@@ -43,7 +43,7 @@ python -m unittest discover -s tests -p "test_*.py"
 ~~~
 
 可选安装嘉立创 EDA 专业版并将 lceda-pro 加入 PATH，运行 `python tools/live_pulse.py --r2` 在临时副本重查 R2。去掉 `--r2` 可查 R1。
-请先看 [R2 投板前检查](examples/F_Pulse_R2/PREFLIGHT.md)与 [R1 基线](examples/F_Pulse/PREFLIGHT.md)。四组事项待复核，未放行生产。固件已编译，未烧录实测。
+使用说明见 [R2 工程](examples/F_Pulse_R2/README.md)与 [R1 基线](examples/F_Pulse/README.md)。
 自有文档与辅助代码按 CC BY-SA 4.0 提供，见 LICENSE.txt 和 provenance.json。
 嘉立创 EDA 器件库、厂商数据及工具适用各自条款。
 """

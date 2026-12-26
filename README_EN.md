@@ -44,7 +44,7 @@ Start with [Pulse R2](examples/F_Pulse_R2/README.md), an original two-layer STM3
 
 [![Compare the two USB footprints](review/revisions.png)](assets/pulse-r2.mp4)
 
-**Fabrication on hold.** The [CLI recheck](examples/F_Pulse_R2/evidence/live-cli.json) matched all 140 logical pins with no schematic or PCB DRC findings and no unrouted connections. All 24 targeted pads now match the [drawing profiles](docs/封装图纸核对.md). The other 32 parts are outside that comparison. [Four groups](examples/F_Pulse_R2/PREFLIGHT.md) remain open for USB-C fit, RGB brightness and stencil, switch assembly and effective capacitance. The firmware was cross-compiled. Physical operation is unverified.
+**Design-side checks complete.** The [CLI recheck](examples/F_Pulse_R2/evidence/live-cli.json) matched all 140 logical pins with no schematic or PCB DRC findings and no unrouted connections. All 24 targeted pads now match the [drawing profiles](docs/封装图纸核对.md). The other 32 parts are outside that comparison. This software provides drawing and static design checks only; it does not include pre-fabrication physical tests, supplier confirmations, or prototype measurements.
 
 ```sh
 python -m pip install Pillow "shapely>=2,<3" scipy

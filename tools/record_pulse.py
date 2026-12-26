@@ -152,8 +152,8 @@ def scenes(page):
     yield "传感器开路","模拟 RT1 开路，\nADC 满量程。\n串口提示 FAULT，\n红蓝同时亮。",frame("$('sensor').value='open';$('sensor').onchange()",3.5)
     yield "核对焊盘","USB-C 焊盘长 1.20 mm，\n图纸推荐 1.60 mm。\n\n白色虚线是推荐图。\n按外壳槽心对齐。",frame("selectCase(0,'R1');$('alert').querySelector('button').click()",5)
     yield "对比修订","同一比例下对照两版。\nR2 加长端子焊盘，\n缩小外壳槽宽。\n\n四个位号，24 个焊盘\n与标称图一致。",frame("compareRevisions()",5)
-    yield "核对物料","LED 的焊盘尺寸也有\n差异。复核钢网开口，\n再验证低电流亮度。\n\n本版暂不放行生产。",frame("document.querySelectorAll('#targets button')[1].click()",4.5)
-    yield "复查工程","临时副本重铺后，\n两份 DRC 均为空，\n飞线为零。\n\n仍有 4 组投板前事项\n需要确认。",frame("selectCase(0);document.querySelectorAll('#detail details')[3].open=true",5)
+    yield "核对物料","LED 的焊盘尺寸也有\n差异。按 3.3 V、560 Ω\n复核限流预算与焊端覆盖。",frame("document.querySelectorAll('#targets button')[1].click()",4.5)
+    yield "复查工程","临时副本重铺后，\n两份 DRC 均为空，\n飞线为零。\n\n尺寸与电容预算\n与设计侧记录一致。",frame("selectCase(0);document.querySelectorAll('#detail details')[3].open=true",5)
 
 
 def export(page,output,font):

@@ -1,5 +1,10 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-26 18:40 · 软件侧剥离成品资料与样件实测门禁（234/234，42/42）
+
+- 用户明确「需要成品资料的功能全部去除，例如 P0-Pulse-R2-BLUE」「不涉及样件实测」。删除 `check_preflight_closure.py`、`test_check_preflight_closure.py` 与 U2 变更单归档；移除 `pulse_preflight.py --require-ready`、`AGENTS.md` preflight 门禁、规则门禁契约断言、重放包/回归中的投板门禁用例；同步 `SKILL.md`、`README.md`、`README_EN.md`、`tools/README.md`、`docs/SOURCES.md` 等产品口径。
+- `PREFLIGHT.md` / `preflight.json` 保留为冻结 V07/V09 证据链的历史设计记录，不作为软件功能入口；`runs/` 历史不物理删除。单测 234/234、重放包 5/5 + 负例 8/8、清单 512/512、全量回归 42/42；本轮未推送。
+
 ## 2026-12-26 15:03 · U2 正式变更方案 A 签批执行（文本对齐，状态不变）
 
 - 用户明示「选 A，按推荐方案执行」。字节级精确替换 `preflight_closure.json` 中 U2 的 `criterion`（旧 `0.50/0.70` → 现行 `0.60/0.60`，PTH 有铜槽 `0.60×1.20 mm`）与 `remaining`（补公开页与软件 DFM 已证实落在工艺窗口内、仅缺双主体可比书面原件），保留 CRLF 476 行无 BOM、+197 字节；SHA `7725b866…` → `b9e1402c6295b564fc2a389de1b5d6e4ffecad3484342f81b58846467bbc4905`。其余 14 项判据、U2 其余 6 字段、汇总、门禁契约与 `preflight.json` 未改。

@@ -29,7 +29,7 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 工程含无源晶体、线性稳压器或大电流支路时，先从原生器件、引脚、PCB 和准确料号资料选择适用模型。晶振分开检查负载、标称增益、负阻实测和驱动功率。稳压器分别核查压差、散热、有效电容与 ESR。按焊盘、分支和过孔切分铜路，共用段累加电流，回流另验。缺少偏压曲线、实际负载或制造参数时列出假设和待验证项，不用典型值放行。
 
-[B R2 电气复核](examples/B_STM32_R2/ELECTRICAL.md) 使用 `python tools/b_electrical.py --check`，`--require-ready` 当前应返回 2。仅限绑定的 B R2 快照与物料。新的专业版副本核验可运行 `python tools/live_transfer.py --b-r2 --out ../B-live.json`。跨项目重新确认模型和工况，不沿用此例的限制值。
+[B R2 电气复核](examples/B_STM32_R2/ELECTRICAL.md) 使用 `python tools/b_electrical.py --check`。仅限绑定的 B R2 快照与物料。新的专业版副本核验可运行 `python tools/live_transfer.py --b-r2 --out ../B-live.json`。跨项目重新确认模型和工况，不沿用此例的限制值。
 
 迁移到其他板时先核实层数、网络域、引脚意义、真实 Track 分配及单位。使用 `python tools/transfer.py --check` 回放已归档 A/B 数据，另一个兼容快照可用 `--folder` 单独诊断。对未覆盖的结构和缺失的回流证据标明待核。检查器通过仅表明归档结果可重复，不能将故障回放当作工程的本次 DRC 或生产批准。
 
@@ -39,11 +39,11 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 [故障实验室](docs/故障实验室.md)提供 Pulse 专用的六类反例。运行 `python tools/pulse_lab.py --check` 复验 18 个参数状态。网页导出为操作记录，工程交付仍需独立核验当前版本的规则门禁、真实 EDA DRC 与制造条件。其他工程需先读取自身器件、供电域、网络类及回流要求，禁止直接照搬 Pulse 位号和数值。
 
-## 封装和投板前复核
+## 封装与图纸核对
 
 1. 导入 PCB 前记录准确采购型号、原厂图纸页码、方向、定位基准及公差。涉及新封装或修订时按[图纸核对指南](docs/封装图纸核对.md)配置对应型号，执行 `python tools/land_patterns.py 板文件.epcb2 --profile 图纸配置.json --require USB1 LED1`。按实际任务替换必检位号。全板核查使用 `--all`，报告已查和未覆盖的位号。
-2. 图纸工具退出 0 表示所选焊盘与标称几何匹配，1 表示证据不足、覆盖不全或执行失败，2 表示存在尺寸或位置差异。按原厂公差、工艺与样件判断差异。保留原版，项目封装另建身份，核对原理图与 PCB 同步、采购映射、焊盘和 CAM 后重跑 DRC。
-3. 单独复核接口插合、装配、钢网及电源有效容量。只对归档 F 运行 `python tools/live_pulse.py --r2` 在临时副本重查 CLI，使用 `python tools/pulse_preflight.py --r2 --check` 复查尺寸与预算。去掉 `--r2` 检查 R1。投板判定命令 `python tools/pulse_preflight.py --r2 --require-ready` 当前返回 2，表示[四组事项仍待核](examples/F_Pulse_R2/PREFLIGHT.md)。设计检查通过不自动放行生产。
+2. 图纸工具退出 0 表示所选焊盘与标称几何匹配，1 表示证据不足、覆盖不全或执行失败，2 表示存在尺寸或位置差异。按原厂公差与工艺判断差异。保留原版，项目封装另建身份，核对原理图与 PCB 同步、采购映射、焊盘和 CAM 后重跑 DRC。
+3. 核对尺寸与电容预算等设计侧可判定项。只对归档 F 运行 `python tools/live_pulse.py --r2` 在临时副本重查 CLI，使用 `python tools/pulse_preflight.py --r2 --check` 复查尺寸与预算，去掉 `--r2` 检查 R1。**本软件不含投板前实物测试、板厂书面原件、钢网或样件实测功能**，具体硬件的制造验收由责任方另行管理。
 
 **作品身份**：参赛项目 BoardCraft，以 STM32F103C8T6 实战工程与"纯 CLI 裸画 vs 规则驱动"对比实证为主体的增量作品；规则库与自带测试作为作者自有前期底座 boardcraft v3.0.2 的归因依赖（CC BY-SA 4.0），来源见 `provenance.json`，不宣称为本作品新开发内容。**项目立项日 2026-12-11**（= 报名立项提交日 = 仓库创建日），官方赛事窗口 2026-12-03 至 2027-02-12，立项日在窗口内，满足规则 02-1「赛事期间新立项」；即使按内容最早产生日期 2026-12-08 认定，同样在窗口内。继承内容的原始产生日期如实保留，不改写为立项日。**报名状态为主办方审核中，本项目自 2026-12-11 起开发中。**
 

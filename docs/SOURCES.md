@@ -2,7 +2,7 @@
 
 | 内容 | 署名和来源 | 本次贡献与范围 |
 | --- | --- | --- |
-| [Pulse R2](../examples/F_Pulse_R2/README.md) | 基于自建 R1 的项目内封装修订、独立 CLI 回读、图纸检查器及同尺度叠图。 | [实用料号](../examples/F_Pulse_R2/purchase.csv)和[厂家图纸与页码](../examples/F_Pulse_R2/PREFLIGHT.md)分别列示。[图纸配置](../profiles/pulse-land-patterns.json)记录人工核对的数据与来源，不分发原始 PDF。 |
+| [Pulse R2](../examples/F_Pulse_R2/README.md) | 基于自建 R1 的项目内封装修订、独立 CLI 回读、图纸检查器及同尺度叠图。 | [实用料号](../examples/F_Pulse_R2/purchase.csv)和[图纸配置](../profiles/pulse-land-patterns.json)分别列示。[图纸配置](../profiles/pulse-land-patterns.json)记录人工核对的数据与来源，不分发原始 PDF。 |
 | [Pulse R1](../examples/F_Pulse/README.md) | 参赛版自建电路、PCB、固件和交互评审视图。嘉立创器件库型号见 [BOM](../examples/F_Pulse/bom.json)。 | 使用嘉立创 CLI 生成画布回放与复核记录。器件库、厂商规格和工具不计入原创内容。参考资料见[设计输入](../examples/F_Pulse/DESIGN.md)。 |
 | BoardCraft 参赛版 | [mengqy2022/BoardCraft](https://github.com/mengqy2022/BoardCraft) | 将实际工程转换为规则清单、CLI 流程、正反例、离线检查器、证据报告和演示。原创说明指本项工作，电路及库另列。 |
 | 早期 boardcraft v3.0.2 | 作者已有作品，CC BY-SA 4.0。见 [原始时间和继承清单](../provenance.json) | 早期规则与测试保留署名，参赛版扩展了路由、证据和实例。两个版本独立运行。 |
@@ -20,4 +20,4 @@ GPL 3.0 许可文本来自 [SPDX License List](https://github.com/spdx/license-l
 
 提交人/用户明示接受机器门禁 + 可重放证据，替代组织意义独立复核（三方案中的③），决定已同步记入工作区 `HANDOFF.md`。机器侧可重放证据见重放包 `runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/`（`PASS_REPLAY_ONLY`、反例 10/10、证据包 470/470 SHA 一致；上下文隔离新会话复放已留证，并如实标注非第三方独立主体）。
 
-范围与边界：本决定仅替代「由 Codex/第三方担任组织独立复核主体」这一项；**不替代** 6 类责任方签署原件与 16 项验收契约、`--r2 --require-ready` 门禁、共同制造条件、材料归属授权确认、样机实测/EMC 认证/热实测/DFM、场求解或生产放行；当前仍为 `production_release=false`、`hardware_tested=false`，不排名、不计算分差。改动或撤回该口径须由用户再次明示并留痕。
+范围与边界：本决定仅替代「由 Codex/第三方担任组织独立复核主体」这一项，适用于软件侧可重放的设计检查证据。2026-12-26 用户明确软件产品**不含投板前实物测试、板厂书面原件、钢网或样件实测**功能；具体硬件项目的制造验收由责任方另行管理，不属于本软件的检查范围或交付条件。改动或撤回该口径须由用户再次明示并留痕。

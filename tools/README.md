@@ -25,10 +25,10 @@
 
 使用 `python tools/build_review.py --check` 检查页面索引。新修订须另存并取得对应阶段的原生证据，再运行两版工程门禁和 `python tools/build_review.py`。保留历史报告。
 
-### 封装图纸与投板前核对
+### 封装图纸与设计侧预算核对
 
 - [通用图纸工具](../docs/封装图纸核对.md)对照人工核准的 JSON 和单个 PCB 的嵌入封装。R2 有 4 个位号、24 个焊盘匹配。使用 `--all` 会因另 32 个器件缺配置返回 1。
-- `python tools/pulse_preflight.py --r2 --check` 复查 R2 的尺寸记录和电容预算。换为 `--r2 --require-ready` 预期返回 2，表示有未关闭事项。去掉 `--r2` 可检查 R1。
+- `python tools/pulse_preflight.py --r2 --check` 复查 R2 的尺寸记录和电容预算，去掉 `--r2` 可检查 R1。本软件不提供投板前实物测试或制造放行判定。
 - `python tools/live_pulse.py --r2` 使用原生 CLI 操作临时副本。它会重铺、执行原理图与 PCB 检查、回读飞线并复查 140 个逻辑脚。
 - `python tools/package_pulse.py ../Pulse-review.zip` 打包两版原生工程、证据、测试、离线评审页及视频。输出必须是新文件名。
 
