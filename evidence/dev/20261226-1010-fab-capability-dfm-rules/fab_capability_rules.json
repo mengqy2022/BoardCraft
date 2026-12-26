@@ -1,0 +1,102 @@
+{
+  "schema": "fab_capability_rules-v1",
+  "purpose": "通用板厂工艺能力规则表，供 PCB 绘图软件做只读 DFM 预检；非放行判据，非板厂书面确认",
+  "source": {
+    "publisher": "JLC 嘉立创",
+    "title": "嘉立创PCB、FPC及SMT工艺加工能力总览",
+    "url": "https://www.jlc.com/portal/vtechnology.html",
+    "snapshot_file": "20261224-0915-public-source-probe/JLC_vtechnology_20261224.html",
+    "snapshot_sha256": "ec737686c836c5583980093e554280075a124b947d395ac71927c52fac06b9d3",
+    "probe_json": "20261224-0915-public-source-probe/public_source_probe.json",
+    "recheck_utc_date": "2026-12-26",
+    "has_version_number": false,
+    "is_design_specific_confirmation": false
+  },
+  "unit_policy": {
+    "design_native_unit": "mil",
+    "rule_unit": "mm",
+    "mm_per_mil": 0.0254,
+    "comparison": "实测 mil × 0.0254 转 mm 后与阈值比较；>= 阈值判 PASS，< 阈值判 FAIL"
+  },
+  "fabrication_context": {
+    "layer_count": 2,
+    "outer_copper_oz": 1,
+    "note": "以下双面板/1oz 口径；换板材、层数或铜厚须换对应规则表"
+  },
+  "rules": [
+    {
+      "id": "DFM-S01", "group": "plated_slot", "selector": "plated_slot_min_width",
+      "label": "有铜槽孔最小槽宽", "operator": ">=", "threshold_mm": 0.5,
+      "quote": "最小槽宽：0.5mm(双面板)，0.35mm(多层板)",
+      "anchor": "有铜槽孔"
+    },
+    {
+      "id": "DFM-S02", "group": "plated_slot", "selector": "plated_slot_min_length",
+      "label": "有铜槽孔最小槽长", "operator": ">=", "threshold_mm": 1.0,
+      "quote": "最小槽长：1.0mm(双面板)，0.70mm(多层板)",
+      "anchor": "有铜槽孔"
+    },
+    {
+      "id": "DFM-S03", "group": "plated_slot", "selector": "plated_slot_length_width_ratio",
+      "label": "有铜槽孔槽长/槽宽比", "operator": ">=", "threshold_mm": 2.0,
+      "quote": "（槽长宜≧2倍槽宽）",
+      "anchor": "举例：当槽宽为0.6mm时，槽长需要≧1.2mm"
+    },
+    {
+      "id": "DFM-S04", "group": "nonplated_slot", "selector": "nonplated_slot_min_width",
+      "label": "无铜槽孔最小槽宽", "operator": ">=", "threshold_mm": 1.0,
+      "quote": "无铜槽孔 最小槽宽：1.0mm",
+      "anchor": "无铜槽孔"
+    },
+    {
+      "id": "DFM-V01", "group": "via", "selector": "via_min_hole_diameter",
+      "label": "最小过孔孔径", "operator": ">=", "threshold_mm": 0.15,
+      "quote": "双面板：0.15mm(内径)/0.25mm(外径)",
+      "anchor": "最小过孔/焊盘"
+    },
+    {
+      "id": "DFM-V02", "group": "via", "selector": "via_min_pad_diameter",
+      "label": "最小过孔焊盘外径", "operator": ">=", "threshold_mm": 0.25,
+      "quote": "双面板：0.15mm(内径)/0.25mm(外径)",
+      "anchor": "最小过孔/焊盘"
+    },
+    {
+      "id": "DFM-V03", "group": "via", "selector": "via_min_annular_ring",
+      "label": "过孔焊环宽度（外径−内径）", "operator": ">=", "threshold_mm": 0.1,
+      "quote": "① 外径必须比内径大0.1mm,推荐大0.15mm以上",
+      "anchor": "最小过孔/焊盘"
+    },
+    {
+      "id": "DFM-L01", "group": "trace", "selector": "min_trace_width",
+      "label": "最小线宽（1oz）", "operator": ">=", "threshold_mm": 0.1,
+      "quote": "单双面板：0.10/0.10mm(4mil/4mil)",
+      "anchor": "最小线宽/线距（1oz）"
+    },
+    {
+      "id": "DFM-L02", "group": "trace", "selector": "min_trace_spacing",
+      "label": "同层异网最小线距（1oz）", "operator": ">=", "threshold_mm": 0.1,
+      "quote": "单双面板：0.10/0.10mm(4mil/4mil)",
+      "anchor": "最小线宽/线距（1oz）"
+    },
+    {
+      "id": "DFM-H01", "group": "drill", "selector": "drill_hole_range",
+      "label": "钻孔孔径范围", "operator": "range",
+      "threshold_mm": [0.15, 6.3],
+      "quote": "双面板：0.15~6.3mm",
+      "anchor": "钻孔孔径"
+    },
+    {
+      "id": "DFM-K01", "group": "outline", "selector": "copper_to_board_edge",
+      "label": "锣边处走线/焊盘距板边", "operator": ">=", "threshold_mm": 0.2,
+      "quote": "① 锣边处走线和焊盘距板边距离≧0.2mm",
+      "anchor": "锣边成型"
+    },
+    {
+      "id": "DFM-T01", "group": "silkscreen", "selector": "silkscreen_font_size",
+      "label": "丝印字号（字符高度需人工复核）", "operator": ">=",
+      "threshold_mm": 1.0, "severity": "MANUAL_REVIEW",
+      "quote": "字符高度 ≧1mm（特殊字体，中文，掏空字符视情况需更高）",
+      "anchor": "字符高度"
+    }
+  ]
+}

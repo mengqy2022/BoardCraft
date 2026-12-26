@@ -1,0 +1,41 @@
+{
+  "schema": "p1-2-a2-gap-interval-verdict-v1",
+  "verdict": "GAP_INTERVALS_RESOLVED_NOT_RETURN_PROOF",
+  "markers": [
+    "GEOMETRY_INTERVAL_ANALYSIS_ONLY_NOT_EVIDENCE",
+    "NOT_EVIDENCE",
+    "NOT_FIELD_SOLVE",
+    "NOT_RETURN_CURRENT_PROOF",
+    "NOT_MEASUREMENT",
+    "DOES_NOT_CLOSE_A3_OR_STAGE_B"
+  ],
+  "errors": [],
+  "summary": {
+    "segment_count": 5,
+    "total_length_mil": 556.788888,
+    "covered_length_mil": 291.1465,
+    "gap_length_mil": 265.6424,
+    "gap_length_mm": 6.747317,
+    "a2_total_gap_length_mm": 6.747318,
+    "weighted_covered_ratio": 0.522903,
+    "continuous_gap_chain_count": 6,
+    "longest_gap_chain_mil": 108.023,
+    "layer_change_via_any_adjacent_gap": [
+      "ffc409e3fd595bc0",
+      "34a9432b9ba7d60f"
+    ],
+    "gnd_projection_states": {
+      "35636d884e0dbed9": "GAP",
+      "f7726e11942ddc52": "COVERED",
+      "ec93c9d8b2d6bd98": "COVERED"
+    }
+  },
+  "bindings_sha256": {
+    "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+    "a2_pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "topology": "09caea3ecd241fa805dc43e2e1e06333d8aabe5197738eb4be6ac2f34980dde9",
+    "pulse_geometry": "f6871e567f3691e92a8deb53f0f272e81cc3f2749ba9dfdbe61eefd137d4bd7d",
+    "contest_pins": "4713959a44d5eb0d9ca0ba630853106bb550c52e93278c5bba0e47031be6582e",
+    "a2_script": "a52982d50d6298da58682df5a79cc76c686dd5a98134ae68b42bf36847fadfb8"
+  }
+}

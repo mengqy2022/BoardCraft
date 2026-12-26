@@ -1,0 +1,39 @@
+{
+  "schema": "p1-2-a2-return-geometry-diagnosis-verdict-v1",
+  "verdict": "A2_RETURN_GEOMETRY_DIAGNOSIS_SUMMARY_NOT_EVIDENCE",
+  "markers": [
+    "A2_RETURN_GEOMETRY_DIAGNOSIS_SUMMARY_NOT_EVIDENCE",
+    "GEOMETRY_TOPOLOGY_ANALYSIS_ONLY_NOT_EVIDENCE",
+    "NOT_EVIDENCE",
+    "NOT_FIELD_SOLVE",
+    "NOT_RETURN_CURRENT_PROOF",
+    "NOT_DRC_OR_DFM_APPROVAL",
+    "DOES_NOT_MODIFY_PCB_OR_CLOSE_A3_OR_STAGE_B"
+  ],
+  "errors": [],
+  "checks_ok": 14,
+  "checks_total": 14,
+  "weakness_ids": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5"
+  ],
+  "top3": [
+    "HYP_395",
+    "HYP_411",
+    "HYP_412"
+  ],
+  "bindings_sha256": {
+    "a2_pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+    "topology": "09caea3ecd241fa805dc43e2e1e06333d8aabe5197738eb4be6ac2f34980dde9",
+    "gap_intervals": "88ef8df31bd4446e862ed053b2b71235125fcdfc9d3b6b07b9a6a7ccfe4f2ebc",
+    "stitching_sensitivity": "5133db2d2848f041268f8ff8fc7565eed9872a355af65ccfcc8b7f9ee52db210",
+    "candidate_ranking": "f81c5777dbf6b94445952546b3e0ec4392d24dd691e7625363d72e18ec05f000",
+    "pulse_geometry": "f6871e567f3691e92a8deb53f0f272e81cc3f2749ba9dfdbe61eefd137d4bd7d",
+    "contest_pins": "4713959a44d5eb0d9ca0ba630853106bb550c52e93278c5bba0e47031be6582e",
+    "a2_script": "a52982d50d6298da58682df5a79cc76c686dd5a98134ae68b42bf36847fadfb8"
+  }
+}

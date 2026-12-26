@@ -1,0 +1,138 @@
+{
+  "schema": "a2-topology-reachability-probes-v1",
+  "scope": "unmutated baseline + isolated sandbox mutations",
+  "passed": 26,
+  "total": 26,
+  "cases": [
+    {
+      "id": "baseline_no_errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "signal_chain_single_simple_path",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "signal_chain_5_segments_2_vias_2_terminals",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "signal_chain_order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "handoff_positions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reference_plane_1_component",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "a2_gnd_via_distances_reproduced",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "coverage_gap_reproduced",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "direct_projection_degraded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "weakest_segment_s3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "no_proven_blue_return_via",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verdict_scope",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_pcb_sha_drift",
+      "status": "PASS",
+      "detail": "pcb_sha_drift: expected 2e186399c2d2 got 1c918328ea95"
+    },
+    {
+      "id": "reject_missing_gnd_stitching_via",
+      "status": "PASS",
+      "detail": "a2_geometry_sha_drift: expected 833c285a144c got 757117a90a74,reference_plane_disconnected"
+    },
+    {
+      "id": "reject_gnd_via_relabel_non_gnd",
+      "status": "PASS",
+      "detail": "a2_geometry_sha_drift: expected 833c285a144c got bc3947f1c6b8,reference_plane_disconnected"
+    },
+    {
+      "id": "reject_covered_ratio_tamper",
+      "status": "PASS",
+      "detail": "a2_geometry_sha_drift: expected 833c285a144c got abf02731757f,coverage_self_inconsistent"
+    },
+    {
+      "id": "reject_gap_total_tamper",
+      "status": "PASS",
+      "detail": "a2_geometry_sha_drift: expected 833c285a144c got 09dbc9580a46,coverage_self_inconsistent"
+    },
+    {
+      "id": "reject_gnd_via_coord_drift",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_blue_segment_coord_tamper",
+      "status": "PASS",
+      "detail": "a2_geometry_sha_drift: expected 833c285a144c got 7bafe93752fb,blue_signal_chain_not_simple_path"
+    },
+    {
+      "id": "reject_blue_length_tamper",
+      "status": "PASS",
+      "detail": "a2_geometry_sha_drift: expected 833c285a144c got d69d7e0c5034,blue_length_self_inconsistent"
+    },
+    {
+      "id": "reject_delete_blue_segment",
+      "status": "PASS",
+      "detail": "a2_geometry_sha_drift: expected 833c285a144c got 69f57299daa4,blue_length_self_inconsistent,coverage_self_inconsistent"
+    },
+    {
+      "id": "reject_a3_skeleton_filled",
+      "status": "PASS",
+      "detail": "a3_b_skeleton_sha_drift: expected cbe069e78967 got 1a280f297398,a3_skeleton_filled"
+    },
+    {
+      "id": "reject_stage_abc_premature",
+      "status": "PASS",
+      "detail": "stage_abc_gate_sha_drift: expected 97a05654c49a got b71341b6725c,stage_abc_prematurely_admitted"
+    },
+    {
+      "id": "reject_release_line_premature",
+      "status": "PASS",
+      "detail": "p1_readiness_sha_drift: expected 37e5c1b3eeb7 got 204111fed0d8,release_line_prematurely_ready"
+    },
+    {
+      "id": "reject_a2_pcb_hash_field_tamper",
+      "status": "PASS",
+      "detail": "a2_geometry_sha_drift: expected 833c285a144c got 82099c72e558,a2_pcb_sha_drift"
+    },
+    {
+      "id": "reject_waiver_tamper",
+      "status": "PASS",
+      "detail": "waiver_sha_drift: expected 4063f06a8d40 got cbe980303dab"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "p1-2-a2-return-geometry-diagnosis-probes-v1",
+  "utc": "2026-12-26T07:47:22+00:00",
+  "scope": "isolated in-memory copies; real PCB/evidence untouched",
+  "probes": [
+    {
+      "id": "P1_base_no_errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "P1_chain_4_steps",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_all_upstream_errors_empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_all_14_checks_ok",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_5_weaknesses_ordered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_w1_v2_bottleneck",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_w2_longest_weak_segment",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_w3_v1_no_dedicated_return",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_w4_misaligned_gnd_gap",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_w5_no_direct_continuous",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_segment_profile_5_rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_sensitivity_pool_485_192",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_sensitivity_deltas",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_top3_matches_upstream",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_coverage_unchanged",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_deterministic_rebuild",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_markers_present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_bindings_complete",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_no_solve_result_written",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N1_failed_check_rejected",
+      "status": "PASS",
+      "detail": "['consistency check failed: v1_v2_distances_consistent']"
+    },
+    {
+      "id": "N2_binding_drift_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N3_w1_tamper_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N4_missing_weakness_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N5_segment_row_drop_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N6_coverage_claim_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N7_top3_tamper_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N8_marker_and_verdict_tamper_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N9_forbidden_phrase_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N10_upstream_drift_propagates",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "passed": 29,
+  "total": 29,
+  "verdict": "PASS"
+}

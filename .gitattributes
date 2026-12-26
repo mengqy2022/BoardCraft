@@ -23,3 +23,6 @@ evidence/contest-audit/results.json -text whitespace=cr-at-eol
 # 递归覆盖该目录及 gif_frames/ stage3/ tmp/ 下全部 36 个已跟踪 JSON，统一按原始字节入库，
 # 消除 core.autocrlf 造成的 blob LF / worktree CRLF 漂移；** 不误伤同目录 257 个非 JSON 文件。
 examples/E_STM32G474RET6/evidence/**/*.json -text whitespace=cr-at-eol
+
+# 开发线离线证据归档：与 runs/ 真源逐字节一致，禁止行尾转换。
+evidence/dev/** -text whitespace=cr-at-eol

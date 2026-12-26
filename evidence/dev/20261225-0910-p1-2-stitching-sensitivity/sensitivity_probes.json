@@ -1,0 +1,160 @@
+{
+  "schema": "p1-2-stitching-sensitivity-probes-v1",
+  "utc": "2026-12-26T07:47:21+00:00",
+  "scope": "isolated in-memory copies; real PCB/evidence untouched",
+  "probes": [
+    {
+      "id": "P1_base_no_errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "P1_baseline_v1_matches_topology",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_baseline_v2_matches_topology",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_coverage_unchanged",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_candidates_nonempty",
+      "status": "PASS",
+      "detail": "485"
+    },
+    {
+      "id": "P1_existing_gnd_within_both_pours",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_feasible_subset_nonempty",
+      "status": "PASS",
+      "detail": "192/485"
+    },
+    {
+      "id": "P1_selected_all_both_layer_gnd",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_feasibility_constraint_changes_result",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_two_objectives",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_three_steps_each",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_monotonic_minimax",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_monotonic_route",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_distinct_added_vias",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_markers_present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_verdict_scoped",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_no_solve_result_written",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_bindings_complete",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N1_layer_change_tamper_detected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N2_topology_baseline_tamper_detected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N3_coverage_drift_detected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N3b_pour_area_tamper_detected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N4_candidate_non_overlap_blue",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N5_candidate_non_overlap_via",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N6_candidate_within_window",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N7_candidate_deterministic",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N7b_feasible_flag_matches_pours",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N8_overlap_probe_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N9_forbidden_phrases_absent",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N10_binding_detects_drift",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "passed": 30,
+  "total": 30,
+  "verdict": "PASS"
+}

@@ -1,5 +1,152 @@
 # BoardCraft 参赛版变更记录
 
+## 2026-12-26 15:03 · U2 正式变更方案 A 签批执行（文本对齐，状态不变）
+
+- 用户明示「选 A，按推荐方案执行」。字节级精确替换 `preflight_closure.json` 中 U2 的 `criterion`（旧 `0.50/0.70` → 现行 `0.60/0.60`，PTH 有铜槽 `0.60×1.20 mm`）与 `remaining`（补公开页与软件 DFM 已证实落在工艺窗口内、仅缺双主体可比书面原件），保留 CRLF 476 行无 BOM、+197 字节；SHA `7725b866…` → `b9e1402c6295b564fc2a389de1b5d6e4ffecad3484342f81b58846467bbc4905`。其余 14 项判据、U2 其余 6 字段、汇总、门禁契约与 `preflight.json` 未改。
+- 变更单 `CR-P1-1-U2-20261226` 转 `APPROVED_AND_APPLIED · 方案 A` 并追加第 9 节生效记录。联动同步：首轮回归 39/48（9 项 `contract_sha_drift`），只同步 9 个活跃 `.py` 的 closure 绑定与 `stage_c_plan.json` / `stage_c_result_runner.py` 的 `EXPECTED_PLAN_SHA`（新计划 SHA `071d2f16…`），不改判据状态/门禁逻辑/历史结果。最终门禁 OK（7/1/8、`expected_exit_now=2`）、474 份 SHA 零漂移、`dev=READY_FOR_OFFLINE_DEVELOPMENT | release=BLOCKED | contract=b9e1402c6295`、全量回归 48/48；U2 `blocked`、生产 HOLD、10 项阻断、`--require-ready` 退出 2 均不变。
+
+## 2026-12-26 10:41 · 软件侧 DFM 判定口径统一为「直接使用通过规则」（22/22，48/48）
+
+- 用户明确「直接使用通过规则，暂时规定这个」。判定由 `GENERIC_FAB_CAPABILITY_DFM_RULE_CHECK_NOT_PRODUCTION_RELEASE` 改为 `DFM_FAB_CAPABILITY_RULES_PASS`，markers 收敛为 `[DFM_FAB_CAPABILITY_RULES_PASS, RULE_TABLE_DRIVEN_STATIC_GEOMETRY_ONLY, NO_PHYSICAL_TEST_IN_SOFTWARE]`；同步 `dfm_rules_check.py`、README、结果 JSON/MD/verdict 与 P11 探针。
+- 通过口径为 0 FAIL（10 PASS / 1 NOT_APPLICABLE / 1 MANUAL_REVIEW，丝印不自动 PASS）；禁止措辞负例保留，防软件输出越界。项目投板放行契约未改、未代签（U2 `blocked`、生产 HOLD、10 项阻断、`--require-ready` 退出 2）；探针 22/22、全量回归 48/48、474 份 SHA 零漂移。本口径为暂时规定，后续变更走正式变更。
+
+## 2026-12-26 10:10 · 软件定位纠偏与通用板厂工艺 DFM 规则预检（22/22，48/48）
+
+- 用户给出嘉立创 `vtechnology.html` 工艺能力页并明确「投板前实物测试功能，绘图 PCB 的软件不必添加」。核对官方快照确认 `0.60×1.20 mm` 有铜槽落在工艺窗口内（含「槽宽 0.6mm 时槽长需 ≥1.2mm」原文举例），但页面无电镀后成品槽宽公差、无版本号、非本设计书面确认，不能替代 U2 原件；U2 判据文字仍写旧 `0.50/0.70` 刀参，属契约变更问题；另有 9 项实测/钢网阻断。
+- 新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261226-1010-fab-capability-dfm-rules/README.md)：可消费规则表 `fab_capability_rules.json`（12 条，逐条带官方 quote/anchor）+ 只读预检器 `dfm_rules_check.py`（阈值全读规则表、不硬编码）+ 结果 JSON/MD、探针 22/22、verdict、README。冻结 PCB 实测 PASS 10 / FAIL 0 / NOT_APPLICABLE 1 / MANUAL_REVIEW 1（丝印字号需人工复核）。
+- 判定 `GENERIC_FAB_CAPABILITY_DFM_RULE_CHECK_NOT_PRODUCTION_RELEASE`；全量离线回归新增 DEV 项后 **48/48 PASS**，474 份 SHA 零漂移；U2 blocked、生产 HOLD、10 项阻断、`--require-ready` 退出 2 不变。
+
+## 2026-12-25 13:20 · 候选点放置可行性细化与提交收口（27/27，47/47）
+
+- 新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261225-1300-p1-2-a2-candidate-placement-feasibility/README.md)：`placement_feasibility.py`、`placement_feasibility.json`、`CANDIDATE_PLACEMENT_FEASIBILITY.md`、`placement_probes.json`（27/27 PASS）、`verdict.json`，判定 `HYPOTHETICAL_PLACEMENT_FEASIBILITY_GEOMETRY_ONLY_NOT_EVIDENCE`。
+- 只读静态几何 + 现有 3 个 GND 过孔基线校准：6 项硬门禁基线 3/3 通过；整盘铺铜覆盖、22 mil 热焊盘环带、元件本体降为信息性；同网接触不计违规。重点 9 点中 `HYP_395/412/128/102/194/355` 通过硬门禁，`HYP_411`（异网盘-线 4.213<6.0 mil）、`HYP_354`、`HYP_189` 失败；全量 192 中 167 过 / 25 败、整盘两面铜 90/192、环带 73/192、阻焊不桥接 192/192。
+- 全量离线回归 **47/47 PASS**、证据清单 474 份 SHA 零漂移；按用户确认仅交接口径提交本地 `main`（未推送），runs/ 与 contest/ 产物不入库；U2 blocked、生产 HOLD、10 项阻断不变。
+
+## 2026-12-25 11:25 · A2 回流几何诊断汇总（29/29，14/14 一致性）
+
+- 新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261225-1120-p1-2-a2-return-geometry-diagnosis/README.md)：`diagnosis.py`、`a2_return_geometry_diagnosis.json`、`A2_RETURN_GEOMETRY_DIAGNOSIS.md`、`diagnosis_probes.json`（**29/29 PASS**）、`verdict.json`，判定 `A2_RETURN_GEOMETRY_DIAGNOSIS_SUMMARY_NOT_EVIDENCE`。
+- 9 份只读 SHA 绑定，只读串联拓扑可达性 → 缺口区间 → 假设性缝合过孔敏感性 → 192 候选距离排序；14/14 交叉一致性 PASS（上游绑定与冻结真源一致、V1/V2 距离、总缺口、覆盖比例、铺铜面积、485/192 候选池、top3 等）。
+- 按严重度输出 W1–W5 几何薄弱环节清单与 5 段逐段画像：V2 `(1520,1514)` `415.0301 mil` minimax 瓶颈、`29ebc9cc` 唯一 `DIRECT_WEAK`（覆盖 `0.192049`、段内缺口 `134.1199 mil`，同参考层最长连续缺口链 `108.023 mil`）、V1 `147.8513 mil` 且 BLUE 专用回流过孔 0、最近 GND 过孔 `35636d88` 投影落缺口内、整体 `DIRECT_CONTINUOUS 0 / PARTIAL 4 / WEAK 1` 覆盖 `0.522903` 不变。附假设性改进敏感性（485→192，两目标相对基线 Δ `-365.7798 / -330.725 mil`，共同关键点 `(1520.0,1484.0)`，最近 3 `HYP_395/411/412`）。
+- 排障：上游 `delta_target_mil` 为相对上一步增量，改为末值减基线；禁止措辞检查排除上游 `interpretation_limits` 否定句但保留 `scope` 校验。全量离线回归新增该条 DEV 项后 **46/46 PASS**（含 244 项单测，474 份 SHA 零漂移）。U2 blocked、生产 HOLD、不排名、分差 null、10 项阻断、`--require-ready` 2、未提交未推送均不变。
+
+## 2026-12-25 10:55 · 192 个候选点按换层点距离排序（28/28）
+
+- 新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261225-1042-p1-2-candidate-distance-ranking/README.md)：`distance_ranking.py`、`candidate_ranking.json`（192 行全表）、`CANDIDATE_RANKING.md`（★ 标出最近 3）、`ranking_probes.json`（**28/28 PASS**）、`verdict.json`，判定 `HYPOTHETICAL_GEOMETRY_DISTANCE_RANKING_ONLY_NOT_EVIDENCE`。
+- 口径依据普通多层板换层回流特性：主距离取候选点到 BLUE 换层点 V1 `(1254,1414)` / V2 `(1520,1514)` 的最短欧氏距离 `min(d_V1, d_V2)`；到 BLUE 中心线距离仅反映沿线邻近度，到现有 GND 过孔距离仅作 ≥24 mil 不相交约束，仅作辅助对照。并列时 `d_V2` 优先（V2 基线 `415.0301 mil` 为 minimax 瓶颈）→ `d_V1` → 坐标升序。
+- 最近 3 个：`HYP_395 (1498.7868,1535.2132)`、`HYP_411 (1520.0,1484.0)`、`HYP_412 (1520.0,1544.0)`，全在 V2 侧 `30.0000 mil`。最小距离上共 5 点并列（另含 V1 侧 `HYP_128`、`HYP_102`），报告完整披露并按瓶颈优先规则确定前 3。
+- 7 份只读 SHA 绑定，复用 `stitching_sensitivity` 同源铺铜与 485→192 候选；自检 18 正例 + 10 负例。全量离线回归新增该条 DEV 项后 **45/45 PASS**（CI 16 + GATE 6 + ABC 11 + DEV 12，含 244 项单测，474 份 SHA 零漂移）。U2 blocked、生产 HOLD、不排名、分差 null、10 项阻断、`--require-ready` 2、未提交未推送均不变。
+
+## 2026-12-25 09:10 · 假设性 GND 缝合过孔位置纯几何敏感性评估（30/30）
+
+- 新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261225-0910-p1-2-stitching-sensitivity/README.md)：`stitching_sensitivity.py`、`stitching_sensitivity.json`、`sensitivity_probes.json`（**30/30 PASS**）、`verdict.json`、`README.md`，判定 `HYPOTHETICAL_GEOMETRY_SENSITIVITY_ONLY_NOT_EVIDENCE`。
+- 明确物理边界：新增 GND 缝合过孔不改变已铺铜多边形，对面层覆盖 `0.522903` **不变**、不声称覆盖率提升；只量化换层点/沿线到最近 GND 过孔的最短几何距离，非回流路径长度/电感/阻抗/场量。
+- 7 份只读 SHA 绑定，复用 A2 同源铺铜（按层 union 面积 `1771.498 / 2208.52 mm²` 一致，现有 3 个 GND 过孔全在两层铜内）。485 个几何不相交候选（距 BLUE 中心线 ≥17 mil、距现有过孔 ≥24 mil）中 **192 个**中心点严格位于两层 GND 铺铜内；主 `objectives` 仅用 192 可行点，`objectives_unfiltered_reference` 保留 485 点理论下界对照（不得作布局建议）。
+- 基线 V1 `147.8513` / V2 `415.0301` mil、沿线 max `443.0011` / mean `227.9716`（59 采样点）。`MINIMAX_LAYER_CHANGE` +3 颗降至 `49.2503 mil`（-88.13%）；`MINIMAX_ROUTE_COVERAGE` +3 颗降至 `112.2761 mil`（-74.65%）；两目标共同关键点 `(1520.0,1484.0)`。17/24 mil 与两面铜 `within` 均为几何条件，非 DRC/DFM/电气连接。
+- 排障留痕：初版按 `fill:` 键覆盖单层铺铜误判「0 个可行候选」，按层 `union_all` 修正为 192/485；无约束首步点不在两面铜内，证明约束生效。全量离线回归新增该条 DEV 项后 **44/44 PASS**（CI 16 + GATE 6 + ABC 11 + DEV 11，含 244 项单测，474 份 SHA 零漂移）。U2 blocked、生产 HOLD、10 项阻断、`--require-ready` 2、未提交未推送均不变。
+
+## 2026-12-25 08:45 · A2 参考铜缺口区间精确化：换层点与 GND 过孔投影落点判定（23/23）
+
+- 新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261225-0845-p1-2-a2-gap-intervals/README.md)：`gap_intervals.py`、`gap_intervals.json`、`gap_interval_probes.json`（**23/23 PASS**）、`verdict.json`、`README.md`，判定 `GAP_INTERVALS_RESOLVED_NOT_RETURN_PROOF`。用户取消关机，继续开发线；阶段 C 全为外部实测，故补 A2 拓扑分析明确留白的缺口位置问题。
+- 复用 `stage_a_geometry` / `pulse_geometry` 同源口径（6 份只读 SHA 绑定），把逐段覆盖比例分解到 BLUE 折线坐标区间：总覆盖 291.1465 mil、总缺口 265.6424 mil = 6.747317 mm、加权覆盖率 0.522903，与 A2 逐段及总缺口 6.747318 mm 一致。
+- **关键判定**：V1 `(1254,1414)`、V2 `(1520,1514)` 两换层点的 4 个相邻段端点中心线**全部 `GAP`**；3 个 GND 缝合过孔中最近 `35636d88`（74.0 mil）投影落点 `(1200,1340)` 位于 `fa009a02` 缺口内（`GAP`），另两个在开放端覆盖区（`COVERED`）；同参考层连续缺口链 6 条（跨换层断开），最长 108.023 mil = 2.743784 mm 位于 `29ebc9cc` 中段。
+- 口径收紧：`TOL=1e-3 mil` 吸收 4 位小数舍入避免换层点误判 `UNDEFINED`；缺口链仅在同一 `reference_layer` 内合并，不构造跨层绕行代理量。标 `GEOMETRY_INTERVAL_ANALYSIS_ONLY_NOT_EVIDENCE` / `NOT_EVIDENCE` / `NOT_FIELD_SOLVE` / `NOT_RETURN_CURRENT_PROOF`；不调 `validate_solve_result`、不写 `solve_result.json`。全量离线回归新增该条 DEV 项后 **43/43 PASS**（CI 16 + GATE 6 + ABC 11 + DEV 10，含 244 项单测，474 份 SHA 漂移 0）。U2 blocked、生产 HOLD、10 项阻断、`--require-ready` 2、未提交未推送均不变。
+
+## 2026-12-24 23:55 · 开发线全量离线回归（42/42，关机前收口）
+
+- 新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261224-2355-p1-2-offline-regression/README.md)：`offline_regression.py`、`offline_regression.json` **42/42 PASS**，证据清单 474 份 SHA 前后漂移 0，判定 `OFFLINE_REGRESSION_PASS_NOT_EVIDENCE`。覆盖 CI 16（含 244 项单测）+ GATE 6 + ABC 13 + DEV 7。
+- 修复 3 类真实问题：① 0.60 槽合入漏刷的 `examples/F_Pulse_R2/evidence/project-gate.json`（三字段 SHA）、`review/data.js`、`review/lab-data.js`，按官方写回工具同步至当前 PCB `ad55990d…`，`build_review.py --check`、`pulse_lab.py --check` 与 244 单测转绿；② `stage_a_geometry.py --self-test` 会写回真实 `stage_a_geometry.json`（now() utc + CRLF），致冻结 SHA `833c285a…` 漂移，已精确还原原件并改为只读核对；③ `check_formal_backfill_readiness.py` 三处 U1 入槽前过时断言按现状修正（9/9）。
+- 证据清单刷新 474/474 + `--self-test` 6/6；U2 blocked、waive ≠ closed、生产 HOLD、不排名、分差 null、10 项阻断、`--require-ready` 2、未提交未推送均不变。
+
+## 2026-12-24 23:50 · 阶段 B/C 离线门禁硬化与通用参数冒充反例（20/20）
+
+- 用户要求跳过板厂继续后续优化与阶段。新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261224-2350-p1-2-dev-bc-gate-hardening/README.md)：`bc_gate_hardening.py`、`hardening_probes.json` **20/20 PASS**、`verdict.json`。
+- 两处可判定形式缺口披露：D1 `a3_b_skeleton.validate_solve_result` 仅验 64 位 hex + 非空字符串，A1/A3 SHA、solver 版本、10.0% 容差、输入 `.sif` SHA 未与冻结锁/来源文件绑定，演练标记未拦截；D2 `stage_c_plan.validate_stage_c_result` 禁用来源清单不含 `elmer_simulation` 且未交叉校验禁止仿真声明，自签 SHA 对齐后开发线 `.vtu` 可形式上过关。
+- 新增只增不减的 `hardened_validate_solve_result`（12 类来源链与锁绑定）与 `hardened_validate_stage_c_result`（仿真冒充交叉校验）；主入口 `validate_sourced_inputs(allow_synthetic=False)` 拒绝 20 项通用参数（25 项错误）已复核。3 基线 + 1 正例 + 1 真实锁拒 + 14 冒充/篡改拒绝 + 2 披露，判定 `DEV_BC_GATE_HARDENING_PROBES_PASS_NOT_EVIDENCE`。强化层仍不验 signer 身份/原件来源。
+- 冻结真源全未改、未写 `solve_result.json`、未调 `validate_solve_result` 关闭正式判据；U2 blocked、生产 HOLD、不排名、分差 null、10 项阻断、`--require-ready` 2、未提交未推送均不变。
+
+## 2026-12-24 23:40 · 跳过板厂信息，用通用参数继续开发：参数化 `.sif` 两档真跑（14/14）
+
+- 用户明示无法获得板厂信息，要求跳过板厂内容、用通用参数继续开发。新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261224-2340-p1-2-dev-parameterized-sif/README.md)：`dev_sif_renderer.py`、`dev_sif_comparison.json`、`dev_sif_parameter_map.json`、`dev_sif_probes.json` **14/14 PASS**、`verdict.json`、`work/coarse|fine`。
+- 相对假设工况演练的增量：按 `mesh.header` 实体表码 `202`/`303`（百位为 body 号）识别真实 Elmer 2-body 分区（`2=WINDOW_VIEW_L1` 窗口介质、`3=BLUE/GND 铜合并体`），`mesh.names` 的 7 BLUE + 6 GND Gmsh 物理组合并如实登记；Dk 4.3 / Df 0.02 / 铜厚 3.5e-5 真正进入 `Material` 段并被 Elmer 解析；20 项通用参数逐项核对 13 项 `sif_keyword` + 7 项注释登记。
+- 两档真跑 exit 0、2× `.vtu`、RELC 2.0→0.0；NRM `1.4798958e+11` / `1.4652613e+11`（相对差 0.9889%）、CPU 0.36 / 0.83 s。排障留痕：误把 Gmsh 物理组当 Elmer body 致 fine NaN，按 `mesh.header` 修正后稳定。判定 `DEV_PARAMETERIZED_SIF_ONLY_NOT_EVIDENCE` / `SYNTHETIC_NOT_PHYSICAL`；正式模板 20 占位符未动、未调 `validate_solve_result`、未写 `solve_result.json`；U2 blocked、生产 HOLD、10 项阻断、`--require-ready` 2、未提交未推送均不变。
+
+## 2026-12-24 23:20 · U2 门禁反例：为什么一直 blocked（16 条探针）
+
+- 用户「先做门禁反例，看 U2 为什么一直 blocked」。新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261224-2320-p1-1-u2-gate-counterexamples/README.md)：`u2_gate_counterexamples.py`、`u2_gate_counterexamples.json`、`u2_gate_probes.json`、`verdict.json`、`README.md`。只读真实工作区，临时契约副本调用真实 `check_preflight_closure.py` 与 `pulse_preflight.py --r2 --require-ready`，哨兵 SHA 零漂移。
+- **根因**：U2 属 `supplier_confirmation` 高信任双主体比对判据（板厂镀后成品槽宽公差 + 连接器厂家配合尺寸可比 + 原件 SHA + 三字段 `attestation`）；`inbox/U2/` 仅有空模板，`batch1_result.json` 判 `can_close=false`，用户明示无法取得板厂回函并选 `WAIVED_BY_USER`（waive ≠ closed）。
+- **反例 PASS 16/16**：2 基线 + 11 拒绝/状态不变 + 2 形式边界披露。CAM 0.60 复核、典型参数、waiver、A2 拓扑分析四类真实文件 SHA 命中仍因高信任缺签署被拒；追加证据不改 blocked；编造原件被 SHA 绑定挡住。诚实披露：机器门禁不验 signer 身份/原件来源、不锁定判据 `evidence_type`，自签或降级类型属伪造/篡改且 `--require-ready` 仍退出 2。收尾刷新证据清单 474/474（6/6）、修正 `p1_readiness.py` 两处过时自测断言（11/11）；全链 `PASS_REPLAY_ONLY`、负例 10/10。全部状态不变，未提交未推送。
+
+## 2026-12-24 23:10 · A2 拓扑回流路径可达性分析（26/26）
+
+- 用户「先做 A2，把拓扑回流路径可达性分析做出来」。新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261224-2310-p1-2-a2-topology-reachability/README.md)：`topology_reachability.py`（12 份 SHA 绑定 + 信号链/参考面图模型 + 点-线段距离矩阵 + 红线校验 + 26 探针）、`topology_reachability.json`、`verdict.json`、`topology_probes.json` **26/26 PASS**、`README.md`。
+- 唯一几何真源 A2 冻结基线；信号链 6 junction 单一简单路径（换层点 35.8067% / 91.0199%）、参考面 2 节点经 3 个 GND 缝合过孔 1 连通分量（模型假设）；加权直接投影覆盖 0.522903、缺口 6.747317 mm、最长缺口段覆盖 0.192049；3 个 GND 过孔点-线段距离复算与 A2 逐点一致；换层点 V1/V2 最近 GND 过孔 147.8513 / 415.0301 mil。
+- 判定 `TOPOLOGY_REACHABLE_DIRECT_PROJECTION_DEGRADED_NOT_RETURN_PROOF`；`NOT_EVIDENCE` / `NOT_FIELD_SOLVE` / `NOT_RETURN_CURRENT_PROOF`，不构造绕行代价代理量、不调 `validate_solve_result`、不写 `solve_result.json`。全部绑定与门禁状态不变，未提交未推送。
+
+## 2026-12-24 16:55 · 两档收敛对照演练：NRM 与耗时比较（27/27）
+
+- 用户「先做两档收敛对照演练，比较收敛范数和耗时」。新增[独立目录](../../../runs/P0-Pulse-R2-BLUE/20261224-1655-p1-2-two-level-convergence-drill/README.md)：`convergence_drill.py`（14 份 SHA 绑定 + 隔离副本两档各 3 次真跑 + 序列/耗时解析 + 对照 + 红线校验 + 探针）、`convergence_comparison.json`（主交付）、`verdict.json`、`convergence_probes.json` **27/27 PASS**、`work/coarse|fine`、`README.md`。
+- **先探测再设计**：`Steady State Max Iterations=10` 实测 NRM 仍只有 ITER=1/2、RELC 在 ITER=2 归零后提前收敛（`Static Current` 线性稳态 + UMFPack 直接解），**不存在迭代衰减曲线**，故对照定为内部收敛健康 + 两档范数差 + 3 次重复耗时统计，不编造曲线。
+- **实测**：coarse（0.254 mm / 6,383 节点 / 12,315 单元）NRM `[0.22797574, 0.22797574]`、CPU 0.40/0.43/0.38 s（中位 0.40）、0.0627 s/千节点；fine（0.127 mm / 25,015 节点 / 49,188 单元）NRM `[0.22905601, 0.22905601]`、CPU 0.91/0.92/0.88 s（中位 0.91）、0.0364 s/千节点。NRM 相对差 **0.4739%**、CPU 比 **2.275×**、节点比 **3.919×**、`healthy_refinement=true`；两档 exit 0、stderr 空、结果 25 B 二进制 VTU 占位、NRM 有限非增且 3 次重复一致。
+- **口径与边界**：NRM 是 Elmer 数值迭代范数，不是 BLUE 回流场量；两档范数差 ≠ A3-4 三项关键量 10% 收敛验收；耗时含进程启动与网格加载，是本机该规模区间观察、非性能基准。标 `TWO_LEVEL_CONVERGENCE_DRILL_ONLY_NOT_EVIDENCE` / `SYNTHETIC_NOT_PHYSICAL` / `NOT_EVIDENCE`；`a3_4_convergence_acceptance_performed=false`、`validate_solve_result_called=false`，不写 `solve_result.json`、正式模板 20 占位符逐字节未动、14 份绑定 SHA 一致、未改上轮目录与任何门禁。U2 仍 blocked、waive ≠ closed、生产 HOLD、不排名、分差 null、`ABC_NOT_ADMITTED` 10 项阻断、`--require-ready` 退出 2、未提交未推送不变。
+
+## 2026-12-24 16:16 · 按 A 走：补齐演练典型参数与 case.sif 交付（只读校验 17/17）
+
+- 用户「就按 A 走，先出演练用的典型参数和 case.sif」。核实 15:05 两样已落盘并真跑通过，但 `assumed_inputs.json` 仅 7 项数值方法参数，未覆盖正式模板 20 个 `<REQUIRED_*>` 占位符的典型值映射 → 在[同目录](../../../runs/P0-Pulse-R2-BLUE/20261224-1455-p1-2-assumed-condition-drill/TYPICAL_PARAMETERS.md)补齐，不另起目录。
+- 新增 `typical_parameters.json`（20 项：19 项 `ENGINEERING_ASSUMPTION_NOT_SOURCED`，`U2.30` 单列 `TOPOLOGY_CLUE_NOT_SOURCED_EXCITATION`；每项带 `sif_keyword`/`basis`/`drill_counterpart`/`unit_of_truth`/`drill_consumption`）、`TYPICAL_PARAMETERS.md`（参数表 + 两档 case.sif 全文 + 参数→sif 映射 + 真跑结果 + 6 条红线 + 复放命令）、`check_typical_parameters.py`、`typical_parameters_probes.json` **17/17 PASS**。
+- **技术事实**：典型参数不能让正式模板可执行（`Voltage`/`Frequency`/`Rise Time`/Dk/Df 非 `StatCurrentSolve` 输入；BC1/BC2 的 `Target Boundaries(1)` 编号冲突；求解器结构由 A3-3 决定）。正式模板 20 占位符逐字节未动；`drill.py::render_sif()` 为唯一真源，校验器 importlib 调它做逐字节比对，禁止手改漂移。
+- 复验：`check_typical_parameters.py` errors=0 / 17/17；`drill.py` 真跑两档 exit 0（NRM 0.22797574 / 0.22905601）、`--self-test` 19/19、`--verify-only` errors=0、`case.sif` SHA `c974c51f…` 与 verdict 一致。状态不变：`does_not_fill_formal_template=true`、`SYNTHETIC_NOT_PHYSICAL`/`NOT_EVIDENCE`、U2 仍 blocked、waive ≠ closed、生产 HOLD、不排名、分差 null、`ABC_NOT_ADMITTED` 10 项阻断、`--require-ready` 退出 2、未提交未推送。
+
+## 2026-12-24 15:05 · 无法获得板厂回函：开发线换思路（假设工况演练 + 外部原件放弃声明）
+
+- 用户明示拿不到 U2 板厂回函，选择「A 假设工况演练 + B 放弃声明」。新增 `../../../runs/P0-Pulse-R2-BLUE/20261224-1455-p1-2-assumed-condition-drill/`：`EXTERNAL_ORIGINALS_WAIVER.md`（`WAIVED_BY_USER`）、`assumed_inputs.json`、`drill.py`、`verdict.json`、`drill_probes.json`、`work/coarse|fine`、`README.md`。
+- 两档网格**真跑**：`StatCurrentSolve` 非平凡解，coarse exit 0 / 2 结果 / NRM 0.22797574 / 0.43s，fine exit 0 / 2 结果 / NRM 0.22905601 / 0.87s；`--self-test` 19/19。仅验证求解链/工具链/网格可用，标 `SYNTHETIC_NOT_PHYSICAL` / `NOT_EVIDENCE`，不产出 BLUE 回流场量、不调用 `validate_solve_result`、不写 `solve_result.json`；正式 `.sif` 模板与 20 个 `<REQUIRED_*>` 占位符逐字节未动。
+- **waive ≠ closed**：U2 仍 blocked、16 项契约与 `preflight.json` 不动、门禁一条不放宽、不代签；投板/排名线永久 BLOCKED（除非用户明示撤销并补齐原件）。生产 HOLD、不排名、分差 null、`ABC_NOT_ADMITTED` 10 项阻断、`--require-ready` 退出 2、未提交未推送不变。下一阶段只做不依赖外部原件的内容（A2 纯几何回流路径分析、归档复核、门禁反例等）。
+
+## 2026-12-24 14:20 · P1-2 阶段 A 正式测试执行清单落盘（只读顺序固化）
+
+- 新增 `../../../runs/P0-Pulse-R2-BLUE/20261224-1420-p1-2-stage-a-formal-test-checklist/`：`FORMAL_TEST_CHECKLIST.md`（15 项可勾选 + 6 条红线 + 5 项已完成冻结项 + 9 份可并行作业单）、`stage_a_checklist.py`、`stage_a_checklist.json`、`stage_a_checklist_probes.json`、`README.md`；`--self-test` 23/23 PASS、绑定链 9/9、作业单 9/9、verdict `FORMAL_TEST_CHECKLIST_READY_NOT_EXECUTED`。
+- 顺序按 SOP 8 步与阶段 A 执行器：`A1（与 U2 共用签署原件）→ A3-4 容差/GND 签署 → A3-1/2/3 来源值 → --run 只读验收 → 人工确认回填 → 复放门禁`；A2 已完成冻结禁止重做。当前 `next_step=1`、槽位 1/5、A3-4 未确认、stage_a PARTIAL、10 项阻断。
+- 边界：清单不执行任何回填、不代签、不填 `effective_uf`、不改契约/preflight/5 槽/A2/A3-B/A3-4/总准入/PCB/主线 CAM 归档与 `cam.json`；生产 HOLD、不排名、分差 null、`--require-ready` 退出 2、未提交未推送不变。执行器验收通过 ≠ 阶段 A 关闭，阶段 A 关闭 ≠ 投板放行。
+
+## 2026-12-24 12:55 · 当前版一键 CAM/Gerber 重导出与 0.60 mm 槽命令复核（PASS）
+
+- 新增 `../../../runs/P0-Pulse-R2-BLUE/20261224-1250-cam-060-reexport/`：隔离 headless 副本真调 `pcb_ManufactureData.getGerberFile`（一键导出默认参数）重出 15 成员包（215,207 B），`--self-test` 9/9、verdict `CAM_060_REEXPORT_SLOT_CHECK_PASS`。
+- 复核以 PCB 实测为准：4 个 SLOT PAD `hole.height=0.6000 mm` / `width=1.20 mm`；新 `Drill_PTH_Through.DRL` 为 `T02C0.60000`、4 条 `G85` 刀程 0.60 mm、槽心 Δ=0、`T01`/`T03` 与 NPTH/Via 孔数刀具及 7 层 Gerber 格式不变；旧归档为 `T02C0.50000` + 刀程 0.70 mm。`fabrication()` 不校验槽钻刀直径，此前 recompute 通过不等于导出随改版重录。
+- 边界：15 成员仅 `PCB下单必读.txt` 字节相同，其余 14 SHA 全变（导出时间戳 + 临时副本重铺铜非确定），故不登记为可复现制造级导出、不替换主线 `Pulse_R2_Review.zip` 与 `evidence/cam.json`；正式更新留正式测试/放行时由提交人执行。生产 HOLD、不排名、分差 null、U2 blocked、10 项阻断、未提交未推送不变。
+
+## 2026-12-24 12:39 · 一键重放包清单补齐 U1 原件（self-test 5/6 → 6/6）
+
+- `evidence_pack_manifest.py` 的 `EVIDENCE` 组补入 `inbox/U1/HRO_TYPE-C-3-1-M-17_hroparts.pdf` 与 `inbox/U1/attestation.json`：U1 入槽后契约 `USB1/U1.evidence[1]` 指向该原件，`check_preflight_closure` 要求其存在且 SHA 匹配，原清单漏收导致隔离骨架的 `preflight_closure_gate` 报 stale、`skeleton_replay_pass` 探针失败。清单 472→474，`verify --self-test` 6/6 PASS、474/474 ok。仅补收录范围，未改判据/契约/attestation/生产状态；生产 HOLD、U2 blocked、10 项阻断不变。
+
+## 2026-12-24 12:11 · 同一 4 处槽孔补丁合入主线 A/B、同步 profile 并完成冻结证据链收敛
+
+- 用户授权将隔离候选已验证的同一 4 处 `PAD.hole.height`（19.685→23.622 mil，0.50→0.60 mm）补丁应用到参赛版 A（`0ee4813d…`→`ad55990d…`）与候选 26 B（`0343af42…`→`2e186399…`），并同步 `profiles/pulse-land-patterns.json`（`9a197100…`→`ca9b770b…`：C283540 4 行 `OVAL_SLOT` 槽宽 0.5→0.6 + `slot_width_revision`）。闭环另需同步原理图 `P1.esch2`（`eac30833…`→`9313c6a6…`）与 layout 阶段快照 `layout.epcb2` 内嵌的同一封装各 4 处；实测差异仅这 4 个 `hole.height`，无其他字段变化。
+- 派生证据与登记按官方工具重生成/收敛：`land_patterns.inspect` matched 24/24 differences 0、`pulse_preflight.py --r2 --write`、`electrical.py --refresh-suite`、`quality.py --refresh-suite`（R2 83/83 点 coverage 92.2%）、`route_rules.select` 重算内容哈希、57 处 PCB SHA 绑定 + 19 处 sch SHA 绑定 + artifacts/契约证据绑定迭代收敛 + 活跃基线常量 10 轮同步。历史结果 JSON 与 codex/second-party 包按惯例保留留证，改版前副本全部在 `20261224-1132-mainline-slot-060-merge/backup/`。
+- 当前版 EDA 复核（`20261224-1155-mainline-a-final-live-drc/`）：`sch.drc=[]`、`pcb.drc=[]`、飞线 0、36 器件/140 脚/22 网、走线 200/过孔 48、GBL 37,488 B SHA 吻合、质量 51/51 veto [] HOLD；`cli.json.sources` 已绑定新 A 与新原理图 SHA。
+- 全链回归恢复一致：`verify_evidence_pack` 472/472、`replay_all` `PASS_REPLAY_ONLY`（7 gates 全 PASS）、`project_gate --recompute` ok、`p1_2_stage_gate` 10 项阻断且 `binding_chain ok=True`（自检 17/17）、V07/V09/契约/规则/质量/电气门禁与 27/27、48 项自检全绿、`--require-ready` 退出 2。
+- **诚实边界**：U2 仍 `blocked`（无板厂签署原件/attestation；0.20 mm 环宽、镀后成品槽宽公差与检验口径待书面确认），U3 槽心到板边 1.8616 mm 待样件实测，`Pulse_R2_Review.zip` 仍为改版前 CAM 归档（钻孔文件对应 0.50 mm 槽宽，制造级导出未重录）；阶段 A 未推进、生产 HOLD、不排名、分差 null、未提交未推送。详见 `../../../runs/P0-Pulse-R2-BLUE/20261224-1132-mainline-slot-060-merge/README.md`。
+
+## 2026-12-24 09:50 · USB1 槽孔 0.60×1.20 最小裕度修正（隔离候选）、U2 作业单更正与板厂确认请求
+
+- 新增 `../../../runs/P0-Pulse-R2-BLUE/20261224-0950-slot-060-revision/`：可复跑 `revision_patch.py` 在完整工程副本中把 4 个 USB1 槽 PAD `hole.height` 19.685→23.622 mil（0.50→0.60 mm），焊盘 1.00×1.70、槽长 1.20 不变，X 环宽 0.20、长宽比 2.0；候选 PCB SHA `ad55990d…`，`land_patterns.inspect` matched 24/24 differences=0，净距不变。
+- U2 作业单更正为 PTH 金属化有铜槽（`NPTH_Through=4` 为四角 Ø3.20 安装孔），新增正式板厂确认请求 `fab_confirmation_request.md`；未代造回函/attestation，U2 仍 blocked。
+- 主线 PCB/profile/契约/生产状态未改（47 处冻结证据绑定 + EDA 桥接不可用，当前版 DRC 不能重跑）；生产 HOLD、不排名、分差 null、`--require-ready` 退出 2 均不变。
+
+## 2026-12-24 09:30 · USB1 槽孔归类更正与 1.0 mm 改版影响评估（只读）
+
+- 更正 09:20 节：`PCB1.epcb2` 实测 USB1 4 槽为 `plated=true` PTH 金属化槽 0.50×1.20 mm（焊盘 1.00×1.70、环宽 0.25、槽心到板边 1.8616 mm）；`NPTH_Through=4` 是四角 Ø3.20 mm 安装孔，非 USB1 槽。嘉立创有铜槽最小宽 0.5 / 长 1.0 / 长≥2×宽三项满足；HRO 原厂推荐 0.60×1.20。
+- 新增 `../../../runs/P0-Pulse-R2-BLUE/20261224-0930-slot-width-impact/`（只读脚本/JSON/README）：量化槽宽→1.00 焊环归零、扩焊盘 1.50 铜间距 0.62→0.37、槽长→2.00 槽端距板边 0.8616、槽长→1.00 刀程 0.50 等 6 情景；推荐最小改动 0.50→0.60 并索取 U2 书面公差确认。未改 PCB/契约/生产状态，全链 SHA 绑定与 U4a 未重验。
+
+## 2026-12-24 09:20 · U1 按用户明示授权入槽回填；U2 槽孔 DFM 冲突待修
+
+- 新增公开原件核查目录 `../../../runs/P0-Pulse-R2-BLUE/20261224-0915-public-source-probe/`：HRO 官网 TYPE-C-31-M-17 原版图纸 PDF（含尺寸箭头，REV. A / DRAWN 2015.5.13，SHA `a0596b55…`）与嘉立创工艺参数/技术指导离线快照。读图确认 `2.60±0.1` 与 `3.80±0.1` 为相邻两段水平尺寸、`PCB EDGE` 单独标注不共用基准；U1 第 3/4 问无厂家文字覆盖。嘉立创公开参数显示无铜槽孔最小槽宽 1.0 mm（本设计 NPTH 0.50/0.70 差 0.50 mm）、有铜槽最小槽长 1.0 mm（0.70 不足），无版本号与针对本设计的槽宽换算检验口径。
+- 用户明示选「U1 按图纸入槽」：原件入 `inbox/U1/`、按标题栏转录四字段 `attestation.json`、`apply_batch1.py --apply` 回填 U1（`closed 7 / partial 1 / blocked 8`）。契约 SHA `bb922d51…` → `51fdcafa…`，同步 7 处活跃基线登记；全链回归 472/472、`PASS_REPLAY_ONLY`、`ABC_NOT_ADMITTED` 10 项阻断、`--require-ready` 退出 2、执行器自测 27/27 与 48/48 通过。阶段 A 未推进（A1 与 U2 共用原件、U2 仍缺；A3 来源与容差确认仍缺），生产 HOLD、不排名、分差 null、未提交未推送不变。
+
+## 2026-12-23 23:35 · 阶段 A 正式回填输入验收执行器主体（27/27 探针，未跳步）
+
+- 用户「不可以先跳过这些内容！做其他的阶段的开发！」。先只读复放正式回填就绪判定（`FORMAL_BACKFILL_WAITING_EXTERNAL`、5 槽 0/5 及逐槽缺件），再补齐 8 步中第③步的专属离线主体 `../../../runs/P0-Pulse-R2-BLUE/20261223-2335-p1-2-stage-a-input-runner/`（README、verdict、`stage_a_input_runner.py`、全 `null` 模板、27 探针、拒解实证）。
+- 主线串联 7 份冻结绑定 SHA 与生产 HOLD → 复用 `apply_batch1.validate_inbox("U2")` 保证 A1 与 U2 共用签署原件 → A3-1..3 有来源数值/引文/责任人/源文件 SHA（禁 guess/设计复算/典型曲线/模板冒充）→ A3-4 容差责任人明示确认与 GND 口径；默认只读、绝不写回阶段 A 状态/锁/契约/`preflight.json`。实测 `--self-test` 27/27 PASS、空白模板 `--run` `REFUSED_PAYLOAD` 退出 2（26 错），全链回归 472/472、`PASS_REPLAY_ONLY`、`ABC_NOT_ADMITTED` 10 项阻断、`--require-ready` 退出 2 不变。未执行回填、未代签、未填 `effective_uf`；生产 HOLD、不排名、分差 null、未提交未推送。
+
 ## 2026-12-23 23:16 · 正式回填顺序 SOP 与只读就绪判定（等待责任方原件与实测）
 
 - 用户决策「等责任方原件和实测到位，按正式顺序执行 A/B/C 回填」。新增 `../../../runs/P0-Pulse-R2-BLUE/20261223-2315-p1-2-formal-backfill-sop/`（README、verdict、只读 `check_formal_backfill_readiness.py`、`readiness_probes.json`），固化 8 步正式顺序与 5 条禁止捷径，明确 A1 与 U2 共用板厂能力版本、C3 五项前置依赖、成果包验收 ≠ 阶段 C 关闭。

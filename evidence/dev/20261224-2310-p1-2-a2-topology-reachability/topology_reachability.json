@@ -1,0 +1,745 @@
+{
+  "schema": "a2-topology-reachability-v1",
+  "utc": "2026-12-24T15:10:36.060831+00:00",
+  "scope": "纯几何/拓扑可达性分析，输入唯一真源为 A2 stage_a_geometry.json",
+  "markers": [
+    "GEOMETRY_TOPOLOGY_ANALYSIS_ONLY_NOT_EVIDENCE",
+    "NOT_EVIDENCE",
+    "NOT_FIELD_SOLVE",
+    "NOT_RETURN_CURRENT_PROOF",
+    "NOT_MEASUREMENT",
+    "DOES_NOT_CLOSE_A3_OR_STAGE_B"
+  ],
+  "signal_chain": {
+    "junction_count": 6,
+    "component_count": 1,
+    "is_single_simple_path": true,
+    "open_endpoints": [
+      [
+        1200,
+        1237
+      ],
+      [
+        1570,
+        1514
+      ]
+    ],
+    "ordered_chain": [
+      {
+        "node": "TERMINAL_1200_1237",
+        "type": "open_terminal",
+        "center": [
+          1200,
+          1237
+        ],
+        "cumulative_mil": 0.0
+      },
+      {
+        "node": "fa009a0263e8f389",
+        "type": "segment",
+        "layerId": 1,
+        "start": [
+          1200,
+          1237
+        ],
+        "end": [
+          1200,
+          1360
+        ],
+        "length_mil": 123.0,
+        "cumulative_mil": 123.0,
+        "cumulative_ratio": 0.22091
+      },
+      {
+        "node": "0fc33c368b33ad2f",
+        "type": "segment",
+        "layerId": 1,
+        "start": [
+          1200,
+          1360
+        ],
+        "end": [
+          1254,
+          1414
+        ],
+        "length_mil": 76.367532,
+        "cumulative_mil": 199.367532,
+        "cumulative_ratio": 0.358067
+      },
+      {
+        "node": "ffc409e3fd595bc0",
+        "type": "blue_layer_change_via",
+        "center": [
+          1254,
+          1414
+        ],
+        "cumulative_mil": 199.367532
+      },
+      {
+        "node": "29ebc9cc7e14bc45",
+        "type": "segment",
+        "layerId": 2,
+        "start": [
+          1254,
+          1414
+        ],
+        "end": [
+          1420,
+          1414
+        ],
+        "length_mil": 166.0,
+        "cumulative_mil": 365.367532,
+        "cumulative_ratio": 0.656205
+      },
+      {
+        "node": "abf926da0ab7e795",
+        "type": "segment",
+        "layerId": 2,
+        "start": [
+          1420,
+          1414
+        ],
+        "end": [
+          1520,
+          1514
+        ],
+        "length_mil": 141.421356,
+        "cumulative_mil": 506.788888,
+        "cumulative_ratio": 0.910199
+      },
+      {
+        "node": "34a9432b9ba7d60f",
+        "type": "blue_layer_change_via",
+        "center": [
+          1520,
+          1514
+        ],
+        "cumulative_mil": 506.788888
+      },
+      {
+        "node": "ceec212c4a4e5b79",
+        "type": "segment",
+        "layerId": 1,
+        "start": [
+          1520,
+          1514
+        ],
+        "end": [
+          1570,
+          1514
+        ],
+        "length_mil": 50.0,
+        "cumulative_mil": 556.788888,
+        "cumulative_ratio": 1.0
+      },
+      {
+        "node": "TERMINAL_1570_1514",
+        "type": "open_terminal",
+        "center": [
+          1570,
+          1514
+        ],
+        "cumulative_mil": 556.788888
+      }
+    ],
+    "layer_change_vias": [
+      {
+        "via_id": "ffc409e3fd595bc0",
+        "junction": [
+          1254,
+          1414
+        ],
+        "center": [
+          1254,
+          1414
+        ],
+        "cumulative_mil": 199.367532,
+        "cumulative_ratio": 0.358067,
+        "layer_before": 1,
+        "layer_after": 2,
+        "switches_signal_layer": true
+      },
+      {
+        "via_id": "34a9432b9ba7d60f",
+        "junction": [
+          1520,
+          1514
+        ],
+        "center": [
+          1520,
+          1514
+        ],
+        "cumulative_mil": 506.788888,
+        "cumulative_ratio": 0.910199,
+        "layer_before": 2,
+        "layer_after": 1,
+        "switches_signal_layer": true
+      }
+    ],
+    "length_by_layer_mil": {
+      "1": 249.367532,
+      "2": 307.421356
+    },
+    "total_length_mil": 556.788888,
+    "total_length_mm": 14.142438,
+    "a2_reported_total_length_mil": 556.788888,
+    "length_self_consistent": true
+  },
+  "reference_plane_graph": {
+    "model_assumption": "两层均设 GND 铺铜，缝合过孔连接两面铜片（用户结构口径）；不代表高频回流或低阻抗",
+    "nodes": [
+      {
+        "id": "GND_L1",
+        "gnd_pour_area_mm2": null
+      },
+      {
+        "id": "GND_L2",
+        "gnd_pour_area_mm2": null
+      }
+    ],
+    "stitching_via_count": 3,
+    "stitching_vias": [
+      {
+        "via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "connects": [
+          "GND_L1",
+          "GND_L2"
+        ],
+        "distance_to_blue_copper_mil": 74.0,
+        "proven_return_for_blue": false
+      },
+      {
+        "via_id": "f7726e11942ddc52",
+        "center": [
+          1101,
+          1185
+        ],
+        "connects": [
+          "GND_L1",
+          "GND_L2"
+        ],
+        "distance_to_blue_copper_mil": 111.8258,
+        "proven_return_for_blue": false
+      },
+      {
+        "via_id": "ec93c9d8b2d6bd98",
+        "center": [
+          1305,
+          1159
+        ],
+        "connects": [
+          "GND_L1",
+          "GND_L2"
+        ],
+        "distance_to_blue_copper_mil": 130.8014,
+        "proven_return_for_blue": false
+      }
+    ],
+    "component_count": 1,
+    "components": [
+      [
+        "GND_L1",
+        "GND_L2"
+      ]
+    ],
+    "topologically_connected": true,
+    "dedicated_blue_return_via_count": 0
+  },
+  "direct_projection_coverage": {
+    "scope": "POUR/POURED 轮廓与 BLUE 中心线的几何相交长度；不含缺口在段内的具体位置断言",
+    "classification_thresholds": {
+      "DIRECT_CONTINUOUS": "covered_ratio >= 0.90",
+      "DIRECT_PARTIAL": "0.20 <= covered_ratio < 0.90",
+      "DIRECT_WEAK": "covered_ratio < 0.20",
+      "note": "分析分类阈值，非 A3-4 收敛判据、非产品验收判据"
+    },
+    "segments": [
+      {
+        "blue_segment": "fa009a0263e8f389",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "reference_node": "GND_L2",
+        "segment_length_mil": 123.0,
+        "covered_length_mil": 76.9,
+        "gap_length_mil": 46.1,
+        "gap_length_mm": 1.17094,
+        "covered_ratio": 0.625203,
+        "direct_projection_class": "DIRECT_PARTIAL",
+        "cover_plus_gap_consistent": true
+      },
+      {
+        "blue_segment": "0fc33c368b33ad2f",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "reference_node": "GND_L2",
+        "segment_length_mil": 76.367532,
+        "covered_length_mil": 43.1404,
+        "gap_length_mil": 33.2271,
+        "gap_length_mm": 0.843969,
+        "covered_ratio": 0.564905,
+        "direct_projection_class": "DIRECT_PARTIAL",
+        "cover_plus_gap_consistent": true
+      },
+      {
+        "blue_segment": "29ebc9cc7e14bc45",
+        "signal_layer": 2,
+        "opposite_reference_layer": 1,
+        "reference_node": "GND_L1",
+        "segment_length_mil": 166.0,
+        "covered_length_mil": 31.8801,
+        "gap_length_mil": 134.1199,
+        "gap_length_mm": 3.406647,
+        "covered_ratio": 0.192049,
+        "direct_projection_class": "DIRECT_WEAK",
+        "cover_plus_gap_consistent": true
+      },
+      {
+        "blue_segment": "abf926da0ab7e795",
+        "signal_layer": 2,
+        "opposite_reference_layer": 1,
+        "reference_node": "GND_L1",
+        "segment_length_mil": 141.421356,
+        "covered_length_mil": 115.3237,
+        "gap_length_mil": 26.0977,
+        "gap_length_mm": 0.662881,
+        "covered_ratio": 0.815462,
+        "direct_projection_class": "DIRECT_PARTIAL",
+        "cover_plus_gap_consistent": true
+      },
+      {
+        "blue_segment": "ceec212c4a4e5b79",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "reference_node": "GND_L2",
+        "segment_length_mil": 50.0,
+        "covered_length_mil": 23.9023,
+        "gap_length_mil": 26.0977,
+        "gap_length_mm": 0.662881,
+        "covered_ratio": 0.478046,
+        "direct_projection_class": "DIRECT_PARTIAL",
+        "cover_plus_gap_consistent": true
+      }
+    ],
+    "weighted_covered_ratio": 0.522903,
+    "weighted_gap_ratio": 0.477097,
+    "total_length_mil": 556.7889,
+    "total_covered_mil": 291.1465,
+    "total_gap_mil": 265.6424,
+    "total_gap_mm": 6.747317,
+    "a2_reported_gap_mm": 6.747318,
+    "gap_total_consistent": true,
+    "longest_gap_segment": "29ebc9cc7e14bc45",
+    "longest_gap_mil": 134.1199,
+    "longest_gap_share_of_total": 0.504889,
+    "class_counts": {
+      "DIRECT_CONTINUOUS": 0,
+      "DIRECT_PARTIAL": 4,
+      "DIRECT_WEAK": 1
+    }
+  },
+  "gnd_stitching_via_distances": {
+    "matrix": [
+      {
+        "gnd_via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "blue_segment": "fa009a0263e8f389",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 74.0,
+        "point_to_segment_mm": 1.8796
+      },
+      {
+        "gnd_via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "blue_segment": "0fc33c368b33ad2f",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 76.6551,
+        "point_to_segment_mm": 1.947039
+      },
+      {
+        "gnd_via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "blue_segment": "29ebc9cc7e14bc45",
+        "signal_layer": 2,
+        "opposite_reference_layer": 1,
+        "point_to_segment_mil": 147.8513,
+        "point_to_segment_mm": 3.755422
+      },
+      {
+        "gnd_via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "blue_segment": "abf926da0ab7e795",
+        "signal_layer": 2,
+        "opposite_reference_layer": 1,
+        "point_to_segment_mil": 303.1699,
+        "point_to_segment_mm": 7.700516
+      },
+      {
+        "gnd_via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "blue_segment": "ceec212c4a4e5b79",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 430.711,
+        "point_to_segment_mm": 10.94006
+      },
+      {
+        "gnd_via_id": "f7726e11942ddc52",
+        "center": [
+          1101,
+          1185
+        ],
+        "blue_segment": "fa009a0263e8f389",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 111.8258,
+        "point_to_segment_mm": 2.840374
+      },
+      {
+        "gnd_via_id": "f7726e11942ddc52",
+        "center": [
+          1101,
+          1185
+        ],
+        "blue_segment": "0fc33c368b33ad2f",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 201.0622,
+        "point_to_segment_mm": 5.106979
+      },
+      {
+        "gnd_via_id": "f7726e11942ddc52",
+        "center": [
+          1101,
+          1185
+        ],
+        "blue_segment": "29ebc9cc7e14bc45",
+        "signal_layer": 2,
+        "opposite_reference_layer": 1,
+        "point_to_segment_mil": 275.4088,
+        "point_to_segment_mm": 6.995383
+      },
+      {
+        "gnd_via_id": "f7726e11942ddc52",
+        "center": [
+          1101,
+          1185
+        ],
+        "blue_segment": "abf926da0ab7e795",
+        "signal_layer": 2,
+        "opposite_reference_layer": 1,
+        "point_to_segment_mil": 392.6856,
+        "point_to_segment_mm": 9.974215
+      },
+      {
+        "gnd_via_id": "f7726e11942ddc52",
+        "center": [
+          1101,
+          1185
+        ],
+        "blue_segment": "ceec212c4a4e5b79",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 532.7307,
+        "point_to_segment_mm": 13.53136
+      },
+      {
+        "gnd_via_id": "ec93c9d8b2d6bd98",
+        "center": [
+          1305,
+          1159
+        ],
+        "blue_segment": "fa009a0263e8f389",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 130.8014,
+        "point_to_segment_mm": 3.322355
+      },
+      {
+        "gnd_via_id": "ec93c9d8b2d6bd98",
+        "center": [
+          1305,
+          1159
+        ],
+        "blue_segment": "0fc33c368b33ad2f",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 226.773,
+        "point_to_segment_mm": 5.760035
+      },
+      {
+        "gnd_via_id": "ec93c9d8b2d6bd98",
+        "center": [
+          1305,
+          1159
+        ],
+        "blue_segment": "29ebc9cc7e14bc45",
+        "signal_layer": 2,
+        "opposite_reference_layer": 1,
+        "point_to_segment_mil": 255.0,
+        "point_to_segment_mm": 6.477
+      },
+      {
+        "gnd_via_id": "ec93c9d8b2d6bd98",
+        "center": [
+          1305,
+          1159
+        ],
+        "blue_segment": "abf926da0ab7e795",
+        "signal_layer": 2,
+        "opposite_reference_layer": 1,
+        "point_to_segment_mil": 279.732,
+        "point_to_segment_mm": 7.105193
+      },
+      {
+        "gnd_via_id": "ec93c9d8b2d6bd98",
+        "center": [
+          1305,
+          1159
+        ],
+        "blue_segment": "ceec212c4a4e5b79",
+        "signal_layer": 1,
+        "opposite_reference_layer": 2,
+        "point_to_segment_mil": 415.0301,
+        "point_to_segment_mm": 10.541765
+      }
+    ],
+    "per_gnd_via": [
+      {
+        "gnd_via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "nearest_blue_segment": "fa009a0263e8f389",
+        "recomputed_min_distance_mil": 74.0,
+        "a2_reported_distance_mil": 74.0,
+        "a2_distance_consistent": true
+      },
+      {
+        "gnd_via_id": "f7726e11942ddc52",
+        "center": [
+          1101,
+          1185
+        ],
+        "nearest_blue_segment": "fa009a0263e8f389",
+        "recomputed_min_distance_mil": 111.8258,
+        "a2_reported_distance_mil": 111.8258,
+        "a2_distance_consistent": true
+      },
+      {
+        "gnd_via_id": "ec93c9d8b2d6bd98",
+        "center": [
+          1305,
+          1159
+        ],
+        "nearest_blue_segment": "fa009a0263e8f389",
+        "recomputed_min_distance_mil": 130.8014,
+        "a2_reported_distance_mil": 130.8014,
+        "a2_distance_consistent": true
+      }
+    ],
+    "per_blue_segment": [
+      {
+        "blue_segment": "fa009a0263e8f389",
+        "signal_layer": 1,
+        "nearest_gnd_via_id": "35636d884e0dbed9",
+        "distance_mil": 74.0,
+        "distance_mm": 1.8796
+      },
+      {
+        "blue_segment": "0fc33c368b33ad2f",
+        "signal_layer": 1,
+        "nearest_gnd_via_id": "35636d884e0dbed9",
+        "distance_mil": 76.6551,
+        "distance_mm": 1.947039
+      },
+      {
+        "blue_segment": "29ebc9cc7e14bc45",
+        "signal_layer": 2,
+        "nearest_gnd_via_id": "35636d884e0dbed9",
+        "distance_mil": 147.8513,
+        "distance_mm": 3.755422
+      },
+      {
+        "blue_segment": "abf926da0ab7e795",
+        "signal_layer": 2,
+        "nearest_gnd_via_id": "ec93c9d8b2d6bd98",
+        "distance_mil": 279.732,
+        "distance_mm": 7.105193
+      },
+      {
+        "blue_segment": "ceec212c4a4e5b79",
+        "signal_layer": 1,
+        "nearest_gnd_via_id": "ec93c9d8b2d6bd98",
+        "distance_mil": 415.0301,
+        "distance_mm": 10.541765
+      }
+    ],
+    "all_a2_distances_consistent": true
+  },
+  "layer_change_via_to_stitching_via": [
+    {
+      "blue_layer_change_via_id": "ffc409e3fd595bc0",
+      "center": [
+        1254,
+        1414
+      ],
+      "nearest_stitching_via": {
+        "gnd_via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "distance_mil": 147.8513
+      },
+      "all_stitching_via_distances": [
+        {
+          "gnd_via_id": "35636d884e0dbed9",
+          "center": [
+            1126,
+            1340
+          ],
+          "distance_mil": 147.8513
+        },
+        {
+          "gnd_via_id": "f7726e11942ddc52",
+          "center": [
+            1101,
+            1185
+          ],
+          "distance_mil": 275.4088
+        },
+        {
+          "gnd_via_id": "ec93c9d8b2d6bd98",
+          "center": [
+            1305,
+            1159
+          ],
+          "distance_mil": 260.05
+        }
+      ]
+    },
+    {
+      "blue_layer_change_via_id": "34a9432b9ba7d60f",
+      "center": [
+        1520,
+        1514
+      ],
+      "nearest_stitching_via": {
+        "gnd_via_id": "ec93c9d8b2d6bd98",
+        "center": [
+          1305,
+          1159
+        ],
+        "distance_mil": 415.0301
+      },
+      "all_stitching_via_distances": [
+        {
+          "gnd_via_id": "35636d884e0dbed9",
+          "center": [
+            1126,
+            1340
+          ],
+          "distance_mil": 430.711
+        },
+        {
+          "gnd_via_id": "f7726e11942ddc52",
+          "center": [
+            1101,
+            1185
+          ],
+          "distance_mil": 532.7307
+        },
+        {
+          "gnd_via_id": "ec93c9d8b2d6bd98",
+          "center": [
+            1305,
+            1159
+          ],
+          "distance_mil": 415.0301
+        }
+      ]
+    }
+  ],
+  "baseline_consistency": {
+    "loops_mentioning_blue": [],
+    "loops_all_are_power_decoupling": true,
+    "no_dedicated_blue_return_loop_in_evidence": true,
+    "gnd_area_mm2": {
+      "1": 1771.498,
+      "2": 2208.52
+    },
+    "a2_gnd_area_mm2": {
+      "1": 1771.498,
+      "2": 2208.52
+    },
+    "gnd_area_consistent": true
+  },
+  "verdict": {
+    "reference_plane_stitching_topology": "CONNECTED_1_COMPONENT_MODEL_ASSUMPTION",
+    "direct_projection_continuity": "DEGRADED",
+    "dedicated_blue_return_via": "NONE_PROVEN",
+    "overall": "TOPOLOGY_REACHABLE_DIRECT_PROJECTION_DEGRADED_NOT_RETURN_PROOF"
+  },
+  "interpretation_limits": [
+    "参考面 1 个连通分量只表示双面 GND 铺铜经 3 个缝合过孔在拓扑上相连（用户结构口径的模型假设），不证明高频回流或低阻抗。",
+    "直接投影覆盖率是 A2 铺铜轮廓与 BLUE 中心线的相交长度比；A2 未记录缺口落在每段的具体哪一端，故不推断过孔处是否位于缺口内。",
+    "点到线段距离是几何最近距离，不等于回流路径长度、回路电感或回流阻抗；不构造绕行代价/路径长度代理量。",
+    "3 个 GND 缝合过孔的 proven_return_for_blue 均为 false，基线 loops_mentioning_blue 为空，故本分析不认定任何 BLUE 专用回流过孔。",
+    "本分析不调用 validate_solve_result、不写 solve_result.json、不产生场量，也不关闭 A3 或阶段 B。"
+  ],
+  "binding_chain": {
+    "paths": {
+      "pcb": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/pcb/PCB1.epcb2",
+      "a2_geometry": "runs/P0-Pulse-R2-BLUE/20261223-0920-p1-2-stage-a/stage_a_geometry.json",
+      "a2_verdict": "runs/P0-Pulse-R2-BLUE/20261223-0920-p1-2-stage-a/verdict.json",
+      "baseline": "runs/P0-Pulse-R2-BLUE/20261222-2350-p1-2-plan/blue_return_baseline.json",
+      "contract": "runs/P0-Pulse-R2-BLUE/20261222-2218-p1-1-preflight-closure/preflight_closure.json",
+      "preflight": "contest/BoardCraft/examples/F_Pulse_R2/evidence/preflight.json",
+      "a3_b_skeleton": "runs/P0-Pulse-R2-BLUE/20261223-1518-p1-2-a3-b-skeleton/a3_b_skeleton.json",
+      "a3_4_lock": "runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/a3_4_lock.json",
+      "stage_abc_gate": "runs/P0-Pulse-R2-BLUE/20261223-1647-p1-2-stage-gate/p1_2_stage_gate.json",
+      "p1_readiness": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/p1_readiness.json",
+      "waiver": "runs/P0-Pulse-R2-BLUE/20261224-1455-p1-2-assumed-condition-drill/EXTERNAL_ORIGINALS_WAIVER.md",
+      "convergence": "runs/P0-Pulse-R2-BLUE/20261224-1655-p1-2-two-level-convergence-drill/convergence_comparison.json"
+    },
+    "sha256": {
+      "pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+      "a2_verdict": "5211167ccb51167dda21d37e8cd1f0736370f2fc848327df5b601f227c3c68ac",
+      "baseline": "eab7d2a9393517a7e3016a7b9dc38b305dc83885d5ad87a91898c717457f3e6c",
+      "contract": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+      "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+      "a3_b_skeleton": "cbe069e78967dc43334edb3a8f47869d128bfd2e9e497097a013812f2af6ad84",
+      "a3_4_lock": "766ad050d89bb5fa6cc8e12798de21b70bd36350612fb13d402ceb33daeefe3c",
+      "stage_abc_gate": "97a05654c49a006f7f5f56b8aa4da4ef0e25cd49acbadabad9e4e1f4b672ac48",
+      "p1_readiness": "37e5c1b3eeb78326172a8fe6c815f0d46a69b5218fc8d8c6942c99d78e4a9930",
+      "waiver": "4063f06a8d40915f1e36d50ffb9f73e576fd7860b74cdf7b0238773ad0d24991",
+      "convergence": "83806985b57624a1b26d7e5b2b8b189f12785736a5db539e0a71f06f919b127e"
+    },
+    "ok": true
+  },
+  "errors": [],
+  "analysis_sha256": "57c899f11f0d28376c073e452362108517a95fe6cb71f408a37fdde422e7c7da"
+}

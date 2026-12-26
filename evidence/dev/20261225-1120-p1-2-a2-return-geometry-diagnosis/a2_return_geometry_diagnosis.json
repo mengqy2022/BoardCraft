@@ -1,0 +1,539 @@
+{
+  "schema": "p1-2-a2-return-geometry-diagnosis-v1",
+  "utc": "2026-12-25T03:23:06+00:00",
+  "scope": "A2 BLUE 回流几何诊断汇总：只读串联四份已落盘证据，定位 V1/V2 与沿线几何薄弱环节",
+  "markers": [
+    "A2_RETURN_GEOMETRY_DIAGNOSIS_SUMMARY_NOT_EVIDENCE",
+    "GEOMETRY_TOPOLOGY_ANALYSIS_ONLY_NOT_EVIDENCE",
+    "NOT_EVIDENCE",
+    "NOT_FIELD_SOLVE",
+    "NOT_RETURN_CURRENT_PROOF",
+    "NOT_DRC_OR_DFM_APPROVAL",
+    "DOES_NOT_MODIFY_PCB_OR_CLOSE_A3_OR_STAGE_B"
+  ],
+  "bindings_sha256": {
+    "a2_pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+    "topology": "09caea3ecd241fa805dc43e2e1e06333d8aabe5197738eb4be6ac2f34980dde9",
+    "gap_intervals": "88ef8df31bd4446e862ed053b2b71235125fcdfc9d3b6b07b9a6a7ccfe4f2ebc",
+    "stitching_sensitivity": "5133db2d2848f041268f8ff8fc7565eed9872a355af65ccfcc8b7f9ee52db210",
+    "candidate_ranking": "f81c5777dbf6b94445952546b3e0ec4392d24dd691e7625363d72e18ec05f000",
+    "pulse_geometry": "f6871e567f3691e92a8deb53f0f272e81cc3f2749ba9dfdbe61eefd137d4bd7d",
+    "contest_pins": "4713959a44d5eb0d9ca0ba630853106bb550c52e93278c5bba0e47031be6582e",
+    "a2_script": "a52982d50d6298da58682df5a79cc76c686dd5a98134ae68b42bf36847fadfb8"
+  },
+  "evidence_chain": [
+    {
+      "step": 1,
+      "key": "topology",
+      "sha256": "09caea3ecd241fa805dc43e2e1e06333d8aabe5197738eb4be6ac2f34980dde9",
+      "schema": "a2-topology-reachability-v1",
+      "verdict": "TOPOLOGY_REACHABLE_DIRECT_PROJECTION_DEGRADED_NOT_RETURN_PROOF",
+      "utc": "2026-12-24T15:10:36.060831+00:00",
+      "errors": 0
+    },
+    {
+      "step": 2,
+      "key": "gap_intervals",
+      "sha256": "88ef8df31bd4446e862ed053b2b71235125fcdfc9d3b6b07b9a6a7ccfe4f2ebc",
+      "schema": "p1-2-a2-gap-intervals-v1",
+      "verdict": "GAP_INTERVALS_RESOLVED_NOT_RETURN_PROOF",
+      "utc": "2026-12-25T00:48:56+00:00",
+      "errors": 0
+    },
+    {
+      "step": 3,
+      "key": "stitching_sensitivity",
+      "sha256": "5133db2d2848f041268f8ff8fc7565eed9872a355af65ccfcc8b7f9ee52db210",
+      "schema": "p1-2-stitching-sensitivity-v1",
+      "verdict": "HYPOTHETICAL_GEOMETRY_SENSITIVITY_ONLY_NOT_EVIDENCE",
+      "utc": "2026-12-25T01:13:27+00:00",
+      "errors": 0
+    },
+    {
+      "step": 4,
+      "key": "candidate_ranking",
+      "sha256": "f81c5777dbf6b94445952546b3e0ec4392d24dd691e7625363d72e18ec05f000",
+      "schema": "p1-2-candidate-distance-ranking-v1",
+      "verdict": "HYPOTHETICAL_GEOMETRY_DISTANCE_RANKING_ONLY_NOT_EVIDENCE",
+      "utc": "2026-12-25T02:52:21+00:00",
+      "errors": 0
+    }
+  ],
+  "diagnosis_basis": {
+    "unique_geometry_source": "纯几何/拓扑可达性分析，输入唯一真源为 A2 stage_a_geometry.json",
+    "blue_route": {
+      "junction_count": 6,
+      "is_single_simple_path": true,
+      "open_endpoints": [
+        [
+          1200,
+          1237
+        ],
+        [
+          1570,
+          1514
+        ]
+      ],
+      "layer_change_vias": [
+        {
+          "via_id": "ffc409e3fd595bc0",
+          "junction": [
+            1254,
+            1414
+          ],
+          "center": [
+            1254,
+            1414
+          ],
+          "cumulative_mil": 199.367532,
+          "cumulative_ratio": 0.358067,
+          "layer_before": 1,
+          "layer_after": 2,
+          "switches_signal_layer": true
+        },
+        {
+          "via_id": "34a9432b9ba7d60f",
+          "junction": [
+            1520,
+            1514
+          ],
+          "center": [
+            1520,
+            1514
+          ],
+          "cumulative_mil": 506.788888,
+          "cumulative_ratio": 0.910199,
+          "layer_before": 2,
+          "layer_after": 1,
+          "switches_signal_layer": true
+        }
+      ],
+      "length_by_layer_mil": {
+        "1": 249.367532,
+        "2": 307.421356
+      },
+      "total_length_mil": 556.788888,
+      "total_length_mm": 14.142438
+    },
+    "reference_plane_topology": {
+      "model_assumption": "两层均设 GND 铺铜，缝合过孔连接两面铜片（用户结构口径）；不代表高频回流或低阻抗",
+      "stitching_via_count": 3,
+      "component_count": 1,
+      "topologically_connected": true,
+      "dedicated_blue_return_via_count": 0
+    },
+    "baseline_metrics": {
+      "v1_nearest_gnd_via_mil": 147.8513,
+      "v2_nearest_gnd_via_mil": 415.0301,
+      "minimax_layer_change_mil": 415.0301,
+      "route_max_nearest_mil": 443.0011,
+      "route_mean_nearest_mil": 227.9716,
+      "route_sample_count": 59
+    },
+    "gnd_pour_area_mm2": {
+      "1": 1771.498,
+      "2": 2208.52
+    },
+    "covered_ratio_unchanged": 0.522903
+  },
+  "segment_profile": [
+    {
+      "blue_segment": "fa009a0263e8f389",
+      "signal_layer": 1,
+      "reference_node": "GND_L2",
+      "length_mil": 123.0,
+      "covered_ratio": 0.625203,
+      "gap_mil": 46.1,
+      "gap_mm": 1.17094,
+      "class": "DIRECT_PARTIAL",
+      "nearest_gnd_via_mil": 74.0
+    },
+    {
+      "blue_segment": "0fc33c368b33ad2f",
+      "signal_layer": 1,
+      "reference_node": "GND_L2",
+      "length_mil": 76.367532,
+      "covered_ratio": 0.564905,
+      "gap_mil": 33.2271,
+      "gap_mm": 0.843969,
+      "class": "DIRECT_PARTIAL",
+      "nearest_gnd_via_mil": 76.6551
+    },
+    {
+      "blue_segment": "29ebc9cc7e14bc45",
+      "signal_layer": 2,
+      "reference_node": "GND_L1",
+      "length_mil": 166.0,
+      "covered_ratio": 0.192049,
+      "gap_mil": 134.1199,
+      "gap_mm": 3.406647,
+      "class": "DIRECT_WEAK",
+      "nearest_gnd_via_mil": 147.8513
+    },
+    {
+      "blue_segment": "abf926da0ab7e795",
+      "signal_layer": 2,
+      "reference_node": "GND_L1",
+      "length_mil": 141.421356,
+      "covered_ratio": 0.815462,
+      "gap_mil": 26.0977,
+      "gap_mm": 0.662881,
+      "class": "DIRECT_PARTIAL",
+      "nearest_gnd_via_mil": 279.732
+    },
+    {
+      "blue_segment": "ceec212c4a4e5b79",
+      "signal_layer": 1,
+      "reference_node": "GND_L2",
+      "length_mil": 50.0,
+      "covered_ratio": 0.478046,
+      "gap_mil": 26.0977,
+      "gap_mm": 0.662881,
+      "class": "DIRECT_PARTIAL",
+      "nearest_gnd_via_mil": 415.0301
+    }
+  ],
+  "weaknesses": [
+    {
+      "id": "W1",
+      "severity": "CRITICAL_GEOMETRY_BOTTLENECK",
+      "title": "V2 换层点是最差 minimax 瓶颈，且相邻段端点中心线全为 GAP",
+      "location": {
+        "via_id": "34a9432b9ba7d60f",
+        "center": [
+          1520,
+          1514
+        ],
+        "layer_change": "L2 -> L1",
+        "adjacent_segment": "ceec212c4a4e5b79"
+      },
+      "metrics": {
+        "nearest_gnd_via_mil": 415.0301,
+        "minimax_layer_change_mil": 415.0301,
+        "adjacent_segment_covered_ratio": 0.478046,
+        "adjacent_segment_nearest_gnd_via_mil": 415.0301
+      },
+      "evidence_refs": [
+        "topology.layer_change_via_to_stitching_via[1]",
+        "gap_intervals.layer_change_via_coverage[1]",
+        "stitching_sensitivity.baseline.metric"
+      ],
+      "interpretation": "换层点处没有专用回流过孔；415.0301 mil 为现有 3 颗 GND 过孔中的最近距离，不是回流路径长度或阻抗。"
+    },
+    {
+      "id": "W2",
+      "severity": "LONGEST_SEGMENT_GAP",
+      "title": "BLUE 段 29ebc9cc 直接投影覆盖率最低（唯一 DIRECT_WEAK），含最长同参考层连续缺口链",
+      "location": {
+        "segment_id": "29ebc9cc7e14bc45",
+        "signal_layer": 2,
+        "reference_node": "GND_L1",
+        "longest_chain_arc_interval_mil": [
+          232.356,
+          340.379
+        ],
+        "longest_chain_reference_layer": 1
+      },
+      "metrics": {
+        "segment_gap_mil": 134.1199,
+        "segment_gap_mm": 3.406647,
+        "segment_covered_ratio": 0.192049,
+        "direct_projection_class": "DIRECT_WEAK",
+        "longest_continuous_chain_mil": 108.023,
+        "longest_continuous_chain_mm": 2.743784,
+        "nearest_gnd_via_mil": 147.8513
+      },
+      "evidence_refs": [
+        "topology.direct_projection_coverage.segments[2]",
+        "gap_intervals.continuous_gap_chains"
+      ],
+      "interpretation": "段内缺口 134.1199 mil 与同参考层连续缺口链 108.023 mil 口径不同（后者不跨换层合并），两者均属中心线几何投影，不代表缺口在段内的场分布。"
+    },
+    {
+      "id": "W3",
+      "severity": "LAYER_CHANGE_WITHOUT_DEDICATED_RETURN",
+      "title": "V1 换层点相邻段端点中心线亦全为 GAP，两换层点均无 BLUE 专用回流过孔",
+      "location": {
+        "via_id": "ffc409e3fd595bc0",
+        "center": [
+          1254,
+          1414
+        ],
+        "layer_change": "L1 -> L2",
+        "arc_position_ratio": 0.358067
+      },
+      "metrics": {
+        "nearest_gnd_via_mil": 147.8513,
+        "dedicated_blue_return_via_count": 0,
+        "adjacent_segment_endpoints_all_gap": [
+          "ffc409e3fd595bc0",
+          "34a9432b9ba7d60f"
+        ]
+      },
+      "evidence_refs": [
+        "topology.layer_change_via_to_stitching_via[0]",
+        "topology.reference_plane_graph",
+        "gap_intervals.layer_change_via_coverage"
+      ],
+      "interpretation": "双面 GND 铜经 3 颗缝合过孔拓扑连通仅为用户结构口径的模型假设，不证明高频回流或低阻抗。"
+    },
+    {
+      "id": "W4",
+      "severity": "EXISTING_STITCHING_MISALIGNED",
+      "title": "现有最近 GND 过孔投影落在 BLUE 缺口内，沿线最疏点 443.0011 mil",
+      "location": {
+        "gnd_via_id": "35636d884e0dbed9",
+        "center": [
+          1126,
+          1340
+        ],
+        "projection_point": [
+          1200.0,
+          1340.0
+        ],
+        "projection_arc_mil": 103.0
+      },
+      "metrics": {
+        "gnd_projection_state": "GAP",
+        "gnd_distance_to_blue_mil": 74.0,
+        "route_max_nearest_mil": 443.0011,
+        "route_mean_nearest_mil": 227.9716,
+        "route_sample_count": 59
+      },
+      "evidence_refs": [
+        "gap_intervals.gnd_stitching_via_projections",
+        "stitching_sensitivity.baseline.metric"
+      ],
+      "interpretation": "另两颗 GND 过孔投影落在开放端 (1200,1237) 且为 COVERED；现有过孔位置并非针对 BLUE 换层回流布置。"
+    },
+    {
+      "id": "W5",
+      "severity": "REFERENCE_CONTINUITY_DEGRADED",
+      "title": "对面层 GND 直接投影连续性整体降级，无 DIRECT_CONTINUOUS 段",
+      "location": {
+        "segment_count": 5,
+        "continuous_gap_chain_count": 6
+      },
+      "metrics": {
+        "weighted_covered_ratio": 0.522903,
+        "total_gap_mil": 265.6424,
+        "total_gap_mm": 6.747317,
+        "class_counts": {
+          "DIRECT_CONTINUOUS": 0,
+          "DIRECT_PARTIAL": 4,
+          "DIRECT_WEAK": 1
+        }
+      },
+      "evidence_refs": [
+        "topology.direct_projection_coverage",
+        "gap_intervals.summary"
+      ],
+      "interpretation": "4 段 DIRECT_PARTIAL + 1 段 DIRECT_WEAK、0 段 DIRECT_CONTINUOUS；仅描述铺铜与中心线的几何相交。"
+    }
+  ],
+  "improvement_sensitivity": {
+    "scope": "假设性新增 GND 缝合过孔的几何邻近度敏感性；不是布局建议、不重铺铜、不证明回流改善",
+    "candidate_pool": {
+      "geometry_non_overlapping": 485,
+      "both_layer_gnd_feasible": 192
+    },
+    "objective_a_minimax_layer_change": [
+      {
+        "added_count": 1,
+        "center": [
+          1445.4535,
+          1481.8799
+        ],
+        "minimax_layer_change_mil": 147.8513,
+        "route_max_nearest_mil": 173.8316
+      },
+      {
+        "added_count": 2,
+        "center": [
+          1293.0588,
+          1444.0
+        ],
+        "minimax_layer_change_mil": 81.1719,
+        "route_max_nearest_mil": 128.6217
+      },
+      {
+        "added_count": 3,
+        "center": [
+          1520.0,
+          1484.0
+        ],
+        "minimax_layer_change_mil": 49.2503,
+        "route_max_nearest_mil": 116.5269
+      }
+    ],
+    "objective_b_minimax_route_coverage": [
+      {
+        "added_count": 1,
+        "center": [
+          1447.8799,
+          1399.4535
+        ],
+        "minimax_layer_change_mil": 147.8513,
+        "route_max_nearest_mil": 167.4342
+      },
+      {
+        "added_count": 2,
+        "center": [
+          1520.0,
+          1484.0
+        ],
+        "minimax_layer_change_mil": 147.8513,
+        "route_max_nearest_mil": 165.2274
+      },
+      {
+        "added_count": 3,
+        "center": [
+          1290.9607,
+          1309.5393
+        ],
+        "minimax_layer_change_mil": 110.8067,
+        "route_max_nearest_mil": 112.2761
+      }
+    ],
+    "shared_key_point": [
+      1520.0,
+      1484.0
+    ],
+    "shared_key_point_distance_to_v2_mil": 30.0,
+    "distance_ranking_top3": [
+      {
+        "rank": 1,
+        "id": "HYP_395",
+        "center": [
+          1498.7868,
+          1535.2132
+        ],
+        "d_v1_mil": 273.1542,
+        "d_v2_mil": 30.0,
+        "nearest_layer_change_mil": 30.0,
+        "nearest_layer_change": "V2",
+        "d_blue_centerline_mil": 30.0,
+        "anchor_segment": "abf926da0ab7e795",
+        "anchor_t_mil": 141.4214,
+        "normal_offset_mil": 30.0
+      },
+      {
+        "rank": 2,
+        "id": "HYP_411",
+        "center": [
+          1520.0,
+          1484.0
+        ],
+        "d_v1_mil": 275.0564,
+        "d_v2_mil": 30.0,
+        "nearest_layer_change_mil": 30.0,
+        "nearest_layer_change": "V2",
+        "d_blue_centerline_mil": 21.2132,
+        "anchor_segment": "ceec212c4a4e5b79",
+        "anchor_t_mil": 0.0,
+        "normal_offset_mil": -30.0
+      },
+      {
+        "rank": 3,
+        "id": "HYP_412",
+        "center": [
+          1520.0,
+          1544.0
+        ],
+        "d_v1_mil": 296.0676,
+        "d_v2_mil": 30.0,
+        "nearest_layer_change_mil": 30.0,
+        "nearest_layer_change": "V2",
+        "d_blue_centerline_mil": 30.0,
+        "anchor_segment": "ceec212c4a4e5b79",
+        "anchor_t_mil": 0.0,
+        "normal_offset_mil": 30.0
+      }
+    ],
+    "tie_group_at_min_mil": {
+      "distance_mil": 30.0,
+      "count": 5,
+      "ids": [
+        "HYP_395",
+        "HYP_411",
+        "HYP_412",
+        "HYP_128",
+        "HYP_102"
+      ],
+      "note": "并列点按 d_V2_mil 优先（V2 为 minimax 瓶颈）再按 d_V1_mil 与坐标打破；V1 侧并列点并非不可行，只是排序规则下未进入前 3。"
+    },
+    "covered_ratio_unchanged": 0.522903,
+    "delta_minimax_mil": -365.7798,
+    "delta_route_max_mil": -330.725,
+    "unfiltered_reference_note": "仅几何不相交、未要求两面 GND 铜覆盖的理论下界对照；其中选点可能不构成有效缝合过孔，不得作为布局建议"
+  },
+  "consistency_checks": {
+    "upstream_errors_empty": {
+      "ok": true,
+      "detail": "{'topology': 0, 'gap_intervals': 0, 'stitching_sensitivity': 0, 'candidate_ranking': 0}"
+    },
+    "topology_binding_chain_ok": {
+      "ok": true,
+      "detail": "True"
+    },
+    "upstream_bindings_match_frozen": {
+      "ok": true,
+      "detail": "gaps/sens/rank/topology 绑定 SHA 与当前冻结真源逐项一致"
+    },
+    "v1_v2_distances_consistent": {
+      "ok": true,
+      "detail": "V1=147.8513 / V2=415.0301 mil"
+    },
+    "covered_ratio_consistent": {
+      "ok": true,
+      "detail": "0.522903"
+    },
+    "total_gap_consistent": {
+      "ok": true,
+      "detail": "topology=6.747317 / gaps=6.747317 / A2=6.747318 mm"
+    },
+    "gnd_pour_area_consistent": {
+      "ok": true,
+      "detail": "{'1': 1771.498, '2': 2208.52}"
+    },
+    "candidate_pool_consistent": {
+      "ok": true,
+      "detail": "485 -> 192"
+    },
+    "top3_matches_ranking": {
+      "ok": true,
+      "detail": "['HYP_395', 'HYP_411', 'HYP_412']"
+    },
+    "shared_key_point_present": {
+      "ok": true,
+      "detail": "[1520.0, 1484.0]"
+    },
+    "blue_route_length_consistent": {
+      "ok": true,
+      "detail": "556.788888 mil"
+    },
+    "no_dedicated_blue_return_via": {
+      "ok": true,
+      "detail": "0"
+    },
+    "no_forbidden_phrases": {
+      "ok": true,
+      "detail": "上游证据正文无越界措辞（排除各文件 interpretation_limits 中的否定句）"
+    },
+    "no_solve_result_written": {
+      "ok": true,
+      "detail": "solution artifact absent"
+    }
+  },
+  "verdict": "A2_RETURN_GEOMETRY_DIAGNOSIS_SUMMARY_NOT_EVIDENCE",
+  "interpretation_limits": [
+    "本汇总只串联既有几何/拓扑证据，不重跑 EDA、不重铺铜、不产生场量、不调 validate_solve_result、不写 solve_result.json。",
+    "换层点与沿线最近 GND 过孔距离是几何邻近度，不是回流路径长度、回路电感、阻抗或电流密度。",
+    "参考面 1 个连通分量只表示双面 GND 铺铜经 3 颗缝合过孔在拓扑上相连（用户结构口径的模型假设），不证明高频回流或低阻抗。",
+    "新增缝合过孔不改变已铺铜多边形，对面层 GND 覆盖比例 0.522903 不变；不声称覆盖率提升。",
+    "17/24 mil 为铜盘几何不相交条件，两面 GND 覆盖仅按中心点 within 判定；未计焊盘重叠、热焊盘、阻焊、DRC/DFM 与真实电气连接。",
+    "所有假设性候选点均不写回 PCB、不作为布局建议；阶段 A/B/C、生产 HOLD、U2 blocked 与不排名状态均不变。"
+  ],
+  "errors": []
+}

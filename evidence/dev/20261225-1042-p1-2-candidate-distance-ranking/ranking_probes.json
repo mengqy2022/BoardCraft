@@ -1,0 +1,150 @@
+{
+  "schema": "p1-2-candidate-distance-ranking-probes-v1",
+  "utc": "2026-12-26T07:47:22+00:00",
+  "scope": "isolated in-memory copies; real PCB/evidence untouched",
+  "probes": [
+    {
+      "id": "P1_base_no_errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "P1_pool_485_feasible_192",
+      "status": "PASS",
+      "detail": "{'all_geometry_non_overlapping': 485, 'both_layer_gnd_feasible': 192}"
+    },
+    {
+      "id": "P1_ranking_192_rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_ranks_1_to_192",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_all_both_layer_gnd",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_sorted_by_declared_key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_top3_at_min_distance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_top3_all_v2_bottleneck",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_top3_ids",
+      "status": "PASS",
+      "detail": "['HYP_395', 'HYP_411', 'HYP_412']"
+    },
+    {
+      "id": "P1_tie_group_fully_disclosed",
+      "status": "PASS",
+      "detail": "['HYP_395', 'HYP_411', 'HYP_412', 'HYP_128', 'HYP_102']"
+    },
+    {
+      "id": "P1_baseline_v1_matches_topology",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_baseline_v2_matches_topology",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_dist_function_probe_v2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_auxiliary_views_distinct",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_deterministic_rebuild",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_markers_present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_bindings_complete",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P1_no_solve_result_written",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N1_swapped_order_rejected",
+      "status": "PASS",
+      "detail": "['rank sequence not 1..N', 'ranking order not monotonically sorted by declared key', 'top3_nearest flags inconsistent']"
+    },
+    {
+      "id": "N2_distance_tamper_rejected",
+      "status": "PASS",
+      "detail": "['primary distance mismatch at HYP_395']"
+    },
+    {
+      "id": "N3_missing_row_rejected",
+      "status": "PASS",
+      "detail": "['ranking row count 191 != feasible 192']"
+    },
+    {
+      "id": "N4_non_feasible_flag_rejected",
+      "status": "PASS",
+      "detail": "['non-feasible candidate present']"
+    },
+    {
+      "id": "N5_binding_drift_rejected",
+      "status": "PASS",
+      "detail": "['bindings drift detected']"
+    },
+    {
+      "id": "N6_marker_strip_rejected",
+      "status": "PASS",
+      "detail": "['markers missing']"
+    },
+    {
+      "id": "N7_top3_flag_tamper_rejected",
+      "status": "PASS",
+      "detail": "['top3_nearest flags inconsistent']"
+    },
+    {
+      "id": "N8_forbidden_phrase_rejected",
+      "status": "PASS",
+      "detail": "['forbidden phrase present']"
+    },
+    {
+      "id": "N9_anchor_tamper_changes_ranking",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "N10_bottleneck_tie_break_changes_top3",
+      "status": "PASS",
+      "detail": "['HYP_102', 'HYP_128', 'HYP_086']"
+    }
+  ],
+  "passed": 28,
+  "total": 28,
+  "verdict": "PASS"
+}
