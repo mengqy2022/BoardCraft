@@ -11,9 +11,9 @@ from contest_pins import require
 
 FILES = """
 LICENSE.txt provenance.json docs/封装图纸核对.md profiles/contest-examples.json profiles/catalog.json
-tests/check_pcb_stage.py tests/route_rules.py tests/test_project_gate.py
+tests/check_pcb_stage.py tests/route_rules.py tests/test_project_gate.py tests/test_single_page_gate.py
 tools/build_review.py tools/contest_audit.py tools/contest_evidence.py
-tools/contest_pins.py tools/project_gate.py tools/pulse_geometry.py
+tools/contest_pins.py tools/project_gate.py tools/single_page_gate.py tools/pulse_geometry.py
 tools/live_pulse.py tools/pulse_preflight.py tools/pulse_revision.py tools/land_patterns.py
 profiles/pulse-land-patterns.json tests/test_pulse_r2.py
 docs/故障实验室.md tools/pulse_lab.py tests/test_pulse_lab.py assets/pulse-lab.mp4
