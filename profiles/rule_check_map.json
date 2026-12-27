@@ -1,0 +1,897 @@
+{
+  "schema_version": 1,
+  "source_catalog": "profiles/catalog.json",
+  "source_catalog_sha256": "9273c19137882980dd34f146e06ddb611ef696a5ee3a972259d3564c3738c5c5",
+  "source_cert_rules": "references/cert-exam-rules.md",
+  "source_cert_sha256": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+  "mechanical_count": 9,
+  "total_rules": 86,
+  "rules": {
+    "CERT-PCB-01": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证 PCB 规则需真实画布回读与数据手册/实测证据，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "设计规则参数：间距 6mil；`copperThickness1oz` 最小/默认线宽 10mil；新建 `PWR` 导线规则（默认 20mil / 最小 10mil）；新建 `PWR_Class` 网络类并分配 PWR（含项目全部电源网络）；过孔外径≥24mil、内径≥12mi"
+    },
+    "CERT-PCB-02": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证 PCB 规则需真实画布回读与数据手册/实测证据，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "板框：`BOARD_OUTLINE`(layer 11) 闭合矩形 45×70mm、线宽 0.254mm(10mil)、圆角 R3、原点左下角、完成后锁定"
+    },
+    "CERT-PCB-03": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证 PCB 规则需真实画布回读与数据手册/实测证据，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "定位件坐标与锁定（单位 mm）：SCREW1(3,67)/SCREW2(42,67)/SCREW3(3,3)/SCREW4(42,3)；**USB1(30,5)**/USB2(15,5)；SW1(32.5,67.5)/SW2(22.5,67.5)/SW3(12.5,67.5)；P"
+    },
+    "CERT-PCB-04": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证 PCB 规则需真实画布回读与数据手册/实测证据，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "所有器件顶层（旋转编码器除外），不得超出板外；晶振靠近 MCU 且不在板边；滤波电容按 Near pin 提示贴近芯片电源脚，电源先经电容再入芯片；LED 摆放整齐、整体紧凑均匀"
+    },
+    "CERT-PCB-05": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证 PCB 规则需真实画布回读与数据手册/实测证据，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "2 层板；信号线≥10mil、电源首选≥20mil（局部可 10mil）；USB 与串口信号顶层连接、禁止换层过孔、类差分；晶振走线短直、避免底层、顶层包地净空"
+    },
+    "CERT-PCB-06": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证 PCB 规则需真实画布回读与数据手册/实测证据，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "信号线过孔≤2 个；添加圆弧/线条泪滴；顶层与底层 GND 铺铜完整；适当缝合地过孔；布通率 100%"
+    },
+    "CERT-PCB-07": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证 PCB 规则需真实画布回读与数据手册/实测证据，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "字符 Times New Roman、高度≥1.2mm、顶层丝印、朝向≤2 方向、接口加功能提示丝印"
+    },
+    "CERT-PCB-08": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证 PCB 规则需真实画布回读与数据手册/实测证据，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "DRC 门禁 `pcb_Drc.check(true,false,true)` = 0 组 0 条且飞线 0（沿用例子 D 实践口径）"
+    },
+    "CERT-SCH-01": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证原理图规则需参考 PDF/库逐项人工核对，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "按 BOM 位号 + 立创商品编号逐件选型"
+    },
+    "CERT-SCH-02": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证原理图规则需参考 PDF/库逐项人工核对，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "按参考原理图划分功能模块，每块加**分框 + 中文功能标题文字**"
+    },
+    "CERT-SCH-03": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证原理图规则需参考 PDF/库逐项人工核对，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "电阻/电容/LED/蜂鸣器等显示属性按参考 PDF"
+    },
+    "CERT-SCH-04": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证原理图规则需参考 PDF/库逐项人工核对，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "网络标识符、网络标签、非连接标识符与参考图一致"
+    },
+    "CERT-SCH-05": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": true,
+      "checker": "eda_driver.Session.drc",
+      "mode": "live",
+      "scope": "原理图详细 DRC 0 error + 0 warning；warn 如实分类，不转为通过",
+      "source": "references/cert-exam-rules.md",
+      "title": "DRC 门禁 **0 error + 0 warning**，设计规则用默认规则"
+    },
+    "CERT-SCH-06": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "考证原理图规则需参考 PDF/库逐项人工核对，未纳入机械判定",
+      "source": "references/cert-exam-rules.md",
+      "title": "指定器件符号按参考图改绘"
+    },
+    "CERT-SCH-07": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": true,
+      "checker": "eda_driver.Session.netname",
+      "mode": "live",
+      "scope": "每个 WIRE 组恰好 1 个 Name 属性（CERT-SCH-07），复用唯一校验脚本",
+      "source": "references/cert-exam-rules.md",
+      "title": "**一个 WIRE 组恰好一个网名**；连线写入后立即回读校验"
+    },
+    "CERT-WORKFLOW-01": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "工程命名与考试平台提交口径须人工核对",
+      "source": "references/cert-exam-rules.md",
+      "title": "工程命名 `真实姓名-客户编号-<板名>`；考证复现须标注「复现学习用途，非考试提交」"
+    },
+    "CERT-WORKFLOW-02": {
+      "module": [
+        "common"
+      ],
+      "mechanical": true,
+      "checker": "design_checks.build_manifest",
+      "mode": "offline",
+      "scope": "分步帧清单完整性与帧哈希唯一；不判 GIF 内容是否为真实布局/布线帧",
+      "source": "references/cert-exam-rules.md",
+      "title": "分步 GIF 必须含原理图分框/放置/连线与 PCB **布局**、**布线**过程帧"
+    },
+    "FPC-REVIEW": {
+      "module": [
+        "fpc"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "专家专项审查（超出本版参赛范围），需外部资料与人工结论",
+      "source": "profiles/catalog.json"
+    },
+    "HW-01": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需求—依据—验收映射须人工建立，无机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "HW-02": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需求—依据—验收映射须人工建立，无机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "HW-03": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需求—依据—验收映射须人工建立，无机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "HW-04": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需求—依据—验收映射须人工建立，无机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "HW-05": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需求—依据—验收映射须人工建立，无机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "HW-06": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需求—依据—验收映射须人工建立，无机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "HW-07": {
+      "module": [
+        "common"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需求—依据—验收映射须人工建立，无机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-G06": {
+      "module": [
+        "power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-G08": {
+      "module": [
+        "power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L01": {
+      "module": [
+        "power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L02": {
+      "module": [
+        "switching-power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L03": {
+      "module": [
+        "switching-power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L10": {
+      "module": [
+        "switching-power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L17": {
+      "module": [
+        "power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L18": {
+      "module": [
+        "crystal"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L19": {
+      "module": [
+        "crystal"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L20": {
+      "module": [
+        "power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-L22": {
+      "module": [
+        "power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-P09": {
+      "module": [
+        "multilayer"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-P10": {
+      "module": [
+        "multilayer"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-P11": {
+      "module": [
+        "pcb"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-P12": {
+      "module": [
+        "pcb"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-R11": {
+      "module": [
+        "power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-R12": {
+      "module": [
+        "power"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-R14": {
+      "module": [
+        "high-speed"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-R17": {
+      "module": [
+        "high-speed"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-V02": {
+      "module": [
+        "silkscreen"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-V04": {
+      "module": [
+        "pcb"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-V06": {
+      "module": [
+        "pcb"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "需真实板级几何/铜皮/制造或人工证据，未纳入机械判定",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-V07": {
+      "module": [
+        "pcb"
+      ],
+      "mechanical": true,
+      "checker": "design_checks.pcb_stage_evidence",
+      "mode": "offline",
+      "scope": "逐电源脚供电/完整回地/装配空间的结构化证据判定；实体碰撞与最小布线通道由 layout_clearance 复核，不替代真实 EDA 几何",
+      "source": "profiles/catalog.json",
+      "also": [
+        "design_checks.layout_clearance"
+      ]
+    },
+    "PCB-V08": {
+      "module": [
+        "pcb"
+      ],
+      "mechanical": true,
+      "checker": "design_checks.pcb_stage_evidence",
+      "mode": "offline",
+      "scope": "规则门禁与当前修订 EDA DRC 分离留证且同修订；不互相替代",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-V09": {
+      "module": [
+        "pcb",
+        "analog"
+      ],
+      "mechanical": true,
+      "checker": "check_v09_review.validate",
+      "mode": "evidence",
+      "scope": "六类工程审查机器门禁：需传入审查 JSON 与阶段 JSON，校验 SHA 新鲜度、数值锚点与开放项纪律",
+      "source": "profiles/catalog.json"
+    },
+    "RF-REVIEW": {
+      "module": [
+        "rf"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "专家专项审查（超出本版参赛范围），需外部资料与人工结论",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-01": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-02": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-03": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-04": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-05": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-06": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-07": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-08": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-09": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-10": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-11": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-12": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-13": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-14": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-15": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-16": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-17": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-18": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-19": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-20": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-21": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-22": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-23": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-24": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-25": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-26": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-27": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-28": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": true,
+      "checker": "part_discover.verify_identity",
+      "mode": "offline",
+      "scope": "库身份逐字段核对与多匹配拒绝；不含 BOM 逐行选型与人工核准",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-29": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-30": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": true,
+      "checker": "design_checks.footprint_pin_map",
+      "mode": "offline",
+      "scope": "位号—物理脚号—网表脚号映射一致性；不含引脚用途语义判断",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-31": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-32": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-33": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "SCH-34": {
+      "module": [
+        "schematic"
+      ],
+      "mechanical": false,
+      "checker": null,
+      "mode": "manual",
+      "handoff": "原理图视觉排版或电气语义审查，无独立机械判定函数",
+      "source": "profiles/catalog.json"
+    },
+    "PCB-R07": {
+      "module": [
+        "pcb"
+      ],
+      "mechanical": true,
+      "checker": "design_checks.net_endpoint_check",
+      "mode": "offline",
+      "scope": "结构化折线的非过孔 90° 转角检测；真实 PCB 中心线须由 EDA 导出后再喂入",
+      "source": "references/verification.md",
+      "handoff": "目录 profiles/catalog.json 未收录本条，映射按 references/verification.md 补录"
+    }
+  },
+  "supplemental_source": "references/verification.md",
+  "supplemental_rules": [
+    "PCB-R07"
+  ]
+}

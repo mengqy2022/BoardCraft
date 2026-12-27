@@ -193,8 +193,15 @@ def open_project(path, headless=True, cli=None, timeout=600000):
     return dict(session=session, headless=bool(headless), project=str(path), envelope=env)
 
 
-def invoke(session, code=None, code_file=None, args=None, timeout=600000, cli=None):
-    """Invoke EDA code; business success must be asserted inside the code."""
+def invoke(session, code=None, code_file=None, args=None, timeout=600000, cli=None,
+           expect=None):
+    """Invoke EDA code; business success must be asserted inside the code.
+
+    ``expect`` overrides the default value-shape contract for read-only scripts
+    whose return object does not carry ``ok:true`` (for example
+    ``check_sch_netname_uniqueness.js`` returns ``pass``).  It never relaxes the
+    top-level ``ok`` or the ``summary.error == 0`` checks.
+    """
     require(bool(code) != bool(code_file), "Supply exactly one of code / code_file")
     cmd = ["invoke", "--session", str(session), "--timeout", str(int(timeout))]
     if code_file:
@@ -204,7 +211,7 @@ def invoke(session, code=None, code_file=None, args=None, timeout=600000, cli=No
     if args is not None:
         cmd += ["--args", json.dumps(args, ensure_ascii=False)]
     env, out, err = run(cmd, cli=cli, timeout=timeout + 60000)
-    return check(env, "invoke", {"kind": "object", "ok": True})
+    return check(env, "invoke", expect or {"kind": "object", "ok": True})
 
 
 def close_session(session, cli=None, destroy=False, timeout=180000):

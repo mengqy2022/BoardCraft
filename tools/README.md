@@ -1,5 +1,94 @@
 # BoardCraft 绘制能力工具（tools/）
 
+## 通用会话驱动层（F1）
+
+`tools/eda_driver.py` 是与具体工程解耦的嘉立创专业版 CLI 会话驱动，只负责会话生命周期和画布级通用原语，不含 Pulse 位号、网络、板框尺寸或 CAM 步骤。
+
+```python
+from eda_driver import session
+
+with session("path/to/Project.eprj3") as s:
+    page = s.open_page("schematic", name="P1")   # 或 kind="pcb"
+    comp = s.place(device, 200, 300, rotation=0, mirror=False, grid=5)
+    s.wire([200, 300, 240, 300], net="+3V3", grid=5)
+    names = s.netname(expected_nets=["+3V3"])
+    drc = s.drc("schematic")
+    netlist = s.netlist("schematic")
+    s.snapshot(page["tabId"], path="shot.png", zoom_all=True)
+    s.save("schematic")
+```
+
+会话约束与判据：
+
+- 默认 `headless=True` 打开独立 `origin:cli` 会话，进入与退出都校验 `session list` 的身份（origin、headless、path）；拒绝驱动或关闭 `origin:user` 窗口。退出必带 `--destroy`，仅当启动前无 owner 且退出后列表只剩本会话已关闭记录时才停止 owner。
+- 复用 `eda_cli` 的严格 JSON envelope 与 `summary.error == 0` 判定；每个画布原语在 JS 侧和 Python 侧双重校验返回值，`ok:true` 信封不等于业务成功。
+- `open_page` 按名称精确唯一匹配，多页未给 `name` 时报错；`place` / `wire` 可选 `grid` 参数拒绝半格坐标，器件关键字不唯一时拒绝猜测；`wire` 只接受正交连续折线。
+- `netname` 复用 `tools/check_sch_netname_uniqueness.js`（CERT-SCH-07），回读每根 WIRE 组的 `Name` 属性数量与实际网名，可选核对期望网名清单；`drc` 始终走详细模式并按 fatal/error/warn/other 分类，非空违规如实返回，不转为通过。
+- `netlist` 返回原始网表与通用的 `{位号: {脚号: 网络}}` 映射；`snapshot` 校验 PNG 魔数，默认不覆盖已有文件；`eval_js` 供工程专属脚本复用同一会话。
+
+所有 API 名与参数按本机 `lceda-pro doc api` 现查确认；EDA 升级后须重新查询，不凭记忆调用。本层离线单测 `python -m unittest tests.test_eda_driver` 覆盖参数校验、判据与会话生命周期；真实画布写入与导出仍由具体工程的实查证据验证。
+
+## 工程门禁与 Pulse CAM 解耦（F2）
+
+`tools/single_page_gate.py` 是通用单页、单 PCB 的离线证据门禁，不含 Pulse 位号、网络、BOM 采购映射、铜路、泪滴或 Gerber CAM 归档。它按 `StageSpec` / `CaseSpec` 描述每个阶段的证据映射、豁免集合、必过检查与几何阈值，提供 `verify_stage`、`verify_sequence`、`verify_format`：
+
+- 证据路径不得越出案例目录，逐项校验清单路径与 SHA，豁免项与必过检查按规格判定。
+- 检查分类清单与规则路由/门禁一致性、位号唯一与封装焊盘覆盖、几何覆盖与装配/同网间隙、供电与回地覆盖、原理图/PCB DRC 与引脚映射、网名唯一性、NC 标记、UID 一致性与层决策一致；布局阶段可选断言尚未布线。
+- `load` / `sha` / `require` 由调用方注入，适配层可保留自己的测试补丁点；不启动 EDA，不宣称生产放行。
+
+`tools/project_gate.py` 现为 Pulse R1/R2 适配层：由 `pulse_spec()` 生成两版阶段规格并调用通用门禁，再叠加 Pulse 专属的 `verify_parts` 采购映射、R2 本地封装复核、泪滴时序、`copper.json` / `cam.json` 与 `Pulse_R*_Review.zip` 归档校验及 `pulse_geometry` 重算。其 `required_paths`、`verify_parts`、`stage_objects`、`complete`、`run` 接口与 CLI 参数保持不变。
+
+```bash
+python -m unittest tests.test_single_page_gate
+python tools/project_gate.py examples/F_Pulse --recompute
+python tools/project_gate.py examples/F_Pulse_R2 --recompute
+```
+
+通用门禁已在 Pulse 归档证据上以独立规格跑通（不读取 BOM/CAM/铜路文件）；其他工程的真实单页证据尚未实跑，需按自身证据结构建立 `StageSpec` 后核验。离线门禁不替代当前版本 EDA DRC 或制造条件。
+
+## 器件模型发现（F3）
+
+`python tools/electrical.py <project.eprj3> --discover --out <新目录> [--lcsc C14663] [--device AP2112K-3.3TRG1] [--value 100nF]` 为 profile 未覆盖的器件生成**候选模型草稿**，由 `tools/part_discover.py` 复用 F1 会话驱动完成真实器件库查询。
+
+- 查询顺序：精确 LCSC（`LIB_Device.getByLcscIds`，冷启动可用）→ 属性精确检索（`searchByProperties`）→ 模糊回退（`search`，库列表初始化期重试）。当前客户端的 `batchSearchDevices` 报响应结构错误，不使用。
+- 逐字段核对 `Manufacturer Part`、`Manufacturer`、`Supplier Part`、`Supplier Footprint`（及两边都非空时的 `Value`）：一致才产出 `candidate` 草稿；profile 或库身份不符记 `identity_mismatch`，查无记录/库报错记 `library_unresolved`，均 `approval: blocked` 并保留差异与查询尝试。
+- 草稿只含工程观测属性、引脚—网络观测（明确标注不是引脚角色）与库属性（含 Datasheet URL）；`profile_draft` 的 `kind / sources / pins / grounds / bypass / thermal` 全部留空，须人工按数据手册核准后才能并入 `profiles/electrical-parts.json`。工具永不修改 profile 或工程，`approval_required: true`、`profile_written: false`、`production_release: false`。
+- `--lcsc/--device/--value` 可重复，既可按工程内器件筛选，也可独立探测库内器件（`candidate_probe`，标记 `requires_project_observation: true`）。未传 selector 时扫描工程全部未建模器件。
+- 离线单测 `python -m unittest tests.test_part_discover` 覆盖身份判据、草稿留空、查询失败与 JS 语法；实机查询依赖已安装并可连接 CLI 的嘉立创 EDA 专业版。本能力在 skill 仓内可用，未加入历史评审包 `TRANSFER_FILES`。
+
+## 规则映射与单一检查入口（F4）
+
+`profiles/rule_check_map.json` 是 `规则ID → 检查函数 → 是否可机械判定` 的声明式映射，覆盖 `profiles/catalog.json` 展开的 68 条、`references/cert-exam-rules.md` 的 17 条 CERT-* 与 `references/verification.md` 要求但目录漏收的 `PCB-R07`，共 86 条；其中 9 条有真实检查器、可机械判定，其余 77 条明确 `mechanical: false` 并给出 `handoff`（人工/视觉/数据手册/专家专项/实测证据）。
+
+- 映射绑定 `catalog.json` 与 `cert-exam-rules.md` 的 SHA-256；目录或证书规则改动后未重算映射即报 `Stale rule map`，同时校验无漏项、无多余 ID、机械规则必须有已注册检查器与覆盖 `scope`、非机械规则不得挂检查器。
+- 9 条机械规则：`PCB-V07`（`pcb_stage_evidence` + `layout_clearance`）、`PCB-V08`（`pcb_stage_evidence`）、`PCB-V09`（`check_v09_review.validate`）、`PCB-R07`（`net_endpoint_check`）、`SCH-28`（`part_discover.verify_identity`）、`SCH-30`（`footprint_pin_map`）、`CERT-SCH-05`（F1 `Session.drc`）、`CERT-SCH-07`（F1 `Session.netname`）、`CERT-WORKFLOW-02`（`build_manifest`）。每条只声明其实际覆盖范围，不把局部检查冒充整条规则通过。
+- 单一入口：`python tools/boardcraft.py check --coverage` / `--list --mechanical` / `--rules PCB-V08,CERT-SCH-05,CERT-SCH-07 --case case.json --project <工程.eprj3> [--page P1] [--out report.json]`。`--case` 为各离线检查器提供结构化输入；live 规则复用 F1 会话并自动打开原理图页。
+- 缺输入一律 `blocked`、检查器报错如实 `fail`、非机械规则显式 `not_mechanical`，任何情况都不因缺证据默认通过；报告 `production_release: false`，有 fail / blocked 时退出码 2。
+
+```bash
+python -m unittest tests.test_rule_map
+python tools/boardcraft.py check --coverage
+python tools/boardcraft.py check --list --mechanical
+```
+
+## 统一 live 入口（F5）
+
+`python tools/boardcraft.py live` 是实机编排的统一入口：一次调用按序串联规则检查（F4）、质量与电气实查、评审包打包和故障实验室复验，产出一份结构化报告 `live.json`（或 `--report` 新文件）。`check` 保留为离线规则子命令，不改既有 CI。
+
+```bash
+python -m unittest tests.test_boardcraft_live
+python tools/boardcraft.py live --project examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/BoardCraft_F_Pulse_R2.eprj3 \
+  --out ../f5-live-out --rules CERT-SCH-05,CERT-SCH-07 --evaluate --lab
+python tools/boardcraft.py live --project <工程.eprj3> --out ../f5-live-out --evaluate --plane
+python tools/boardcraft.py live --project <工程.eprj3> --out ../f5-live-out --package ../Pulse-review.zip --transfer --lab
+```
+
+- **会话串行**：先在单个 F1 `origin:cli` 会话内打开原理图页并跑选中的机械规则，退出 `--destroy` 后才执行 `quality.single(..., live=True)` 与 `electrical.single(..., live=True)`（两者各自在私有临时副本开 CLI 会话）；任何阶段都不嵌套 EDA 会话，不触碰 `origin:user` 窗口。
+- **阶段选择**：默认跑 `rules`；`--evaluate` 依次追加 `quality`、`electrical`，`--package <新.zip>` 追加 `package`，`--lab` 追加 `lab`；`--no-rules` 跳过规则阶段。`--plane/--loads/--cap-points` 需配 `--evaluate`，`--transfer/--native` 需配 `--package`。
+- **目录约束**：`--out` 必须是新目录且位于 `.eprj3` 所在项目目录之外，与 `quality.py` / `electrical.py` 的口径一致；`--package` 必须是新 `.zip`。
+- **判据**：报告逐阶段记 `pass / fail / blocked`，任一 `fail` 或 `blocked` 返回退出码 2；`production_release: false` 恒定，质量否决计 `fail`，规则缺输入计 `blocked`，不因其他阶段通过而掩盖失败。`--package` 与 `--lab` 仅适用于 Pulse 历史归档，打包不是制造放行；其他工程只用 `--rules/--evaluate`。
+- **实机冒烟（2026-12-28，Pulse R2 临时副本）**：`--rules CERT-SCH-05,CERT-SCH-07 --evaluate --package --lab` 五阶段 `5/5 PASS`（live DRC 0/0/0、111 根 WIRE 网名唯一、质量 51/51 无否决、电气 140 脚/5 路径/1 条 review item、评审包 33.6 MB、实验室 6 场景 18 状态），工程 4 文件 SHA 零变化，所有 CLI 会话 `closed`。不代替当前版本 PCB DRC、板厂资料或实物验证。
+
 ## 原生工程与跨板验证
 
 - `python tools/quality.py --check` 复算[PCB 质量评估](../review/quality.html)。单板或双板复查见[计分与使用说明](../docs/PCB质量评估.md)。支持工程外新目录、CLI 专业版副本、底层 Gerber 与网格敏感性筛查。

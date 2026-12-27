@@ -13,7 +13,10 @@ await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 30000 });
 const wires = await eda.sch_PrimitiveWire.getAll();
 const bad = [];
 const dist = {};
+const netNames = new Set();
 for (const w of wires) {
+  const n = w.getState_Net();
+  if (typeof n === 'string' && n) netNames.add(n);
   const wid = w.getState_PrimitiveId();
   const ids = await eda.sch_PrimitiveAttribute.getAllPrimitiveId(wid);
   const attrs = ids && ids.length ? await eda.sch_PrimitiveAttribute.get(ids) : [];
@@ -31,6 +34,7 @@ const oneNetName = drc.filter(x => x.rule === 'ONENETNAME').length;
 return {
   pass: bad.length === 0 && oneNetName === 0,
   wireCount: wires.length,
+  netNames: [...netNames].sort(),
   nameCountDistribution: dist,
   badWires: bad,
   drcTotal: drc.length,

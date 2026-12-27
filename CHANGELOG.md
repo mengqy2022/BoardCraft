@@ -2,6 +2,13 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-28 00:36 · F5 统一 live 入口完成（293/293 + 实机 5/5 + 42/42）
+
+- `tools/boardcraft.py` 新增 `live` 子命令，以 F1 独立会话跑 F4 机械规则，退出销毁后再串行执行 `quality.single(..., live=True)`、`electrical.single(..., live=True)`、`package_pulse.package` 与 `pulse_lab.replay/verify`，产出统一 `live.json`（`production_release: false`，任一 `fail`/`blocked` 退出 2）；`check` 子命令与 CI 参数不变。
+- 新增 `tests/test_boardcraft_live.py` 13 项离线单测（阶段顺序、会话不嵌套、参数拒绝、失败传播、`--report` 与 CLI 退出码）；`tools/README.md` 增 F5 章节。
+- 实机冒烟（Pulse R2 临时副本，工程 4 文件 SHA 零变化、CLI 会话全 closed、用户窗口未动）：5/5 阶段 PASS（CERT-SCH-05 live DRC 0/0/0、CERT-SCH-07 111 线网名唯一、质量 51/51 无否决、电气 140 脚/5 路径/1 review item、评审包 33,578,102 B、实验室 6 场景 18 状态）。
+- 验证：全量单测 **293/293 OK**（280 + 13）、CI 13 条主检查全绿、全量离线回归 **42/42 PASS**（`manifest_drift=0`）。本轮未提交未推送；F1–F5 共 18 个改动/新增文件（7 M + 11 ??），`HEAD=origin/main=a88fa45`。
+
 ## 2026-12-27 17:35 · C10 规则 02-1 认定口径确认函草稿落盘（未外发，待本人审核）
 
 - 工作区私有目录 `runs/P0-Pulse-R2-BLUE/20261227-C10-organizer-rule-clarification/规则02-1认定口径确认函.md`：基于规则 02-1 原文、官方窗口 2026-12-03～2027-02-12、底座 v3.0.2（11-01/11-19）、立项与内容日期分层及 HEAD `9bc6421` 起草，含 Q1–Q3 待确认问题、可复制正文、200 字短版与备答口径；不自动外发，不改写任何历史日期。

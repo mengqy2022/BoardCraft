@@ -537,15 +537,44 @@ def main():
     group=parser.add_mutually_exclusive_group()
     group.add_argument("--check",action="store_true",help="Recompute the five archived projects offline")
     group.add_argument("--refresh-suite",action="store_true",help="Rebuild derived suite JSON and HTML")
+    group.add_argument("--discover",action="store_true",
+                       help="Discover unapproved candidate part models from the JLCEDA library")
     parser.add_argument("--live",action="store_true",help="Run JLCEDA Pro CLI in a private copy")
     parser.add_argument("--plane",action="store_true",help="Compare DC ground pour meshes (requires --live and SciPy)")
     parser.add_argument("--out",type=Path,help="New directory for a single project's HTML and JSON")
     parser.add_argument("--loads",type=Path,help="JSON mapping of pins on a single rail to test currents (mA)")
     parser.add_argument("--cap-points",type=Path,help="JSON list of part-specific lower bounds")
+    parser.add_argument("--lcsc",action="append",default=[],help="LCSC code to discover (repeatable)")
+    parser.add_argument("--device",action="append",default=[],help="Manufacturer Part to discover (repeatable)")
+    parser.add_argument("--value",action="append",default=[],help="Value to discover (repeatable)")
     args=parser.parse_args()
+    selectors=[{"kind":kind,"value":value.strip()} for kind,values in
+               (("lcsc",args.lcsc),("device",args.device),("value",args.value))
+               for value in values if value.strip()]
     db=load(LIB)
-    if args.refresh_suite or args.check:
-        if any((args.project,args.live,args.out,args.loads,args.cap_points,args.plane)):
+    if args.discover:
+        import eda_driver
+        import part_discover
+        if not args.project or not args.out:
+            parser.error("Specify a project and --out NEW_DIRECTORY for --discover")
+        if any((args.live,args.plane,args.loads,args.cap_points)):
+            parser.error("--discover does not accept --live, --plane, --loads or --cap-points")
+        root=args.project.resolve()
+        eprj3=root if root.is_file() else None
+        if eprj3 is None:
+            matches=list(root.glob("*.eprj3"))
+            require(len(matches)==1,"Select a single .eprj3 project for --discover")
+            eprj3=matches[0]
+        s=snapshot(args.project)
+        with eda_driver.session(eprj3) as sess:
+            report=part_discover.discover(s,db,part_discover.LibraryClient(sess),selectors)
+        target=part_discover.write_report(report,args.out)
+        print(target)
+        print("Discovery draft:",json.dumps(report["counts"],ensure_ascii=False),
+              "| pending human approval | profile unchanged | HOLD")
+        return
+    elif args.refresh_suite or args.check:
+        if any((args.project,args.live,args.out,args.loads,args.cap_points,args.plane,selectors)):
             parser.error("Use a project for --out, --live, --loads, --plane or --cap-points")
         data=build(suite(db),db,True)
         if args.refresh_suite:
@@ -553,6 +582,8 @@ def main():
             HTML.write_text(render(data),encoding="utf8",newline="\n")
         suite_check(data)
     else:
+        if selectors:
+            parser.error("--lcsc/--device/--value are only valid with --discover")
         if not args.project or not args.out:
             parser.error("Specify a project and --out NEW_DIRECTORY")
         require(not args.out.exists(),"Use a new output directory")
@@ -585,5 +616,5 @@ def main():
 if __name__=="__main__":
     try:
         main()
-    except (ValueError,KeyError,TypeError,OSError,IndexError) as exc:
+    except (ValueError,KeyError,TypeError,OSError,IndexError,RuntimeError) as exc:
         raise SystemExit("Electrical review blocked: "+str(exc))
