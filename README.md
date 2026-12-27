@@ -243,6 +243,16 @@ python -m unittest discover -s tests -p "test_*.py"
 
 早期 STM32F103 实战保留了 [纯 CLI 画布](evidence/schematic_cli_raw.png)、[规则版画布](evidence/schematic_canvas.png)和 [DRC 审查记录](evidence/SCHEMATIC_REVIEW.md)。当时报告为 0 错误、11 条警告。新旧版本分别记录。
 
-## 许可
+## 许可与目录级边界
 
-自有文档与辅助代码按 [CC BY-SA 4.0](LICENSE.txt) 共享。第三方内容适用各自条款，C 例另见 [GPL 3.0](LICENSES/GPL-3.0.txt)。
+本仓库混合自有内容与第三方内容，GitHub 自动许可识别可能显示 `NOASSERTION`；以以下目录级声明与[来源清单](docs/SOURCES.md)为准。
+
+| 范围 | 许可 / 条款 |
+| --- | --- |
+| 仓库自有文档、规则与辅助代码 | [CC BY-SA 4.0](LICENSE.txt) |
+| `examples/C_GD32_4Layer/repro_codex/BoardCraft_C_Codex/`（沿用上游几何的双层对照副本） | 上游 [GPL 3.0](LICENSES/GPL-3.0.txt)，仅该目录按上游条件提供；C 例其余自有说明仍按 CC BY-SA 4.0 |
+| 嘉立创 EDA 库对象、器件封装、厂商规格与外部工具 | 各自权利人条款；随复现工程附带不构成重新授权 |
+| 例子 D/E 原题包、原考试工程、供应商 PDF、用户附件 | 不随公开仓分发，未取得独立再分发授权文本 |
+| `examples/F_Pulse/Pulse_R1_Review.zip`、`examples/F_Pulse_R2/Pulse_R2_Review.zip` | 历史评审包，仅作设计记录归档，非软件交付条件或制造放行依据 |
+
+本软件仅提供 PCB 绘图与静态设计检查，不承载成品资料、板厂书面原件、钢网或样件实测门禁。

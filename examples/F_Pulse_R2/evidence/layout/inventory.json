@@ -1,8 +1,8 @@
 {
   "project": "BoardCraft_F_Pulse_R2",
   "revision": "R2-layout",
-  "source_sha256": "54f147d83ee7b31f15a8147fcd71ca487d7812be3e1359085731f290ec958452",
-  "schematic_sha256": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13",
+  "source_sha256": "9aa64ce9d7261d575f105b402b0d46dbb63070b40a32d2e01134e713afb659d7",
+  "schematic_sha256": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48",
   "layers": 2,
   "features": {
     "power": {

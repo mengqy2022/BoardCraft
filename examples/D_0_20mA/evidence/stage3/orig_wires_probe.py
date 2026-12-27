@@ -1,6 +1,9 @@
 import json,sys
 sys.stdout.reconfigure(encoding='utf-8')
-V=json.load(open('D:/workplace/workplace_Embedded/contest/BoardCraft/examples/D_0_20mA/evidence/raw_source_sch_primitives.json',encoding='utf-8'))['value']
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../tools')))
+from d_readonly_source import require
+V=json.load(open(str(require('raw_source_sch_primitives.json')),encoding='utf-8'))['value']
 W=V['wires']
 print('原工程导线数:',len(W))
 print('样例:',json.dumps(W[0],ensure_ascii=False)[:300])

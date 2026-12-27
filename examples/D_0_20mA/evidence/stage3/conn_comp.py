@@ -1,5 +1,8 @@
 import json,sys
 sys.stdout.reconfigure(encoding='utf-8')
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../tools')))
+from d_readonly_source import require
 d=json.load(open('now7.json',encoding='utf-8'))
 W=d['wires']
 EPS=0.51
@@ -36,7 +39,7 @@ for i in range(len(W)):
         if connect(W[i],W[j]): uni(i,j)
 FL=d['nets']  # 无用
 import json as J
-V=J.load(open('D:/workplace/workplace_Embedded/contest/BoardCraft/examples/D_0_20mA/evidence/raw_source_sch_primitives.json',encoding='utf-8'))['value']
+V=J.load(open(str(require('raw_source_sch_primitives.json')),encoding='utf-8'))['value']
 FLAGS=[(f['name'],f['x'],f['y']) for f in V['comps'] if f.get('componentType')=='netflag']
 def flags_of(group):
     out=set()

@@ -24,7 +24,7 @@
         "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
         "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
       },
-      "inventory_sha256": "ebebda2fa56348b4fc89eaaa638cde5cc9e50b155800ed6036188ed1becf54d5",
+      "inventory_sha256": "f6753c5a0c1a4d498fe9b7de96d80393155bc2dfe2f074e70c52a42dc626f9f0",
       "review": []
     },
     "pin_roles": {
@@ -124,13 +124,13 @@
       "status": "ok",
       "issue_count": 0,
       "issues": [],
-      "report_sha256": "d93bf198f8fa0775e6aeed4967c29383c24356d05a7ac26df46cc42be7d44e50"
+      "report_sha256": "a7943f61f6bd2731599e2a9a6a7f3b213479dc4eb387db66584f966c31191d6d"
     },
     "final": {
       "status": "ok",
       "issue_count": 0,
       "issues": [],
-      "report_sha256": "2ddb69c1bde480464fb953b61461e7e6967aeaed3c0d965c52b434b6404253a7"
+      "report_sha256": "5ae902ab04c55c304f4af6959629d65eb743dbdbd5204824c0aaad34ba3952a6"
     },
     "engineering": {
       "status": "ok",
@@ -148,8 +148,8 @@
   },
   "sources": {
     "BoardCraft_F_Pulse_R2.eprj3": "31d93d1b838568bc9c244a301ac0bbac9007fcca738928225899a87f2b8e3963",
-    "P1.esch2": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13",
-    "PCB1.epcb2": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32"
+    "P1.esch2": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48",
+    "PCB1.epcb2": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f"
   },
   "policy": {
     "basis": "Pulse R1 · pin assignment and power domains, see DESIGN.md",

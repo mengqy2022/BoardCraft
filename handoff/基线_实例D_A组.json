@@ -36,9 +36,9 @@
     "阶段一证据": [
       "examples/D_0_20mA/evidence/原理图_逐脚网表与DRC.json",
       "examples/D_0_20mA/evidence/PCB_统计与DRC.json",
-      "examples/D_0_20mA/evidence/raw_schematic.json",
-      "examples/D_0_20mA/evidence/raw_pcb.json",
-      "examples/D_0_20mA/evidence/raw_source_sch_primitives.json",
+      "runs/private/D_0_20mA_readonly/01_raw_schematic.json（原 examples/D_0_20mA/evidence/raw_schematic.json，2026-12-27 合规核查 C2 移出公开仓）",
+      "runs/private/D_0_20mA_readonly/02_raw_pcb.json（原 examples/D_0_20mA/evidence/raw_pcb.json）",
+      "runs/private/D_0_20mA_readonly/03_raw_source_sch_primitives.json（原 examples/D_0_20mA/evidence/raw_source_sch_primitives.json）",
       "examples/D_0_20mA/evidence/网表_JLCEDA.json",
       "examples/D_0_20mA/evidence/网表_Protel2.net"
     ],

@@ -1,7 +1,10 @@
 import json,sys
 sys.stdout.reconfigure(encoding='utf-8')
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../tools')))
+from d_readonly_source import require
 B='D:/workplace/workplace_Embedded/contest/BoardCraft/examples/D_0_20mA/evidence/'
-V=json.load(open(B+'raw_source_sch_primitives.json',encoding='utf-8'))['value']
+V=json.load(open(str(require('raw_source_sch_primitives.json')),encoding='utf-8'))['value']
 NOW=json.load(open(B+'stage3/parts_now.json',encoding='utf-8'))
 orig={c['designator']:c for c in V['comps'] if c.get('componentType')=='part'}
 now={p['des']:p for p in NOW}

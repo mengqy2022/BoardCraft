@@ -220,8 +220,8 @@
    "project": "BoardCraft_F_Pulse_R2",
    "sources": {
     "BoardCraft_F_Pulse_R2.eprj3": "31d93d1b838568bc9c244a301ac0bbac9007fcca738928225899a87f2b8e3963",
-    "pcb/PCB1.epcb2": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
-    "sch/Main/P1.esch2": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13",
+    "pcb/PCB1.epcb2": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+    "sch/Main/P1.esch2": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48",
     "sch/Main/Main.ecfg": "06207cec5ebc6767a17ef738e2e5b8831a1f09fc0c98f4335a5b953da4aeaa9d"
    },
    "cli": {
@@ -430,7 +430,7 @@
    "basis": {
     "布线策略版本": "8ed50fcedda24eddbd1161e1df6ab5b706566fb62033cfb96b8e5f86d7bc5f04",
     "网表及引脚": "0b20ea5751ed07a41f08ad9f12d051755bbe903b05473eb6999743344ca6fe24",
-    "器件与封装": "025c2f4aa368da86997b9ad1f616feb8c1eb55a0fd88eb9271cc18678946d6cb",
+    "器件与封装": "e9b19c022130773de086470fa3099f910032ffccc1d59140e7d99b0c333a0fb9",
     "板框及安装孔": "900dce8f35006934dba92922caea7ccfd6646f5c9fd27cf2564f01af789651c9",
     "叠层": "eabaab9e1a81a57240497e52c9c1ef385c0874d2d6ba66358ac0d26f8ba8e4db",
     "原生规则": "737bd7d79bcf25a98fc05d740c9a5156df6cb801ff88ecb6c27d469bbb5aeed8",
@@ -46933,16 +46933,16 @@
   }
  },
  "sources": {
-  "evidence/quality-cli.json": "471a065e11db960b5ef7b160ab1df0ada73fb512538ac537e3cd0c9d120c01e8",
-  "evidence/quality-gate.json": "42831c618b7b2a25c3f27f15f5e61d805d85c8b6f08a66388abe1725018e9b2e",
+  "evidence/quality-cli.json": "86b940ae632f0b4e51221e185c869510c8e1b20f8c3a1a27f694c69302fd3f00",
+  "evidence/quality-gate.json": "3c9b318325b28caa8e36c3e69e189e74c35481766b8724af0806d022011a8aa8",
   "profiles/electrical-parts.json": "c09faebaac48cb8d9799154bb8f9a68c44ea09ec4a34ece2a7335d640ca55c84",
   "evidence/transfer-width.json": "30985849ce6075d2b291b0c6b65745ecaaa8a78c3e7a0e838bdc783c4fde80a5",
-  "examples/F_Pulse_R2/evidence/inventory.json": "da232e067750d29f9830fda91495590bf4926b55423c678c4f3c25f3196f445f",
-  "examples/F_Pulse_R2/evidence/stage-final.json": "2ddb69c1bde480464fb953b61461e7e6967aeaed3c0d965c52b434b6404253a7",
-  "examples/F_Pulse_R2/evidence/preflight.json": "63707777cfe7e85e4c726b0c8d714fea4f61076a38897d693f8067bb7e788aab",
-  "examples/F_Pulse_R2/evidence/geometry.json": "80a530e9bebd7c579db0db271ac3613b4f94c3e00a30c6ce1b21dc1fc67c4514",
-  "examples/F_Pulse_R2/evidence/stage-layout.json": "d93bf198f8fa0775e6aeed4967c29383c24356d05a7ac26df46cc42be7d44e50",
-  "evidence/electrical-planes/BoardCraft_F_Pulse_R2.json": "8078603ca39c1a379b13911a8f32c65753121bdf3bbda9d2a8b99171a5261b7b",
+  "examples/F_Pulse_R2/evidence/inventory.json": "db23c757a270817fb8f5915a106a55c80f2f507afb77485c4b61e2973c9b0748",
+  "examples/F_Pulse_R2/evidence/stage-final.json": "5ae902ab04c55c304f4af6959629d65eb743dbdbd5204824c0aaad34ba3952a6",
+  "examples/F_Pulse_R2/evidence/preflight.json": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+  "examples/F_Pulse_R2/evidence/geometry.json": "ed298fd95ad0352fa4cddc88f145f7f81a0ce1793f9b8fae2b02cabc192a2bbf",
+  "examples/F_Pulse_R2/evidence/stage-layout.json": "a7943f61f6bd2731599e2a9a6a7f3b213479dc4eb387db66584f966c31191d6d",
+  "evidence/electrical-planes/BoardCraft_F_Pulse_R2.json": "924f2040dbf8464edd6b3704d719ab63ec6407ef57e10a9cafcf72b164c67aa7",
   "evidence/electrical-planes/BoardCraft_F_Pulse_R2.GBL": "9cf0e9beecb2d2fbdca8b8229d765265563a36b4c0e813b76409943d6e57f0d4",
   "examples/F_Pulse/evidence/inventory.json": "bfa8e336af36abb4809990c18e2ddcbe977da7c4a6de452f6553e03e06f136d2",
   "examples/F_Pulse/evidence/stage-final.json": "f110dd52f706f9aca932834b6f14bf0ae4ecc50e579dad0e7262cbf0537af9cc",

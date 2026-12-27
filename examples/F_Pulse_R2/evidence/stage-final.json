@@ -1178,7 +1178,7 @@
   "artifacts": {
     "pcb": {
       "path": "../BoardCraft_F_Pulse_R2/pcb/PCB1.epcb2",
-      "sha256": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32"
+      "sha256": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f"
     },
     "inventory": {
       "path": "stage-inventory.json",
@@ -1186,7 +1186,7 @@
     },
     "geometry": {
       "path": "geometry.json",
-      "sha256": "80a530e9bebd7c579db0db271ac3613b4f94c3e00a30c6ce1b21dc1fc67c4514"
+      "sha256": "ed298fd95ad0352fa4cddc88f145f7f81a0ce1793f9b8fae2b02cabc192a2bbf"
     },
     "design": {
       "path": "../DESIGN.md",
@@ -1194,7 +1194,7 @@
     },
     "schematic": {
       "path": "../BoardCraft_F_Pulse_R2/sch/Main/P1.esch2",
-      "sha256": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13"
+      "sha256": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48"
     },
     "sch_drc": {
       "path": "schematic.json",
@@ -1206,15 +1206,15 @@
     },
     "gate": {
       "path": "gate.json",
-      "sha256": "4a3564ad1ceb509be333e2beea39c21f8665d64c001409f718810093c9d5e93e"
+      "sha256": "7ca6347ee2874cea8302052e7fda06562c375013d0e83b4a5648b6e0d861f610"
     },
     "plan": {
       "path": "rules.json",
-      "sha256": "560010cfe6e5cff8a1c5d128613de765f2ae3701f2f6c3374e225471b62f58fc"
+      "sha256": "681b9c9a6b527f366c81116ea20052746997f791895bbb757772626858239f91"
     },
     "classification": {
       "path": "inventory.json",
-      "sha256": "da232e067750d29f9830fda91495590bf4926b55423c678c4f3c25f3196f445f"
+      "sha256": "db23c757a270817fb8f5915a106a55c80f2f507afb77485c4b61e2973c9b0748"
     },
     "pins": {
       "path": "pin-check.json",
@@ -1242,15 +1242,15 @@
     },
     "patterns": {
       "path": "patterns.json",
-      "sha256": "da0a6e4f208d7bbb2a4d5c06c5819f3ee5f04f212458ab6bc59e3ca622a7c5a3"
+      "sha256": "45dbb1ec9edf3e62d52e261713df691f377753ea668368730a5251cbac814c4e"
     },
     "copper": {
       "path": "copper.json",
-      "sha256": "72294abe6606d2e2b6a0e2a7244e6a97bd2defc6201e50cab94cb178f75d57fa"
+      "sha256": "1dba913b8d0a83eeefacbd7bfce90ade92265510274569d6b2ff24a315bb9a2c"
     },
     "cam": {
       "path": "cam.json",
-      "sha256": "c35fb9186f24a01dd414a5d39edba962059d848960f6ab4245339bdd857b20e8"
+      "sha256": "6c06f3eaa38b919a8faad951891ac88cd20dc9941fdd057bfae2c1e76425b339"
     },
     "export": {
       "path": "../Pulse_R2_Review.zip",
@@ -1270,7 +1270,7 @@
     },
     "reopened": {
       "path": "reopened.json",
-      "sha256": "bc055bf6f3d9d9316c70c2c29f8ab056460df36f04e4f37c3d170e71a30ab624"
+      "sha256": "9b26bf16a95f997aac9bd83380a16c05a94623a75d0d8932255db5f09760332d"
     },
     "diff": {
       "path": "diff.json",
@@ -1290,7 +1290,7 @@
     },
     "layout": {
       "path": "stage-layout.json",
-      "sha256": "d93bf198f8fa0775e6aeed4967c29383c24356d05a7ac26df46cc42be7d44e50"
+      "sha256": "a7943f61f6bd2731599e2a9a6a7f3b213479dc4eb387db66584f966c31191d6d"
     },
     "format_sch": {
       "path": "format0.json",

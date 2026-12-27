@@ -6,7 +6,9 @@
 
 点 **投板前** 可定位器件，按白色虚线对照推荐焊盘。点 **去耦** 可查看 7 个支路的实际供电线段和地孔。**体验** 支持 RT1 开路、短路和串口文本预览。
 
-[打开评审页面](../../review/index.html) · [电路及引脚](DESIGN.md) · [物料](bom.json) · [设计审查](REVIEW.md) · [完整门禁](evidence/project-gate.json) · [制造资料预审](Pulse_R1_Review.zip)
+[打开评审页面](../../review/index.html) · [电路及引脚](DESIGN.md) · [物料](bom.json) · [设计审查](REVIEW.md) · [完整门禁](evidence/project-gate.json) · [历史评审包](Pulse_R1_Review.zip)
+
+> **历史评审包口径（2026-12-27，合规核查 C3）**：`Pulse_R1_Review.zip` 含 Gerber/钻孔等成品资料，仅为早期设计审查的历史归档，与 `evidence/stage-final.json`、`evidence/project-gate.json` 的 CAM 记录绑定而保留原字节。它**不是**本软件的交付条件，也**不是**制造放行依据或可复现制造级导出；软件侧只提供绘图与静态设计检查，不含投板前实物测试、板厂书面原件或样件实测。
 
 为独立参赛版设计的第一个原创完整工程。没有 WorkBuddy 基线。双击解压后的 `review/index.html`，选择 **体验**，拖动温度并按 UP 或 DOWN。页面按理想热敏电阻模型计算，未连接实物。选择 **器件** 输入 U2、RT1 或物料号，点击即可查看位置、网络和相邻净距。切换至 **原理图** 或 **PCB 回放** 播放按原生图元分组的 CLI 画布回放。不是实时录像。
 

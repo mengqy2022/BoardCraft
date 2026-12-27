@@ -4,10 +4,12 @@
 文字卡仅复述已落盘的 evidence/原理图_逐脚网表与DRC.json 与
 evidence/PCB_统计与DRC.json 数据，不虚构过程。
 """
-import os
+import os, sys
 from PIL import Image, ImageDraw, ImageFont
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(BASE, "..", "..", "tools"))
+from d_readonly_source import require
 FRAMES = os.path.join(BASE, "frames")
 OUT = os.path.join(BASE, "复现全过程.gif")
 W, H = 960, 620
@@ -54,8 +56,8 @@ def main():
             "云端在线工程实时读取，原工程未修改",
             "原理图 P1 → PCB1 → 逐脚网表 → DRC 证据",
         ])),
-        ("原理图", fit(os.path.join(FRAMES, "原理图_P1_当前会话.png"))),
-        ("PCB", fit(os.path.join(FRAMES, "PCB_2D预览_当前会话.png"))),
+        ("原理图", fit(str(require("原理图_P1_当前会话.png")))),
+        ("PCB", fit(str(require("PCB_2D预览_当前会话.png")))),
         ("核验", textcard("复现核验完成", [
             "原理图：78 器件 / 265 引脚 / 45 网络",
             "PCB：2 层 / 401 走线 / 73 过孔 / 2 铺铜",

@@ -1,6 +1,8 @@
 # 例子 C · GD32E230 四层对照（叠层与差分）
 
 > 原作 [立创·GD32E230 开发板](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-gd32e230-zui-xiao-xi-tong-ban) 由立创开发板团队发布，创建者账号 eda_nqhjnjnc。参见 [GPL 3.0](../../LICENSES/GPL-3.0.txt)。2026-12-18 新增[双层复现副本](repro_codex/README.md)，原理图与原板几何大量沿用，另行对照局部布局与布线差异。下文的四层实验独立保留。
+>
+> **目录级许可边界**：仅 `repro_codex/BoardCraft_C_Codex/` 这一沿用上游几何的双层副本按上游 GPL 3.0 条件提供；本例其余自有文字、规则与脚本按仓库 [CC BY-SA 4.0](../../LICENSE.txt) 共享，不因同目录而整体改授 GPL 3.0。
 
 复用工程：`projects/Skill_Demo_GD32E230_R1`（原版两层 / BoardCraft 副本四层对照）。本例重点展示**层数评估的证据链**，而非"演示就上四层"。
 

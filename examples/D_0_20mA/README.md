@@ -1,5 +1,7 @@
 # 例子 D · 0-20mA 电流输出板重画（嘉立创EDA初级考试）
 
+> **来源与授权边界（2026-12-26 保守口径，合规核查 C2）**　源工程为提交人本人账号下的嘉立创 EDA 云端考试作答工程 `孟庆瑶-10887693A-0-20mA 电流输出板`（UUID `d4bf8e61a7ad4ea39ca9cc3be7bc13e2`，只读访问、未修改）。赛事官方规则未授予练习题/考试原题包的再分发权，本例亦未取得原题权利人或主办方出具的独立再分发授权文本。原题包、原云端考试工程与 5 个原始只读快照/截图**不随公开仓分发**（2026-12-27 已移出公开仓，仅提交人本地持有，映射见 `runs/private/D_0_20mA_readonly/MANIFEST.md`）；本目录公开的是提交人自有重画工程、脚本与 DRC/网表证据，原电路设计及原题权利归原权利人，不以「提交人表示可以公开」替代权属证明，也不授予超出权利人授权的再分发权。本地复现原始快照通过 `tools/d_readonly_source.py`（环境变量 `D_READONLY_DIR`）读取。查证记录见工作区 `runs/P0-Pulse-R2-BLUE/20261226-2130-c2-d-auth-check/D_AUTHORIZATION_CHECK.md`。
+
 > **安全勘误，2026-12-18**　原样工程的 U6.7 VSS/VSSA 接 +3V3，禁止打样和上电。下文 DRC 清零只对应历史检查。请对照[原样版](repro_codex/README.md)、[单独的接地修正版](repro_codex/U6_GND/README.md)和[工程审查](../../evidence/contest-audit/README.md)。两版均未获生产放行。
 
 > **状态（2026-12-15 四次返工）：原理图 DRC 0 error / 0 fatal，PCB DRC 完整口径（含连通性检查）0 组 0 条、飞线 0；原理图已按 SCH-26 补画 14 个功能分框；分步 GIF 升级为 32 帧真实画布截图（新增 PCB 布局 8 帧 + 布线 8 帧过程）。** 原始云端考试工程未被修改；重画在新工程中进行，源数据来自原工程的真实网表与图元读取。非原创设计，归属云端工程署名。
@@ -12,8 +14,8 @@
 
 - 原工程 UUID：`d4bf8e61a7ad4ea39ca9cc3be7bc13e2`，teamUuid `eaa822d2b15440c59c90489f4ca61fcf`。
 - 在 **ONLINE** 会话真实读取：原理图 P1 **78 器件 / 265 引脚项 / 45 网络**，DRC 0 error + 1 warn（ATTRMATCHCODE U3）；PCB1 **2 铜层 / 78 器件 / 401 走线 / 73 过孔 / 2 铺铜 / 板框 layer 11 闭合 / DRC 0**。
-- 证据：`evidence/原理图_逐脚网表与DRC.json`、`evidence/PCB_统计与DRC.json`、`frames/原理图_P1_当前会话.png`、`frames/PCB_2D预览_当前会话.png`、`evidence/raw_schematic.json`、`evidence/raw_pcb.json`。
-- 另存原始图元快照 `evidence/raw_source_sch_primitives.json`（159 器件、143 导线组、4570 属性、14 功能标题），用于阶段二精确重画。
+- 证据：`evidence/原理图_逐脚网表与DRC.json`、`evidence/PCB_统计与DRC.json`；原工程画布截图 `frames/原理图_P1_当前会话.png`、`frames/PCB_2D预览_当前会话.png` 与原始快照 `evidence/raw_schematic.json`、`evidence/raw_pcb.json` 已移出公开仓，仅本地私有留存（按历史文件名经 `tools/d_readonly_source.py` 读取）。
+- 另存原始图元快照 `evidence/raw_source_sch_primitives.json`（159 器件、143 导线组、4570 属性、14 功能标题，已一并移出公开仓），用于阶段二精确重画。
 
 ## 阶段二 · 重新绘制（本次交付重点）
 

@@ -1,8 +1,11 @@
 import json,sys
 from collections import defaultdict
 sys.stdout.reconfigure(encoding='utf-8')
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../tools')))
+from d_readonly_source import require
 B='D:/workplace/workplace_Embedded/contest/BoardCraft/examples/D_0_20mA/evidence/'
-V=json.load(open(B+'raw_source_sch_primitives.json',encoding='utf-8'))['value']
+V=json.load(open(str(require('raw_source_sch_primitives.json')),encoding='utf-8'))['value']
 W=V['wires']
 print('=== 原工程具名导线 (net 非空) ===')
 for w in W:

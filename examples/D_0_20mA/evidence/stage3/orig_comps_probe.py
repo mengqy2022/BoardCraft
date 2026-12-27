@@ -1,7 +1,10 @@
 import json,sys
 from collections import Counter
 sys.stdout.reconfigure(encoding='utf-8')
-V=json.load(open('D:/workplace/workplace_Embedded/contest/BoardCraft/examples/D_0_20mA/evidence/raw_source_sch_primitives.json',encoding='utf-8'))['value']
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../tools')))
+from d_readonly_source import require
+V=json.load(open(str(require('raw_source_sch_primitives.json')),encoding='utf-8'))['value']
 C=V['comps']
 print('原工程组件数:',len(C))
 print('类型分布:',dict(Counter(c.get('componentType') for c in C)))

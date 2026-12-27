@@ -1046,7 +1046,7 @@
   "artifacts": {
     "pcb": {
       "path": "layout/layout.epcb2",
-      "sha256": "54f147d83ee7b31f15a8147fcd71ca487d7812be3e1359085731f290ec958452"
+      "sha256": "9aa64ce9d7261d575f105b402b0d46dbb63070b40a32d2e01134e713afb659d7"
     },
     "inventory": {
       "path": "layout/stage-inventory.json",
@@ -1054,7 +1054,7 @@
     },
     "geometry": {
       "path": "layout/geometry.json",
-      "sha256": "5164a5cc3d59ecbcb071ddac3332ee9b58aae92504e1377eed11ddfb5848b2ce"
+      "sha256": "b35b9204b38c1a3db002eb586d960c5736699034b952347b79ae438174f31ea3"
     },
     "design": {
       "path": "../DESIGN.md",
@@ -1062,7 +1062,7 @@
     },
     "schematic": {
       "path": "../BoardCraft_F_Pulse_R2/sch/Main/P1.esch2",
-      "sha256": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13"
+      "sha256": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48"
     },
     "sch_drc": {
       "path": "layout/schematic.json",
@@ -1074,15 +1074,15 @@
     },
     "gate": {
       "path": "layout/gate.json",
-      "sha256": "f72b3016f1e5de59b0c7821409a9092ac7d908453c48a6c88b1420779a8058cd"
+      "sha256": "099efe3e5db94a2a9ff675bb730243afe2c14aa9c3ab06727890aade0341adbd"
     },
     "plan": {
       "path": "layout/rules.json",
-      "sha256": "825650308a761038e1f8d7582d338a23e8f5e1c2262312edfad457a41242fb92"
+      "sha256": "12075d45cf85b45d7b6da35357754ef6ad6c109ace62f05cecdd502739f0b526"
     },
     "classification": {
       "path": "layout/inventory.json",
-      "sha256": "258f5013b484cfb083abfedfa063e72a7a4899cae6ed658aea9edbf81031c486"
+      "sha256": "84655b44c18a02dc528744b2f6b79822312ac26f3cafa6d52dac9fd11dd10521"
     },
     "pins": {
       "path": "layout/pin-check.json",

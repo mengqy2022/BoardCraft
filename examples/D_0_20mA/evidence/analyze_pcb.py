@@ -1,6 +1,9 @@
 import json, collections, os
 BASE = os.path.dirname(os.path.abspath(__file__))
-d = json.load(open(os.path.join(BASE, 'raw_pcb.json'), encoding='utf-8'))
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tools')))
+from d_readonly_source import require
+d = json.load(open(str(require('raw_pcb.json')), encoding='utf-8'))
 print('top', type(d).__name__, list(d.keys()) if isinstance(d, dict) else len(d))
 if isinstance(d, dict) and 'value' in d:
     v = d['value']

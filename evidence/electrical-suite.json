@@ -49,8 +49,8 @@
       "project": "BoardCraft_F_Pulse_R2",
       "sources": {
         "BoardCraft_F_Pulse_R2.eprj3": "31d93d1b838568bc9c244a301ac0bbac9007fcca738928225899a87f2b8e3963",
-        "pcb/PCB1.epcb2": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
-        "sch/Main/P1.esch2": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13",
+        "pcb/PCB1.epcb2": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+        "sch/Main/P1.esch2": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48",
         "sch/Main/Main.ecfg": "06207cec5ebc6767a17ef738e2e5b8831a1f09fc0c98f4335a5b953da4aeaa9d"
       },
       "layers": [
@@ -2627,10 +2627,10 @@
             "references/eda-cli-driving.md": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
             "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7"
           },
-          "inventory_sha256": "ebebda2fa56348b4fc89eaaa638cde5cc9e50b155800ed6036188ed1becf54d5",
+          "inventory_sha256": "f6753c5a0c1a4d498fe9b7de96d80393155bc2dfe2f074e70c52a42dc626f9f0",
           "project": "BoardCraft_F_Pulse_R2",
           "revision": "R2-final",
-          "source_sha256": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+          "source_sha256": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
           "stage": "schematic",
           "modules": {
             "analog": {
@@ -2737,10 +2737,10 @@
             "references/cert-exam-rules.md": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
             "references/pcb-silkscreen.md": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f"
           },
-          "inventory_sha256": "ebebda2fa56348b4fc89eaaa638cde5cc9e50b155800ed6036188ed1becf54d5",
+          "inventory_sha256": "f6753c5a0c1a4d498fe9b7de96d80393155bc2dfe2f074e70c52a42dc626f9f0",
           "project": "BoardCraft_F_Pulse_R2",
           "revision": "R2-final",
-          "source_sha256": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+          "source_sha256": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
           "stage": "final",
           "modules": {
             "analog": {
@@ -12240,7 +12240,7 @@
   ],
   "production_release": false,
   "suite_evidence": {
-    "cli": "400402d3b84909e0cf3484867c407232fc64fd41b57694f95014e243118c44cc",
-    "gate": "de410562883fdb5f019f9ef93a7470222b274e8a532398ad419e7721aa04edad"
+    "cli": "de36ed6536ad220be7b863455b19b36aa023efc0b4f4e180e65f43578bcb3c6b",
+    "gate": "2e329f680fb6fbbcf4b5323ea4990d477e449d840462f88ad93aa7ee78c7f713"
   }
 }

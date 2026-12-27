@@ -64,13 +64,12 @@ C8/C9 的原生属性为 Samsung CL10A106KP8NNNC，0603、10 µF、±10%、10 V�
 
 ## 复验
 
-在完整仓库或跨板评审包根目录安装 Pillow、Shapely 2.x 后执行。默认只读，`--check` 验证归档与页面数据。附加 `--loads` 的示例使用 Python 传递 JSON，兼容 PowerShell。生产检查当前应返回 2。
+在完整仓库或跨板评审包根目录安装 Pillow、Shapely 2.x 后执行。默认只读，`--check` 验证归档与页面数据。附加 `--loads` 的示例使用 Python 传递 JSON，兼容 PowerShell。本软件只做设计侧静态复核，不含生产放行判定。
 
 ~~~sh
 python tools/b_electrical.py --check
 python -c "import subprocess,sys,json; subprocess.check_call([sys.executable,'tools/b_electrical.py','--check','--loads',json.dumps({'U1.9':10,'U3.16':20})])"
 python tests/test_b_electrical.py
-python tools/b_electrical.py --require-ready
 ~~~
 
-已安装嘉立创 EDA 专业版 CLI 时，可用 `python tools/live_transfer.py --b-r2 --out ../B-live.json` 在独立的临时副本重查。输出须为新文件。重新生成派生数据使用 `python tools/b_electrical.py --write`，不会自行采集新 DRC 或批准生产。
+已安装嘉立创 EDA 专业版 CLI 时，可用 `python tools/live_transfer.py --b-r2 --out ../B-live.json` 在独立的临时副本重查。输出须为新文件。重新生成派生数据使用 `python tools/b_electrical.py --write`，不会自行采集新 DRC，也不作生产放行判定。

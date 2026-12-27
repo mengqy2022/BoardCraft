@@ -1,5 +1,38 @@
 # BoardCraft 参赛版变更记录
 
+> **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
+
+## 2026-12-27 14:25 · 公开仓合规核查收口 C5–C16（234/234，42/42；远端同步待授权）
+
+- C5/C6/C7/C14：`README.md`、`README_EN.md` 许可段改为目录级分层表并明示 `NOASSERTION` 属混合内容识别结果；C 例 GPL 3.0 边界限定在 `examples/C_GD32_4Layer/repro_codex/BoardCraft_C_Codex/`；`docs/SOURCES.md` 与 `references/sources.md` 统一三类来源口径及库对象分发边界。
+- C8/C9：`目标验收表.md`、`参赛标的与合规声明.md`、`docs/ROADMAP.md`、`CHANGELOG.md` 文首加历史轨迹说明；`docs/评审指南.md` 明示冻结 `PREFLIGHT.md`/`preflight.json` 为历史设计记录、非软件入口，字节未动。
+- C10–C13：声明补规则 02-1 待主办方书面确认项；02-7 与 G-07 统一视频状态，实际抽帧核验 `assets/boardcraft-contest.mp4`（2/15/30/48 秒画面正常）；个人信息与密钥扫描通过；交接推送状态更正已存在。
+- C15/C16：本地 worktree 234/234、CI 全步骤、512/512 清单、42/42 回归全绿；远端干净 clone（`bc8af02`）暴露 19 个 `test_p03_gates` error，根因是本地 34 个历史工程修订未提交推送，非本轮合规改动或行尾转换，待用户授权一并提交推送后复验。
+
+## 2026-12-27 13:49 · 合规核查 C3 历史评审包标注 + C2 后续 D 只读快照移出与绑定修复（234/234，42/42）
+
+- C3：`Pulse_R1_Review.zip` / `Pulse_R2_Review.zip` 含 Gerber/钻孔，因与 CAM 证据及清单绑定保留原字节；`examples/F_Pulse/README.md`、`examples/F_Pulse_R2/README.md`、`docs/SOURCES.md` 标注「历史评审包」，明确非软件交付条件、非制造放行依据、非可复现制造级导出。
+- C2 后续：D 的 5 个原始只读快照/截图从公开仓移出并中性重命名至 `runs/private/D_0_20mA_readonly/`（SHA 映射见 `MANIFEST.md`），`.gitignore` 排除原路径；新增 `tools/d_readonly_source.py` 统一读取入口，修复 `repro_codex/checks.py`、`more.py`、`make_d_gif.py` 与 9 个历史录制脚本的路径绑定，同步实例 README 与 `handoff/基线_实例D_A组.json`。冻结证据字节不动。
+- 验证：单测 234/234、CI 13 条主检查 + 2 个打包解压步骤、证据清单 512/512、全量离线回归 42/42 PASS；`source_files` 7 键 SHA 与历史 `summary.json` 一致；未提交未推送。
+
+## 2026-12-26 21:30 · 合规核查 C2：例子 D 原题授权查证与保守口径声明（234/234，42/42）
+
+- 查证结果 `NOT_FOUND`：赛事 FAQ 与全工作区均无 D 原题包/原云端考试工程的书面再分发授权；D 无独立原题包文件随仓分发，源自提交人本人账号云端作答工程（UUID `d4bf8e61…`）只读重画，原电路设计及原题权利归原权利人。
+- `docs/SOURCES.md` D 行与顶部声明、`examples/D_0_20mA/README.md` 文首收紧口径：删除「提交人表示可以公开」作为公开依据，明确原题包及原考试工程不随公开仓分发、无独立再分发授权文本、仓内仅为自有重画与只读过程证据；`.gitignore` 增补 D 原题包/原始考试资料拦截规则。5 个原始只读快照/截图因多处证据绑定保持字节不动。
+- 验证：单测 234/234、CI 13 条主检查 + 2 个打包解压步骤、证据清单 512/512、全量离线回归 42/42 PASS；未提交未推送。
+
+## 2026-12-26 20:30 · 合规核查 C1：例子 E 原题包移出公开仓（234/234，42/42）
+
+- 用户明示「C1 先移出仓，把 9 个原题文件改名重命名」。从 git 索引移除 `examples/E_STM32G474RET6/输入资料/` 9 文件并加入 `.gitignore`，本地移至 `runs/private/E_STM32G474RET6_input/` 中性编号重命名（`01_brief.pdf` ～ `09_reference_page1.log`），SHA-256 逐文件一致，映射留 `MANIFEST.md`；公开仓不再与 `docs/SOURCES.md`「未将原题包作为发布包提供」冲突。
+- `docs/SOURCES.md`、`examples/E_STM32G474RET6/README.md` 与 `规则对照报告.md` 同步本地持有口径；`repro_codex/bom.py` 改读 `E_INPUT_DIR`，缺目录明确报错。`references/cert-exam-rules.md` 因被规则路由 SHA 绑定保持原字节。
+- 验证：234/234 单测、CI 全步骤（含两个打包解压复验）、512/512 清单、42/42 离线回归全绿。未提交未推送；C2/C3 待用户明示。
+
+## 2026-12-26 20:00 · 合规核查 C4：修复 CI 假绿并移除残余 `--require-ready`（234/234，42/42）
+
+- 公开仓 16 项合规核查清单的 P0 之一：`.github/workflows/contest-review.yml` 两个 hold 步骤依赖已移除的 `pulse_preflight.py --require-ready`，argparse 未知参数同样退 2 导致 `test "$code" = 2` 假绿；`tools/b_electrical.py` 仍保留该退出 2 门禁。
+- 删除 CI 两个 hold 步骤并将 job 名改为 `Replay saved evidence and design-side checks`；`tools/b_electrical.py` 删除 `--require-ready` 参数与退出 2 分支（冻结报告字段 `production_release=False` 未改，归档证据字节不变）；`docs/评审指南.md` 与 `examples/B_STM32_R2/ELECTRICAL.md` 同步为 234 项单测、设计侧静态复核口径。
+- 验证：CI 全部步骤（单测 234/234、13 条主检查、Pulse/Transfer 两个解压复验）本地全绿；证据清单仅刷新 `tools/b_electrical.py` 单条 SHA（`f0582ad3…→bd953bb8…`）后 **512/512 PASS**，全量离线回归 **42/42 PASS**。历史文档与冻结 `PREFLIGHT.md` 中残留为历史口径、不改字节。本轮未提交未推送。
+
 ## 2026-12-26 18:40 · 软件侧剥离成品资料与样件实测门禁（234/234，42/42）
 
 - 用户明确「需要成品资料的功能全部去除，例如 P0-Pulse-R2-BLUE」「不涉及样件实测」。删除 `check_preflight_closure.py`、`test_check_preflight_closure.py` 与 U2 变更单归档；移除 `pulse_preflight.py --require-ready`、`AGENTS.md` preflight 门禁、规则门禁契约断言、重放包/回归中的投板门禁用例；同步 `SKILL.md`、`README.md`、`README_EN.md`、`tools/README.md`、`docs/SOURCES.md` 等产品口径。

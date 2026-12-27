@@ -64,7 +64,7 @@
           1.75,
           1,
           1.7,
-          0.5,
+          0.6,
           1.2
         ],
         [
@@ -74,7 +74,7 @@
           -2.05,
           1,
           1.7,
-          0.5,
+          0.6,
           1.2
         ],
         [
@@ -84,7 +84,7 @@
           1.75,
           1,
           1.7,
-          0.5,
+          0.6,
           1.2
         ],
         [
@@ -94,10 +94,11 @@
           -2.05,
           1,
           1.7,
-          0.5,
+          0.6,
           1.2
         ]
-      ]
+      ],
+      "slot_width_revision": "2026-12-24: slot_w 0.50 -> 0.60 mm per HRO REV. A original drawing (4x0.60 / 4x1.20), shell pad 1.00x1.70 unchanged; X annular ring 0.20 mm pending board-fab DFM confirmation"
     },
     "C2843868": {
       "file": "C2843868.pdf",

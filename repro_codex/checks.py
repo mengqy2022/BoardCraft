@@ -2,6 +2,8 @@ from review import *
 from PIL import Image,ImageSequence
 from collections import Counter
 import csv
+sys.path.insert(0,str(root/'tools'))
+from d_readonly_source import require,NAME_MAP
 standards=root.parent.parent/'engineering'
 def rule_gate():
  p=standards/'tools/check_pcb_rule_gate.py'
@@ -90,13 +92,14 @@ def summary(b,gate):
  summary=dict(name=b.name,current=a,workbuddy=base,workbuddy_source={src(k,j).name:sha(src(k,j))for j in (0,1)},pin_count=len(pins),connected_pins=sum(bool(v)for v in pins.values()),NC=sum(not v for v in pins.values()),wire_groups=len(records(s,'WIRE')),boxes=len(rects),overlap=overlap,titles=blocks,sch_errors=0,sch_warnings=other,one_pin_nets=[n for n,p in allnets.items() if len(p)==1],sch_pcb_diff=diff,extra_empty_pcb_pins=sorted(set(pp)-set(pins)),pcb_drc=pcb['drc'],rat=pcb['rat']['total'],image_frames=movies['ALL']['frames'],outline=[v for v in records(d,'POLY').values() if v['layerId']==11],mounts=list(records(d,'PAD').values()),class_members=power['classes'],corners_to_review=corners(d),nets_of_interest=[v for v in items if v['class'] in ('differential','crystal','power','ground') or v['name'].startswith('UART')],min_via_mil=[min(v[a] for v in records(d,'VIA').values()) for a in ('viaDiameter','holeDiameter')],silk=[v for v in records(d,'STRING').values()],layer_map=[(v['layerId'],v['layerType']) for v in copper(d)],pin_conflict=geo['pin_net_conflict'],screened_physical_pads=geo['pad_count'],source_sha256=inv['source_sha256'])
  if k=='D':
   old=b.out if b.name.endswith('Codex') else b.out.parent
-  folder=old.parent/'evidence';raw=json.loads(load(folder/'raw_schematic.json')['value']['nl'])['components']
+  folder=old.parent/'evidence';raw=json.loads(load(require('raw_schematic.json'))['value']['nl'])['components']
   expected={v['props']['Designator']+'.'+n:(p['net'] or '') for v in raw.values() for n,p in v['pinInfoMap'].items()}
-  rawpcb=load(folder/'raw_pcb.json')['value']
+  rawpcb=load(require('raw_pcb.json'))['value']
   summary['vs_original']={pin:[expected.get(pin),pins.get(pin)] for pin in sorted(set(expected)|set(pins)) if expected.get(pin)!=pins.get(pin)}
   summary['placement_changes']=[v['designator']for v in rawpcb['comps'] if hypot(v['x']-d['COMPONENT',b.refs[v['designator']]]['x'],v['y']-d['COMPONENT',b.refs[v['designator']]]['y'])>.01]
   summary['source_7']=raw[next(i for i,v in raw.items() if v['props']['Designator']=='U6')]['pinInfoMap']['7']
-  summary['source_files']={n:sha(folder/n) for n in ['raw_schematic.json','raw_pcb.json','原理图_逐脚网表与DRC.json','PCB_统计与DRC.json','raw_source_sch_primitives.json','网表_JLCEDA.json','网表_Protel2.net'] if(folder/n).exists()}
+  src=lambda n: require(n) if n in NAME_MAP else folder/n
+  summary['source_files']={n:sha(src(n)) for n in ['raw_schematic.json','raw_pcb.json','原理图_逐脚网表与DRC.json','PCB_统计与DRC.json','raw_source_sch_primitives.json','网表_JLCEDA.json','网表_Protel2.net'] if src(n).exists()}
  if k=='E':
   assert a['layers']==2 and not other
   assert all(t['vias']<=2 for t in items if t['class'] not in ('power','ground'))

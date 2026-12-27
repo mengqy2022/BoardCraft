@@ -2,7 +2,9 @@
 
 **55.88 × 45.72 mm · 两层 · 36 个器件 · 22 条网络 · 140 个逻辑脚**
 
-[打开双版本对比](../../review/index.html#compare) · [56 秒演示](../../assets/pulse-r2.mp4) · [原生工程](BoardCraft_F_Pulse_R2/BoardCraft_F_Pulse_R2.eprj3) · [采购 BOM](purchase.csv) · [工程门禁](evidence/project-gate.json) · [CLI 复查](evidence/live-cli.json) · [Gerber 评审包](Pulse_R2_Review.zip)
+[打开双版本对比](../../review/index.html#compare) · [56 秒演示](../../assets/pulse-r2.mp4) · [原生工程](BoardCraft_F_Pulse_R2/BoardCraft_F_Pulse_R2.eprj3) · [采购 BOM](purchase.csv) · [工程门禁](evidence/project-gate.json) · [CLI 复查](evidence/live-cli.json) · [历史评审包](Pulse_R2_Review.zip)
+
+> **历史评审包口径（2026-12-27，合规核查 C3）**：`Pulse_R2_Review.zip` 含 Gerber/钻孔等成品资料，仅为改版前 CAM 的历史评审归档，与 `evidence/stage-final.json`、`evidence/project-gate.json` 的 CAM 记录绑定而保留原字节。它**不是**本软件的交付条件，也**不是**制造放行依据或可复现制造级导出（钻孔文件仍对应 0.50 mm 槽宽）；软件侧只提供绘图与静态设计检查，不含投板前实物测试、板厂书面原件或样件实测。
 
 > **仅供评审，暂不投板。** 推荐焊盘尺寸已复核，USB 插合、LED 亮度、按键实物覆盖及电容降容仍待核实。见[投板前检查](PREFLIGHT.md)。
 

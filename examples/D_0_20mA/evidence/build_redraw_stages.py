@@ -7,12 +7,15 @@ drawing ORDER is newly designed, so every frame is a real incremental draw.
 import json, os, collections, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tools')))
+from d_readonly_source import require
 PROJECT_ID = sys.argv[1] if len(sys.argv) > 1 else 'f7a1e9c0ffbc195c1682e2424cb9c5b5b41acc019e5ff5b6b9f7d1a9af9afd12'
 PREFIX = sys.argv[2] if len(sys.argv) > 2 else ''
 ID = dict(projectId=PROJECT_ID, schematicName='Schematic1', pageName='P1')
 ID_BLOCK = ("const ID={projectId:'%s',schematicName:'Schematic1',pageName:'P1'};\n" % PROJECT_ID)
 
-raw = json.load(open(os.path.join(BASE, 'raw_source_sch_primitives.json'), encoding='utf-8'))['value']
+raw = json.load(open(str(require('raw_source_sch_primitives.json')), encoding='utf-8'))['value']
 plan = json.load(open(os.path.join(BASE, '重画数据_原理图.json'), encoding='utf-8'))
 parts = [c for c in raw['comps'] if c.get('componentType') == 'part']
 flags = [c for c in raw['comps'] if c.get('componentType') == 'netflag']

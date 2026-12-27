@@ -4,9 +4,9 @@
   "project_dir": "examples/F_Pulse_R2/BoardCraft_F_Pulse_R2",
   "sha256": {
     "BoardCraft_F_Pulse_R2.eprj3": "31d93d1b838568bc9c244a301ac0bbac9007fcca738928225899a87f2b8e3963",
-    "pcb/PCB1.epcb2": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "pcb/PCB1.epcb2": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
     "sch/Main/Main.ecfg": "06207cec5ebc6767a17ef738e2e5b8831a1f09fc0c98f4335a5b953da4aeaa9d",
-    "sch/Main/P1.esch2": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13"
+    "sch/Main/P1.esch2": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48"
   },
   "target": {
     "net": "BLUE",

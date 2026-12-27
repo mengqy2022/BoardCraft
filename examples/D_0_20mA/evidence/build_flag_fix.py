@@ -1,7 +1,10 @@
 """Generate JS that moves net flags off pin anchors and reconnects them with a short wire."""
 import json, os
 BASE = os.path.dirname(os.path.abspath(__file__))
-v = json.load(open(os.path.join(BASE, 'raw_source_sch_primitives.json'), encoding='utf-8'))['value']
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tools')))
+from d_readonly_source import require
+v = json.load(open(str(require('raw_source_sch_primitives.json')), encoding='utf-8'))['value']
 pts = []
 for w in v['wires']:
     l = w.get('line') or []

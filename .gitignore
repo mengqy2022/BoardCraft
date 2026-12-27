@@ -13,3 +13,17 @@ __pycache__/
 /examples/E_STM32G474RET6/evidence/backup_*/
 /examples/E_STM32G474RET6/evidence/tmp/
 /examples/E_STM32G474RET6/repro_codex/evidence/reference.png
+# 例子 E 原题包仅提交人本地持有，不随公开仓分发（合规核查 C1）
+/examples/E_STM32G474RET6/输入资料/
+# 例子 D 原题包/原始考试资料不随公开仓分发（合规核查 C2 保守口径）
+/examples/D_0_20mA/输入资料/
+/examples/D_0_20mA/原题/
+/examples/D_0_20mA/*.pdf
+/examples/D_0_20mA/*.xlsx
+/examples/D_0_20mA/*.zip
+# 例子 D 原始只读快照/截图仅提交人本地持有（合规核查 C2 保守口径）
+/examples/D_0_20mA/evidence/raw_schematic.json
+/examples/D_0_20mA/evidence/raw_pcb.json
+/examples/D_0_20mA/evidence/raw_source_sch_primitives.json
+/examples/D_0_20mA/frames/原理图_P1_当前会话.png
+/examples/D_0_20mA/frames/PCB_2D预览_当前会话.png

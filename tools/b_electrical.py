@@ -94,7 +94,6 @@ def main():
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--check",action="store_true")
     group.add_argument("--write",action="store_true",help="Regenerate derived report and browser data only")
-    group.add_argument("--require-ready",action="store_true",help="Exit 2 while unresolved checks remain")
     parser.add_argument("--loads",type=json.loads,help='Single-rail currents in mA, e.g. {"U1.9":10,"U3.16":20}')
     args=parser.parse_args()
     data=evaluate()
@@ -108,8 +107,6 @@ def main():
         print("Positive rail only (mV)",supply_drop(data["routes"],args.loads))
     print("B R2 | matched-load gain",data["nominal_gain"]["ratio"],"|",
           len(data["routes"]),"positive paths | HOLD",", ".join(data["unresolved"]))
-    if args.require_ready and not data["production_release"]:
-        raise SystemExit(2)
 
 
 if __name__=="__main__":

@@ -1,5 +1,7 @@
 from design import clear_s,clear_p,label
 from native import *
+sys.path.insert(0,str(root/'tools'))
+from d_readonly_source import require
 def assign(b):
  for ky in list(b.p):
   if ky[0]=='NET':del b.p[ky]
@@ -15,7 +17,7 @@ def refdraw(b):
   b.p=documents(root/'../../projects/Skill_Demo_GD32E230_R1/review/ORIGINAL.epcb')[0][1]
  else:
   ev=b.out.parent/'evidence'
-  nls=json.loads(json.loads((ev/'raw_schematic.json').read_text('utf-8-sig'))['value']['nl'])['components']
+  nls=json.loads(json.loads(require('raw_schematic.json').read_text('utf-8-sig'))['value']['nl'])['components']
   inp={(v['props']['Designator'],pn):p['net'] for v in nls.values() for pn,p in v['pinInfoMap'].items()}
   assert set(inp)==set(b.net)
   remap={n:inp[r,p] for (r,p),n in b.net.items()}

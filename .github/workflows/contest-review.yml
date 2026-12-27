@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   verify:
-    name: Replay saved evidence and check the fabrication holds
+    name: Replay saved evidence and design-side checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,15 +26,6 @@ jobs:
       - run: python -B tools/project_gate.py examples/F_Pulse_R2 --recompute
       - run: python -B tools/pulse_preflight.py --check
       - run: python -B tools/pulse_preflight.py --r2 --check
-      - name: Confirm both holds remain visible
-        run: |
-          code=0
-          python -B tools/pulse_preflight.py --require-ready || code=$?
-          test "$code" = 2
-          code=0
-          python -B tools/pulse_preflight.py --r2 --require-ready || code=$?
-          test "$code" = 2
-          echo "Pulse R1 and R2 each still has four open review groups. No live EDA or production approval." >> "$GITHUB_STEP_SUMMARY"
       - run: python -B tools/build_review.py --check
       - run: python -B tools/pulse_lab.py --check
       - run: python -B tools/transfer.py --check
@@ -42,11 +33,6 @@ jobs:
       - run: python -B tools/b_electrical.py --check
       - run: python -B tools/electrical.py --check
       - run: python -B tools/quality.py --check
-      - name: Confirm B R2 remains on hold
-        run: |
-          code=0
-          python -B tools/b_electrical.py --require-ready || code=$?
-          test "$code" = 2
       - run: python -B tools/judge_demo.py
       - name: Verify the standalone Pulse archive outside the checkout
         run: |

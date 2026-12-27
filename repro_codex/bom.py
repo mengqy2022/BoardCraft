@@ -1,6 +1,11 @@
 from checks import *
+import os
+from pathlib import Path
 import openpyxl
-b=live(Board('E'));p=next((b.out.parent/'输入资料').glob('*.xlsx'))
+b=live(Board('E'))
+d=os.environ.get('E_INPUT_DIR')
+p=next(Path(d).glob('*.xlsx'),None) if d else None
+if p is None: raise SystemExit('Set E_INPUT_DIR to the local exam input folder (not shipped in the public repo)')
 sh=openpyxl.load_workbook(p,read_only=True,data_only=True).active
 codes=attr(b.s,'Supplier Part');fp=attr(b.p,'Footprint');rows=[]
 for j,(_,name,refs,num,package,value,code) in enumerate(list(sh.values)[2:29],3):

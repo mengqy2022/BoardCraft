@@ -1,6 +1,9 @@
 import json, collections, os
 BASE = os.path.dirname(os.path.abspath(__file__))
-raw = json.load(open(os.path.join(BASE, 'raw_source_sch_primitives.json'), encoding='utf-8'))['value']
+import sys, os
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tools')))
+from d_readonly_source import require
+raw = json.load(open(str(require('raw_source_sch_primitives.json')), encoding='utf-8'))['value']
 plan = json.load(open(os.path.join(BASE, '重画数据_原理图.json'), encoding='utf-8'))
 
 parts = [c for c in raw['comps'] if c.get('componentType') == 'part']

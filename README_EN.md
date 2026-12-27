@@ -162,4 +162,11 @@ This independent contest skill began on 2026-12-11. [Provenance](provenance.json
 
 The new snapshots reuse prior work to varying degrees. C reuses much of the original board, D keeps substantial existing routing, and E differs in topology between revisions. The comparison does not rank model efficiency.
 
-Original documentation and helper code use [CC BY-SA 4.0](LICENSE.txt). See [third-party sources and terms](docs/SOURCES.md), including [GPL 3.0](LICENSES/GPL-3.0.txt) for C. Redistribution terms for the original D and E exercise materials have not been independently verified. The organizers determine eligibility.
+Original documentation and helper code use [CC BY-SA 4.0](LICENSE.txt). Because this repository mixes original and third-party material, GitHub license detection may report `NOASSERTION`; the directory-level terms below and [third-party sources and terms](docs/SOURCES.md) are authoritative.
+
+- `examples/C_GD32_4Layer/repro_codex/BoardCraft_C_Codex/` (the two-layer copy retaining upstream geometry) is provided under upstream [GPL 3.0](LICENSES/GPL-3.0.txt); other original C documentation remains CC BY-SA 4.0.
+- JLCEDA library objects, footprints, vendor specifications and external tools remain under their respective rights holders' terms; bundling them in reproduction projects grants no new license.
+- Original D/E exercise packages, original exam projects, vendor PDFs and user attachments are not distributed here, and no independent redistribution authorization has been verified.
+- `examples/F_Pulse/Pulse_R1_Review.zip` and `examples/F_Pulse_R2/Pulse_R2_Review.zip` are historical review archives only — not software deliverables or manufacturing release evidence.
+
+This software provides PCB drawing and static design checks only; it does not carry pre-production physical testing, fab written originals, stencil or sample-measurement gates. The organizers determine contest eligibility.
