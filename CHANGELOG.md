@@ -2,6 +2,13 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-28 01:08 · F1–F5 提交推送与远端干净 clone 全链复验通过（`8e8713b`）
+
+- F1–F5 共 18 个改动/新增文件以 `6b94256` 提交推送；默认配置 `git clone --depth 1` 复验暴露两处只在真实 clone/打包链路显现的问题并已修复推送：
+  - `2ea5da7`：`.gitattributes` 为 `profiles/catalog.json` 与 `profiles/rule_check_map.json` 加 `-text whitespace=cr-at-eol`。Windows `core.autocrlf` 将 catalog 由 LF 转 CRLF 导致 `source_catalog_sha256` 不匹配（`Stale rule map: catalog.json changed`，8 项单测失败）；按既有字节敏感口径关闭转换。
+  - `8e8713b`：`package_pulse.FILES` 补 `tools/single_page_gate.py` 与 `tests/test_single_page_gate.py`。F2 的 `project_gate.py` 依赖 `single_page_gate`，独立评审包漏列导致解压后 `build_review.py --check` 与单测导入失败。
+- **最终远端干净 clone 复验（`origin/main = 8e8713b`，默认配置）**：293/293 单测 OK、CI 13 条主检查 + `boardcraft.py check --coverage` 全绿、独立 Pulse 包 36/36 OK 且 4 项检查通过、Transfer 包 125/125 OK 且 6 项检查 + `Native.zip` 完整性通过；C1/C2 移出文件确认不在公开仓。
+
 ## 2026-12-28 00:36 · F5 统一 live 入口完成（293/293 + 实机 5/5 + 42/42）
 
 - `tools/boardcraft.py` 新增 `live` 子命令，以 F1 独立会话跑 F4 机械规则，退出销毁后再串行执行 `quality.single(..., live=True)`、`electrical.single(..., live=True)`、`package_pulse.package` 与 `pulse_lab.replay/verify`，产出统一 `live.json`（`production_release: false`，任一 `fail`/`blocked` 退出 2）；`check` 子命令与 CI 参数不变。

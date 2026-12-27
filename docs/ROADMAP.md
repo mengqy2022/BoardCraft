@@ -2,6 +2,11 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下条目按时间倒序保留，早期条目中出现的样机实测、投板门禁、生产阻断等均为历史硬件项目口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-28 01:08 · F1–F5 远端同步关闭（293/293，36/36，125/125；`8e8713b`）
+
+- `origin/main = 8e8713b`，默认配置远端干净 clone 全链复验通过（293/293 单测、CI 13 主检查 + `boardcraft.py check --coverage`、独立 Pulse 包 36/36、Transfer 包 125/125 与 Native.zip）。复验中发现并修复两处仅在真实 clone / 打包链路暴露的问题：`.gitattributes` 关闭 `catalog.json` 与 `rule_check_map.json` 行尾转换（`2ea5da7`），`package_pulse.FILES` 补齐 `single_page_gate.py` 及其单测（`8e8713b`）。
+- **下一阶段建议**：软件侧 F1–F5 开发与远端同步已收口，无新增必做代码项；赛事侧仍为 C10 规则 02-1 确认函本人发送归档与 C11 演示视频发布。如需继续增强可评估把 `live` 入口纳入 CI 可选 job（依赖 EDA CLI 桥接，需独立 runner 与会话隔离）。
+
 ## 2026-12-28 00:36 · F5 统一 live 入口完成（293/293，42/42；待提交推送）
 
 - `tools/boardcraft.py live` 一条命令串联 F4 规则检查（单 F1 会话）、质量与电气 live 实查、评审包打包与故障实验室复验，串行占用 EDA 会话、统一 `live.json` 报告、`production_release: false`； Pulse R2 临时副本实机 5/5 PASS、工程零改动、会话全 closed。`tools/README.md` 与 `tests/test_boardcraft_live.py` 同步。
