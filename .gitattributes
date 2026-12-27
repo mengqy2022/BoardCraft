@@ -4,6 +4,10 @@ examples/B_STM32_R2/** -text whitespace=cr-at-eol
 profiles/b-abls.json -text whitespace=cr-at-eol
 profiles/b-electrical.json -text whitespace=cr-at-eol
 profiles/electrical-parts.json -text whitespace=cr-at-eol
+# F4 规则映射的 source_catalog_sha256 / map_sha256 按原始字节绑定：
+# 禁止 Windows core.autocrlf 将默认 LF blob 转为 CRLF，保证默认配置 clone 可复现。
+profiles/catalog.json -text whitespace=cr-at-eol
+profiles/rule_check_map.json -text whitespace=cr-at-eol
 evidence/electrical-suite*.json -text whitespace=cr-at-eol
 evidence/quality*.json -text whitespace=cr-at-eol
 evidence/electrical-planes/*.json -text whitespace=cr-at-eol
