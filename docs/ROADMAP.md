@@ -2,6 +2,11 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下条目按时间倒序保留，早期条目中出现的样机实测、投板门禁、生产阻断等均为历史硬件项目口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-28 14:20 · 代码整理与远端同步全部收口（`0b2dbce`）
+
+- `origin/main = 0b2dbce`，默认配置干净 clone 全链复验全绿：293/293 单测、CI 14 条主检查、独立 Pulse 包 36/36、Transfer 包 125/125、`Native.zip` 完整性、`record_* --help` 冒烟；线上 CI #29 及之后运行均为 success。
+- **下一阶段建议**：软件侧无新增必做代码项；赛事侧仍为 C10 确认函本人发送归档与 C11 视频发布。可选增强为把 `boardcraft.py live` 作为独立 CI job（需 EDA CLI 桥接与隔离 runner）。
+
 ## 2026-12-28 10:45 · 统一入口契约与仓库门面优化完成（`815d874`）
 
 - `origin/main = 815d874`，默认配置干净 clone 复验全绿（293/293 单测、CI 14 条主检查、独立 Pulse 包 36/36、Transfer 包 125/125）。`boardcraft.py` 中文 `--help` 与阶段摘要、规则参数单点定义、`live.json` 增 `status`/`failed_stages`，CI 与 README 入口说明同步。

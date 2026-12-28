@@ -2,6 +2,12 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-28 14:20 · 远端全链复验收口与可选依赖体验修复（`0b2dbce`）
+
+- 补跑 `4d11a5e` 默认配置远端干净 clone 全链复验全绿；线上 GitHub Actions #29 成功，README 徽章与全部相对链接核对无损坏。
+- `tools/record_pulse.py` 将可选 `websockets` 改为 `browser()` 进入时延迟导入，缺依赖时输出中文安装提示；`tools/record_lab.py`（复用该模块）与两个脚本的 `--help` 不再抛原始堆栈。`tools/README.md` 补可选依赖说明。
+- 推送 `0b2dbce` 后再次默认配置干净 clone 全链复验全绿（293/293 单测、CI 14 条主检查、Pulse 36/36、Transfer 125/125、`Native.zip`）。
+
 ## 2026-12-28 10:45 · 统一入口契约、中文交互与仓库门面优化（`815d874`）
 
 - `tools/rule_map.py` 抽出 `add_arguments()` 作为 `check` 参数的唯一定义，消除与 `tools/boardcraft.py` 的双份维护；CLI 帮助、阻断提示与摘要中文化（机器可读 JSON 字段不变）。
