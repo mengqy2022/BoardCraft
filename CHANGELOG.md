@@ -2,6 +2,13 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-28 10:45 · 统一入口契约、中文交互与仓库门面优化（`815d874`）
+
+- `tools/rule_map.py` 抽出 `add_arguments()` 作为 `check` 参数的唯一定义，消除与 `tools/boardcraft.py` 的双份维护；CLI 帮助、阻断提示与摘要中文化（机器可读 JSON 字段不变）。
+- `tools/boardcraft.py` 增中文 `--help` 与示例、`live.json` 增 `status` / `failed_stages`（兼容既有字段）、终端摘要输出阶段通过数、未通过阶段与报告路径，合并重复异常分支；新增 4 项单测断言。
+- `.github/workflows/contest-review.yml` 加入 `boardcraft.py check --coverage` 与 `--list --mechanical`；`README.md` / `README_EN.md` 补 CI 徽章、「快速开始」并修正 169→293 项测试与新增 10 组 124 项；`tools/README.md` 顶部增命令速查与代码分层表。47 个工具文件物理路径未变。
+- 默认配置远端干净 clone（`origin/main = 815d874`）：293/293 单测、CI 14 条主检查、独立 Pulse 包 36/36、Transfer 包 125/125 与 Native.zip 全绿。
+
 ## 2026-12-28 01:08 · F1–F5 提交推送与远端干净 clone 全链复验通过（`8e8713b`）
 
 - F1–F5 共 18 个改动/新增文件以 `6b94256` 提交推送；默认配置 `git clone --depth 1` 复验暴露两处只在真实 clone/打包链路显现的问题并已修复推送：

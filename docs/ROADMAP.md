@@ -2,6 +2,11 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下条目按时间倒序保留，早期条目中出现的样机实测、投板门禁、生产阻断等均为历史硬件项目口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-28 10:45 · 统一入口契约与仓库门面优化完成（`815d874`）
+
+- `origin/main = 815d874`，默认配置干净 clone 复验全绿（293/293 单测、CI 14 条主检查、独立 Pulse 包 36/36、Transfer 包 125/125）。`boardcraft.py` 中文 `--help` 与阶段摘要、规则参数单点定义、`live.json` 增 `status`/`failed_stages`，CI 与 README 入口说明同步。
+- **下一阶段建议**：代码入口与仓库呈现已收口，无新增必做代码项；赛事侧仍为 C10 确认函本人发送归档与 C11 视频发布。如需继续优化，可评估把 `boardcraft.py live` 作为独立 CI job（需 EDA CLI 桥接与隔离 runner）。
+
 ## 2026-12-28 01:08 · F1–F5 远端同步关闭（293/293，36/36，125/125；`8e8713b`）
 
 - `origin/main = 8e8713b`，默认配置远端干净 clone 全链复验通过（293/293 单测、CI 13 主检查 + `boardcraft.py check --coverage`、独立 Pulse 包 36/36、Transfer 包 125/125 与 Native.zip）。复验中发现并修复两处仅在真实 clone / 打包链路暴露的问题：`.gitattributes` 关闭 `catalog.json` 与 `rule_check_map.json` 行尾转换（`2ea5da7`），`package_pulse.FILES` 补齐 `single_page_gate.py` 及其单测（`8e8713b`）。
