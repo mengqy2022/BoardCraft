@@ -8,7 +8,21 @@
 
 `boardcraft-contest v1.0.0`　·　AI Agent 赛道　·　#嘉立创EDA AI生态热身赛
 
+[![BoardCraft offline evidence](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml/badge.svg)](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml)
+
 </div>
+
+## 想直接跑代码？从这里开始
+
+统一入口是 `tools/boardcraft.py`：`check` 做离线规则映射检查，`live` 串行编排实机规则、质量、电气、打包与故障实验室。全部工具按用途分层索引见 [tools/README.md](tools/README.md)。
+
+```sh
+python -m pip install Pillow "shapely>=2,<3" scipy
+python tools/boardcraft.py check --coverage          # 86 条规则映射 + 9 条机械规则
+python -m unittest discover -s tests -p "test_*.py"  # 293 项离线单测
+```
+
+需嘉立创 EDA 专业版 CLI 时：`python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate`（`--out` 须是工程目录外的新目录）。`production_release` 恒为 `false`。
 
 ## 两块板都没有飞线，怎样判断布局和布线？
 
@@ -212,7 +226,7 @@ python tools/judge_demo.py
 
 ## 离线测试
 
-在仓库根目录运行以下命令。完整测试共 169 项，几何与地铜复算使用 Shapely 2.x 和 SciPy。
+在仓库根目录运行以下命令。完整测试共 293 项，几何与地铜复算使用 Shapely 2.x 和 SciPy；`tools/boardcraft.py check --coverage` 校验规则映射（86 条规则、9 条机械规则）。
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3" scipy
@@ -234,8 +248,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 11 | B R2 电气估算 | `python tests/test_b_electrical.py` | 15 项，含晶振增益、稳压器、铜阻、共享支路和生产阻断 |
 | 12 | 跨工程电气评审 | `python tests/test_electrical.py` | 25 项，含位号与网络改名、器件匹配、地铜开槽、证据绑定和报告保护 |
 | 13 | PCB 质量评估 | `python tests/test_quality.py` | 25 项，含缺证、否决、几何反例、网格平移与可比性 |
+| 14 | F1–F5 与历史回放（新增 10 组） | `python -m unittest discover -s tests -p "test_*.py"` | 共 124 项：F1 会话驱动 16 / CLI 7、F2 通用门禁 7、F3 器件发现 9、F4 规则映射 14、F5 live 编排 13、V09 审查 3、P0.3 门禁 43、蓝色布线 12 |
 
-案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～13 为本项目新增。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
+案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～14 为本项目新增，合计 293 项。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
 
 ## 实战与开发资料
 

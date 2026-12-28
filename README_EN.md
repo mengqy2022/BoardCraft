@@ -1,6 +1,20 @@
 # BoardCraft  ·  Contest edition
 
+[![BoardCraft offline evidence](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml/badge.svg)](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml)
+
 [Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
+
+## Quick start for code
+
+`tools/boardcraft.py` is the unified entry point: `check` verifies offline rule mapping, `live` serially orchestrates live rules, quality, electrical review, packaging and fault-lab replay. See [tools/README.md](tools/README.md) for a grouped command index.
+
+```sh
+python -m pip install Pillow "shapely>=2,<3" scipy
+python tools/boardcraft.py check --coverage          # 86 mapped rules, 9 mechanical checkers
+python -m unittest discover -s tests -p "test_*.py"  # 293 offline tests
+```
+
+With the native `lceda-pro` CLI installed: `python tools/boardcraft.py live --project <board.eprj3> --out ../live-out --evaluate` (`--out` must be a new directory outside the project). Every report keeps `production_release: false`.
 
 Extract the entire archive. In JLCEDA Pro, open the local `.eprj3` file with its sibling `sch` and `pcb` directories intact. Start with Pulse R2. Run `python tools/package_pulse.py --native ../Native.zip` to export five projects, or use `--transfer` for the full A/B and Pulse review. All five extracted projects opened in Pro 4.1.128. PCB DRC errors and ratlines were zero. A has one schematic warning. Both versions of B have four each. Fabrication remains on hold.
 
@@ -131,7 +145,7 @@ Use `python tools/contest_audit.py pins netlist.json inventory.json` before layo
 
 ## Offline tests
 
-Run from the repository root with Python 3.10 or later. The full suite contains 169 tests. Geometry and DC sheet replay use Shapely 2.x and SciPy.
+Run from the repository root with Python 3.10 or later. The full suite contains 293 tests. Geometry and DC sheet replay use Shapely 2.x and SciPy; `python tools/boardcraft.py check --coverage` verifies the rule map (86 rules, 9 mechanical checkers).
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3" scipy
@@ -153,8 +167,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 11 | B R2 electrical review | `python tests/test_b_electrical.py` | 15 cases for HSE, LDO, copper losses, shared sections and archive checks |
 | 12 | Cross-project electrical review | `python tests/test_electrical.py` | 25 cases for renamed devices, topology, slot handling, evidence and output integrity |
 | 13 | PCB quality | `python tests/test_quality.py` | 25 cases covering vetoes, geometry, mesh shifts and comparability |
+| 14 | F1–F5 and archived replay (10 new modules) | `python -m unittest discover -s tests -p "test_*.py"` | 124 cases: F1 driver 16 / CLI 7, F2 gate 7, F3 discovery 9, F4 rule map 14, F5 live 13, V09 review 3, P0.3 gates 43, blue routing 12 |
 
-Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–13 are contest contributions. Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
+Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–14 are contest contributions (293 tests in total). Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
 
 ## Project history and attribution
 

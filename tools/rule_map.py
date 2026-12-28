@@ -317,17 +317,26 @@ def run(rule_ids=None, *, case=None, project=None, page=None, map_data=None, ses
             "production_release": False}
 
 
+def add_arguments(ap):
+    """Register the shared check CLI options (single source of truth)."""
+    ap.add_argument("--list", action="store_true", help="列出 规则 ID → 检查器 的映射")
+    ap.add_argument("--coverage", action="store_true", help="校验目录、证书规则与映射表的完整覆盖")
+    ap.add_argument("--mechanical", action="store_true", help="--list 只显示可机械判定的规则")
+    ap.add_argument("--module", default=None, help="--list 按模块名过滤")
+    ap.add_argument("--case", type=Path, help="检查器输入的 JSON 文件")
+    ap.add_argument("--project", type=Path, help="live 画布规则使用的 .eprj3 工程")
+    ap.add_argument("--page", default=None, help="live 规则打开的原理图页名")
+    ap.add_argument("--rules", default=None, help="逗号分隔的规则 ID（默认全部机械规则）")
+    ap.add_argument("--out", type=Path, help="结构化检查报告的写入路径（新文件）")
+    return ap
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--list", action="store_true", help="Print the rule -> checker mapping")
-    ap.add_argument("--coverage", action="store_true", help="Verify catalog/cert coverage")
-    ap.add_argument("--mechanical", action="store_true", help="Only mechanical rules for --list")
-    ap.add_argument("--module", default=None, help="Filter --list by module name")
-    ap.add_argument("--case", type=Path, help="JSON object with checker inputs")
-    ap.add_argument("--project", type=Path, help=".eprj3 for live canvas rules")
-    ap.add_argument("--page", default=None, help="Schematic page name for live rules")
-    ap.add_argument("--rules", default=None, help="Comma-separated rule IDs (default: all mechanical)")
-    ap.add_argument("--out", type=Path, help="Write the structured check report")
+    ap = add_arguments(argparse.ArgumentParser(
+        description="BoardCraft 规则映射校验与机械规则检查",
+        epilog="示例：python tools/rule_map.py --coverage\n"
+               "      python tools/rule_map.py --list --mechanical",
+        formatter_class=argparse.RawDescriptionHelpFormatter))
     args = ap.parse_args(argv)
     data = load_map()
     coverage = verify_map(data)
@@ -353,8 +362,8 @@ def main(argv=None):
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text, encoding="utf-8", newline="\n")
-    print("Rule map check:", json.dumps(report["summary"], ensure_ascii=False),
-          "| coverage", coverage["total"], "rules,", len(coverage["mechanical"]), "mechanical | HOLD")
+    print("规则检查：", json.dumps(report["summary"], ensure_ascii=False),
+          f"| 覆盖 {coverage['total']} 条规则、{len(coverage['mechanical'])} 条机械 | HOLD")
     return 0 if report["summary"]["pass"] == len(report["requested"]) else 2
 
 
@@ -362,4 +371,4 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
-        raise SystemExit("Rule map blocked: " + str(exc))
+        raise SystemExit("规则检查已阻断：" + str(exc))

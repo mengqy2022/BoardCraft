@@ -2,8 +2,10 @@
 import json
 from pathlib import Path
 import sys
+from io import StringIO
 from tempfile import TemporaryDirectory
 import unittest
+from contextlib import redirect_stdout
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -78,12 +80,12 @@ class Plan(unittest.TestCase):
             with self.assertRaises(ValueError):
                 boardcraft._live_plan(args)
         self.out.mkdir()
-        with self.assertRaisesRegex(ValueError, "new --out"):
+        with self.assertRaisesRegex(ValueError, "--out 须为新目录"):
             boardcraft._live_plan(_args(project=self.project, out=self.out))
 
     def test_project_outside_checks_for_report(self):
         report = self.project.parent / "live.json"
-        with self.assertRaisesRegex(ValueError, "Keep --report outside"):
+        with self.assertRaisesRegex(ValueError, "--report 须在输入工程目录之外"):
             boardcraft._live_plan(_args(project=self.project, report=report, lab=True))
 
 
@@ -117,6 +119,8 @@ class Orchestration(unittest.TestCase):
         self.assertEqual(order, ["rules", "quality", "electrical", "package", "lab"])
         self.assertEqual(report["kind"], "boardcraft_live")
         self.assertEqual(report["summary"], {"pass": 5, "fail": 0, "blocked": 0, "skipped": 0})
+        self.assertEqual(report["status"], "pass")
+        self.assertEqual(report["failed_stages"], [])
         self.assertFalse(report["production_release"])
         self.assertIn("origin:cli", report["session_policy"])
         self.assertEqual(json.loads((self.out / "live.json").read_text(encoding="utf-8")), report)
@@ -132,6 +136,8 @@ class Orchestration(unittest.TestCase):
                                     "--out", str(self.root / "other"), "--evaluate"])
         self.assertEqual(report["summary"]["blocked"], 1)
         self.assertEqual(report["summary"]["pass"], 2)
+        self.assertEqual(report["status"], "hold")
+        self.assertEqual(report["failed_stages"], ["rules"])
         self.assertFalse(report["production_release"])
         self.assertEqual(json.loads((self.root / "r.json").read_text(encoding="utf-8")), report)
         self.assertEqual(code, 2)
@@ -160,11 +166,16 @@ class Orchestration(unittest.TestCase):
 
     def test_cli_exit_zero_when_all_pass(self):
         stages = {k: (lambda args: ("pass", {})) for k in boardcraft.STAGES}
-        with patch.dict(boardcraft.STAGES, stages):
+        buf = StringIO()
+        with patch.dict(boardcraft.STAGES, stages), redirect_stdout(buf):
             code = boardcraft.main(["live", "--project", str(self.project),
                                     "--out", str(self.out), "--evaluate"])
         self.assertEqual(code, 0)
         self.assertTrue((self.out / "live.json").is_file())
+        text = buf.getvalue()
+        self.assertIn("3/3 阶段通过", text)
+        self.assertIn("报告：", text)
+        self.assertIn("HOLD", text)
 
 
 class RulesStage(unittest.TestCase):

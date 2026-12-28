@@ -1,5 +1,32 @@
 # BoardCraft 绘制能力工具（tools/）
 
+## 命令速查：先找入口
+
+| 目标 | 命令 | 前提 / 说明 |
+| --- | --- | --- |
+| 统一入口总览 | `python tools/boardcraft.py --help` | 中文帮助与示例，包含 `check` / `live` |
+| 规则映射覆盖校验 | `python tools/boardcraft.py check --coverage` | 离线；校验 86 条规则与源文件 SHA 绑定 |
+| 机械规则清单 | `python tools/boardcraft.py check --list --mechanical` | 离线；列出 9 条可机械判定规则 |
+| 实机全链编排 | `python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate` | 需 `lceda-pro` CLI；`--out` 须新目录且在工程外 |
+| 单板质量评审 | `python tools/quality.py <工程.eprj3> --live --out ../新评审` | 需 `lceda-pro` CLI；离线复算用 `--check` |
+| 单板电气评审 | `python tools/electrical.py <工程.eprj3> --out ../新报告` | 加 `--live` 走临时副本；离线复算用 `--check` |
+| 原创 F 工程门禁 | `python tools/project_gate.py examples/F_Pulse_R2 --recompute` | 离线；需 Pillow / Shapely |
+| 故障实验室 | `python tools/pulse_lab.py --check` | 离线；6 场景 18 状态 |
+| 全量单测 | `python -m unittest discover -s tests -p "test_*.py"` | 293 项；需 Pillow / Shapely / SciPy |
+
+**代码分层**（文件保持原路径，以契约分层阅读）：
+
+| 层 | 模块 | 职责 |
+| --- | --- | --- |
+| 统一入口 | `boardcraft.py` | `check` 离线规则 / `live` 实机全链编排 |
+| F1 会话 | `eda_driver.py`、`eda_cli.py`、`check_sch_netname_uniqueness.js` | CLI 会话生命周期、画布原语、网名唯一性 |
+| F2 门禁 | `single_page_gate.py`、`project_gate.py` | 通用单页证据门禁 + Pulse R1/R2 适配 |
+| F3 发现 | `part_discover.py` | 器件库属性查询与候选草稿 |
+| F4 规则 | `rule_map.py`、`profiles/rule_check_map.json` | 86 条规则 → 9 条机械检查器的声明式映射 |
+| 设计侧评审 | `quality.py`、`electrical.py`、`design_checks.py`、`pulse_geometry.py` | 质量评分、电气模型、绘制能力检查 |
+| 归档与页面 | `package_pulse.py`、`build_review.py`、`pulse_lab.py` | 评审包、离线 HTML、故障实验室 |
+| 历史案例 | `contest_audit.py`、`transfer.py`、`b_revision.py`、`b_electrical.py`、`land_patterns.py` | A–E 历史证据复核与跨板实验 |
+
 ## 通用会话驱动层（F1）
 
 `tools/eda_driver.py` 是与具体工程解耦的嘉立创专业版 CLI 会话驱动，只负责会话生命周期和画布级通用原语，不含 Pulse 位号、网络、板框尺寸或 CAM 步骤。
@@ -238,10 +265,12 @@ EDA 实读的设计规则（最小线宽 5mil、默认 10mil、DRC 要求间距 
 
 这些函数不替代规则，而是把规则里**可机械判定的部分**自动化：SCH-01~34 的焊盘映射与网名端点、PCB-G06/R07/R11 的过孔/转角/线宽、PCB-V07/V08 的证据分离、以及"布局阶段为连线预留最小距离"这一流程约束。不可机械判定的部分（封装 3D 是否匹配实物、电容偏压有效值、装配空间是否真的够手焊、密脚扇出是否可制造）仍按 boardcraft 原文由工程审查完成，工具不宣称覆盖。
 
-## 测试
+## 测试与 CI
 
 ```bash
-python tests/test_design_capabilities.py
-python tests/test_contest_audit.py
-python -m unittest discover -s tests -p "test_*.py"
+python -m pip install Pillow "shapely>=2,<3" scipy
+python -m unittest discover -s tests -p "test_*.py"   # 293 项
+python tools/boardcraft.py check --coverage
 ```
+
+`.github/workflows/contest-review.yml` 在每次 push / PR 时复放单测、规则覆盖、12 项离线证据检查与两个打包解压步骤。新增工具模块时同步更新[命令速查](#命令速查先找入口)与所需打包清单，避免独立评审包缺依赖。

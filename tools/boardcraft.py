@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
-"""BoardCraft unified entry point.
+"""BoardCraft 统一入口：离线规则检查（check）与实机全链编排（live）。
 
-``check`` (F4) dispatches every mechanically decidable rule from
-``profiles/rule_check_map.json`` through one structured interface.  Rules that
-require human judgement, datasheets, specialist review or physical evidence are
-reported as ``not_mechanical`` with their handoff; rules whose inputs are
-missing are reported ``blocked`` and never counted as pass.
+check 按 profiles/rule_check_map.json 调度全部可机械判定的规则；需要人工、
+数据手册或实测的规则记为 not_mechanical，缺输入的规则记为 blocked，绝不默认通过。
 
-``live`` (F5) is the single live orchestration entry.  It owns one isolated F1
-CLI session for canvas rules, then runs quality / electrical live reviews,
-archive packaging and fault-lab replay serially so EDA sessions are never
-nested.  Every stage is reported in one structured document and
-``production_release`` is always false.
+live 串行串联规则、质量、电气、打包与故障实验室，独占一个隔离的 F1 CLI 会话，
+绝不嵌套 EDA 会话、不触碰 origin:user 窗口；报告恒定 production_release: false。
 """
 from __future__ import annotations
 
@@ -25,39 +19,43 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rule_map
 
+EPILOG = """常用示例：
+  python tools/boardcraft.py check --coverage
+  python tools/boardcraft.py check --list --mechanical
+  python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate
+  python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out \\
+      --rules CERT-SCH-05,CERT-SCH-07 --evaluate --lab
+"""
+
 
 def _add_check_parser(sub):
-    p = sub.add_parser("check", help="Run mechanically decidable rules in one pass")
-    p.add_argument("--rules", default=None, help="Comma-separated rule IDs (default: all mechanical)")
-    p.add_argument("--case", type=Path, help="JSON object with checker inputs")
-    p.add_argument("--project", type=Path, help=".eprj3 for live canvas rules")
-    p.add_argument("--page", default=None, help="Schematic page name for live rules")
-    p.add_argument("--out", type=Path, help="Write the structured check report")
-    p.add_argument("--list", action="store_true", help="Print the rule -> checker mapping")
-    p.add_argument("--coverage", action="store_true", help="Verify catalog/cert coverage")
-    p.add_argument("--mechanical", action="store_true", help="Only mechanical rules for --list")
-    p.add_argument("--module", default=None, help="Filter --list by module name")
-    return p
+    p = sub.add_parser("check", help="离线规则检查与映射查询",
+                       description="按规则映射表执行一次机械规则检查或查询覆盖情况",
+                       formatter_class=argparse.RawDescriptionHelpFormatter)
+    return rule_map.add_arguments(p)
 
 
 def _add_live_parser(sub):
-    p = sub.add_parser("live", help="Orchestrate live rules, evaluation, packaging and lab")
-    p.add_argument("--project", type=Path, help="Single-board .eprj3 for live canvas rules")
-    p.add_argument("--out", type=Path, help="New directory for reports and live.json")
-    p.add_argument("--report", type=Path, help="Explicit path for the unified live report")
-    p.add_argument("--rules", default=None, help="Comma-separated rule IDs (default: all mechanical)")
-    p.add_argument("--case", type=Path, help="JSON object with checker inputs")
-    p.add_argument("--page", default=None, help="Schematic page name for live rules")
-    p.add_argument("--no-rules", action="store_true", help="Skip the F4 rules stage")
-    p.add_argument("--evaluate", action="store_true", help="Run quality and electrical live reviews")
-    p.add_argument("--plane", action="store_true", help="Compare bottom ground pour meshes (needs --evaluate)")
-    p.add_argument("--loads", type=Path, help="JSON rail load map (needs --evaluate)")
-    p.add_argument("--cap-points", type=Path, help="JSON capacitor points (needs --evaluate)")
-    p.add_argument("--package", type=Path, help="New ZIP destination for the Pulse evaluation archive")
+    p = sub.add_parser("live", help="实机全链编排（规则 → 质量 → 电气 → 打包 → 实验室）",
+                       description="串行执行实机阶段，输出统一的 live.json 报告",
+                       epilog=EPILOG,
+                       formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--project", type=Path, help="单板 .eprj3 路径；仅打包/实验室时可省略")
+    p.add_argument("--out", type=Path, help="新目录，保存各阶段报告与 live.json（须在工程目录外）")
+    p.add_argument("--report", type=Path, help="另存统一报告到指定新 JSON 文件")
+    p.add_argument("--rules", default=None, help="逗号分隔的规则 ID（默认全部机械规则）")
+    p.add_argument("--case", type=Path, help="检查器输入的 JSON 文件")
+    p.add_argument("--page", default=None, help="live 规则打开的原理图页名")
+    p.add_argument("--no-rules", action="store_true", help="跳过规则阶段")
+    p.add_argument("--evaluate", action="store_true", help="追加质量与电气实查")
+    p.add_argument("--plane", action="store_true", help="对比底层地铜网格（需 --evaluate）")
+    p.add_argument("--loads", type=Path, help="单电源轨负载 JSON（需 --evaluate）")
+    p.add_argument("--cap-points", type=Path, help="电容有效容量下界 JSON（需 --evaluate）")
+    p.add_argument("--package", type=Path, help="新 ZIP 路径，打包 Pulse 评审归档")
     group = p.add_mutually_exclusive_group()
-    group.add_argument("--transfer", action="store_true", help="Include A/B with --package")
-    group.add_argument("--native", action="store_true", help="Include native projects with --package")
-    p.add_argument("--lab", action="store_true", help="Replay and verify the 18 fault-lab scenarios")
+    group.add_argument("--transfer", action="store_true", help="与 --package 配合，包含 A/B 对照")
+    group.add_argument("--native", action="store_true", help="与 --package 配合，包含原生工程")
+    p.add_argument("--lab", action="store_true", help="追加 6 场景 18 状态故障实验室复验")
     return p
 
 
@@ -70,12 +68,12 @@ def _live_plan(args):
     """Validate arguments and return the ordered stage names."""
     explicit = [args.evaluate, args.package is not None, args.lab]
     _require(not (args.no_rules and (args.rules or args.case or args.page)),
-             "--no-rules cannot be combined with --rules/--case/--page")
-    _require(not args.no_rules or any(explicit), "--no-rules requires another stage")
+             "--no-rules 不能与 --rules/--case/--page 同时使用")
+    _require(not args.no_rules or any(explicit), "--no-rules 需要指定其他阶段")
     if args.plane or args.loads or args.cap_points:
-        _require(args.evaluate, "--plane/--loads/--cap-points require --evaluate")
+        _require(args.evaluate, "--plane/--loads/--cap-points 需要配合 --evaluate")
     if args.transfer or args.native:
-        _require(args.package is not None, "--transfer/--native require --package")
+        _require(args.package is not None, "--transfer/--native 需要配合 --package")
     stages = []
     if not args.no_rules:
         stages.append("rules")
@@ -85,26 +83,26 @@ def _live_plan(args):
         stages.append("package")
     if args.lab:
         stages.append("lab")
-    _require(args.out is None or not args.out.exists(), "Use a new --out directory")
-    _require(args.report is None or not args.report.exists(), "Use a new --report file")
+    _require(args.out is None or not args.out.exists(), "--out 须为新目录")
+    _require(args.report is None or not args.report.exists(), "--report 须为新文件")
     if args.out:
-        _require(args.out.suffix == "", "--out must be a directory")
+        _require(args.out.suffix == "", "--out 必须是目录路径")
     if args.package is not None:
         _require(args.package.suffix.lower() == ".zip" and not args.package.exists(),
-                 "Use a new .zip destination for --package")
+                 "--package 须为尚不存在的 .zip 路径")
     project_dir = None
     if "rules" in stages or "quality" in stages or "electrical" in stages:
         _require(args.project is not None and args.project.is_file(),
-                 "Specify an existing .eprj3 with --project")
+                 "请用 --project 指定已存在的 .eprj3 工程")
         project_dir = args.project.resolve().parent
     if args.out and project_dir:
         _require(not args.out.resolve().is_relative_to(project_dir),
-                 "Keep --out outside the input project")
+                 "--out 须在输入工程目录之外")
     if args.report and project_dir:
         _require(not args.report.resolve().is_relative_to(project_dir),
-                 "Keep --report outside the input project")
+                 "--report 须在输入工程目录之外")
     if args.evaluate:
-        _require(args.out is not None, "--evaluate requires --out NEW_DIRECTORY")
+        _require(args.out is not None, "--evaluate 需要 --out 指定新目录")
     return stages
 
 
@@ -204,17 +202,17 @@ def run_live(args):
     for name in stages:
         try:
             status, detail = STAGES[name](args)
-        except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
-            status, detail = "fail", {"error": f"{type(exc).__name__}: {exc}"}
-        except Exception as exc:  # noqa: BLE001 - keep the whole chain observable
+        except Exception as exc:  # noqa: BLE001 - 任一阶段异常都必须落进统一报告
             status, detail = "fail", {"error": f"{type(exc).__name__}: {exc}"}
         results.append({"stage": name, "status": status, "detail": detail})
     summary = {k: sum(r["status"] == k for r in results)
                for k in ("pass", "fail", "blocked", "skipped")}
+    failed = [r["stage"] for r in results if r["status"] != "pass"]
     report = {"schema": 1, "kind": "boardcraft_live",
               "utc": datetime.now(timezone.utc).isoformat(),
+              "status": "pass" if not failed else "hold",
               "project": str(args.project) if args.project else None,
-              "stages": results, "summary": summary,
+              "stages": results, "summary": summary, "failed_stages": failed,
               "session_policy": "isolated origin:cli; serialized; origin:user untouched",
               "production_release": False}
     if args.out:
@@ -227,15 +225,29 @@ def run_live(args):
     return report
 
 
+def _print_live_summary(report, target):
+    summary = report["summary"]
+    total = len(report["stages"])
+    line = f"BoardCraft live：{summary['pass']}/{total} 阶段通过"
+    problems = [f"{r['stage']}({r['status']})" for r in report["stages"] if r["status"] != "pass"]
+    if problems:
+        line += "；未通过：" + "、".join(problems)
+    if target:
+        line += f"；报告：{target}"
+    print(line + " | HOLD（仅设计侧检查，非制造放行）")
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__, epilog=EPILOG,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = _add_check_parser(sub)
-    live_p = _add_live_parser(sub)
+    _add_check_parser(sub)
+    _add_live_parser(sub)
     args = ap.parse_args(argv)
     if args.cmd == "live":
         report = run_live(args)
-        print("BoardCraft live:", json.dumps(report["summary"], ensure_ascii=False), "| HOLD")
+        target = args.report or (args.out / "live.json" if args.out else None)
+        _print_live_summary(report, target)
         return 0 if not report["summary"]["fail"] and not report["summary"]["blocked"] else 2
     passthrough = []
     for flag, value in (("--rules", args.rules), ("--case", args.case),
@@ -253,4 +265,4 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
-        raise SystemExit("BoardCraft blocked: " + str(exc))
+        raise SystemExit("BoardCraft 已阻断：" + str(exc))
