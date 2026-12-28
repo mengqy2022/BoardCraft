@@ -13,7 +13,6 @@ import time
 import urllib.request
 
 from PIL import Image, ImageDraw, ImageFont
-from websockets.sync.client import connect
 
 from build_review import ROOT, build
 from contest_pins import require
@@ -51,6 +50,11 @@ class Page:
 
 @contextmanager
 def browser(exe, name="index.html", ready="!!document.querySelector('#sheet svg')"):
+    try:
+        from websockets.sync.client import connect
+    except ImportError as exc:
+        raise SystemExit("缺少可选依赖 websockets：请执行 python -m pip install websockets；"
+                         "离线单测与规则检查不需要此依赖") from exc
     with tempfile.TemporaryDirectory(prefix="Pulse-Chrome-") as temp:
         target = (ROOT/"review"/name).as_uri()
         args = [exe,"--headless=new","--disable-gpu","--no-first-run","--disable-background-networking",
