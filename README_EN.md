@@ -1,8 +1,10 @@
 # BoardCraft  ·  Contest edition
 
+`boardcraft-contest v1.0.0`　·　AI Agent track　·　#嘉立创EDA AI生态热身赛
+
 [![BoardCraft offline evidence](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml/badge.svg)](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml)
 
-[Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
+[▶ 2m48s software intro](assets/boardcraft-software-intro.mp4) · [Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
 
 ## Quick start for code
 

@@ -4,7 +4,7 @@
 
 **让嘉立创 EDA 的工程检查有据可查**
 
-[42 秒体验故障实验室](assets/pulse-lab.mp4) · [56 秒看封装修订](assets/pulse-r2.mp4) · [55 秒看错网检测](assets/boardcraft-contest.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
+[▶ 2 分 48 秒软件介绍主片](assets/boardcraft-software-intro.mp4) · [42 秒体验故障实验室](assets/pulse-lab.mp4) · [56 秒看封装修订](assets/pulse-r2.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
 
 `boardcraft-contest v1.0.0`　·　AI Agent 赛道　·　#嘉立创EDA AI生态热身赛
 
@@ -12,17 +12,37 @@
 
 </div>
 
-## 想直接跑代码？从这里开始
+## 复现说明（评委快速路径）
+
+**安装步骤**（Python 3.10+；离线复现无需打开 EDA，也无需嘉立创账号）：
+
+```sh
+git clone https://github.com/mengqy2022/BoardCraft.git
+cd BoardCraft
+python -m pip install Pillow "shapely>=2,<3" scipy
+```
+
+实机复查另需嘉立创 EDA 专业版原生 `lceda-pro` CLI（示例记录版本 4.1.128）；视频重制另需 `websockets>=15`、`edge-tts`、Chrome/Chromium 与 FFmpeg。
 
 统一入口是 `tools/boardcraft.py`：`check` 做离线规则映射检查，`live` 串行编排实机规则、质量、电气、打包与故障实验室。全部工具按用途分层索引见 [tools/README.md](tools/README.md)。
 
+**至少 3 个可运行测试案例**（在仓库根目录依次运行，预期输出已实测核对）：
+
+| # | 案例 | 运行命令 | 预期结果 |
+|---|---|---|---|
+| 1 | 规则自动路由 | `python tests/test_route_rules.py` | `Ran 10 tests ... OK`，退出码 0 |
+| 2 | PCB 阶段门槛校验 | `python tests/test_pcb_stage.py` | `Ran 1 test ... OK`，退出码 0；缺证据时正确判失败 |
+| 3 | 原理图 DRC 实证核对 | `python tests/test_schematic_drc_evidence.py` | `Ran 4 tests ... OK`，退出码 0；从 `SCHEMATIC_REVIEW.md` 解析出 0 error / 0 短路 / 11 warn，且 15 个关键网名齐全 |
+
+**全量复验**（其余 11 个案例见下方「离线测试」表）：
+
 ```sh
-python -m pip install Pillow "shapely>=2,<3" scipy
 python tools/boardcraft.py check --coverage          # 86 条规则映射 + 9 条机械规则
-python -m unittest discover -s tests -p "test_*.py"  # 293 项离线单测
+python -m unittest discover -s tests -p "test_*.py"  # 293 项离线单测，OK
+python tools/judge_demo.py                            # 六套原生工程复放，退出码 0
 ```
 
-需嘉立创 EDA 专业版 CLI 时：`python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate`（`--out` 须是工程目录外的新目录）。`production_release` 恒为 `false`。
+需嘉立创 EDA 专业版 CLI 时：`python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate`（`--out` 须是工程目录外的新目录）。`production_release` 恒为 `false`。CI（`.github/workflows/contest-review.yml`）每次推送自动复跑 14 条主检查与独立评审包。
 
 ## 两块板都没有飞线，怎样判断布局和布线？
 
@@ -126,6 +146,22 @@ python tools/pulse_lab.py --check
 
 > **使用范围**　本软件用于绘图、规则检查与设计侧证据复核，不含投板前实物测试、板厂原件或样件实测；工程审查未关闭的副本不得直接用于制造。
 
+## 功能演示 · 软件介绍主片（2 分 48 秒）
+
+[▶ 播放软件介绍主片](assets/boardcraft-software-intro.mp4) · [在线直链](https://raw.githubusercontent.com/mengqy2022/BoardCraft/main/assets/boardcraft-software-intro.mp4) · [视频说明与时间轴](视频说明.md) · [复现录制脚本](scripts/render_software_intro.py)
+
+1600 × 900，H.264 + AAC 中文配音与烧录中文字幕，12 fps，2011 帧，167.72 秒，3,699,766 B，SHA-256 `162fa54e5532e7d45a7c87381fe86fceda7d4e84e3d3bbce50fec610b500d9f3`。画面由真实浏览器交互截帧、真实 CLI 终端输出与实测数据卡合成，不是静态图片轮播；随公开仓库提供，评审期间可直接查看。发布简介完整保留参赛话题 `#嘉立创EDA AI生态热身赛`。
+
+| 官方演示要求 | 时间轴与可核验内容 |
+| --- | --- |
+| 使用场景（目标用户 / 场景 / 问题） | 00–18 秒：面向用 AI 辅助画原理图和 PCB 的硬件开发者，解决「画得出来却不知道对不对」；Pulse R2 温度板，36 器件 / 22 网络 / 10 组检查 |
+| 操作演示（真实输入 / 过程 / 可核验结果） | 18–50 秒：实跑 `boardcraft.py check --coverage`、`judge_demo.py`、`pulse_lab.py --check`；50–70 秒：R1/R2 修订切换、逐脚去耦追踪、温度交互与阶段门禁 |
+| 条件变化与异常处理 | 70–89 秒：注入电源错网定位 U2.47 应接 GND，再恢复原值，原工程不变；89–104 秒：缺输入执行 `boardcraft.py check --rules PCB-V08` 返回 `blocked=1` / `HOLD`，不冒充通过 |
+| 完成情况与现有限制 | 104–168 秒：293 项单测、14 条 CI、五例真实几何对照（工程成品按金标准规则可判 B/C/E Codex 胜，铜线段数不作评分，模型能力不排名）；仅绘图与静态设计检查，不含实物测试与制造放行 |
+| 复现方法 | 见上方「复现说明」三条命令；视频本身可用 `python scripts/render_software_intro.py` 复现 |
+
+历史素材归档：[55 秒错网检测视频](assets/boardcraft-contest.mp4) · [15.5 秒循环动图](demo.gif) · [105 秒早期中文配音版](demo.mp4) · [视频脚本](视频脚本.md)
+
 ## 先试一次
 
 [下载仓库 ZIP](https://github.com/mengqy2022/BoardCraft/archive/refs/heads/main.zip) 并完整解压，在仓库根目录使用 Python 3.10+ 执行以下命令。无需打开 EDA。
@@ -136,10 +172,6 @@ python tools/judge_demo.py
 ```
 
 命令重新读取 6 套原生工程、已归档的 CLI 结果和 18 个 GIF，核对已知反例与修正。退出码 0 代表演示成功检出预期结果。工程审查仍然阻断，直接运行 `python tools/contest_audit.py examples` 会返回 1。详情见[原始复核报告](evidence/contest-audit/README.md)。
-
-[![播放 BoardCraft 参赛视频，B 例原理图与 PCB 回放](assets/contest-cover.jpg)](https://raw.githubusercontent.com/mengqy2022/BoardCraft/main/assets/boardcraft-contest.mp4)
-
-[视频文件](assets/boardcraft-contest.mp4) · [视频来源与时间轴](视频说明.md) · [早期中文配音版](demo.mp4)
 
 ## 历史对照组 · 五个案例，六套快照
 
@@ -202,7 +234,7 @@ python tools/judge_demo.py
 
 ## 与历史版本的关系
 
-- 参赛项目于 2026-12-11 立项。创建记录见 [GitHub](https://api.github.com/repos/mengqy2022/BoardCraft)，开发过程见[原始提交](https://github.com/mengqy2022/BoardCraft/commits/main/) 与[时间线](赛事开发时间线.md)。
+- 参赛项目于 2026-12-11 立项。创建记录见 [GitHub](https://api.github.com/repos/mengqy2022/BoardCraft)，开发过程见[原始提交](https://github.com/mengqy2022/BoardCraft/commits/main/)（截至 2026-12-29 累计 95 次连续提交，自立项日起按阶段持续落盘，非临近截止一次性上传）与[时间线](赛事开发时间线.md)。
 - 参赛版独立运行。早期 boardcraft v3.0.2 的规则与测试、12 月 8 日和 10 日的素材及本次新增贡献均在 [provenance.json](provenance.json) 单列。继承内容保留原始日期。
 - [历史案例和提示词](examples/README.md)保留 WorkBuddy 版本。[复现对照](repro_codex/README.md)记录各版原始数据。C 沿用原板几何，D 保留大量铜段，E 不同版本网络拓扑有差异，不作模型效率排名。
 - [来源及许可](docs/SOURCES.md)列明原版电路、练习资料及自有开发范围。D、E 的上游再分发许可未独立核实。赛事资格与报名状态由主办方确认。
@@ -248,9 +280,9 @@ python -m unittest discover -s tests -p "test_*.py"
 | 11 | B R2 电气估算 | `python tests/test_b_electrical.py` | 15 项，含晶振增益、稳压器、铜阻、共享支路和生产阻断 |
 | 12 | 跨工程电气评审 | `python tests/test_electrical.py` | 25 项，含位号与网络改名、器件匹配、地铜开槽、证据绑定和报告保护 |
 | 13 | PCB 质量评估 | `python tests/test_quality.py` | 25 项，含缺证、否决、几何反例、网格平移与可比性 |
-| 14 | F1–F5 与历史回放（新增 10 组） | `python -m unittest discover -s tests -p "test_*.py"` | 共 124 项：F1 会话驱动 16 / CLI 7、F2 通用门禁 7、F3 器件发现 9、F4 规则映射 14、F5 live 编排 13、V09 审查 3、P0.3 门禁 43、蓝色布线 12 |
+| 14 | F1–F5 与历史回放（新增 10 组） | `python -m unittest discover -s tests -p "test_*.py"` | 全量 293 tests OK；其中新增 124 项：F1 会话驱动 16 / CLI 7、F2 通用门禁 7、F3 器件发现 9、F4 规则映射 14、F5 live 编排 13、V09 审查 3、P0.3 门禁 43、蓝色布线 12 |
 
-案例 1、2 沿用上游测试，参赛版对路由实现做了扩展。案例 3～14 为本项目新增，合计 293 项。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
+案例 1～3 官方复现最小集（见「复现说明」），1、2 沿用上游测试且参赛版扩展了路由实现；案例 3～14 为本项目新增，合计 293 项。单元测试通过表示工具按预期检出问题，工程是否可用须另审。
 
 ## 实战与开发资料
 
