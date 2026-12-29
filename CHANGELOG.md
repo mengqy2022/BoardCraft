@@ -2,6 +2,11 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-29 21:05 · 修复 clone 视角的仓外断链
+
+- 干净 clone 复验发现：本地工作区外层恰好存在 `runs/` 与根 `README.md`，使结构整理时的链接校验出现「本地能解析、评委 clone 后全断」的假通过。修复 `docs/ROADMAP.md` 57 处 `../../../runs/P0-Pulse-R2-BLUE/...` → `../开发线证据/P0-Pulse-R2-BLUE/...`（目标 57/57 存在）、`docs/展示案例详解.md` 1 处 `../../../README.md` → `../README.md`。
+- 改用严格校验（路径解析后必须落在仓根内）：全仓 930 链接、0 越界、0 断链；`CHANGELOG.md` 开发线链接 62/62 可达，归档 844/844 文件字节一致。
+
 ## 2026-12-29 20:45 · 根目录与 README 结构整理
 
 - 回应用户「GitHub 文件很乱、README 很乱」：根目录仅保留 6 个门面文件（`README.md`、`README_EN.md`、`LICENSE.txt`、`CHANGELOG.md`、`SKILL.md`、`provenance.json`），9 个过程文档按用途归入 `docs/赛事/`、`docs/视频/`、`docs/质检与触发边界.md`，历史 `demo.gif`/`demo.mp4` 归入 `assets/legacy/`，一次性 `update_g18.py` 归入 `scripts/legacy/`；全仓 930 个 Markdown 链接自动重算并复核 0 断链，`provenance.json` 与 `update_g18.py` 路径同步。
