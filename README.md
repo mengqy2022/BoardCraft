@@ -4,7 +4,7 @@
 
 **让嘉立创 EDA 的工程检查有据可查**
 
-[▶ 2 分 48 秒软件介绍主片](assets/boardcraft-software-intro.mp4) · [42 秒体验故障实验室](assets/pulse-lab.mp4) · [56 秒看封装修订](assets/pulse-r2.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
+[▶ 3 分 44 秒软件介绍主片](assets/boardcraft-software-intro.mp4) · [42 秒体验故障实验室](assets/pulse-lab.mp4) · [56 秒看封装修订](assets/pulse-r2.mp4) · [评审指南](docs/评审指南.md) · [案例与动图](repro_codex/README.md) · [English](README_EN.md)
 
 `boardcraft-contest v1.0.0`　·　AI Agent 赛道　·　#嘉立创EDA AI生态热身赛
 
@@ -146,18 +146,19 @@ python tools/pulse_lab.py --check
 
 > **使用范围**　本软件用于绘图、规则检查与设计侧证据复核，不含投板前实物测试、板厂原件或样件实测；工程审查未关闭的副本不得直接用于制造。
 
-## 功能演示 · 软件介绍主片（2 分 48 秒）
+## 功能演示 · 软件介绍主片（3 分 44 秒）
 
 [▶ 播放软件介绍主片](assets/boardcraft-software-intro.mp4) · [在线直链](https://raw.githubusercontent.com/mengqy2022/BoardCraft/main/assets/boardcraft-software-intro.mp4) · [视频说明与时间轴](视频说明.md) · [复现录制脚本](scripts/render_software_intro.py)
 
-1600 × 900，H.264 + AAC 中文配音与烧录中文字幕，12 fps，2011 帧，167.72 秒，3,699,766 B，SHA-256 `162fa54e5532e7d45a7c87381fe86fceda7d4e84e3d3bbce50fec610b500d9f3`。画面由真实浏览器交互截帧、真实 CLI 终端输出与实测数据卡合成，不是静态图片轮播；随公开仓库提供，评审期间可直接查看。发布简介完整保留参赛话题 `#嘉立创EDA AI生态热身赛`。
+1600 × 900，H.264 + AAC 中文配音与烧录中文字幕，12 fps，2685 帧，223.91 秒，4,980,432 B，SHA-256 `0a52162ba1be228d3999658589f2774e6df22518f618c9c70b3d193772c568c7`。画面由真实 D 例错网开屏动画、真实浏览器交互截帧、真实 CLI 终端输出与实测数据卡合成，不是静态图片轮播；随公开仓库提供，评审期间可直接查看。发布简介完整保留参赛话题 `#嘉立创EDA AI生态热身赛`。
 
 | 官方演示要求 | 时间轴与可核验内容 |
 | --- | --- |
-| 使用场景（目标用户 / 场景 / 问题） | 00–18 秒：面向用 AI 辅助画原理图和 PCB 的硬件开发者，解决「画得出来却不知道对不对」；Pulse R2 温度板，36 器件 / 22 网络 / 10 组检查 |
-| 操作演示（真实输入 / 过程 / 可核验结果） | 18–50 秒：实跑 `boardcraft.py check --coverage`、`judge_demo.py`、`pulse_lab.py --check`；50–70 秒：R1/R2 修订切换、逐脚去耦追踪、温度交互与阶段门禁 |
-| 条件变化与异常处理 | 70–89 秒：注入电源错网定位 U2.47 应接 GND，再恢复原值，原工程不变；89–104 秒：缺输入执行 `boardcraft.py check --rules PCB-V08` 返回 `blocked=1` / `HOLD`，不冒充通过 |
-| 完成情况与现有限制 | 104–168 秒：293 项单测、14 条 CI、五例真实几何对照（工程成品按金标准规则可判 B/C/E Codex 胜，铜线段数不作评分，模型能力不排名）；仅绘图与静态设计检查，不含实物测试与制造放行 |
+| 开篇动画（引出品牌） | 00–21 秒：真实 D 例「DRC 0 error / 飞线 0 仍有 U6.7 错接 +3V3」→ 86 条规则映射 / 9 条机械判据扫描锁定 → 绿色检查锚点收束为「BoardCraft 板匠」与话题；三拍均来自产品真实机制 |
+| 使用场景（目标用户 / 场景 / 问题） | 21–39 秒：面向用 AI 辅助画原理图和 PCB 的硬件开发者，解决「画得出来却不知道对不对」；Pulse R2 温度板，36 器件 / 22 网络 / 10 组检查 |
+| 操作演示（真实输入 / 过程 / 可核验结果） | 39–90 秒：实跑 `boardcraft.py check --coverage`、`judge_demo.py`、`pulse_lab.py --check`，R1/R2 修订切换与逐脚去耦追踪；170–205 秒：一键部署 `git clone` + `pip install`、三条最小案例实测预期与 `live --help` |
+| 条件变化与异常处理 | 90–109 秒：注入电源错网定位 U2.47 应接 GND，再恢复原值，原工程不变；109–124 秒：缺输入执行 `boardcraft.py check --rules PCB-V08` 返回 `blocked=1` / `HOLD`，不冒充通过 |
+| 完成情况与现有限制 | 124–170 秒：293 项单测、14 条 CI、五例真实几何对照（工程成品按金标准规则可判 B/C/E Codex 胜，铜线段数不作评分，模型能力不排名）；仅绘图与静态设计检查，不含实物测试与制造放行 |
 | 复现方法 | 见上方「复现说明」三条命令；视频本身可用 `python scripts/render_software_intro.py` 复现 |
 
 历史素材归档：[55 秒错网检测视频](assets/boardcraft-contest.mp4) · [15.5 秒循环动图](demo.gif) · [105 秒早期中文配音版](demo.mp4) · [视频脚本](视频脚本.md)

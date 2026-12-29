@@ -29,6 +29,15 @@ CHROME = Path("C:/Program Files/Google/Chrome/Application/chrome.exe")
 
 CHAPTERS = [
     {
+        "tag": "00 / 引子",
+        "title": "零错误，不等于没问题",
+        "narration": "DRC 零错误、零飞线，就真的没问题吗？"
+                     "看 STM32 的地脚 U6.7：原理图和 PCB 都接到了 +3V3。"
+                     "规则驱动的逐脚检查把它拦下来——这就是 BoardCraft 板匠，"
+                     "让嘉立创 EDA 的工程检查有据可查",
+        "scenes": [("intro", "intro_anchor", 1.0)],
+    },
+    {
         "tag": "01 / 使用场景",
         "title": "AI 画板，怎么验？",
         "narration": "用 AI 画原理图和 PCB，最怕的不是画不出来，而是画完不知道对不对。"
@@ -96,7 +105,20 @@ CHAPTERS = [
                    ("card", "cross_model", 0.70)],
     },
     {
-        "tag": "08 / 入口与边界",
+        "tag": "08 / 一键部署",
+        "title": "三条命令跑起来",
+        "narration": "怎么一键部署和使用？下载仓库后，一条命令装好依赖："
+                     "git clone、进入目录、pip install Pillow、Shapely 和 SciPy。"
+                     "再用三条最小命令复放测试案例：规则路由 10 项、阶段门槛 1 项、"
+                     "原理图 DRC 实证 4 项，全部退出码 0，全量 293 项单测同样通过。"
+                     "检查自己的工程用 live 指定工程、新输出目录与 evaluate，"
+                     "缺证据返回 HOLD，报告里 production_release 恒为 false。",
+        "scenes": [("card", "deploy", 0.50),
+                   ("term", "python -B tests/test_route_rules.py", 0.25),
+                   ("term", "python -B tools/boardcraft.py live --help", 0.25)],
+    },
+    {
+        "tag": "09 / 入口与边界",
         "title": "让检查有据可查",
         "narration": "BoardCraft 板匠，让嘉立创 EDA 的工程检查有据可查。"
                      "仅提供绘图与静态设计检查，不含实物测试与制造放行。"
@@ -211,6 +233,104 @@ def terminal_image(lines, progress):
     return img
 
 
+def intro_frame(progress):
+    """Opening animation: real D-case wrong net -> rule scan -> the craft logo."""
+    img = Image.new("RGB", (1280, 760), "#0b1c26")
+    d = ImageDraw.Draw(img)
+    for x in range(0, 1280, 40):
+        d.line((x, 0, x, 760), fill="#122b36", width=1)
+    for y in range(0, 760, 40):
+        d.line((0, y, 1280, y), fill="#122b36", width=1)
+
+    red = "#ff6b6b"
+    draw_text(d, 40, 26, "真实反例 · D 例 0–20 mA · U6.7 电源脚错网", 24, MUTED, True)
+    d.rounded_rectangle((960, 20, 1240, 62), radius=10, fill="#123038", outline="#2c6c66", width=2)
+    draw_text(d, 978, 29, "DRC 0 error · 飞线 0", 20, MINT, True)
+
+    # Left: schematic, right: PCB, both carrying the same wrong net.
+    d.rounded_rectangle((36, 92, 616, 520), radius=12, fill=PANEL, outline=LINE, width=2)
+    d.rounded_rectangle((664, 92, 1244, 520), radius=12, fill=PANEL, outline=LINE, width=2)
+    draw_text(d, 58, 110, "原理图 · U6.7", 22, MINT, True)
+    draw_text(d, 686, 110, "PCB · 逐脚网表", 22, MINT, True)
+
+    d.rounded_rectangle((104, 190, 452, 420), radius=8, fill="#102a36", outline="#3b6b7d", width=2)
+    draw_text(d, 226, 214, "U6 / STM32", 24, INK, True)
+    d.ellipse((96, 292, 112, 308), fill=AMBER)
+    draw_text(d, 52, 336, "VSS/VSSA", 18, AMBER)
+    d.rounded_rectangle((510, 282, 588, 320), radius=8, fill="#3a1f26", outline=red, width=2)
+    draw_text(d, 528, 289, "+3V3", 20, red, True)
+
+    d.rounded_rectangle((700, 168, 1208, 468), radius=6, outline="#3b6b7d", width=3)
+    draw_text(d, 724, 190, "BOARD_OUTLINE · layer 11", 16, MUTED, mono=True)
+    d.ellipse((736, 292, 752, 308), fill=AMBER)
+    draw_text(d, 762, 336, "U6.7", 18, AMBER, mono=True)
+
+    wire = min(1.0, max(0.0, progress / 0.30))
+    if wire > 0:
+        d.line((112, 300, 112 + int(398 * wire), 300), fill=red, width=5)
+        d.line((748, 300, 748 + int(340 * wire), 300), fill=red, width=5)
+
+    # Phase 2: rule scan locates the wrong net.
+    scan = min(1.0, max(0.0, (progress - 0.30) / 0.38))
+    if scan > 0:
+        sy = 130 + int(366 * scan)
+        d.rectangle((40, max(130, sy - 34), 1240, sy), fill="#123a3a")
+        d.line((40, sy, 1240, sy), fill=MINT, width=4)
+        draw_text(d, 60, 508, f"规则扫描 · 86 条规则映射 / 9 条机械判据 · {int(9 * scan)}/9 已核", 21, MINT, True)
+    else:
+        draw_text(d, 60, 545, "DRC 零错误，但引脚用途与网名不一致", 21, AMBER, True)
+
+    if progress >= 0.52:
+        d.rectangle((88, 274, 604, 330), outline=red, width=3)
+        d.rectangle((730, 274, 1096, 330), outline=red, width=3)
+        d.rounded_rectangle((680, 368, 1220, 452), radius=10, fill="#3a1f26", outline=red, width=2)
+        draw_text(d, 700, 382, "逐脚核对 → U6.7 应接 GND", 23, INK, True)
+        draw_text(d, 700, 416, "检出 +3V3 错网 · BLOCKED", 21, red, True)
+
+    # Phase 3: the scan converges into the craft anchor / logo.
+    if progress >= 0.68:
+        t = min(1.0, (progress - 0.68) / 0.24)
+        d.rounded_rectangle((40, 556, 1240, 744), radius=14, fill="#07151e", outline="#2c6c66", width=2)
+        size = 36 + int(20 * t)
+        d.rounded_rectangle((78, 632 - (size - 48) // 2, 78 + size, 632 + size - (size - 48) // 2),
+                            radius=12, fill=MINT)
+        pad = size // 5
+        d.ellipse((78 + pad, 632 - (size - 48) // 2 + pad,
+                   78 + size - pad, 632 + size - (size - 48) // 2 - pad), fill="#07151e")
+        draw_text(d, 138, 602, "BoardCraft 板匠", 52, INK, True)
+        draw_text(d, 140, 672, "让嘉立创 EDA 的工程检查有据可查", 26, MINT, True)
+        draw_text(d, 140, 712, "#嘉立创EDA AI生态热身赛", 20, MUTED)
+    return img
+
+
+def deploy_card():
+    """Copy-pasteable deployment, minimal test cases and live usage."""
+    img = Image.new("RGB", (1280, 760), "#0b1c26")
+    d = ImageDraw.Draw(img)
+    draw_text(d, 40, 28, "一键部署与使用 · 照抄可运行", 34, INK, True)
+    draw_text(d, 40, 80, "Python 3.10+ · 离线复现无需打开 EDA / 无需账号", 20, MUTED)
+    d.line((40, 126, 1240, 126), fill=LINE, width=2)
+
+    draw_text(d, 40, 148, "① 一键部署", 24, MINT, True)
+    draw_text(d, 40, 188, "$ git clone https://github.com/mengqy2022/BoardCraft.git", 21, INK, mono=True)
+    draw_text(d, 40, 220, "$ cd BoardCraft", 21, INK, mono=True)
+    draw_text(d, 40, 252, '$ python -m pip install Pillow "shapely>=2,<3" scipy', 21, INK, mono=True)
+    d.line((40, 300, 1240, 300), fill=LINE, width=2)
+
+    draw_text(d, 40, 318, "② 最小复现三例（实测预期）", 24, MINT, True)
+    draw_text(d, 40, 358, "$ python tests/test_route_rules.py             -> Ran 10 tests ... OK", 19, INK, mono=True)
+    draw_text(d, 40, 390, "$ python tests/test_pcb_stage.py               -> Ran 1 test ... OK", 19, INK, mono=True)
+    draw_text(d, 40, 422, "$ python tests/test_schematic_drc_evidence.py  -> Ran 4 tests ... OK", 19, INK, mono=True)
+    draw_text(d, 40, 454, '$ python -m unittest discover -s tests -p "test_*.py"  -> 293 tests OK', 19, MINT, mono=True)
+    d.line((40, 502, 1240, 502), fill=LINE, width=2)
+
+    draw_text(d, 40, 520, "③ 使用自己的工程", 24, MINT, True)
+    draw_text(d, 40, 560, "$ python tools/boardcraft.py check --coverage", 21, INK, mono=True)
+    draw_text(d, 40, 592, "$ python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate", 20, INK)
+    draw_text(d, 40, 656, "--out 须为工程目录外新目录 · 缺证据返回 blocked/HOLD · production_release 恒为 false", 19, AMBER)
+    return img
+
+
 def cross_model_card():
     img = Image.new("RGB", (1280, 760), "#0b1c26")
     d = ImageDraw.Draw(img)
@@ -320,7 +440,8 @@ def build(out_path, with_audio=True):
     shots = capture_ui()
     terms = {cmd: run_command(cmd) for ch in CHAPTERS
              for kind, cmd, _ in ch["scenes"] if kind == "term"}
-    cards = {"cross_model": cross_model_card(), "outro": outro_card()}
+    cards = {"cross_model": cross_model_card(), "outro": outro_card(),
+             "deploy": deploy_card()}
 
     with tempfile.TemporaryDirectory(prefix="BoardCraft-intro-") as tmp:
         tmp = Path(tmp)
@@ -362,6 +483,8 @@ def build(out_path, with_audio=True):
                     viewport = shots[key]
                 elif kind == "card":
                     viewport = cards[key]
+                elif kind == "intro":
+                    viewport = intro_frame(local)
                 else:
                     viewport = terminal_image(terms[key], min(1.0, 0.15 + 1.4 * local))
                 sub_idx = min(len(captions) - 1, int(t * len(captions)))

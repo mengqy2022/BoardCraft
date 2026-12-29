@@ -4,7 +4,7 @@
 
 [![BoardCraft offline evidence](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml/badge.svg)](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml)
 
-[▶ 2m48s software intro](assets/boardcraft-software-intro.mp4) · [Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
+[▶ 3m44s software intro](assets/boardcraft-software-intro.mp4) · [Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
 
 ## Quick start for code
 
