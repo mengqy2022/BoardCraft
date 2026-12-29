@@ -131,7 +131,7 @@ python tools/boardcraft.py live --project <工程.eprj3> --out ../f5-live-out --
 
 ## 故障实验室
 
-运行 `python tools/pulse_lab.py --check`，从 R1、R2 和工程约束核对 6 个场景、18 种输入与恢复结果。仅经复核后使用 `--write` 重建 `review/lab-data.js`。[判据、命令与边界](../docs/故障实验室.md)列出每个实验的预期输出。完整仓库可用 `python tools/record_lab.py` 检查浏览器、下载和数据不一致时的阻断；录制参数见[视频说明](../视频说明.md)。浏览器复核与录制为可选能力，需另行安装 `websockets` 与 Chrome/ffmpeg；缺少依赖时给出明确提示，不影响离线单测与规则检查。
+运行 `python tools/pulse_lab.py --check`，从 R1、R2 和工程约束核对 6 个场景、18 种输入与恢复结果。仅经复核后使用 `--write` 重建 `review/lab-data.js`。[判据、命令与边界](../docs/故障实验室.md)列出每个实验的预期输出。完整仓库可用 `python tools/record_lab.py` 检查浏览器、下载和数据不一致时的阻断；录制参数见[视频说明](../docs/视频/视频说明.md)。浏览器复核与录制为可选能力，需另行安装 `websockets` 与 Chrome/ffmpeg；缺少依赖时给出明确提示，不影响离线单测与规则检查。
 
 ## 原创 F 的完整工程检查
 

@@ -13,9 +13,9 @@
 ## 与仓库主线的对应
 
 - 主片：[../assets/boardcraft-software-intro.mp4](../assets/boardcraft-software-intro.mp4)（223.91 秒，SHA-256 `0a52162ba1be228d3999658589f2774e6df22518f618c9c70b3d193772c568c7`）
-- 时间轴与官方功能演示对照：[../视频说明.md](../视频说明.md)
-- 验收状态：[../目标验收表.md](../目标验收表.md)
-- 合规声明与来源分层：[../参赛标的与合规声明.md](../参赛标的与合规声明.md)、[../provenance.json](../provenance.json)
+- 时间轴与官方功能演示对照：[../视频说明.md](../docs/视频/视频说明.md)
+- 验收状态：[../目标验收表.md](../docs/赛事/目标验收表.md)
+- 合规声明与来源分层：[../参赛标的与合规声明.md](../docs/赛事/参赛标的与合规声明.md)、[../provenance.json](../provenance.json)
 
 ## 仍需参赛者本人完成（软件侧不代操作）
 

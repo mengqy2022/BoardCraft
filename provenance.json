@@ -77,7 +77,7 @@
       "inherited_on": "2026-12-11",
       "item": "参赛材料包与规则 02 合规文档",
       "detail": "中文 README、目标验收表、报名文案、视频脚本、逐条回应规则 02 的合规声明",
-      "evidence": "参赛标的与合规声明.md、目标验收表.md、报名立项文案.md"
+      "evidence": "docs/赛事/参赛标的与合规声明.md、docs/赛事/目标验收表.md、docs/赛事/报名立项文案.md"
     },
     {
       "date": "2026-12-12",
@@ -101,7 +101,7 @@
       "date": "2026-12-13",
       "item": "例子 B PCB 布局阶段收敛 + 第 5 项绘制能力（布局间隙与最小通道）",
       "detail": "按用户给出的 PCB 流程与『Y1/C5-C6 重叠、器件不得相互重叠、布局要按布线最小距离』反馈继续迭代：新增 layout_clearance() 能力，用封装实体盒检出首轮 9 项违规（C5/Y1、C6/Y1、C8/U2 实体重叠；J1/Y1/C5/R1/J2 超板框边距；R2/U3 通道仅 13mil），按『实体不重叠+通道≥40mil+板框内缩30mil』重排 19 器件，拉开 U1 与去耦电容、让出左侧逃线通道。检查器 0 项违规，EDA 回读坐标确认，布局 DRC 57 violations 全为 No Connection、0 间距错误。全仓 34 tests OK。连线与铺铜未收敛：布线器 v2 逐网门禁仅布通 3V3/5V 主干且产生 15 段悬空走线已如数回退；铺铜填充引擎与原生自动布线在半离线会话不可用。PCB 整体未通过验收、未合成 PCB GIF，如实记录于状态报告。",
-      "evidence": "examples/B_STM32_MinSys/PCB阶段状态报告.md、evidence/布局间隙检查_布局v2.json、evidence/PCB迭代_布局v2_回读.json、evidence/PCB迭代_最终状态_DRC.json、tools/design_checks.py、tests/test_design_capabilities.py、赛事开发时间线.md 第九节"
+      "evidence": "examples/B_STM32_MinSys/PCB阶段状态报告.md、evidence/布局间隙检查_布局v2.json、evidence/PCB迭代_布局v2_回读.json、evidence/PCB迭代_最终状态_DRC.json、tools/design_checks.py、tests/test_design_capabilities.py、docs/赛事/赛事开发时间线.md 第九节"
     },
     {
       "date": "2026-12-14",
@@ -130,7 +130,7 @@
         "examples/E_STM32G474RET6/evidence/PCB最终验收.json",
         "examples/E_STM32G474RET6/evidence/E_分步制作全过程.gif",
         "references/cert-exam-rules.md",
-        "目标验收表.md G-19"
+        "docs/赛事/目标验收表.md G-19"
       ]
     },
     {

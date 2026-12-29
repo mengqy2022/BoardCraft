@@ -1,5 +1,5 @@
 import io, os
-p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '目标验收表.md')
+p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', '赛事', '目标验收表.md')
 new = ('| G-18 | 例子 D 0-20mA 电流输出板复现与重画 | 原工程只读复现；重画原理图/PCB 真实截图；'
        '原理图与 PCB DRC 门禁；分步 GIF | 原理图 0 error/0 fatal；PCB DRC 0；16 帧真实分步 GIF | '
        '**部分完成（2026-12-15 二次返工）**：阶段一只读复现原云端工程（78 器件/265 引脚/45 网、原理图 0 error+1 warn、PCB 2 层/401 线/73 孔/2 铺铜/DRC 0）。'
