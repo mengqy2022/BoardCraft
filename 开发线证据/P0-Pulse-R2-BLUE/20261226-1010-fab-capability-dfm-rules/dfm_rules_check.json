@@ -1,0 +1,276 @@
+{
+  "schema": "dfm_rules_check-v1",
+  "utc": "2026-12-26T02:41:50.902305+00:00",
+  "verdict": "DFM_FAB_CAPABILITY_RULES_PASS",
+  "bindings": {
+    "rules": "3140aee5f104ab3ec6618d37df2807c3ab04a757768f151df59c403cde0568f7",
+    "jlc_html": "ec737686c836c5583980093e554280075a124b947d395ac71927c52fac06b9d3",
+    "public_source_probe": "91dda72f91f4261588c28d8921249d795db29dd52bf6ba779c2ed78e572436bd",
+    "a2_pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3"
+  },
+  "source_snapshot_sha256": "ec737686c836c5583980093e554280075a124b947d395ac71927c52fac06b9d3",
+  "fabrication_context": {
+    "layer_count": 2,
+    "outer_copper_oz": 1,
+    "note": "以下双面板/1oz 口径；换板材、层数或铜厚须换对应规则表"
+  },
+  "unit_policy": {
+    "design_native_unit": "mil",
+    "rule_unit": "mm",
+    "mm_per_mil": 0.0254,
+    "comparison": "实测 mil × 0.0254 转 mm 后与阈值比较；>= 阈值判 PASS，< 阈值判 FAIL"
+  },
+  "summary": {
+    "total": 12,
+    "pass": 10,
+    "fail": 0,
+    "not_applicable": 1,
+    "manual_review": 1
+  },
+  "results": [
+    {
+      "id": "DFM-S01",
+      "group": "plated_slot",
+      "selector": "plated_slot_min_width",
+      "label": "有铜槽孔最小槽宽",
+      "operator": ">=",
+      "threshold_mm": 0.5,
+      "quote": "最小槽宽：0.5mm(双面板)，0.35mm(多层板)",
+      "anchor": "有铜槽孔",
+      "measurement": {
+        "sample_count": 4,
+        "status": "MEASURED",
+        "worst_instance": "USB1.0@e35",
+        "note": "有铜槽孔槽宽 = min(hole.width, hole.height)",
+        "value_mm": 0.599999,
+        "measured_mil": 23.622
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-S02",
+      "group": "plated_slot",
+      "selector": "plated_slot_min_length",
+      "label": "有铜槽孔最小槽长",
+      "operator": ">=",
+      "threshold_mm": 1.0,
+      "quote": "最小槽长：1.0mm(双面板)，0.70mm(多层板)",
+      "anchor": "有铜槽孔",
+      "measurement": {
+        "sample_count": 4,
+        "status": "MEASURED",
+        "worst_instance": "USB1.0@e35",
+        "note": "有铜槽孔槽长 = max(hole.width, hole.height)",
+        "value_mm": 1.2,
+        "measured_mil": 47.2441
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-S03",
+      "group": "plated_slot",
+      "selector": "plated_slot_length_width_ratio",
+      "label": "有铜槽孔槽长/槽宽比",
+      "operator": ">=",
+      "threshold_mm": 2.0,
+      "quote": "（槽长宜≧2倍槽宽）",
+      "anchor": "举例：当槽宽为0.6mm时，槽长需要≧1.2mm",
+      "measurement": {
+        "sample_count": 4,
+        "status": "MEASURED",
+        "worst_instance": "USB1.0@e35",
+        "note": "槽长/槽宽比（无量纲，按官方 0.6→1.2 示例）",
+        "value_ratio": 2.000004
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-S04",
+      "group": "nonplated_slot",
+      "selector": "nonplated_slot_min_width",
+      "label": "无铜槽孔最小槽宽",
+      "operator": ">=",
+      "threshold_mm": 1.0,
+      "quote": "无铜槽孔 最小槽宽：1.0mm",
+      "anchor": "无铜槽孔",
+      "measurement": {
+        "sample_count": 0,
+        "status": "NOT_APPLICABLE",
+        "note": "无铜槽孔槽宽"
+      },
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "DFM-V01",
+      "group": "via",
+      "selector": "via_min_hole_diameter",
+      "label": "最小过孔孔径",
+      "operator": ">=",
+      "threshold_mm": 0.15,
+      "quote": "双面板：0.15mm(内径)/0.25mm(外径)",
+      "anchor": "最小过孔/焊盘",
+      "measurement": {
+        "sample_count": 48,
+        "status": "MEASURED",
+        "worst_instance": "075de286cf88640b",
+        "note": "过孔钻孔直径",
+        "value_mm": 0.3048,
+        "measured_mil": 12
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-V02",
+      "group": "via",
+      "selector": "via_min_pad_diameter",
+      "label": "最小过孔焊盘外径",
+      "operator": ">=",
+      "threshold_mm": 0.25,
+      "quote": "双面板：0.15mm(内径)/0.25mm(外径)",
+      "anchor": "最小过孔/焊盘",
+      "measurement": {
+        "sample_count": 48,
+        "status": "MEASURED",
+        "worst_instance": "075de286cf88640b",
+        "note": "过孔焊盘外径",
+        "value_mm": 0.6096,
+        "measured_mil": 24
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-V03",
+      "group": "via",
+      "selector": "via_min_annular_ring",
+      "label": "过孔焊环宽度（外径−内径）",
+      "operator": ">=",
+      "threshold_mm": 0.1,
+      "quote": "① 外径必须比内径大0.1mm,推荐大0.15mm以上",
+      "anchor": "最小过孔/焊盘",
+      "measurement": {
+        "sample_count": 48,
+        "status": "MEASURED",
+        "worst_instance": "075de286cf88640b",
+        "note": "过孔焊环 = viaDiameter − holeDiameter",
+        "value_mm": 0.3048,
+        "measured_mil": 12
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-L01",
+      "group": "trace",
+      "selector": "min_trace_width",
+      "label": "最小线宽（1oz）",
+      "operator": ">=",
+      "threshold_mm": 0.1,
+      "quote": "单双面板：0.10/0.10mm(4mil/4mil)",
+      "anchor": "最小线宽/线距（1oz）",
+      "measurement": {
+        "sample_count": 199,
+        "status": "MEASURED",
+        "worst_instance": "05b1d62642b33d5c",
+        "note": "走线宽度",
+        "value_mm": 0.254,
+        "measured_mil": 10
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-L02",
+      "group": "trace",
+      "selector": "min_trace_spacing",
+      "label": "同层异网最小线距（1oz）",
+      "operator": ">=",
+      "threshold_mm": 0.1,
+      "quote": "单双面板：0.10/0.10mm(4mil/4mil)",
+      "anchor": "最小线宽/线距（1oz）",
+      "measurement": {
+        "sample_count": 13283,
+        "status": "MEASURED",
+        "worst_instance": "33f9d0f2f030521b ↔ a313664dc51f7b90",
+        "note": "同层异网走线边缘距（排除同网名）",
+        "value_mm": 0.2286,
+        "measured_mil": 9.0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-H01",
+      "group": "drill",
+      "selector": "drill_hole_range",
+      "label": "钻孔孔径范围",
+      "operator": "range",
+      "threshold_mm": [
+        0.15,
+        6.3
+      ],
+      "quote": "双面板：0.15~6.3mm",
+      "anchor": "钻孔孔径",
+      "measurement": {
+        "sample_count": 52,
+        "status": "MEASURED",
+        "min_mm": 0.3048,
+        "min_instance": "075de286cf88640b",
+        "max_mm": 3.200001,
+        "max_instance": "9ee86ea054f57c56",
+        "measured_mil": [
+          12,
+          125.9843
+        ],
+        "note": "过孔钻孔 + 板级圆形 NPTH 安装孔"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-K01",
+      "group": "outline",
+      "selector": "copper_to_board_edge",
+      "label": "锣边处走线/焊盘距板边",
+      "operator": ">=",
+      "threshold_mm": 0.2,
+      "quote": "① 锣边处走线和焊盘距板边距离≧0.2mm",
+      "anchor": "锣边成型",
+      "measurement": {
+        "sample_count": 342,
+        "status": "MEASURED",
+        "worst_instance": "LINE:22e73e8a53a40cba",
+        "note": "走线与物理铜焊盘到板框边界的最短距离",
+        "value_mm": 0.6096,
+        "measured_mil": 24.0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DFM-T01",
+      "group": "silkscreen",
+      "selector": "silkscreen_font_size",
+      "label": "丝印字号（字符高度需人工复核）",
+      "operator": ">=",
+      "threshold_mm": 1.0,
+      "quote": "字符高度 ≧1mm（特殊字体，中文，掏空字符视情况需更高）",
+      "anchor": "字符高度",
+      "measurement": {
+        "sample_count": 22,
+        "status": "MEASURED",
+        "worst_instance": "7cf1878794fc6a1f",
+        "note": "STRING.fontSize（字号，非实际字符高度，需按导出字形复核）",
+        "value_mm": 0.8636,
+        "measured_mil": 34
+      },
+      "status": "MANUAL_REVIEW"
+    }
+  ],
+  "interpretation_limits": [
+    "本页为嘉立创公开工艺能力总览，无文档版本号、非针对本设计的书面确认；不替代 U2 或任何 preflight 判据。",
+    "仅核对可从 epcb2 静态提取的几何尺寸；不执行 EDA DRC、板厂 DFM、电气或回流验证。",
+    "字符高度需按实际导出字形与板厂能力复核，STRING.fontSize 不等于实际字高，故 DFM-T01 仅作 MANUAL_REVIEW。",
+    "规则表为双面板 1oz 口径；换层数、铜厚或板厂须换对应规则表。",
+    "本检查属绘图软件通用预检能力，不含投板前实物测试；项目投板放行契约另行管理。"
+  ],
+  "markers": [
+    "DFM_FAB_CAPABILITY_RULES_PASS",
+    "RULE_TABLE_DRIVEN_STATIC_GEOMETRY_ONLY",
+    "NO_PHYSICAL_TEST_IN_SOFTWARE"
+  ]
+}

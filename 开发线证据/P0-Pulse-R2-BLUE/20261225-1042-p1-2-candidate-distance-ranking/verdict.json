@@ -1,0 +1,92 @@
+{
+  "schema": "p1-2-candidate-distance-ranking-verdict-v1",
+  "verdict": "HYPOTHETICAL_GEOMETRY_DISTANCE_RANKING_ONLY_NOT_EVIDENCE",
+  "markers": [
+    "HYPOTHETICAL_GEOMETRY_DISTANCE_RANKING_ONLY_NOT_EVIDENCE",
+    "NOT_EVIDENCE",
+    "NOT_FIELD_SOLVE",
+    "NOT_RETURN_CURRENT_PROOF",
+    "NOT_DRC_OR_DFM_APPROVAL",
+    "DOES_NOT_MODIFY_PCB_OR_CLOSE_A3_OR_STAGE_B"
+  ],
+  "errors": [],
+  "ranking_basis": {
+    "primary_metric": "nearest_layer_change_mil = min(d_V1_mil, d_V2_mil)",
+    "physical_reason": "普通多层板中 BLUE 信号换层时回流电流须跨 L1/L2 参考面跳转，缝合过孔的作用是缩短换层点处的跨层回流距离；到 BLUE 走线中心线的距离只反映沿线邻近度，到现有 GND 过孔的距离只用于几何不相交约束（>=24 mil），均非本排序主目标。",
+    "tie_break": "第一键 nearest_layer_change_mil 升序；并列时第二键 d_V2_mil 升序（V2 基线 415.0301 mil 是 minimax 瓶颈，优先改善最差换层点）；再依次以 d_V1_mil、center_x、center_y 升序保证确定性。",
+    "unit": "mil (1 mil = 0.0254 mm)",
+    "top_n": 3
+  },
+  "candidate_count": 192,
+  "top3": [
+    {
+      "rank": 1,
+      "id": "HYP_395",
+      "center": [
+        1498.7868,
+        1535.2132
+      ],
+      "d_v1_mil": 273.1542,
+      "d_v2_mil": 30.0,
+      "nearest_layer_change_mil": 30.0,
+      "nearest_layer_change": "V2",
+      "d_blue_centerline_mil": 30.0,
+      "anchor_segment": "abf926da0ab7e795",
+      "anchor_t_mil": 141.4214,
+      "normal_offset_mil": 30.0
+    },
+    {
+      "rank": 2,
+      "id": "HYP_411",
+      "center": [
+        1520.0,
+        1484.0
+      ],
+      "d_v1_mil": 275.0564,
+      "d_v2_mil": 30.0,
+      "nearest_layer_change_mil": 30.0,
+      "nearest_layer_change": "V2",
+      "d_blue_centerline_mil": 21.2132,
+      "anchor_segment": "ceec212c4a4e5b79",
+      "anchor_t_mil": 0.0,
+      "normal_offset_mil": -30.0
+    },
+    {
+      "rank": 3,
+      "id": "HYP_412",
+      "center": [
+        1520.0,
+        1544.0
+      ],
+      "d_v1_mil": 296.0676,
+      "d_v2_mil": 30.0,
+      "nearest_layer_change_mil": 30.0,
+      "nearest_layer_change": "V2",
+      "d_blue_centerline_mil": 30.0,
+      "anchor_segment": "ceec212c4a4e5b79",
+      "anchor_t_mil": 0.0,
+      "normal_offset_mil": 30.0
+    }
+  ],
+  "tie_group_at_min_mil": {
+    "distance_mil": 30.0,
+    "count": 5,
+    "ids": [
+      "HYP_395",
+      "HYP_411",
+      "HYP_412",
+      "HYP_128",
+      "HYP_102"
+    ],
+    "note": "并列点按 d_V2_mil 优先（V2 为 minimax 瓶颈）再按 d_V1_mil 与坐标打破；V1 侧并列点并非不可行，只是排序规则下未进入前 3。"
+  },
+  "bindings_sha256": {
+    "a2_pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+    "topology": "09caea3ecd241fa805dc43e2e1e06333d8aabe5197738eb4be6ac2f34980dde9",
+    "gap_intervals": "88ef8df31bd4446e862ed053b2b71235125fcdfc9d3b6b07b9a6a7ccfe4f2ebc",
+    "pulse_geometry": "f6871e567f3691e92a8deb53f0f272e81cc3f2749ba9dfdbe61eefd137d4bd7d",
+    "contest_pins": "4713959a44d5eb0d9ca0ba630853106bb550c52e93278c5bba0e47031be6582e",
+    "a2_script": "a52982d50d6298da58682df5a79cc76c686dd5a98134ae68b42bf36847fadfb8"
+  }
+}

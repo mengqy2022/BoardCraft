@@ -1,0 +1,23 @@
+{
+  "schema": "p1-2-dev-bc-gate-hardening-verdict-v1",
+  "utc": "2026-12-29T08:07:47+00:00",
+  "verdict": "DEV_BC_GATE_HARDENING_PROBES_PASS_NOT_EVIDENCE",
+  "passes": 20,
+  "total": 20,
+  "base_validator_formal_gap": [
+    "a1_material_sha256 / a3_excitation_sha256 只验 64 位 hex，未与来源文件或原件 SHA 比对",
+    "solver 四字段只验非空字符串，未与 A3-4 锁逐项相等",
+    "tolerance 只验正数，未与 A3-4 锁 10.0% 逐项相等",
+    "levels[].input_sha256 只验 hex，未与 sif_sha256 或实际渲染 .sif 绑定",
+    "未拦截 SYNTHETIC_NOT_PHYSICAL / ENGINEERING_ASSUMPTION_NOT_SOURCED 演练标记"
+  ],
+  "hardened_layer": "叠加 12 类来源链与冻结锁绑定检查，只增不减，不改冻结真源",
+  "disclosure": "机器门禁不验 signer 身份或原件来源；强化门禁仅封形式绑定缺口，不替代责任方原件与签署",
+  "production_hold": true,
+  "ranking": false,
+  "score_delta": null,
+  "abc_not_admitted_unchanged": true,
+  "require_ready_exit_code": 2,
+  "committed": false,
+  "pushed": false
+}

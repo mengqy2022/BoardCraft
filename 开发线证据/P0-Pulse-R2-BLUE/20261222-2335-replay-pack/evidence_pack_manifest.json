@@ -1,0 +1,3640 @@
+{
+  "schema": "pulse-evidence-pack-manifest-v1",
+  "utc": "2026-12-29T07:59:06+00:00",
+  "root": "D:\\workplace\\workplace_Embedded",
+  "groups": {
+    "replay_pack": 10,
+    "gates": 6,
+    "gate_modules": 31,
+    "evidence": 11,
+    "rule_gate_deps": 14,
+    "contract_evidence": 33,
+    "check_data": 387,
+    "native_projects": 72
+  },
+  "artifact_count": 26,
+  "total": 517,
+  "scope": "files needed by replay_all.py paths/evidence/artifacts, seven gates and rule-gate static registrations",
+  "coverage_note": "不声称覆盖门禁运行时所有隐式读取；干净环境完备性以隔离副本跑 replay_all.py 的退出码为准",
+  "entries": [
+    {
+      "group": "replay_pack",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/replay_all.py",
+      "sha256": "8b12f0411636c52833ec5769b3ff1861715bc61c61a269cb51d976e9e6b7aae1",
+      "bytes": 7165,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/probe_negative.py",
+      "sha256": "30792cf22849ec08353b2062ea014f52d9250a84de0c69881d99ff8a0b432498",
+      "bytes": 4879,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/evidence_pack_manifest.py",
+      "sha256": "9f99d275a56ae632798b642098cd40c450b850a030a798cbeb4b2d2a38889c51",
+      "bytes": 8130,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/verify_evidence_pack.py",
+      "sha256": "e13c0e0aa140a1a311fb5195381bcb13e2eea0f3f9604646c020ce215eff989d",
+      "bytes": 5406,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/REPLAY_GUIDE.md",
+      "sha256": "33e5fc24105f645cabe7d6f86408eba3015dad84f564e208c2855084954f438a",
+      "bytes": 5505,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/README.md",
+      "sha256": "dcbd36685544e48ae32bae4124c3f1a445fbb711e06df232515c8ac48f695cf4",
+      "bytes": 1628,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/SECOND_SESSION_REQUEST.md",
+      "sha256": "00fdd0d64d8ccf80093ce035686f03f1f499ae398194b6116f3a0cf84f4444c6",
+      "bytes": 5393,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/MESSAGE_TO_NEW_SESSION.md",
+      "sha256": "b119b81423a31eec910822f588a7d56fd6c24bc31162ae85e8bb38b645133f97",
+      "bytes": 4354,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "HANDOFF.md",
+      "sha256": "b5f3ed3cbe2fa26fd885ef1ce6d65dbdd2f34dca070d509913f887edf96a00ec",
+      "bytes": 282019,
+      "present": true
+    },
+    {
+      "group": "replay_pack",
+      "path": "contest/BoardCraft/docs/SOURCES.md",
+      "sha256": "cc9e83dd268499c64d5fa6098f531b678fd6a781a054292a6d9c433a57bd0315",
+      "bytes": 6054,
+      "present": true
+    },
+    {
+      "group": "gates",
+      "path": "engineering/tools/check_pcb_rule_gate.py",
+      "sha256": "e78d24ecf6c919d04f0ea1abde8c55a79deb7e38f23e613dfa7fb86fadc3a5eb",
+      "bytes": 5269,
+      "present": true
+    },
+    {
+      "group": "gates",
+      "path": "engineering/tools/check_pcb_stage.py",
+      "sha256": "4c271592c40f542e440f764124eedb949314692dae54daa697d318b298572464",
+      "bytes": 6183,
+      "present": true
+    },
+    {
+      "group": "gates",
+      "path": "contest/BoardCraft/tools/check_v09_review.py",
+      "sha256": "6dc546379e6c354ed682d2b5c0e20d628614b172f84e3935309eae8a3b673c19",
+      "bytes": 16416,
+      "present": true
+    },
+    {
+      "group": "gates",
+      "path": "contest/BoardCraft/tools/pulse_preflight.py",
+      "sha256": "a4637c0d00489cdd2cf1578b59442fd1a528f00c45505ff1de01b3a43e127cdd",
+      "bytes": 9866,
+      "present": true
+    },
+    {
+      "group": "gates",
+      "path": "contest/BoardCraft/tools/quality.py",
+      "sha256": "f5324f4082a537452aa2669f15c48c3b459f199219fccc2c7c6240672ecadb73",
+      "bytes": 28330,
+      "present": true
+    },
+    {
+      "group": "gates",
+      "path": "contest/BoardCraft/tools/electrical.py",
+      "sha256": "a7af147b8bd41c1b2a5dddaaa525ede20ac39c8bb45b4da0277a52fc33b7f5be",
+      "bytes": 29741,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tests/check_pcb_stage.py",
+      "sha256": "76f55a23ec3359a9a11fc41872837b30554df2db0a1cedc67a2cc42057a4bf6e",
+      "bytes": 9248,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tests/route_rules.py",
+      "sha256": "8f6a34f95f65ec8e611d47735dd961c42ddec73dbc1d8db07fca1dea9f80f0b8",
+      "bytes": 7663,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/b_electrical.py",
+      "sha256": "bd953bb8bcc5f1b2092f54dee3c63d9fcc14cc15c108679883224d2b30f9ff53",
+      "bytes": 5287,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/b_revision.py",
+      "sha256": "02a724ffc8efaee5142ca8366f7af633970e42ac7690fd68676cbe67a7e01928",
+      "bytes": 12293,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/build_review.py",
+      "sha256": "79f1b821dbb766b17176ebc234917a8f60f55111e50b04cbfcdc105a2d543f0a",
+      "bytes": 5647,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/contest_audit.py",
+      "sha256": "a80bbe3fb435ed6f94dc4e63672ce2a35ee7071309b8840701727a78edf14bc0",
+      "bytes": 10510,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/contest_evidence.py",
+      "sha256": "2a9639af61bf34ef15a81bdae47ee7f3133072bf8f4d4a1073508ceed0d066ad",
+      "bytes": 10284,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/contest_pins.py",
+      "sha256": "4713959a44d5eb0d9ca0ba630853106bb550c52e93278c5bba0e47031be6582e",
+      "bytes": 8796,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/eda_cli.py",
+      "sha256": "7aa49c91af09584e4ed1c88aa9af683968ae0a6939d49013a07626274784d877",
+      "bytes": 12083,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/eda_driver.py",
+      "sha256": "95a69273cfa9368216db72316e73059e93fc5d1c96304fa5a167a8f75923b913",
+      "bytes": 22997,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/electrical_math.py",
+      "sha256": "17ddc1ae84ccc419d5901da4fbfd91c33d895a7c55f6147600541efbf0c7ce00",
+      "bytes": 8132,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/ground_gerber.py",
+      "sha256": "70bb6fdf8e1e98c23b314f72e12fea24e0621a7f1a9aba38709be6d407e16c8a",
+      "bytes": 3516,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/ground_sheet.py",
+      "sha256": "e897a61acefb10dd1da29a350d0a60aaed89b8dc88e018dadb339d332b398086",
+      "bytes": 6937,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/land_patterns.py",
+      "sha256": "8e4057f35de4009671d8334573d7a9543dca79423942cbe726c874d56ed94265",
+      "bytes": 7026,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/live_pulse.py",
+      "sha256": "c226de51995a765c45d381c48e7fa672888ac12d92d2d84683bb94ca19658aa3",
+      "bytes": 6924,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/live_transfer.py",
+      "sha256": "b9bcad4bcb54c22c210a606dcaa88f11df59c8842cf9f287173809aca09f43d9",
+      "bytes": 3446,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/package_pulse.py",
+      "sha256": "b59ee7de5c437462b256167f318198b628cf0afec2cec04ed5b69b655f951c52",
+      "bytes": 10277,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/part_discover.py",
+      "sha256": "362e63600f45800fdde8311680fe6d7f517cd919560df0ec60fb6dc10084696e",
+      "bytes": 17591,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/project_gate.py",
+      "sha256": "0e58658151ac3f70868c6b0de3d3e81e9246386d36ab1c0bc512e86dd4a13b21",
+      "bytes": 11441,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/pulse_geometry.py",
+      "sha256": "f6871e567f3691e92a8deb53f0f272e81cc3f2749ba9dfdbe61eefd137d4bd7d",
+      "bytes": 17121,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/pulse_lab.py",
+      "sha256": "456210caebb0e17c83dbd78aa4846c800f41db3ed97c70558750925e863ab35e",
+      "bytes": 9449,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/pulse_revision.py",
+      "sha256": "8c8c13db6443e8d09b6b47db0138520ee09febe7a1d4117a482d14f595d53550",
+      "bytes": 5075,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/single_page_gate.py",
+      "sha256": "3f65c902856e2bcee10df1585d6d7c942ff7a493afaa2a21a8d99de0e1426ddc",
+      "bytes": 10576,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/transfer.py",
+      "sha256": "9bb7e791cf71b22572906f7a11b509dc1db4da01382267ebd03da94690e16ff5",
+      "bytes": 18559,
+      "present": true
+    },
+    {
+      "group": "gate_modules",
+      "path": "contest/BoardCraft/tools/width_trial.py",
+      "sha256": "e7cf6b46e1ef362ff9591f278e7a60e05c234d4fdc112ba5dc92f5e89ad286b8",
+      "bytes": 3424,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/PCB_STAGE_FINAL.json",
+      "sha256": "c5b3d9414fdf176f19b8cf61d35b2d914ed0ff971d3812fbcbfa0d0799a702c2",
+      "bytes": 46878,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/engineering-review.json",
+      "sha256": "be21d5d4fbc17b33c3c5b7159ca10256cfe66a703d4a26521821965c62571bb5",
+      "bytes": 8223,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/pcb/PCB1.epcb2",
+      "sha256": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "bytes": 1079547,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2218-p1-1-preflight-closure/preflight_closure.json",
+      "sha256": "b9e1402c6295b564fc2a389de1b5d6e4ffecad3484342f81b58846467bbc4905",
+      "bytes": 21778,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/equivalence-v2.json",
+      "sha256": "b95112c539b73744326943855e3c111fe4325b60383b7bec7c17e1c051e1b93e",
+      "bytes": 10287,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/c1b_official_curves.json",
+      "sha256": "2355c651517d9b7d0d2620e215af999f390ea81a76ebacfc1ad5ec73f4c50ccd",
+      "bytes": 15876,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/batch1_inputs_manifest.json",
+      "sha256": "a0cedd90c3d063bb0d7c4706dbd8ec8d34efdd956c2a3e2b58b6081a6e2b230b",
+      "bytes": 5279,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/ATTESTATION_GUIDE.md",
+      "sha256": "5b4131b15073a86cea52476e94b436ccc515775736906c46e8e7ffe4777617fb",
+      "bytes": 6309,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/U1/HRO_TYPE-C-3-1-M-17_hroparts.pdf",
+      "sha256": "a0596b55eb62ae0ae0d24c077d11e7e51a4a60b6e20179eb5e8fd59eafbd4a8d",
+      "bytes": 190779,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/U1/attestation.json",
+      "sha256": "edb5aacf0b85f1039c4a9fd91f6d4a22d1d2fbce008675961ba5d0b3d9b62a1f",
+      "bytes": 211,
+      "present": true
+    },
+    {
+      "group": "evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/preflight.json",
+      "sha256": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+      "bytes": 22526,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "AGENTS.md",
+      "sha256": "3b2517220a5e7fae18b61d153ddb8ed0d4d666670dbb7dc1e86c760ebeda7316",
+      "bytes": 5065,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/standards/PCB_LAYOUT_ROUTING.md",
+      "sha256": "cc8c0d180360d6043a3c216a18d457e620ca9b624aeb5de366c2085e76470c61",
+      "bytes": 46364,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/standards/PCB_RULE_PROFILE.md",
+      "sha256": "0351f7de69dde6b141a93c0bd60e421f6c514a2a8955259b36c3f6f8a1cdb658",
+      "bytes": 16315,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/notes/PCB_LAYOUT_RULES_RESEARCH_20261028.md",
+      "sha256": "1ed2dbe3f0a0fa6311704cb6a3c9fed6497fbd8b2e6aa6e770173d4e050edd42",
+      "bytes": 11804,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/WORKFLOW.md",
+      "sha256": "a43a141a7963adfca99eaa8252b2ae8939842948ddfa1721f5052606207b37c8",
+      "bytes": 15300,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/PROJECT_TEMPLATE/PCB_REVIEW.md",
+      "sha256": "a0c0b2aeab41078261de1ed18137eeccb5019ad8d61719db4834709dd23a3a43",
+      "bytes": 11122,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/PROJECT_TEMPLATE/DESIGN_RULES.md",
+      "sha256": "a706e3b10f4e8e3f1be929b17ee5f05c475b1b3ffdd2961ad0917822c49aca5c",
+      "bytes": 6197,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/standards/PCB_STAGE_REVIEW.md",
+      "sha256": "7320d562aab5c9239d25c0c2b277e429867731fe68f2f0da1cb3bef2fab43e58",
+      "bytes": 8432,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/standards/HARDWARE_DESIGN_WORKFLOW.md",
+      "sha256": "dbb015d29c4d60e00c06d10d49783cd6f29a9c9ac2846299f24a1556e231c1cc",
+      "bytes": 6030,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/PROJECT_TEMPLATE/DESIGN_EVIDENCE.md",
+      "sha256": "3502e352d5842bf0518de10a20c98f266741215fca2d61b771ab38859bca1282",
+      "bytes": 2509,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "engineering/standards/HARDWARE_RULE_ROUTING.md",
+      "sha256": "2f5bfb2f0182cd44340ca1d76ccaba507b41285a8bc78bc7187a870257dee3f4",
+      "bytes": 3022,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "contest/BoardCraft/tests/test_check_v09_review.py",
+      "sha256": "56ea92d6caa53e4a9139fe101f0d4e0ccd292fce037969f0acf7fe9c134a95df",
+      "bytes": 11221,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2218-p1-1-preflight-closure/offline_recheck.json",
+      "sha256": "7e0a6f41311a499cbfe760a9c53e8420d1baf1fd699ba7a8faa1102d9d85f4ea",
+      "bytes": 4072,
+      "present": true
+    },
+    {
+      "group": "rule_gate_deps",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2218-p1-1-preflight-closure/external_sources.json",
+      "sha256": "416f487db9ea827564608ada283c29629899f0540f9e1912b54dab123362c9bb",
+      "bytes": 3349,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/pcb/PCB1.epcb2",
+      "sha256": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+      "bytes": 1079458,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/intent.json",
+      "sha256": "585d344f68383baefee344dcbe3dc8b38824b06bdfd9e88f3e6766bb186e7f34",
+      "bytes": 2544,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/purchase.csv",
+      "sha256": "2463747fbd9fd4896a00423df80feff5c7ed0af0089dd73fd27027752d0351cc",
+      "bytes": 2487,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/after-pour.epcb2",
+      "sha256": "0257fb02ac4f7d25aec09c42c59965419560d53f098f8b299b6a572affe751b8",
+      "bytes": 1045889,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/after-pour.json",
+      "sha256": "660dbea9d0504cd4be763a899f8aa517b965be82aa9dd72dfcc81bd91a96e783",
+      "bytes": 710,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/before-reopen.json",
+      "sha256": "1a10aa1f4b2b5bbca930381a812782fec2d3ca0761cd26ed5e3011294f565783",
+      "bytes": 288,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/before-teardrops.epcb2",
+      "sha256": "dfc0e41b878c6d1320f2064966d18d2fa833a18cd27c31f87b728f9b0899540f",
+      "bytes": 1063347,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/cam.json",
+      "sha256": "6c06f3eaa38b919a8faad951891ac88cd20dc9941fdd057bfae2c1e76425b339",
+      "bytes": 1971,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/copper.json",
+      "sha256": "1dba913b8d0a83eeefacbd7bfce90ade92265510274569d6b2ff24a315bb9a2c",
+      "bytes": 31585,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407",
+      "bytes": 35,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/first_pass.json",
+      "sha256": "db30d0ef61c67684c93d586cb6b2bd8af88d17439f6389810c169482636b1486",
+      "bytes": 13324,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/format0.json",
+      "sha256": "b88abef5d356360a831793a58a6e67519eb0d670719b78205d7b17c03f83b8d4",
+      "bytes": 10275,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/format1.json",
+      "sha256": "11088a01dc88cfc23ad0e2a2c7d7b20d7393582e5b2e00dddf3eed2ef358b5bf",
+      "bytes": 10159,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/gate.json",
+      "sha256": "7ca6347ee2874cea8302052e7fda06562c375013d0e83b4a5648b6e0d861f610",
+      "bytes": 430,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/geometry.json",
+      "sha256": "ed298fd95ad0352fa4cddc88f145f7f81a0ce1793f9b8fae2b02cabc192a2bbf",
+      "bytes": 49749,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/gif-check.json",
+      "sha256": "cc14a84b078b4ba3485aee064712523b1cd72f2673d459b16a38e07f71d37af8",
+      "bytes": 4134,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/inventory.json",
+      "sha256": "db23c757a270817fb8f5915a106a55c80f2f507afb77485c4b61e2973c9b0748",
+      "bytes": 10085,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/live-cli.json",
+      "sha256": "b145fc592c7c27736d01ee7125ad749728b72dab5a172bf203044b015c20356b",
+      "bytes": 13764,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/names.json",
+      "sha256": "66966989bfc855d842200e422ca3c97e65d98f3bf417c9c95eb70c2cc209adc3",
+      "bytes": 226,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/native-rules.json",
+      "sha256": "1f65ae7e031ab6be0e2966c5fe6c594096eed9a00d7b9092b4e891a55637ad47",
+      "bytes": 29571,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/patterns.json",
+      "sha256": "45dbb1ec9edf3e62d52e261713df691f377753ea668368730a5251cbac814c4e",
+      "bytes": 11135,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/pcb.json",
+      "sha256": "7f0f79682c2b2f509926a058088d8fc163ac23f88e91b6eff2223a3a227b32a8",
+      "bytes": 11869,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/pcb.png",
+      "sha256": "c9b9712f97cae4878c75322f2dbf3e9a6d468b128b7c273a27a3d53e2a65bf15",
+      "bytes": 187403,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/pin-check.json",
+      "sha256": "25f52f38c98bef922e2cdbddaf892dd776f31925ba4a8317d3490e97bf719c3e",
+      "bytes": 454,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/project-gate.json",
+      "sha256": "66c64e1efcb958ad19653ea5e2facb7b2f3b69d4a9fcb4b49c5030ecd6aeba6e",
+      "bytes": 8110,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/reopened.json",
+      "sha256": "9b26bf16a95f997aac9bd83380a16c05a94623a75d0d8932255db5f09760332d",
+      "bytes": 1296,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/rules.json",
+      "sha256": "681b9c9a6b527f366c81116ea20052746997f791895bbb757772626858239f91",
+      "bytes": 4033,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/schematic.json",
+      "sha256": "d92b968ce95337ab23a79bbe83b26a96636a5b58871db115e6620a7532bbbcba",
+      "bytes": 5905,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/schematic.png",
+      "sha256": "71f93e42d9b506db0a4910943142000acd6d99540996794735ff57db214654b5",
+      "bytes": 153592,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/stage-final.json",
+      "sha256": "5ae902ab04c55c304f4af6959629d65eb743dbdbd5204824c0aaad34ba3952a6",
+      "bytes": 44796,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/stage-inventory.json",
+      "sha256": "e1f8dab637fb8b7034e8dd5525527437d87676c3ef0eb8a724c35e9a257f7884",
+      "bytes": 1423,
+      "present": true
+    },
+    {
+      "group": "contract_evidence",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/stage-layout.json",
+      "sha256": "a7943f61f6bd2731599e2a9a6a7f3b213479dc4eb387db66584f966c31191d6d",
+      "bytes": 29813,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/provenance.json",
+      "sha256": "143d3c0fbf67641698a0df2e8c9474d49e16a2a3ee90816b977f1a6b0dc4d868",
+      "bytes": 20572,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/profiles/electrical-parts.json",
+      "sha256": "c09faebaac48cb8d9799154bb8f9a68c44ea09ec4a34ece2a7335d640ca55c84",
+      "bytes": 5647,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/profiles/contest-examples.json",
+      "sha256": "e02caea21286d50209e76e3638ffd0629c974103f73b72c5984cdffc255f1433",
+      "bytes": 5942,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/quality.json",
+      "sha256": "8b3472f34f8b5f0890a25cecc2bb621451700c26b76f8560a70ca8594158b89b",
+      "bytes": 1134418,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/quality-cli.json",
+      "sha256": "86b940ae632f0b4e51221e185c869510c8e1b20f8c3a1a27f694c69302fd3f00",
+      "bytes": 58655,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/quality-gate.json",
+      "sha256": "3c9b318325b28caa8e36c3e69e189e74c35481766b8724af0806d022011a8aa8",
+      "bytes": 863,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/transfer-width.json",
+      "sha256": "30985849ce6075d2b291b0c6b65745ecaaa8a78c3e7a0e838bdc783c4fde80a5",
+      "bytes": 41221,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-suite-cli.json",
+      "sha256": "de36ed6536ad220be7b863455b19b36aa023efc0b4f4e180e65f43578bcb3c6b",
+      "bytes": 58655,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-suite.json",
+      "sha256": "1197b4027f4a3d13abc9134671fb10012f9ff8ed0fb488aadfcd050597566e05",
+      "bytes": 315908,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-suite-gate.json",
+      "sha256": "2e329f680fb6fbbcf4b5323ea4990d477e449d840462f88ad93aa7ee78c7f713",
+      "bytes": 863,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/tools/quality-view.html",
+      "sha256": "0fdeaa49ce580ae912b6114b27ae0e23dd974efe4e0f12a31842d28d4341513e",
+      "bytes": 17213,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/tools/electrical-view.html",
+      "sha256": "491bd099718275733c46e966d55cc9d86f7a7ea09200edd4a3d51ef471272038",
+      "bytes": 15668,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/quality.html",
+      "sha256": "6801cb83ed386b55598bfd7d40cd32b08b81c3e9175252e8d5b0abc1d5d060b9",
+      "bytes": 758783,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/electrical-suite.html",
+      "sha256": "c92e57ca79718fdc5b3411409c331fe91e17e0d1c2d12bbb9b651ecbd50b4b58",
+      "bytes": 144329,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/profiles/b-abls.json",
+      "sha256": "695a235d828c22fb10bfe9409eac4929ef55cf080547bb18d62f00a9710db108",
+      "bytes": 508,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/profiles/b-demo-loads.json",
+      "sha256": "e0119259ee91637f3fa1cb99caf3967cbea80e8d2d3a5b6af2b7216fdcaae578",
+      "bytes": 26,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/profiles/b-electrical.json",
+      "sha256": "fcd68e153e33d60318019cf1e7389abb921e4ffbc3557184aaf2b1315ef9a8dc",
+      "bytes": 3118,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/profiles/catalog.json",
+      "sha256": "9273c19137882980dd34f146e06ddb611ef696a5ee3a972259d3564c3738c5c5",
+      "bytes": 3820,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/profiles/pulse-land-patterns.json",
+      "sha256": "ca9b770b8049078a3a7d069704a51e0f591c1d66ffb615b2088876473c605f8c",
+      "bytes": 4091,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/profiles/rule_check_map.json",
+      "sha256": "425ceeb4b5cf119f1a058e31826676b52fa40bae9fb7d85ac4f71559b82c604e",
+      "bytes": 27541,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/contest-audit/README.md",
+      "sha256": "0de9d59e35d53b2a1e29e9df930a791016d37fbe6cea1ee70ba3b2d726fc3064",
+      "bytes": 3556,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/contest-audit/results.json",
+      "sha256": "0e110502703c9923e86fbc97cb5c3eb8d12d6ec911523d5e12c866c93d7fabf8",
+      "bytes": 54972,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/DESIGN_EVIDENCE.md",
+      "sha256": "5b595bb33b0feabca1b59593ab3a574bf5b92d853536da4a9b6e696ac2417083",
+      "bytes": 6766,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261224-2310-p1-2-a2-topology-reachability/README.md",
+      "sha256": "08d6b74febb0ec89fcddfd161a397ebeccff4f35edd378d3fd763540d2a637ab",
+      "bytes": 5765,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261224-2310-p1-2-a2-topology-reachability/topology_probes.json",
+      "sha256": "397e65d6d763830e924490eaece48bfab9a0bac44beb94813395eb756f7860c1",
+      "bytes": 3951,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261224-2310-p1-2-a2-topology-reachability/topology_reachability.json",
+      "sha256": "09caea3ecd241fa805dc43e2e1e06333d8aabe5197738eb4be6ac2f34980dde9",
+      "bytes": 21690,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261224-2310-p1-2-a2-topology-reachability/topology_reachability.py",
+      "sha256": "d36e42aa355db27892a1e0e82ca45df6e3ea050605d4e0f05ea0d732f5f057dd",
+      "bytes": 29508,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261224-2310-p1-2-a2-topology-reachability/verdict.json",
+      "sha256": "82b4c76d25054516e57c8de41cb29b9036c0b060eb5d6d3162a52e9399138551",
+      "bytes": 532,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0845-p1-2-a2-gap-intervals/gap_interval_probes.json",
+      "sha256": "d26dc6fe9acccb1d6a21f2b7347425d92384bac57a66e7a6bbad7016308907a6",
+      "bytes": 2576,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0845-p1-2-a2-gap-intervals/gap_intervals.json",
+      "sha256": "88ef8df31bd4446e862ed053b2b71235125fcdfc9d3b6b07b9a6a7ccfe4f2ebc",
+      "bytes": 11668,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0845-p1-2-a2-gap-intervals/gap_intervals.py",
+      "sha256": "30777e1a479ae40320e5d23cdb9655a302ee8a4334ae81e415c0d050844f8820",
+      "bytes": 19977,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0845-p1-2-a2-gap-intervals/README.md",
+      "sha256": "54a79aabd764d5962387bf292a05f593fd35bfb65348a40301d3056a205e155f",
+      "bytes": 5482,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0845-p1-2-a2-gap-intervals/verdict.json",
+      "sha256": "d5b3215dce4f64e2ea9af78980540857eb21c5bb1a9524ef260a16b480b57dd3",
+      "bytes": 1489,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0910-p1-2-stitching-sensitivity/README.md",
+      "sha256": "8d87b427f60dbb4cb9a7a070b0d4a12a6f9b1e959cf6b375cd3bb7811c32c163",
+      "bytes": 6028,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0910-p1-2-stitching-sensitivity/sensitivity_probes.json",
+      "sha256": "b8cbd44a5245f1797efccab89fa74166a1199498a03deaa0bb667a100e78e6a2",
+      "bytes": 3332,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0910-p1-2-stitching-sensitivity/stitching_sensitivity.json",
+      "sha256": "5133db2d2848f041268f8ff8fc7565eed9872a355af65ccfcc8b7f9ee52db210",
+      "bytes": 16937,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0910-p1-2-stitching-sensitivity/stitching_sensitivity.py",
+      "sha256": "6991a134e1bf80029fdcb1ae69ac5fc5149b5069ebbc1e08a545b9ea41355ff9",
+      "bytes": 21446,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-0910-p1-2-stitching-sensitivity/verdict.json",
+      "sha256": "19aba731a5260b49c9c229a4a8fef991bcb94414058437b6b4fb6b96671caecb",
+      "bytes": 1346,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1042-p1-2-candidate-distance-ranking/candidate_ranking.json",
+      "sha256": "f81c5777dbf6b94445952546b3e0ec4392d24dd691e7625363d72e18ec05f000",
+      "bytes": 107580,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1042-p1-2-candidate-distance-ranking/CANDIDATE_RANKING.md",
+      "sha256": "a52c29fffebb00e767f598bb4afaba0b40caf7ca781906fa28a0eb045d8c6323",
+      "bytes": 24947,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1042-p1-2-candidate-distance-ranking/distance_ranking.py",
+      "sha256": "a7fe6eb2b6deaf25cc98270158f0433539b48297a6d2b39a6d6a1ec88cc890d1",
+      "bytes": 22599,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1042-p1-2-candidate-distance-ranking/ranking_probes.json",
+      "sha256": "4231e4fccf9d96e105d0cab041ca180734f7b5b37292deb58b0f56aade51299e",
+      "bytes": 3628,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1042-p1-2-candidate-distance-ranking/README.md",
+      "sha256": "b144dc62376d47e02ece77e4d520c6a84a38c0b7199e96f7b99be2148f0be581",
+      "bytes": 3646,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1042-p1-2-candidate-distance-ranking/verdict.json",
+      "sha256": "1aa6cafa3d9b29fda5dd575051e746462fff85bccc6f9bcda73ca9713c7a9d85",
+      "bytes": 3402,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1120-p1-2-a2-return-geometry-diagnosis/a2_return_geometry_diagnosis.json",
+      "sha256": "3a8cd3c60c23c82b26f48091f7eea1cf771bc9ee085bd184aa48e875a6250be0",
+      "bytes": 17896,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1120-p1-2-a2-return-geometry-diagnosis/A2_RETURN_GEOMETRY_DIAGNOSIS.md",
+      "sha256": "05b20a1d1cf9e26226906ce95208737b9c831829db863139056f8a6d0d282bfb",
+      "bytes": 7825,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1120-p1-2-a2-return-geometry-diagnosis/diagnosis.py",
+      "sha256": "7cf9fdc15201fea5c2266e057d78d78e4b3b13dd2489e1c487613e8a6050e0d8",
+      "bytes": 34320,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1120-p1-2-a2-return-geometry-diagnosis/diagnosis_probes.json",
+      "sha256": "6b6acf2641425eb74ef2be64d710af5544c188874178d4b75ead0cd17d485934",
+      "bytes": 3241,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1120-p1-2-a2-return-geometry-diagnosis/README.md",
+      "sha256": "42379cf7168342afe188ff7fd734e3b7ad0feb3e8f2baecbdd1a6c6b0d79bd93",
+      "bytes": 3904,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1120-p1-2-a2-return-geometry-diagnosis/verdict.json",
+      "sha256": "65b3c9606dc145674c155dd931787464ff2ee8065dc873e08e2f412b03d52326",
+      "bytes": 1466,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1300-p1-2-a2-candidate-placement-feasibility/CANDIDATE_PLACEMENT_FEASIBILITY.md",
+      "sha256": "6799bc15700e349018da71e247d52ef59c2f73bb1a0f093d6102bc7b54601d76",
+      "bytes": 6557,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1300-p1-2-a2-candidate-placement-feasibility/placement_feasibility.json",
+      "sha256": "2c524b8eb519679236186767af7f7209d1c3c168a87e4ca353f283cf9501c7e3",
+      "bytes": 606014,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1300-p1-2-a2-candidate-placement-feasibility/placement_feasibility.py",
+      "sha256": "117d77bd03dcffa41fdd383008fe93aa253edba7fabcbcbd7f025c1538a80a78",
+      "bytes": 33626,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1300-p1-2-a2-candidate-placement-feasibility/placement_probes.json",
+      "sha256": "56883ec06c648837a021a1452cd2b19b0e1151434b0a440d4619b5fa336303f4",
+      "bytes": 2936,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1300-p1-2-a2-candidate-placement-feasibility/README.md",
+      "sha256": "b13d65410470139804bad8ca2db231312b323b014305d7ce0575e291a6440575",
+      "bytes": 3084,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261225-1300-p1-2-a2-candidate-placement-feasibility/verdict.json",
+      "sha256": "ca50d8170303551e88a28fcc0fa5ae1333d7089315ecbe6acc7189f6497620fc",
+      "bytes": 1963,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261226-1010-fab-capability-dfm-rules/dfm_probes.json",
+      "sha256": "e4bb4739b46d0725db29d36183cdb4df642ed6c44a831b77b79f80e30cdc06c7",
+      "bytes": 2751,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261226-1010-fab-capability-dfm-rules/dfm_rules_check.json",
+      "sha256": "ad95a704eb32997bbf6b60b8486f5289b03e101ab88f0bef91dda0a4e6a234fd",
+      "bytes": 9201,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261226-1010-fab-capability-dfm-rules/DFM_RULES_CHECK.md",
+      "sha256": "91dce533d53f2745e5471a16f6446abbc1c6f3414b8807bf05d626bff7ad2739",
+      "bytes": 2370,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261226-1010-fab-capability-dfm-rules/dfm_rules_check.py",
+      "sha256": "c458408d39a182735ba73ebe1c304b871e94051b62ba711cd855923565537808",
+      "bytes": 20644,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261226-1010-fab-capability-dfm-rules/fab_capability_rules.json",
+      "sha256": "3140aee5f104ab3ec6618d37df2807c3ab04a757768f151df59c403cde0568f7",
+      "bytes": 4541,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261226-1010-fab-capability-dfm-rules/README.md",
+      "sha256": "0371c329d54bac0b9b9e172e8a27dd787faaf32487cfe4713cd31a68e37cd062",
+      "bytes": 3910,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/20261226-1010-fab-capability-dfm-rules/verdict.json",
+      "sha256": "d201eae0ffc508e0c95911b77dbd91f29bc2b69a661eef795add442cd4c4767b",
+      "bytes": 686,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/dev/README.md",
+      "sha256": "46a5d2a2d34bc0727730f87178e666d89ecb0eac45c8e84848327161ba73d629",
+      "bytes": 2337,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-planes/BoardCraft_B_Codex.GBL",
+      "sha256": "e02121282d0a487d44379bf4ab68a8f55661584cd0a87b55e4cfa9cbdb3ec0be",
+      "bytes": 11747,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-planes/BoardCraft_B_Codex.json",
+      "sha256": "cf8e38f1c2d3ec16acff6c8f0f5d2b4f6aea7a24fa756c2c204d271edd2759ab",
+      "bytes": 9344,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-planes/BoardCraft_B_R2.GBL",
+      "sha256": "15336576f702922adb6c8d25735c5fa879d421ff08ea0efd97067c4f45c02d33",
+      "bytes": 13747,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-planes/BoardCraft_B_R2.json",
+      "sha256": "a6bd0bca9ffe69a221a295b9042aa3fe6c1fce14c03be8e84a9cd87f1db16ef6",
+      "bytes": 10434,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-planes/BoardCraft_F_Pulse.GBL",
+      "sha256": "c4d575a9bbf5c5166b20ed2a5c2b3510d203195dba84f3621f9ceb437859536c",
+      "bytes": 37310,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-planes/BoardCraft_F_Pulse.json",
+      "sha256": "a3c35532073b6a8a110bbfd4113b9286fbe2055ad5ed614e7718a18312cde9d3",
+      "bytes": 13209,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-planes/BoardCraft_F_Pulse_R2.GBL",
+      "sha256": "9cf0e9beecb2d2fbdca8b8229d765265563a36b4c0e813b76409943d6e57f0d4",
+      "bytes": 37488,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/electrical-planes/BoardCraft_F_Pulse_R2.json",
+      "sha256": "924f2040dbf8464edd6b3704d719ab63ec6407ef57e10a9cafcf72b164c67aa7",
+      "bytes": 13215,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/schematic_before.png",
+      "sha256": "00aff738efb77f6d3485995be747eef297944388a8e9fd0cba8a65fd651c6b6a",
+      "bytes": 250315,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/schematic_canvas.png",
+      "sha256": "07f850ec1c9e486a3b50e1f989eb560de3d1faa53d3a41597cb2f4ce52b5a7b6",
+      "bytes": 369890,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/schematic_cli_raw.png",
+      "sha256": "157d070a8f19fffe675bfcb8fd591b857aeae7785f1c09e51ec210886454d5c7",
+      "bytes": 227079,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/SCHEMATIC_REVIEW.md",
+      "sha256": "23e37eac4c22d25bc1265f8b3584fec35b75f30eb8aa420df48a3d8ab086e8c3",
+      "bytes": 7432,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/evidence/transfer-cli.json",
+      "sha256": "caa8d6b943ed53d9326424324355053090b910d8af77c09d5a02858af24d6f11",
+      "bytes": 12884,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/app.js",
+      "sha256": "41ddf1b08cd37c5b169bf97855b45a0efc8dd7584701640b071455402f1a9ca2",
+      "bytes": 18586,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/b-electrical-data.js",
+      "sha256": "6b0a31b623d3f5446ac2e58e1adc186fe9c470e2c06c76a974fd650aaea97df7",
+      "bytes": 21319,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/b-electrical.gif",
+      "sha256": "eb01f795790e3eaee1d9cc6bc957cf3dec8142aaf9d8eed2f60f49bd12142c2a",
+      "bytes": 556830,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/b-electrical.html",
+      "sha256": "9a152e1fd29f52e2a536e9d1ea70a155911e112dc6e2b47e2684835524d4dc96",
+      "bytes": 4324,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/b-electrical.js",
+      "sha256": "59d3855e78f2149c255be30c33653f5e89dbd6cb4d45d5a1b690c2f13e7fe152",
+      "bytes": 6955,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/b-electrical.png",
+      "sha256": "35c6d39d63db499751f343ac073089f106edbc10af358878fac2bea574c979cc",
+      "bytes": 231889,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/b-return-neck.png",
+      "sha256": "67f5bb1a04f9797eb1797ed10cba8a7b1bee40fe81df8fa42ee82bc750dbbee5",
+      "bytes": 114188,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/b-revision.html",
+      "sha256": "2727e6e7064cb0a97eb8d6f01b1b35d3b6b70d126d8bb13412586704d452c9e4",
+      "bytes": 6654,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/data.js",
+      "sha256": "bef1290ec6ed1c54ed068e11e3c3be1efc93269d66459c03199fab7da7a08c87",
+      "bytes": 162730,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/electrical-suite.gif",
+      "sha256": "b9dab9e9d25c7f650fb6513fbc2f8612ec19b46243be5e837bd387532d4ce5e4",
+      "bytes": 503404,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/index.html",
+      "sha256": "d386e12b9691171d79486b8addc025fac98f7f159f911e7697555e34ab558d3b",
+      "bytes": 3300,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/lab-data.js",
+      "sha256": "2951b4f009dc8629837a2804c89ecfd273c11868632b441ab3b2787e8d8c6741",
+      "bytes": 5115,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/lab.css",
+      "sha256": "7bb0f07e17af568501ef3e6f5194276b31bf87f1c641dc38dc300ab2da9aa1c8",
+      "bytes": 5419,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/lab.html",
+      "sha256": "a4e0c0068edafc928ee38feec310acf595a5bfbd78cdb7f91c566fced5971a69",
+      "bytes": 2721,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/lab.js",
+      "sha256": "5c0764c30c3428178dc990e245ff76807870245d4b2e7805fc44d24e638b593f",
+      "bytes": 13601,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/lab.png",
+      "sha256": "0da7e889a9999e0c7e3efe5c116e62f13687579aa6cf4611945636bc075a75b3",
+      "bytes": 103731,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/preview.png",
+      "sha256": "be7b149d567901c08ef714b0eb016cb809684a8ade649c5f106ae8aae8201954",
+      "bytes": 267446,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/projects.html",
+      "sha256": "5bb5a0b7caa4666f5dc86c7841898f9b9fd4c66c60baa8257e5f53e617b91360",
+      "bytes": 5558,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/pulse.js",
+      "sha256": "0a6579c254507b0fda67462da347e9be5f293aa4ea1f4e849febb2a527098f75",
+      "bytes": 10093,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/quality.gif",
+      "sha256": "5b532dd60d76a85ee223cd7dbef7441b71fb34e727e035bbe9f583a28a43c14b",
+      "bytes": 474653,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/revisions.png",
+      "sha256": "9396480de791024e5a1751f1feebe3502f1bc1938c76e56a7270a4a7351c3e10",
+      "bytes": 137461,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/style.css",
+      "sha256": "1da9c09c26d09dfe67664fbcad18f3892c568dc5ba392681f53f46f7b6ceab39",
+      "bytes": 11247,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/transfer-data.js",
+      "sha256": "c94b4959e999280393889588d3afd5664efc8c7770cba36fc9ddf4722b2eaedd",
+      "bytes": 14940,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/transfer.css",
+      "sha256": "ae5c63bba97e2ab9a29bf78d17e67fae8a50c1fe6a991344ad81b9f2eba6ec2d",
+      "bytes": 2641,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/transfer.html",
+      "sha256": "da8d33bc28e886b1fcfe28b477cb3bbecaa35a0da10cf9c77503f8f3bd1b1a1a",
+      "bytes": 2211,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/transfer.js",
+      "sha256": "9ff9ced48066f1a1362925a4a226988ed4882fcf2fe21d0be2023b7eff5becad",
+      "bytes": 8166,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/review/transfer.png",
+      "sha256": "7b4b22afd176646d6ef9acd04915b8577892251eae3a9ef8279712da8109e6a1",
+      "bytes": 97828,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/cert-exam-rules.md",
+      "sha256": "b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7",
+      "bytes": 10901,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/design-workflow.md",
+      "sha256": "e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c",
+      "bytes": 1242,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/differential-crystal.md",
+      "sha256": "85d5e1ff1e2dbf83b606934d54e3ca58cb4e81c40d6e4b293497d14aeff2d00d",
+      "bytes": 1072,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/easyeda-schematic.md",
+      "sha256": "3141344ad0431308d929fbd58aae85806218f46914401f2025ca24b1f896eaa3",
+      "bytes": 1125,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/eda-cli-driving.md",
+      "sha256": "f8514219c5dcdebe5b54b51df92a582c83380333524b3d2518951ceb3fc20dd3",
+      "bytes": 3830,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/evidence-loop.md",
+      "sha256": "dd4d99b68637ca6b210cabb27a15b0c91e039aa55932d3dc84bd4bd66c07475f",
+      "bytes": 2717,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/layout-manufacturing.md",
+      "sha256": "9c13eb2ab948cea50301a5e3a50dd726b3e9c81d779bc4737b3e8e78f5e651d9",
+      "bytes": 1206,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/mcp-tooling.md",
+      "sha256": "7b499d3e5021c06d5e8e68ec34c3873b746aae3755941eb141e2589ffbd5c2e2",
+      "bytes": 445,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/pcb-fpc.md",
+      "sha256": "5945dd9072c320ffd5d2a1d16307167c83810cb90a9a87d9d5ab7ba168980fb2",
+      "bytes": 398,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/pcb-rf.md",
+      "sha256": "36b0a1baa31bcb22a6c49d4d9631032c3807d2a53d2ec31caf360259b2719cd6",
+      "bytes": 381,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/pcb-silkscreen.md",
+      "sha256": "e830bb502baac13538e4412f6c1d9b05e43cfb22d3ca6ca7712fe5ce4894d92f",
+      "bytes": 618,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/pcb-stage-review.md",
+      "sha256": "abe6ab4baee4c67d8047da97360eaf16cef437fa7f2a2fe3594bde8584d49b10",
+      "bytes": 1266,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/power-ground.md",
+      "sha256": "e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3",
+      "bytes": 10093,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/schematic-examples.md",
+      "sha256": "45d763b1657a9ad3e9d419532df21727e0c8ee1f9e09acb5c7c6be633a932d59",
+      "bytes": 550,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/schematic-style.md",
+      "sha256": "3642dfb176ec7dcf012ef239a6ee74ce82a084bafb0289b884d11b7376db60a8",
+      "bytes": 14579,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/sources.md",
+      "sha256": "594fcee3452e04320dfb9723ba1875153047b3cce3bb2f54934d1d343c9fe3f0",
+      "bytes": 9530,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/task-routing-lite.md",
+      "sha256": "23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf",
+      "bytes": 2542,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/task-routing.md",
+      "sha256": "5a4d653647fd08e42fcc52cdd6a79577178553db3cd5744e3cf832137ccb3622",
+      "bytes": 2876,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/references/verification.md",
+      "sha256": "b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331",
+      "bytes": 6653,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/BoardCraft_F_Pulse_R2.eprj3",
+      "sha256": "31d93d1b838568bc9c244a301ac0bbac9007fcca738928225899a87f2b8e3963",
+      "bytes": 2364,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/sch/Main/Main.ecfg",
+      "sha256": "06207cec5ebc6767a17ef738e2e5b8831a1f09fc0c98f4335a5b953da4aeaa9d",
+      "bytes": 304,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/sch/Main/P1.esch2",
+      "sha256": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48",
+      "bytes": 840020,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/bom.json",
+      "sha256": "1ef2799d60a8d9518aa6078ace4d7d38342ec4438a5cfa303b0e0b02ed19d47e",
+      "bytes": 6445,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/DESIGN.md",
+      "sha256": "19140d48e580ba1c311e5e98bfe1055fbbfe18b1cd3f3a31ec727a65cd4a7151",
+      "bytes": 6714,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407",
+      "bytes": 35,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/gate.json",
+      "sha256": "099efe3e5db94a2a9ff675bb730243afe2c14aa9c3ab06727890aade0341adbd",
+      "bytes": 430,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/geometry.json",
+      "sha256": "b35b9204b38c1a3db002eb586d960c5736699034b952347b79ae438174f31ea3",
+      "bytes": 49749,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/inventory.json",
+      "sha256": "84655b44c18a02dc528744b2f6b79822312ac26f3cafa6d52dac9fd11dd10521",
+      "bytes": 10108,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/layout.epcb2",
+      "sha256": "9aa64ce9d7261d575f105b402b0d46dbb63070b40a32d2e01134e713afb659d7",
+      "bytes": 952481,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/names.json",
+      "sha256": "66966989bfc855d842200e422ca3c97e65d98f3bf417c9c95eb70c2cc209adc3",
+      "bytes": 226,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/pcb.json",
+      "sha256": "a02989dcccf34cd1156b8ff24eff41c955d8f4388dea38fa3f0e0ec57a0e0c8f",
+      "bytes": 236282,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/pcb.png",
+      "sha256": "5b4a73a7294f22bdefce0651f4346884377c5ad0fe60cda7653f3d3be48eac48",
+      "bytes": 156152,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/pin-check.json",
+      "sha256": "25f52f38c98bef922e2cdbddaf892dd776f31925ba4a8317d3490e97bf719c3e",
+      "bytes": 454,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/rules.json",
+      "sha256": "12075d45cf85b45d7b6da35357754ef6ad6c109ace62f05cecdd502739f0b526",
+      "bytes": 4035,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/schematic.json",
+      "sha256": "d92b968ce95337ab23a79bbe83b26a96636a5b58871db115e6620a7532bbbcba",
+      "bytes": 5905,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/schematic.png",
+      "sha256": "71f93e42d9b506db0a4910943142000acd6d99540996794735ff57db214654b5",
+      "bytes": 153592,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/stage-inventory.json",
+      "sha256": "e1f8dab637fb8b7034e8dd5525527437d87676c3ef0eb8a724c35e9a257f7884",
+      "bytes": 1423,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/F_ALL.gif",
+      "sha256": "c4cb80f5f6a8edee3abeca7e3eb932ed94a04e7c0fdd9209cc88448c9af27793",
+      "bytes": 5409081,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/F_PCB.gif",
+      "sha256": "ee016cbedce99f55461c84323dc106a8967547cdf0d05e3038e9a0cfc0b6f5b1",
+      "bytes": 1980217,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/F_SCH.gif",
+      "sha256": "2740d20b5aa051edfecd278627b148f6ff99ae4ca211dc9bef461e2350213bfa",
+      "bytes": 3439657,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/00.png",
+      "sha256": "f582d4b778dce22ac1059c747b0a04b97d716c9e27d42f188c779aad430918d9",
+      "bytes": 66064,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/01.png",
+      "sha256": "9a89244d3aba8aa58a5a5add43a898ff71fac7aa31de883ea0f0df2f97ed4dcd",
+      "bytes": 79001,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/02.png",
+      "sha256": "780f8146bd591e1c831682a7154f012b6dc03ea045be8002b226a626ec222078",
+      "bytes": 88395,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/03.png",
+      "sha256": "8a6cdf671664f5da12e30408f5ce7e9694f9ae0b0a0c9cb2a203af55a30a24b8",
+      "bytes": 121482,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/04.png",
+      "sha256": "1f9120370b3edd2325d1d69c3f2f22a4c08c5d1e0a2c2a257a77815ba1a4840c",
+      "bytes": 133215,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/05.png",
+      "sha256": "bbf145573266ba99b0ed6adaa3f564a649f2f1672cc3f00c6efaaaf0482d5c68",
+      "bytes": 137265,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/06.png",
+      "sha256": "930e3a4e24e8da4ef42c8fb8e7f19053c56e50f5fc3ecb167abb99bc39534c01",
+      "bytes": 140562,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/07.png",
+      "sha256": "f089f580bb0fa53c6d5d11c8383b25af36ae3cf537146732f4eacc0bcb1db63a",
+      "bytes": 144135,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/08.png",
+      "sha256": "498c32615a5a33d5f9cbaf00991bba21b20d20c5e76342db5f0d6961053c9844",
+      "bytes": 147058,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/09.png",
+      "sha256": "e496b15056b0ae44c7bc287d7a76a9893983e33f0f1024610d310b87a95e291b",
+      "bytes": 149845,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/10.png",
+      "sha256": "71f93e42d9b506db0a4910943142000acd6d99540996794735ff57db214654b5",
+      "bytes": 153592,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/11.png",
+      "sha256": "e5aba47cfc99ddca9b5b0b8f2f904cf3e6fcafabbf50e2c1d122f197a1e8bf8e",
+      "bytes": 34493,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/12.png",
+      "sha256": "5b21dd2fbbf6c1c63e02bf8eb9796f980b8b606cfa3258bcf9e4b87a4979f51c",
+      "bytes": 60891,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/13.png",
+      "sha256": "b566a41a21e692ec49045560c0a5b3cdff46e42295f12b0e594f789efdbc4ead",
+      "bytes": 74338,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/14.png",
+      "sha256": "a3f954ff5d025e75700b7adc5d40bf97c1e5b03bcc2c14d079c71f606b3a8493",
+      "bytes": 109481,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/15.png",
+      "sha256": "26ff4a01f06070914c87ff804fae16a72b3d82ad7223e94f7bf78907e9c9b2f5",
+      "bytes": 145392,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/16.png",
+      "sha256": "a7e2290ff7b79953e94a84bc26fa954eb929fce2562afa7b9caa884e75303edc",
+      "bytes": 144574,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/17.png",
+      "sha256": "30511f47fcd212246e700881d7e80ccd1aeab54ceea6cadf6cf2f7b0e921f083",
+      "bytes": 142509,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/18.png",
+      "sha256": "0fad9b886b7d7642df49c6894ad81547ff4e31a9bd610f661b0d071690429993",
+      "bytes": 138976,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/19.png",
+      "sha256": "4988990c56705273b8a6c0be14d7e8152fcd26e4574cf0bedf54115e6800a2cc",
+      "bytes": 132779,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/20.png",
+      "sha256": "43a7faf8c0220f651076d8c8b77a1c83a64e48b99142a375eab16037eab204a2",
+      "bytes": 131230,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/21.png",
+      "sha256": "906136e42cf0b2f9ababbb562776f4853d991bf326af396bc464d0b25313314d",
+      "bytes": 133729,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/22.png",
+      "sha256": "0795f7be6dd3591d433bd3ca60db65151adc4d570de27b5e011e4580bafde888",
+      "bytes": 187469,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/gif_frames/manifest.json",
+      "sha256": "761f7d1f658b6ce9e71b1ee485d281cc96f32bf370be751366abeca6882cf7d6",
+      "bytes": 12355,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/PREFLIGHT.md",
+      "sha256": "e4299b6aee82042845e6f444a7aff030437b1bf4fbaf7fa3de381c80d05a5686",
+      "bytes": 2416,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/Pulse_R2_Review.zip",
+      "sha256": "8ee208519c2fbc238fa3b2dc273461078ca0d4ff324f76be29bb3fbb1959db0d",
+      "bytes": 215073,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/README.md",
+      "sha256": "15157057a35a67292f1a21684a25dbc1391e9f95db2e78b58741ff53908a3ea3",
+      "bytes": 3971,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/REVIEW.md",
+      "sha256": "c02d99f6316ef2aae7a0f62fdf3e17f003b4cb26bd4614c6e78d98b1a80bdd96",
+      "bytes": 2870,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/BoardCraft_F_Pulse/BoardCraft_F_Pulse.eprj3",
+      "sha256": "308eda3ae675bc15b7e051dfce5473c8693074d52738a0528686b4f4ab80624d",
+      "bytes": 2369,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/BoardCraft_F_Pulse/pcb/PCB1.epcb2",
+      "sha256": "c322bb1a0946d7ae8be82153a350653db2f28f8702db486fe32f7a4c33c33b8e",
+      "bytes": 1079096,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/BoardCraft_F_Pulse/sch/Main/Main.ecfg",
+      "sha256": "c9fde5c4a7d749ad88cc63a7c0bb95f4a079b53f5cd28a37d85831a288150f27",
+      "bytes": 300,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/BoardCraft_F_Pulse/sch/Main/P1.esch2",
+      "sha256": "361c9094d461ff7d539220eb0277a7c96ad5303631c4fc554f67b8724e467c00",
+      "bytes": 840943,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/bom.json",
+      "sha256": "1ef2799d60a8d9518aa6078ace4d7d38342ec4438a5cfa303b0e0b02ed19d47e",
+      "bytes": 6445,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/DESIGN.md",
+      "sha256": "a24b38e60835d7cd3c4942825f62593b93271983d264920483deca88b4b9ac41",
+      "bytes": 5121,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/before-reopen.json",
+      "sha256": "fd82b1213c4f9226087b1e6978f2fea0e6069e789267e489e07b4df908e1d734",
+      "bytes": 288,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/before-teardrops.epcb2",
+      "sha256": "04689dd41648171f0d8677d67370e5eb7932c0f1f39c7baef49a51fd724328fe",
+      "bytes": 1061334,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/cam.json",
+      "sha256": "41488bd703a248ef45c9cce1fa8fe094079565c9a44e00be445df50de5db84d0",
+      "bytes": 1971,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/copper.json",
+      "sha256": "04d2c97b5d6b86c7b86dad871f5b4c72c1ed3e85fcc9e50dd3e740180afcaf52",
+      "bytes": 31585,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407",
+      "bytes": 35,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/first_pass.json",
+      "sha256": "10036f6039970b884dd8dc195052fa78a3fd7da6f952d8e475b44aa85f086aab",
+      "bytes": 13324,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/format0.json",
+      "sha256": "f34a5790711b102dee6bafdde8aa0a15bd06271d1085475205845d121e832c11",
+      "bytes": 10269,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/format1.json",
+      "sha256": "718365a9e63261c010ef2a224271168462931f8be3d4239376d41509a9949d3a",
+      "bytes": 10153,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/gate.json",
+      "sha256": "3c5e419bd77fd462a828c82388e1bd141fe7e89cbd6979d5390a7c7c7a09c025",
+      "bytes": 427,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/geometry.json",
+      "sha256": "bb3385f97aa499a1dbea9b98a956e0c74c330fe96952fab2af98deb9814e33ad",
+      "bytes": 49738,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/gif-check.json",
+      "sha256": "3e483e5cc35779f92a0120bea7fc9ebba5be2c091d0983a13dacdf8cfa822d06",
+      "bytes": 4134,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/inventory.json",
+      "sha256": "bfa8e336af36abb4809990c18e2ddcbe977da7c4a6de452f6553e03e06f136d2",
+      "bytes": 10082,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407",
+      "bytes": 35,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/gate.json",
+      "sha256": "8f6216a78717fafe63c70e9ea4ee6619911194ec4cf7e5cd72e559ca916f1ab5",
+      "bytes": 427,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/geometry.json",
+      "sha256": "26f3ee7207be9cbed96ab917a056297069b67904364577e3070828c5d63d532f",
+      "bytes": 49738,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/inventory.json",
+      "sha256": "b0ae049b8c6d801558052b9fb06af7c5afd2a0cf37aafa04854e1d818e7bfbb5",
+      "bytes": 10105,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/layout.epcb2",
+      "sha256": "b545a465463a3aa774d0bffb333b7e3d7fbb29973f2d786a33da3ae4fdf3616d",
+      "bytes": 949544,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/names.json",
+      "sha256": "66966989bfc855d842200e422ca3c97e65d98f3bf417c9c95eb70c2cc209adc3",
+      "bytes": 226,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/pcb.json",
+      "sha256": "4e956f89020230868cedfbace81e81ff7215255b22dbbc2924e9330d30035efc",
+      "bytes": 235968,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/pcb.png",
+      "sha256": "ac252b511a1a140e11a31162cccd65d2b07aab124d2b3ca74b5145a2096d79d4",
+      "bytes": 97044,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/pin-check.json",
+      "sha256": "25f52f38c98bef922e2cdbddaf892dd776f31925ba4a8317d3490e97bf719c3e",
+      "bytes": 454,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/rules.json",
+      "sha256": "b94dc6d82661d78f74061c8061cbb3a8fda31bb89b08ea1ef12946572de8c27a",
+      "bytes": 4032,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/schematic.json",
+      "sha256": "d92b968ce95337ab23a79bbe83b26a96636a5b58871db115e6620a7532bbbcba",
+      "bytes": 5905,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/schematic.png",
+      "sha256": "96571ae6687ab72043a3c011f5b5d3176fc5719a1d7642752958691b2c8fa3d4",
+      "bytes": 153615,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/layout/stage-inventory.json",
+      "sha256": "e1f8dab637fb8b7034e8dd5525527437d87676c3ef0eb8a724c35e9a257f7884",
+      "bytes": 1423,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/live-cli.json",
+      "sha256": "fa723506bc3fcd0a10121f02b41fad57fbc84f0f9db74c358fd29409ca4094cb",
+      "bytes": 13761,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/names.json",
+      "sha256": "66966989bfc855d842200e422ca3c97e65d98f3bf417c9c95eb70c2cc209adc3",
+      "bytes": 226,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/native-rules.json",
+      "sha256": "1f65ae7e031ab6be0e2966c5fe6c594096eed9a00d7b9092b4e891a55637ad47",
+      "bytes": 29571,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/pcb.json",
+      "sha256": "7f0f79682c2b2f509926a058088d8fc163ac23f88e91b6eff2223a3a227b32a8",
+      "bytes": 11869,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/pcb.png",
+      "sha256": "8370e24dff807bfea1175f7ec53c243b44cced771fdc16e423254c40c20fd0bb",
+      "bytes": 188108,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/pin-check.json",
+      "sha256": "25f52f38c98bef922e2cdbddaf892dd776f31925ba4a8317d3490e97bf719c3e",
+      "bytes": 454,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/preflight.json",
+      "sha256": "f4fb66d43c9f804320fbcd306af6809423027aba36883a38fafe7bff333839a1",
+      "bytes": 10463,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/project-gate.json",
+      "sha256": "33b600ffd0e81fb4339f92fc31243d397e50db94c8c997444e68514b2841d3e8",
+      "bytes": 8104,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/reopened.json",
+      "sha256": "d3bc92860218c95d20c8cecf3af4e0a7a48a5d7ff2dd02a8cf8e0c8906e3f421",
+      "bytes": 1296,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/rules.json",
+      "sha256": "06b330706d318d28c5ca96d915c6140d7f9ca0eb5c3000decdcbb9bed787e941",
+      "bytes": 4030,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/schematic.json",
+      "sha256": "d92b968ce95337ab23a79bbe83b26a96636a5b58871db115e6620a7532bbbcba",
+      "bytes": 5905,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/schematic.png",
+      "sha256": "96571ae6687ab72043a3c011f5b5d3176fc5719a1d7642752958691b2c8fa3d4",
+      "bytes": 153615,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/stage-final.json",
+      "sha256": "f110dd52f706f9aca932834b6f14bf0ae4ecc50e579dad0e7262cbf0537af9cc",
+      "bytes": 44345,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/stage-inventory.json",
+      "sha256": "e1f8dab637fb8b7034e8dd5525527437d87676c3ef0eb8a724c35e9a257f7884",
+      "bytes": 1423,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/evidence/stage-layout.json",
+      "sha256": "686e4e7cc59f5bf2943c9a7fb54618412eebd763f044015586ef190c7cc5534d",
+      "bytes": 29810,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/F_ALL.gif",
+      "sha256": "be984b894b8eeb452184edfa96f5911234fa30df33ee5ea655e6846764c68470",
+      "bytes": 5391213,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/F_PCB.gif",
+      "sha256": "90a47488bf4a7a80fe6db9895146115781bfedfeca45efc34053c115737f1abd",
+      "bytes": 1963327,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/F_SCH.gif",
+      "sha256": "3a8687e618f052c843c170a4d9cdd1a94726fb5d7f555e357229b9322ba92fd1",
+      "bytes": 3430166,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/firmware/build.py",
+      "sha256": "c67cf2e88be6fb847d59b94b38638443dad0e75159443f9afd6e120d3cfaf883",
+      "bytes": 1598,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/firmware/flash.ld",
+      "sha256": "821dbccea6c93c9c7c1745f8aa510b9f77a44ba2a4932e435ea5bf35badf6176",
+      "bytes": 356,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/firmware/pulse.c",
+      "sha256": "38e9a27740e924dfe6932af10f851ceecde6809cf9c5987489323e31c8303d03",
+      "bytes": 3955,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/00.png",
+      "sha256": "ddb11e3cf0d599b7e8d53ec99d38a1d19132cf488dba6c30eb16dce2c2b15dda",
+      "bytes": 66080,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/01.png",
+      "sha256": "7a67ec7e3e431d1d6b326ddec5940a40b4d109c916bca457a40e3a3ba0f3c427",
+      "bytes": 79014,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/02.png",
+      "sha256": "cd38ad2515de9887a43dc3fa09dc17b2ff2dc74f3782a4f16cd02776e9751814",
+      "bytes": 88404,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/03.png",
+      "sha256": "fd12e36a1f379a37e039b508734fac19a7d95c4f8bfb98f77f9feec7fa39091e",
+      "bytes": 121484,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/04.png",
+      "sha256": "0f83ae6284a7fbc405ff89be49ffab148e3ccb053db886bf9cdd6c4e03ffdd4f",
+      "bytes": 133237,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/05.png",
+      "sha256": "a2bcd9e319ee922f286ad4182672047d97097679fdd55dd9070a5f3d727feae2",
+      "bytes": 137275,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/06.png",
+      "sha256": "7008c265c81d394a6d5da90fccc55c6d757ce7d70f99883ad89f0345123bf983",
+      "bytes": 140580,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/07.png",
+      "sha256": "6d2eaae8b1f7ec20e8a22c9d853a4a4982791a4006a354ef834590efc17e0dac",
+      "bytes": 144166,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/08.png",
+      "sha256": "de3481b0161f925f8324a17b577f041113ab82cd8f92de85d381638cdc529208",
+      "bytes": 147127,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/09.png",
+      "sha256": "54cdad223a3a7beab54e78ac75ae4578160d63a7d032ac7c34941816a3259b6b",
+      "bytes": 149882,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/10.png",
+      "sha256": "96571ae6687ab72043a3c011f5b5d3176fc5719a1d7642752958691b2c8fa3d4",
+      "bytes": 153615,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/11.png",
+      "sha256": "e5aba47cfc99ddca9b5b0b8f2f904cf3e6fcafabbf50e2c1d122f197a1e8bf8e",
+      "bytes": 34493,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/12.png",
+      "sha256": "2231bea602f6b2156675a196ce527126d149f059ffc004f7640984c0fa3b6aab",
+      "bytes": 60258,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/13.png",
+      "sha256": "a6cccf3853b16c1dd0a3b8d0fa9ce173adcd514100d07908aa4be59fb65ea92c",
+      "bytes": 74155,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/14.png",
+      "sha256": "96079f1a11155a715b05b1d9755c40fa27dd4944d9eda6fda39c92dd6c112fe9",
+      "bytes": 108874,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/15.png",
+      "sha256": "7e5febfac08735f23ef7487a2f74749218593fad55a359375df55b9b90ed9b54",
+      "bytes": 145038,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/16.png",
+      "sha256": "092653153dec751f80568fb297da8b1d69fea13516813f51a0c300db93c1c7a0",
+      "bytes": 142761,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/17.png",
+      "sha256": "a51116852390bfa21d7f6944d1543600d2b72d84dfc8e61c4079a63b122f6eaf",
+      "bytes": 141943,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/18.png",
+      "sha256": "282d0c6da2405291852d61518274a4c72c348efc257732aac38b9157a36f4015",
+      "bytes": 138799,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/19.png",
+      "sha256": "5ea9cb58260ca3bb0b553b91fa46b98610ec5183a18330fe95bfa88afad61b3b",
+      "bytes": 133359,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/20.png",
+      "sha256": "6c06b0d64ca2ad003d80d0ed68eeb9c4da1e2b0416060c7621c36c499bf4ba9e",
+      "bytes": 131991,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/21.png",
+      "sha256": "b246a0e16a50422e3e3638d75f6de7166e2c70dc0dfe17b25c517f840c4365d0",
+      "bytes": 134230,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/22.png",
+      "sha256": "8370e24dff807bfea1175f7ec53c243b44cced771fdc16e423254c40c20fd0bb",
+      "bytes": 188108,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/gif_frames/manifest.json",
+      "sha256": "f2398a3c8b96ab0b79291de5f838219daa572870941a4fa7657b5e2c26d395a3",
+      "bytes": 12355,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/intent.json",
+      "sha256": "8b4fe63a78441e594c514665126ef34743eb59fdd8822f646a499fde403d7a7e",
+      "bytes": 2544,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/PREFLIGHT.md",
+      "sha256": "9d7e1bc908c4a63848c3e71a5f31d6806f2fb430890132f83f93ea0a8a455cdb",
+      "bytes": 4628,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/Pulse_R1_Review.zip",
+      "sha256": "e9fab824dc618b9f528a32b979ed155c013df84fe8cffeebea6ade7a6f07c0f8",
+      "bytes": 215429,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/README.md",
+      "sha256": "1b488aebd863e2c0e47fb6a73487341aae05f1e629f4c0dec64131f3edd51ff2",
+      "bytes": 4996,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/F_Pulse/REVIEW.md",
+      "sha256": "689db1c22f99c90ab9e43f5546c0be3b303cb3884b5210d06a6802ea86304380",
+      "bytes": 4244,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/before-reopen.json",
+      "sha256": "0cee5473479805f371f8e6861d452a3ddcb597cdc7c80e0462ff7c86babe859b",
+      "bytes": 520,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/contact.png",
+      "sha256": "4c1eba1b78e12ffe59e1f660b827ce77539db1cff99775cf6a31681d4f6c4edf",
+      "bytes": 47426,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407",
+      "bytes": 35,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/first_pass.json",
+      "sha256": "227f7fc68d72ccd8ab3304adba0f62e0ee01a22d2e4aafdc7909a7d50f97778a",
+      "bytes": 1966,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/format0.json",
+      "sha256": "4e8841463cd266f8ffbc3babe5443a67ef01e321692b8a78e0c9ef2d312ecc26",
+      "bytes": 5616,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/format1.json",
+      "sha256": "1ef285e1bc37374181dbeb156fa2f5e73a4db3f9785e645139877e7764853a90",
+      "bytes": 5181,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/gate.json",
+      "sha256": "228cce46a115fba96f51dd4b4a44f513f2a99c711734d14264ed83c9f539bd53",
+      "bytes": 816,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/geometry.json",
+      "sha256": "1b7353a75c1ff3d34dc953cfa0debf7df6ee234c1ec0852b8391d2286fa11884",
+      "bytes": 3327,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/gif-check.json",
+      "sha256": "37343afcb9f243148c7e4f9f2d0c115ce24fae27f69c8fd4d15e8c70b69272f7",
+      "bytes": 3230,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/inventory.json",
+      "sha256": "cddaad90ea639abfb524656672f232736ba279586b979f1a3655b03df8bed6ee",
+      "bytes": 4653,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/names.json",
+      "sha256": "2bdb605ff760f67464dc75c9c193b400a7d31c676285a7a1cd711b4ab5326da9",
+      "bytes": 222,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/native-rules.json",
+      "sha256": "f95ba1974f5c51b6b5a0f93dab624dda777d3aad2b499522cce16674f65954f0",
+      "bytes": 19179,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/nets.csv",
+      "sha256": "740079084ef801971381ddab8561f6dd9ab2831c2ba82ebcdf053ba3b0dd409d",
+      "bytes": 295,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/pcb.json",
+      "sha256": "0fe3dbd04e8629cd83ded2e306a4e2f48f301d31e590873f6f19d84e9206d0c1",
+      "bytes": 1615,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/pcb.png",
+      "sha256": "8826fc7e9d605b8d296fbc05a229477d46323ddef35dc067e19535daf68f2219",
+      "bytes": 53574,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/pre_rework.zip",
+      "sha256": "ea0287bfbdbad1cd2f804eb62ad311814caa367791333ee66eeb49feedec1bb2",
+      "bytes": 71232,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/preview.png",
+      "sha256": "3e16f840d8eac448f7fec3cd15f91f0329b0a43426cfd9dab930d3609b40cd74",
+      "bytes": 95653,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/reopened.json",
+      "sha256": "70fb934b0b6e7d140f4ddb598bcaa638ff58b812de5880a95f142a0b00e645fa",
+      "bytes": 1808,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/rules.json",
+      "sha256": "26cac3a35421b4dd9ab38cde0d5e54f6066537c1e385dbc90f54aba1c4b07b33",
+      "bytes": 13078,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/schematic.json",
+      "sha256": "1faa9df843e126b51392801dbbaaa27a5268c5231b21ee745e0b08530f2399fa",
+      "bytes": 1020,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/schematic.png",
+      "sha256": "4934756335fded75315ff0d2231563e77cf423c9e68c18a5b364b1fd82e3ec9d",
+      "bytes": 88131,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/signal-review.json",
+      "sha256": "c6b7eb27dc4db169c6561998dac02fcec83839f06c5991ad5e927ce1d4a7a38c",
+      "bytes": 266,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/stage-final-result.json",
+      "sha256": "981337e7f8e71597e8d1abfbb6969a886717d4b3af7f7349642350e028a30093",
+      "bytes": 910,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/stage-final.json",
+      "sha256": "dd8279e426dff3bfeaad630cf4289ce9897eb4df3c9f6ad721eda1679dd87060",
+      "bytes": 9541,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/stage-inventory.json",
+      "sha256": "6ff9b9b0fedb391ceae48d72118b4b9f7ec199da14591d8a3e1c6aa8ea1b19a2",
+      "bytes": 146,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/stage-layout-result.json",
+      "sha256": "5b93002fe73ef1e1cf12f5967f8259147549df6101199d83f2e061d160cc9c0c",
+      "bytes": 608,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/stage-layout.json",
+      "sha256": "5a5a67ceec21be6643d2331378b1d7aa331ee36b19acec69cc2a39804d290e0b",
+      "bytes": 6568,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/summary.json",
+      "sha256": "e2f723eedf9b57e59729ca592a688b45bba36b7101e530633f8c521ce3d600cc",
+      "bytes": 2671,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/evidence/workbuddy.json",
+      "sha256": "2dc2d9a7543a197b0c45c1bc73afda75c4563afd4c684920fb97cae793e9e408",
+      "bytes": 2142,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/before-reopen.json",
+      "sha256": "4805533c6a68dea68fb87679dbb1143118e7bad3754300bb7ea2f9bbf1361a12",
+      "bytes": 1376,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/diff.json",
+      "sha256": "e4c27a7a6ce191eb247c4bd58c2e5121a8c47dbb858837462b1be421a4b0c407",
+      "bytes": 35,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/first_pass.json",
+      "sha256": "4c33cd0244cfae64754fc4761b738235ebd0179710060518a70dea26d243fe85",
+      "bytes": 8072,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/format0.json",
+      "sha256": "95bce16487722cfe37c70b2d8690e595ed04a5844478b3f72b84d2a6bb1abb17",
+      "bytes": 8738,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/format1.json",
+      "sha256": "b3fb6ae551211cde2c1450dd6262769f990d8f941fec23210f5acab0e5807e81",
+      "bytes": 8094,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/gate.json",
+      "sha256": "1d4b9ef18c13d78517487872b7ffba044697748029731871807981b491b41af9",
+      "bytes": 816,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/geometry.json",
+      "sha256": "c26ea26ae1169f56017f983727bd8cd0438c6f8bf0d9619642c26724e10803d7",
+      "bytes": 35956,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/gif-check.json",
+      "sha256": "79e041f93662dc1475eac3081f9c494a039e9797e4030997c0191bdba71dae52",
+      "bytes": 4134,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/inventory.json",
+      "sha256": "b6dbbec9efb2fd71baef2791477a1cce7ee2ff826106b3371346c8fd1bb0a893",
+      "bytes": 12480,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/layout.json",
+      "sha256": "d65356b3ae669d29cef0bd25b5943ccde857fdfd773a22afb650e485a92bb78c",
+      "bytes": 23212,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/names.json",
+      "sha256": "847136b77b2c7459a8c683d566bbd469df8e83c80cd5361fe9a0414997589c76",
+      "bytes": 224,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/native-rules.json",
+      "sha256": "750810c445e6dd25f474036e6e4d7a5e5bd959c05d833b444f23c4c01ed5b0c2",
+      "bytes": 25191,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/nets.csv",
+      "sha256": "c41676f2fe451120e3d0dfafae6a4189adad4e8cdd52bc707a1c34c47c4b1cd3",
+      "bytes": 1015,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/pcb.json",
+      "sha256": "40d44e3e12d980c71bb8af13e7134c4908ce9597ac0390e99740fb527f5bb9dd",
+      "bytes": 7109,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/pcb.png",
+      "sha256": "ecd54f8efab27888c07de20a69bdf024c9d06aaa9208b4566d8a2ea94c648a60",
+      "bytes": 100793,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/pre_bevel.zip",
+      "sha256": "26908f9fb34b0c0b0ee7a0802561968a59c49470be00241d57571ff199e1ca0d",
+      "bytes": 382477,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/pre_rework.zip",
+      "sha256": "e7e434699beb154507b1c78e39afa93c80a4e06a21f39f1cca64dca60a92e6c3",
+      "bytes": 157916,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/pre_wide.zip",
+      "sha256": "c44f62ddb3321994f78cb7dfd8325c170ce7638c002008e30800d4619ee57a12",
+      "bytes": 392475,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/reopened.json",
+      "sha256": "eecafe922f367ff0d4e78d41bdf5410dd44a90119a326b25709652e67ed2330f",
+      "bytes": 3672,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/route.log",
+      "sha256": "fddc2c1f0b2e5414a576b66d2a96abceb4f8a2bafa0c39193650a896642a71a2",
+      "bytes": 103,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/router.in",
+      "sha256": "3444fd436f169c48bf4fcaccc2930af471056c9acccf33855aee5740616ebc80",
+      "bytes": 4737,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/routes.txt",
+      "sha256": "91a902e26799eeca7ba35df3cd57285101fed4600b1ca7a41fac8cbedb7e6d13",
+      "bytes": 4555,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/rules.json",
+      "sha256": "b9e41403dcd4d3be81aa65d50b72e2b0b99228cec8eac18c43b8a4a530a463d8",
+      "bytes": 16233,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/schematic.json",
+      "sha256": "1ba528cbd988e0a21fec96e1aa7364029ab8b1eca002572816a42cb642f00d7c",
+      "bytes": 4615,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/schematic.png",
+      "sha256": "a6d7d0a59b347cb5d4f77ff057c529150062d8ae91f7b70343957fa847cc624c",
+      "bytes": 117942,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/signal-review.json",
+      "sha256": "25e41f30fa0ac2360bdb2e188d9fb869a4d395964caebf890b93551e80091e6e",
+      "bytes": 2525,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/stage-final-result.json",
+      "sha256": "4e7ccf393d50a561ffcda631b4a2c3fe41f0d0db67e5aea8bdc22f849a53258a",
+      "bytes": 1905,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/stage-final.json",
+      "sha256": "f13116a9914bfdf02e33df8d922f32c5318e74d05a22d42b87892ccf8a2749a7",
+      "bytes": 16632,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/stage-inventory.json",
+      "sha256": "d5f8f9e390ed399edebe62c2623a88bdad2f929bdfea9113e8766ece43511a41",
+      "bytes": 502,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/stage-layout-result.json",
+      "sha256": "44468916ffc15dd00157897a4f07dda92fd9e3f511822fbacce23f29a43254d5",
+      "bytes": 1527,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/stage-layout.json",
+      "sha256": "ce617f36d727db21a2bb404f50834c41f888f0c03bd55ee6be23ac930989515d",
+      "bytes": 13607,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/summary.json",
+      "sha256": "47ee20fd9d6d0454c855a74e3f8dc03da1547a94f2c2b57c5ce77b365e6d75f0",
+      "bytes": 9148,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/width.json",
+      "sha256": "c63398508d4a9defa52b6ced8c65bab60eda42d45a2e2738903a90eb48211074",
+      "bytes": 17349,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/evidence/workbuddy.json",
+      "sha256": "ebac20c1d26824e0347a224188a939fb51e13ebc3a451fd995c9abaf0b994936",
+      "bytes": 5704,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/before-teardrops.epcb2",
+      "sha256": "8c2dced87ddc2195ea11da85c377bb63fc780d2c36943b05e94d0dbb4e75f51c",
+      "bytes": 787644,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/comparison.json",
+      "sha256": "008639bdf1b249b89ee2f20e11515ebff2a6b1eb7cf321e8ff0b6e11014381b1",
+      "bytes": 13653,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/electrical-cli.json",
+      "sha256": "c1926ff5fc2b8609657978387485318f78bb87eb4100cf934cf1deec0a73c90b",
+      "bytes": 11345,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/electrical-gate.json",
+      "sha256": "70902d6290d744e84dccfc6a38fac7303bd158769f4abc5ccc8c47586d1db31e",
+      "bytes": 465,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/electrical.json",
+      "sha256": "66316e9d3246c403685e029e5c29d62bfb325bba202926e54311b591e2150679",
+      "bytes": 44734,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/epcb2-format.json",
+      "sha256": "1f7669767846a25b493de9ce250e0b328c1662fdc7caaaea9740b7692b72d8b6",
+      "bytes": 8324,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/esch2-format.json",
+      "sha256": "47bff1c3dde1e1e1842a5e818b809529c8442e16a7a72f94b7530541f5f8788d",
+      "bytes": 8882,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/first_pass.json",
+      "sha256": "719284b6bb7da704ff7f19399f516d4ee0df9d9256117af0df301a6cb09c9f6e",
+      "bytes": 4659,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/gate.json",
+      "sha256": "619f2c5cf1566775091a5901413037f58dd421c4755ac62f010ce68ef91fc108",
+      "bytes": 804,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/inventory.json",
+      "sha256": "d7499b71b7e7b00a3e173f1d667efd476e2abf62f61c15f847154d0a7dc4a85e",
+      "bytes": 13246,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/names.json",
+      "sha256": "a77dcc140e0d4b25f32b0d8ef6e87929d2931a0aa533f104e3a44941e4c74104",
+      "bytes": 215,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/native-rules.json",
+      "sha256": "c48ad487b8e2f394762c9329cd1d978ecd112e6af9ab0c997256709adbbb81d3",
+      "bytes": 24341,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/pcb.json",
+      "sha256": "c7be63b4aa0803457ddeb3eb0df1f317f2ea41173d266f209a79d4f15e065ed6",
+      "bytes": 3807,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/pcb.png",
+      "sha256": "c0326906e04e2a287d11f4543cc464036b1f51844c907147b584254436b75d42",
+      "bytes": 111863,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/reopen-geometry.json",
+      "sha256": "ca5c8cb3debd1ab7b6007299cb031cd70b3efc4b570afb76ecc945ab0bdc923a",
+      "bytes": 143,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/reopen-session.json",
+      "sha256": "89967ebf265600a2e541aeea7b5b0d9a793dad21db23208e0d134017a05a01a7",
+      "bytes": 849,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/reopened.json",
+      "sha256": "7b157414fee8631ace6a17b56d54c23deb687f538e0ae9a181ab4337ee708b42",
+      "bytes": 4100,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/rules-final.json",
+      "sha256": "0497924bcabbd91acc9fe7547e38d19ae482fa9d02786346e8edc91d9ef08566",
+      "bytes": 4743,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/rules-schematic.json",
+      "sha256": "0624aeee82bef62a7fe70112965fd94fd7b7aa6e24f0b1c723bb977eb45ab41e",
+      "bytes": 4266,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/schematic.json",
+      "sha256": "11b00622121c482536dcdf17a4cb81a8f16d793b4500cb57c21bf781bfbe6249",
+      "bytes": 4883,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/schematic.png",
+      "sha256": "72f0e59ba53039b7ca7a301fb2b9ac06f96de7b928829cad44293ec0d48c4ab8",
+      "bytes": 134097,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/stage-final.json",
+      "sha256": "643eac4593ca0646a284ff4a38f32a117c825b9472c96135af55da0e6dcb4a75",
+      "bytes": 16536,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/stage-inventory.json",
+      "sha256": "25a8c071042376c310bfde8e4d0fea9e610487db6157918e1dfb3c4dea0d856d",
+      "bytes": 505,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/trial-pcb.json",
+      "sha256": "280bd2534bdecf361864186a95cac6983a4b18d77ae9cfa6bf80397010ce7271",
+      "bytes": 3807,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/trial-pcb.png",
+      "sha256": "9522ce9389216e34e7f090fbdca27e8db47514551985661b065a1b2c20563c5b",
+      "bytes": 109011,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/trial-reopened.json",
+      "sha256": "9146e1719124a91c9e232baf1d1e62df7afd17d3195489ffad4df4af214b28ec",
+      "bytes": 4100,
+      "present": true
+    },
+    {
+      "group": "check_data",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/evidence/trial.epcb2",
+      "sha256": "1566a9f0c526f39edcdf156e922859afabaac3e388f0f38d69a60a1e08503988",
+      "bytes": 794444,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/BoardCraft_A_Codex/BoardCraft_A_Codex.eprj3",
+      "sha256": "2f9b736390b941d43cd70195231c3fa9a5e825d6c249ddc951246527a2b7c07d",
+      "bytes": 2357,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/BoardCraft_A_Codex/sch/Main/Main.ecfg",
+      "sha256": "5bb6cdb5b9c5e782b77a7ac71d9318d6fdae86048ed07bd85c7aa7e6e5d37131",
+      "bytes": 280,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/BoardCraft_A_Codex/sch/Main/P1.esch2",
+      "sha256": "ea815c5b5e87c4bbcd556cc4fb9b966798700959708c21a7c3d4fbd7b9cfed89",
+      "bytes": 308819,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/repro_codex/BoardCraft_A_Codex/pcb/PCB1.epcb2",
+      "sha256": "27fc487576eef7fd990d50b8ebe5af5c09f16cf194036766303e7dae517caeeb",
+      "bytes": 243434,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/BoardCraft_LED_Rec_1797036661277.eprj3",
+      "sha256": "1e38ec29fd2480ed33258e8be3af484c3deccb885528e447ae54588f93457bf0",
+      "bytes": 2511,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/pcb/PCB1.epcb2",
+      "sha256": "2c0673c1c35593aa9cae15374ddb4d41decb96d2911c79dbbab09a12f150dbaf",
+      "bytes": 172283,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/板框修复前_20261212_1110/BoardCraft_LED_Rec_1797036661277.eprj3",
+      "sha256": "d05152c0c4dac758448745aa288a6f0990761273c68c05d0e3959bf21da4914e",
+      "bytes": 2986,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/板框修复后_20261212_1135/BoardCraft_LED_Rec_1797036661277.eprj3",
+      "sha256": "7ca1c68cfc5183c2c659e195cece4950993b1f630e13c9bba919d1c8d67eb359",
+      "bytes": 2986,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/重做前_20261212_0957/BoardCraft_LED_Rec_1797036661277/BoardCraft_LED_Rec_1797036661277.eprj3",
+      "sha256": "c99d95545efd58a7f32137bc62f866b290e29042ad1052046b2dc29c3f8c682d",
+      "bytes": 2986,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/重做前_20261212_0957/BoardCraft_LED_Rec_1797036661277/pcb/PCB1.epcb2",
+      "sha256": "2c0673c1c35593aa9cae15374ddb4d41decb96d2911c79dbbab09a12f150dbaf",
+      "bytes": 172283,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/重做后_20261212_1012/BoardCraft_LED_Rec_1797036661277/BoardCraft_LED_Rec_1797036661277.eprj3",
+      "sha256": "0ec1588014dc54304027d9d471e3b9cdbd8900d3cb1069f285f07c81dad34095",
+      "bytes": 3378,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/重做后_20261212_1012/BoardCraft_LED_Rec_1797036661277/pcb/PCB1.epcb2",
+      "sha256": "2c0673c1c35593aa9cae15374ddb4d41decb96d2911c79dbbab09a12f150dbaf",
+      "bytes": 172283,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/A_Button_LED/录制工程快照/重做后_最终_20261212_1040/BoardCraft_LED_Rec_1797036661277/BoardCraft_LED_Rec_1797036661277.eprj3",
+      "sha256": "a2f0adc03dfaae57ab38d072208a52070b85b65ea68f2b848f41dd4be9ac4011",
+      "bytes": 2986,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/BoardCraft_B_Codex.eprj3",
+      "sha256": "c211ae4957b27f6d463ff8c230d4b47e73e6dd2f72b36a77e9d4ace30baa6799",
+      "bytes": 2357,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/sch/Main/Main.ecfg",
+      "sha256": "b9d17794d7344a3524f8e2f2d10d380a23f1591bf57b187b5755b474f3feddbe",
+      "bytes": 300,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/sch/Main/P1.esch2",
+      "sha256": "dd543ff0e781e1fb1a590307390259aa49895f6f06abd0a63b8a49fb66d4e956",
+      "bytes": 690695,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/pcb/PCB1.epcb2",
+      "sha256": "327b79a2345dfe896bbc3a4457fe3bf50317d597ab91d6e2dd4d6d0693e9ca9e",
+      "bytes": 617284,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/录制工程快照/PCB迭代_布局v2_收敛_20261213_2210/BoardCraft_B_STM32_R1.eprj3",
+      "sha256": "e97678940f36081b82bb1a0c44c5b7a18204249dd6cc7657f3d27b7f1407054e",
+      "bytes": 2760,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/录制工程快照/PCB迭代_布局v2_收敛_20261213_2210/pcb/PCB1.epcb2",
+      "sha256": "78d5f568034bb5641081a19ec0ff51bf798eb79a7d1a12e8ffcf0846e9b721da",
+      "bytes": 521852,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/录制工程快照/PCB迭代_拉开U1_20261213_2150/BoardCraft_B_STM32_R1.eprj3",
+      "sha256": "b338ca5318138981dd333aa8cb90f0c80838c7a7641d42e74fcf7eda81f0d58c",
+      "bytes": 2760,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/录制工程快照/PCB迭代_拉开U1_20261213_2150/pcb/PCB1.epcb2",
+      "sha256": "f7893ccef6246e06c1e726ec5f61a22ea265e34521cad7b6c9756204544c4a9d",
+      "bytes": 545462,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/录制工程快照/PCB阶段_尝试_20261213_2122/BoardCraft_B_STM32_R1.eprj3",
+      "sha256": "dbaba337641168189f027f0595da02f3675885fe69bb7025370e926387a9b262",
+      "bytes": 2760,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/录制工程快照/PCB阶段_尝试_20261213_2122/pcb/PCB1.epcb2",
+      "sha256": "1eb17494272a2562f20c399106978d09bc2bd404853cbd90d45a20d294c1136f",
+      "bytes": 545166,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/录制工程快照/最终_20261213_2035/BoardCraft_B_STM32_R1.eprj3",
+      "sha256": "64b860753adcc5b9e72675ec60dc0f18464ae4b4d2b3b39bc47a8e32a1377c88",
+      "bytes": 2760,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_MinSys/录制工程快照/最终_20261213_2035/pcb/PCB1.epcb2",
+      "sha256": "da0e52537f79427988cf15cfcd0a2f98e3e525ef9cd5ee271ad836aee07691f1",
+      "bytes": 312,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/BoardCraft_B_R2/BoardCraft_B_R2.eprj3",
+      "sha256": "fd657cb297e1e59188195e4c848c2f6a4713d8adc01d6ca7efa2315715db3829",
+      "bytes": 2371,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/BoardCraft_B_R2/sch/Main/Main.ecfg",
+      "sha256": "3c8fa2d1caa249fdfbac758548c95369fc6e93f7d470b1af84b6c1e4f810a99c",
+      "bytes": 302,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/BoardCraft_B_R2/sch/Main/P1.esch2",
+      "sha256": "c6dbf8d6a6232db7c241d22a6f1bd03d4e61d5865fde1406d3c889fb0e48a68b",
+      "bytes": 765991,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/B_STM32_R2/BoardCraft_B_R2/pcb/PCB1.epcb2",
+      "sha256": "c70f131770f4a610e013a431ab8f1c846f1ecaecea4d4af8b6f275e8b7012b62",
+      "bytes": 798800,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/C_GD32_4Layer/repro_codex/BoardCraft_C_Codex/BoardCraft_C_Codex.eprj3",
+      "sha256": "fe42470833f7419eb46c36aae323459c29352049922ce9b3e3adeea23e089bb7",
+      "bytes": 2357,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/C_GD32_4Layer/repro_codex/BoardCraft_C_Codex/sch/Main/Main.ecfg",
+      "sha256": "c2ca2d44ae95ff7667f28b7c17c84986edeefdac19c2cb21addcb669b09b674c",
+      "bytes": 300,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/C_GD32_4Layer/repro_codex/BoardCraft_C_Codex/sch/Main/P1.esch2",
+      "sha256": "84a6ed20e3a37873e51910ccf775486279a667a27881502309eb300f62c8d103",
+      "bytes": 2372923,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/C_GD32_4Layer/repro_codex/BoardCraft_C_Codex/pcb/PCB1.epcb2",
+      "sha256": "8968a070702f9afa1f102c3323536030bd079be71d2713d18b1ee5c8f8c2ef96",
+      "bytes": 1456876,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/C_GD32_4Layer/repro_codex/evidence/inventory.json",
+      "sha256": "05ab1ba93b8560284d3b38f4e41b2915a4d29117aabdbcc35d0e7826b549d498",
+      "bytes": 30078,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/C_GD32_4Layer/repro_codex/evidence/stage-final.json",
+      "sha256": "1a9c8fc6335637f72d4399f99eb9fd1ad6a89b2119bd3d89f579346733e943da",
+      "bytes": 23429,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/BoardCraft_D_Codex/BoardCraft_D_Codex.eprj3",
+      "sha256": "7f0a64ba68b07ffb3363f65f3312d83c2e2ba9167bcfe088b26312b3361cad6c",
+      "bytes": 2385,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/BoardCraft_D_Codex/sch/Main/Main.ecfg",
+      "sha256": "8694c28bf63aca77d42bd1ae607d43906cc4993abfa2a41a9be7505780b71737",
+      "bytes": 280,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/BoardCraft_D_Codex/sch/Main/P1.esch2",
+      "sha256": "2835bb4e18c552ea5e1b05fef774eff1c0eab618e1684899aea8e62319d22c14",
+      "bytes": 2465074,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/BoardCraft_D_Codex/pcb/PCB1.epcb2",
+      "sha256": "ae2c30afc7974e71f7cd5a75d175c830b5a97a3923ef3a258931d553f2fad7c9",
+      "bytes": 1961878,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/evidence/inventory.json",
+      "sha256": "09fb0057bab3a46f6ae322348e7f383a63e3f7967bb46ca98a290c9383bbf030",
+      "bytes": 41776,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/evidence/stage-final.json",
+      "sha256": "74116a2101011516c3f2ecf17ba2734f3304590909a2886fc9090fcabfd5a94f",
+      "bytes": 34859,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/U6_GND/BoardCraft_D_U6_GND/BoardCraft_D_U6_GND.eprj3",
+      "sha256": "0aba19c38dd7969544dff807441bd7780021fe42d6a078431cd34ec094727f39",
+      "bytes": 2378,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/U6_GND/BoardCraft_D_U6_GND/sch/Main/Main.ecfg",
+      "sha256": "96740ccd6c25d9bee6c79e9424ddae4d0ccf15e3e895ac4ed7f899427f09f957",
+      "bytes": 280,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/U6_GND/BoardCraft_D_U6_GND/sch/Main/P1.esch2",
+      "sha256": "5f4cfce57b9ef9b8c0169ebb9dbbd616edff67498570a5bd8767f83e3de51106",
+      "bytes": 2465073,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/U6_GND/BoardCraft_D_U6_GND/pcb/PCB1.epcb2",
+      "sha256": "ea263724fc267252f39288fff7e6ad8a61e12acf04b9011d4c9a1afc3b40d4f8",
+      "bytes": 1962479,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/U6_GND/evidence/inventory.json",
+      "sha256": "2dda4d1e70fd93d60c261fecd8bc491fbcbc6277980e17280ceb24fb45072e0c",
+      "bytes": 41780,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/D_0_20mA/repro_codex/U6_GND/evidence/stage-final.json",
+      "sha256": "ab13ee81eeb8f1f0304a6514f46c7eafbde0fba06e514cc4aa0cb84cfa66630f",
+      "bytes": 34933,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/E_STM32G474RET6/repro_codex/BoardCraft_E_Codex/BoardCraft_E_Codex.eprj3",
+      "sha256": "4a1b3887621f289de369e7347fd691899d664ffcde7172bca09aeb9a3d64427f",
+      "bytes": 2357,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/E_STM32G474RET6/repro_codex/BoardCraft_E_Codex/sch/Main/Main.ecfg",
+      "sha256": "724ae4a266ab7f63fb9126bd2d776374d217533419ab877218805e685f278288",
+      "bytes": 300,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/E_STM32G474RET6/repro_codex/BoardCraft_E_Codex/sch/Main/P1.esch2",
+      "sha256": "fe7aeffbac22c4c18e67c8651562920696dabe3620d6bc55208c8d5379f732d5",
+      "bytes": 1788667,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/E_STM32G474RET6/repro_codex/BoardCraft_E_Codex/pcb/PCB1.epcb2",
+      "sha256": "e127348933d882fe335e1601146a1a2c4e27752475255c0ec7f336acb098d4c6",
+      "bytes": 1600959,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/E_STM32G474RET6/repro_codex/evidence/inventory.json",
+      "sha256": "742643a25faa105eed321bb55a7718b3c738cc89f001c44eb0c59c7e9cc3e118",
+      "bytes": 44427,
+      "present": true
+    },
+    {
+      "group": "native_projects",
+      "path": "contest/BoardCraft/examples/E_STM32G474RET6/repro_codex/evidence/stage-final.json",
+      "sha256": "133308528f1820948c7ce30119e4f242bdaf951e8d320ab795f2ddb7a346f588",
+      "bytes": 37884,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/stage-inventory.json",
+      "sha256": "70c03e155f2c7301e7fcda311ddb3a814fe650edd5502a69dae591c1d0c2b53c",
+      "bytes": 1425,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/geometry.json",
+      "sha256": "f4000eb35ef82d7809f6ffc99eeffebe0dddad78aa0c88544a5c82b396514647",
+      "bytes": 49751,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/copper.json",
+      "sha256": "fa3ef4104d4cfdc6b393948d68941d2a2c0ad022ee0fdf3c2504de7383036fed",
+      "bytes": 31586,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/inventory-export.json",
+      "sha256": "8449132ec2af7aabb9004ccc620c6803cdb25b6510127216a67524fceb96a68d",
+      "bytes": 2862,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/equivalence.json",
+      "sha256": "9aa7813bd1d598fc6357c232aa79f849dd1268a48cb83fca7dea64f4aa8a5f13",
+      "bytes": 2215,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/cli-evidence.json",
+      "sha256": "4a9d6e8828a8be0ef3b3b5bbb793183e2ef1eca612a54a9e75b5084ae0946853",
+      "bytes": 4943,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/evidence/rule-gate.json",
+      "sha256": "0ba1de564366ed88bb8cd2303de3c48afbad7363345443b88c4e359825f1c0ad",
+      "bytes": 444,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../../../contest/BoardCraft/examples/F_Pulse_R2/evidence/pin-check.json",
+      "sha256": "25f52f38c98bef922e2cdbddaf892dd776f31925ba4a8317d3490e97bf719c3e",
+      "bytes": 454,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../../../contest/BoardCraft/examples/F_Pulse_R2/DESIGN.md",
+      "sha256": "19140d48e580ba1c311e5e98bfe1055fbbfe18b1cd3f3a31ec727a65cd4a7151",
+      "bytes": 6714,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../../../contest/BoardCraft/examples/F_Pulse_R2/REVIEW.md",
+      "sha256": "c02d99f6316ef2aae7a0f62fdf3e17f003b4cb26bd4614c6e78d98b1a80bdd96",
+      "bytes": 2870,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../../../contest/BoardCraft/examples/F_Pulse_R2/PREFLIGHT.md",
+      "sha256": "e4299b6aee82042845e6f444a7aff030437b1bf4fbaf7fa3de381c80d05a5686",
+      "bytes": 2416,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/captures/B_first_pass_raw.json",
+      "sha256": "0229ac743f294e32ae14dc338bc2aea77415fe058bfe2cc52ca5600ef65ed046",
+      "bytes": 60778,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/captures/B_final.json",
+      "sha256": "23f820ae797b1a728147cdcd8c987a35d5bbf983794c6774cf5d17e64edb9abd",
+      "bytes": 61038,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/captures/B_reopen.json",
+      "sha256": "362d7f506ba19e76e3b4b1afeb33f4950419b3d95f6cea81c780e273669f1057",
+      "bytes": 335,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/captures/B_format.json",
+      "sha256": "0f0704b06fe2aac531fb05c47eec6fdf41207db3b2900d065a43cef0ce7ee83e",
+      "bytes": 5706,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/captures/B_gerber.json",
+      "sha256": "1340fbd19454a26bf84a06603651b5cd5f7661de8e3f31a4fd57cac130c78176",
+      "bytes": 15482,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/B_sealed.json",
+      "sha256": "2a0218a035f0a529ab1246b40541cfe3b89b18ccab034bb4cc4e4e45440544db",
+      "bytes": 175359,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/B_bound.json",
+      "sha256": "f1710070e689859e4c7be7d001dac4b2aab18e75cdd221cf42a6d255217c38ac",
+      "bytes": 188051,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/verdict.json",
+      "sha256": "9e707774535ae3d7edfc6e45266cee461612d013239326ef62067381742bafb2",
+      "bytes": 8617,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/gerber_consistency_B.json",
+      "sha256": "7ff472a743230af7f308194833ffe12a234288e484adb8582af73ab12c7f32b0",
+      "bytes": 1288,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-2020-ab-terminal/B-bottom.GBL",
+      "sha256": "c6486bb3dbddaa1bdb16d7ff6feec2713209dd2ca3473819b84e688d940f215d",
+      "bytes": 11516,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../p03-cli-20261222T115413477580Z/cli.json",
+      "sha256": "4e29f0184ec792b613f64a071ddc614001736970c840751323d1c601d17d0b89",
+      "bytes": 10471,
+      "present": true
+    },
+    {
+      "group": "artifacts",
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/../20261222-0915-r2/result.json",
+      "sha256": "0af75898e6844f0b4dc471d3037e2111abe0b6c46b2db6387d36db87bc25d269",
+      "bytes": 5281,
+      "present": true
+    }
+  ]
+}

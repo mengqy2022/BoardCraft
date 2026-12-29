@@ -1,0 +1,27 @@
+{
+  "schema": "mainline-slot-060-converge/1",
+  "utc": "2026-12-24T04:02:41+00:00",
+  "mode": "apply",
+  "rounds": [
+    []
+  ],
+  "remaining_drift": [],
+  "snapshot": {
+    "stage_final": "5ae902ab04c55c304f4af6959629d65eb743dbdbd5204824c0aaad34ba3952a6",
+    "stage_layout": "a7943f61f6bd2731599e2a9a6a7f3b213479dc4eb387db66584f966c31191d6d",
+    "PCB_STAGE_FINAL": "c5b3d9414fdf176f19b8cf61d35b2d914ed0ff971d3812fbcbfa0d0799a702c2",
+    "preflight_closure": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+    "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+    "rules": "681b9c9a6b527f366c81116ea20052746997f791895bbb757772626858239f91",
+    "layout_rules": "12075d45cf85b45d7b6da35357754ef6ad6c109ace62f05cecdd502739f0b526",
+    "geometry": "ed298fd95ad0352fa4cddc88f145f7f81a0ce1793f9b8fae2b02cabc192a2bbf",
+    "patterns": "45dbb1ec9edf3e62d52e261713df691f377753ea668368730a5251cbac814c4e",
+    "gate": "7ca6347ee2874cea8302052e7fda06562c375013d0e83b4a5648b6e0d861f610",
+    "inventory": "db23c757a270817fb8f5915a106a55c80f2f507afb77485c4b61e2973c9b0748",
+    "offline_recheck": "7e0a6f41311a499cbfe760a9c53e8420d1baf1fd699ba7a8faa1102d9d85f4ea",
+    "equivalence_v2": "b95112c539b73744326943855e3c111fe4325b60383b7bec7c17e1c051e1b93e",
+    "engineering_review": "be21d5d4fbc17b33c3c5b7159ca10256cfe66a703d4a26521821965c62571bb5",
+    "stage_a_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+    "stage_c_plan": "3e629e80862862a87bb56207b97da80ff3fd01aaca864978ccf58261642c6d3b"
+  }
+}

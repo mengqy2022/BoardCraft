@@ -1,0 +1,17 @@
+{
+  "schema": "batch1-c1b-registration-v1",
+  "utc": "2026-12-22T14:56:59+00:00",
+  "decision": "用户选择 C1b 严格口径：不降低门槛、不置 closed；官方逐点曲线仅登记为 evidence",
+  "contract_sha256_before": "bfec9775263472c2f0d83175c5d63fb43c7f97fe380fc32e7329ca179a1c41dd",
+  "curves_sha256": "2355c651517d9b7d0d2620e215af999f390ea81a76ebacfc1ad5ec73f4c50ccd",
+  "already_registered": false,
+  "gate": {
+    "exit": 0,
+    "stdout": "preflight closure gate OK: 4 groups, 16 criteria, {'partial': 2, 'closed': 6, 'blocked': 8} | no fabricated closure; --require-ready expected exit 2\ndesign-side recompute only: does not release production or replace supplier/sample/measurement evidence.",
+    "stderr": ""
+  },
+  "errors": [],
+  "contract_sha256_after": "bb922d515c8daeded2545fecc1d558d7f13ca430121e3cc7fd2ecbc8408af4e4",
+  "manifest_binding_updated": true,
+  "verdict_updated": true
+}

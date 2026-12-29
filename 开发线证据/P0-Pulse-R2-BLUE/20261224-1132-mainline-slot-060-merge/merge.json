@@ -1,0 +1,84 @@
+{
+  "schema": "mainline-slot-060-merge/1",
+  "utc": "2026-12-24T03:37:21+00:00",
+  "mode": "apply",
+  "patch": {
+    "field": "PAD.hole.height of 4 USB1 shell slot PADs",
+    "before_mil": 19.685,
+    "after_mil": 23.622,
+    "before_mm": 0.5,
+    "after_mm": 0.6,
+    "per_pcb_count": 4,
+    "unchanged": "hole.width 47.2441 mil, defaultPad 39.3701x66.9291 mil, all coordinates, routes, vias, pours, teardrops"
+  },
+  "before": {
+    "A_sha256": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "B_sha256": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26",
+    "P_sha256": "9a1971000233fa2ed254b49ac136e029ba8d0bc772842e62397153b569c42566"
+  },
+  "files": {
+    "A": {
+      "path": "contest/BoardCraft/examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/pcb/PCB1.epcb2",
+      "sha256_before_round": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+      "bytes": 1079458,
+      "old_hole_count": 0,
+      "new_hole_count": 4,
+      "state": "already_patched",
+      "sha256_after_round": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+      "bytes_after_round": 1079458,
+      "old_hole_count_after": 0,
+      "new_hole_count_after": 4
+    },
+    "B": {
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/pcb/PCB1.epcb2",
+      "sha256_before_round": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "bytes": 1079547,
+      "old_hole_count": 0,
+      "new_hole_count": 4,
+      "state": "already_patched",
+      "sha256_after_round": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "bytes_after_round": 1079547,
+      "old_hole_count_after": 0,
+      "new_hole_count_after": 4
+    },
+    "P": {
+      "path": "contest/BoardCraft/profiles/pulse-land-patterns.json",
+      "sha256_before_round": "9a1971000233fa2ed254b49ac136e029ba8d0bc772842e62397153b569c42566",
+      "bytes": 3883,
+      "oval_slot_rows": 4,
+      "slot_widths": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "state": "pending_sync",
+      "sha256_after_round": "ca9b770b8049078a3a7d069704a51e0f591c1d66ffb615b2088876473c605f8c",
+      "bytes_after_round": 4091,
+      "equals_isolated_rev_profile": true
+    }
+  },
+  "actions": [
+    "P: synced 4 OVAL_SLOT slot widths + slot_width_revision (equals isolated rev profile)"
+  ],
+  "land_patterns_inspect": {
+    "status": "matched",
+    "pads": 24,
+    "differences": 0,
+    "checked_refs": [
+      "USB1",
+      "LED1",
+      "SW1",
+      "SW2"
+    ],
+    "blocked": {},
+    "production_release": false
+  },
+  "isolated_candidate_equals_patched_A": true,
+  "new_sha": {
+    "A": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+    "B": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "P": "ca9b770b8049078a3a7d069704a51e0f591c1d66ffb615b2088876473c605f8c"
+  },
+  "verdict": "MAINLINE_A_B_PROFILE_PATCHED_VERIFIED"
+}

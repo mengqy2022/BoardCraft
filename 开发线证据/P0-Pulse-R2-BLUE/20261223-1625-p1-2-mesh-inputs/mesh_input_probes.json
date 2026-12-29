@@ -1,0 +1,100 @@
+{
+  "verdict": "PASS",
+  "cases": [
+    {
+      "id": "baseline_inputs_valid",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "pcb_sha_mismatch_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "a2_consistency_false_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "blue_segment_drift_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "grounding_not_acknowledged_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "non_positive_mesh_size_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "coarse_not_coarser_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "out_of_window_coordinate_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "skeleton_grounding_policy_missing_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "skeleton_a3_filled_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "sif_template_has_no_physics",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "geo_has_no_a1_a3_forbidden_tokens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "geo_declares_no_field_solve",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "sif_template_refuses_solve",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "isolated_generation_ok",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "fine_denser_than_coarse",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "elmergrid_nodes_match_gmsh",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "manifest_flags_no_field_solve",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "manifest_does_not_lock_a3_4",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

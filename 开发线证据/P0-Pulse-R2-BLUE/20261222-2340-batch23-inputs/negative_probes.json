@@ -1,0 +1,68 @@
+{
+  "schema": "batch23-negative-probes-v1",
+  "utc": "2026-12-22T15:38:19+00:00",
+  "scope": "isolated temp fixtures; real workspace read-only",
+  "probes": [
+    {
+      "name": "template_placeholders_rejected",
+      "expect": "reject",
+      "status": "PASS",
+      "reasons": [
+        "date missing or not YYYY-MM-DD",
+        "original_sha256 missing or not 64 lowercase hex",
+        "original_file missing on disk"
+      ],
+      "entry": false
+    },
+    {
+      "name": "attestation_missing_rejected",
+      "expect": "reject",
+      "status": "PASS",
+      "reasons": [
+        "inbox/t2/attestation.json missing"
+      ],
+      "entry": false
+    },
+    {
+      "name": "sha_placeholder_rejected",
+      "expect": "reject",
+      "status": "PASS",
+      "reasons": [
+        "original_sha256 missing or not 64 lowercase hex",
+        "original SHA mismatch: disk fbcb15dd55bb28d31c9b7c47ebe2f20b66bbe8a36c9890ae6d25ee5db76d0bb8 vs attestation abc"
+      ],
+      "entry": false
+    },
+    {
+      "name": "original_sha_mismatch_rejected",
+      "expect": "reject",
+      "status": "PASS",
+      "reasons": [
+        "original SHA mismatch: disk fbcb15dd55bb28d31c9b7c47ebe2f20b66bbe8a36c9890ae6d25ee5db76d0bb8 vs attestation 0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "entry": false
+    },
+    {
+      "name": "complete_attestation_accepted",
+      "expect": "accept",
+      "status": "PASS",
+      "reasons": [],
+      "entry": true
+    },
+    {
+      "name": "dry_run_no_closure_no_contract_change",
+      "expect": "accept",
+      "status": "PASS",
+      "exit": 0,
+      "contract_sha_unchanged": true,
+      "can_close": {
+        "3": false,
+        "4": false,
+        "5": false
+      }
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "verdict": "PASS"
+}

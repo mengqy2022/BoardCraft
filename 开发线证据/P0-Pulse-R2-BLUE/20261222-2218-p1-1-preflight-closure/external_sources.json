@@ -1,0 +1,59 @@
+{
+  "schema": "p1-1-preflight-external-sources-v1",
+  "disclaimer": "公开检索资料入口登记，不是供应商签署、样件验收或实测数据；仅记录能支持什么与不能证明什么。",
+  "retrieved_utc": "2026-12-22T14:17:34+00:00",
+  "queries": [
+    {
+      "query": "TYPE-C-31-M-17 韩国韩荣 USB-C 6P 规格书 2.60 板边 插合深度 槽心",
+      "method": "WebSearch lite",
+      "results": 6
+    },
+    {
+      "query": "Samsung CL21A475KAQNNNE CL21A106KAYNNNE DC bias capacitance characteristic 0805 X5R",
+      "method": "WebSearch lite",
+      "results": 6
+    }
+  ],
+  "entries": [
+    {
+      "ref": "USB-FACTORY-DRAWING-OCR",
+      "url": "http://hroparts.com/item/filedown.asp?Ext=pdf&fname=3&id=4928",
+      "source": "韩荣 HRO TYPE-C-3-1-M-17 厂家图纸 OCR 文本（搜索结果正文）",
+      "supports": "同图出现 PCB EDGE、8.64、1.70、2.60、3.80、1.10、4*0.60、4*1.20、5.50，以及 2.60±0.1、3.80±0.1、2-0.80±0.05、3.27±0.005 等带公差尺寸；可证明图纸确有 2.60 基线且存在 PCB EDGE 标注。",
+      "cannot_prove": "OCR 丢失尺寸箭头对应关系，无法判定 2.60 是槽心到板边、插合深度还是焊盘节距；不能证明镀后成品槽宽、插合深度及焊脚覆盖。WebFetch 取该 PDF 原文失败，未重试、未绕过。",
+      "retrieved_utc": "2026-12-22T14:17:34+00:00"
+    },
+    {
+      "ref": "USB-JLC-PART",
+      "url": "https://jlcpcb.com/partdetail/C283540",
+      "source": "嘉立创 C283540 器件页",
+      "supports": "确认料号 TYPE-C-31-M-17 / Korean Hroparts Elec / 6P / SMD 卧贴 / 体长 6.8 mm / 5A / 20V 与 BOM 一致。",
+      "cannot_prove": "不含 PCB 板边基准、插合深度或成品槽宽定义。",
+      "retrieved_utc": "2026-12-22T14:17:34+00:00"
+    },
+    {
+      "ref": "SAMSUNG-CL21A106KAYNNN",
+      "url": "https://product.samsungsem.com/mlcc/CL21A106KAYNNN.do",
+      "source": "Samsung Electro-Mechanics 官方 MLCC 产品页",
+      "supports": "确认 CL21A106KAYNNNE 属该型号族；10.0 µF / ±10% / 25 Vdc / X5R(-55~+85) / 0805(2012)；官方列有 DC Bias Characteristics（LCR meter, 1kHz, 1Vrms）、Bias TCC Characteristics（1kHz, 1Vrms, 12.5Vdc）、Temperature Characteristics of Capacitance 图表。",
+      "cannot_prove": "页面图表为交互/图像数据，未取得逐点曲线数值；不能据此填 effective_uf 或证明最差工况 ≥1 µF、启动与负载阶跃。",
+      "retrieved_utc": "2026-12-22T14:17:34+00:00"
+    },
+    {
+      "ref": "SAMSUNG-CL21A475KAQNNNE",
+      "url": "https://www.element14.cn/samsung-electro-mechanics/cl21a475kaqnnne/cap-4-7uf-25v-mlcc-0805/dp/3013462",
+      "source": "element14 CL21A475KAQNNNE 产品页",
+      "supports": "确认 4.7 µF / ±10% / 25 V / X5R / 0805 与 BOM 及 preflight 材料属性一致。",
+      "cannot_prove": "不含 DC bias 降容曲线；第三方经销页不可替代厂家特性数据。",
+      "retrieved_utc": "2026-12-22T14:17:34+00:00"
+    }
+  ],
+  "failures": [
+    {
+      "tool": "WebFetch",
+      "url": "http://hroparts.com/item/filedown.asp?Ext=pdf&fname=3&id=4928",
+      "error": "fetch failed",
+      "handling": "不重试、不换 shell、不绕过；仅使用已取得的搜索结果正文"
+    }
+  ]
+}

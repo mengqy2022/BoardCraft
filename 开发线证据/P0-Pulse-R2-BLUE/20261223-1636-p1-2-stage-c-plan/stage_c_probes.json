@@ -1,0 +1,147 @@
+{
+  "verdict": "PASS",
+  "total": 28,
+  "passed": 28,
+  "cases": [
+    {
+      "id": "plan_schema_and_status",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "all_bindings_match_expected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "three_c_items_present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "zero_measured_values_filled",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "measurement_points_anchored_to_a2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "grounding_policy_registered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "preflight_hold_intact",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "inbox_crosswalk_read_only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "c3_execution_blocked_by_prerequisites",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "cannot_prove_declared",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "three_request_templates_marked_non_original",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "validator_accepts_complete_result",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "reject_pcb_sha_drift",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_plan_sha_drift",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_placeholder_signer",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_attestation_sha_mismatch",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_absolute_original_path",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_request_template_as_original",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_missing_raw_data",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_missing_instrument_settings",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_field_solve_as_measurement",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_unsafeguarded_result",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_c3_without_frozen_prerequisites",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "accept_c3_when_prerequisites_frozen",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "isolated_inputs_untampered_pass",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_tampered_a2_geometry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_production_release_flip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_a3_excitation_filled",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

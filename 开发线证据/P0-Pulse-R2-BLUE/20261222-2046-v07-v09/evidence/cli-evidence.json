@@ -1,0 +1,141 @@
+{
+  "schema": "candidate26-cli-evidence-index-v1",
+  "utc": "2026-12-22T12:52:23.739347+00:00",
+  "cli": "JLCEDA Pro 4.1.128.eafc08c8",
+  "method": "A/B terminal chain (first pass + seal + bind + 5 BLUE teardrops + repour + save + close/reopen final + Gerber consistency), plus single-board live DRC replay",
+  "pcb_uuid": "3f1ac29b33a177de",
+  "project_uuid": "0819f05c...",
+  "first_pass_contract": "p03-first-pass-v1 with value.pcb_sha256",
+  "sealed_value_pcb_sha256": "3961f7fcf52092dd1c5297f27a12650ede994fd3e2b1df7f83532836ec391ec5",
+  "ab_verdict_overall": "PASS",
+  "ab_steps": 32,
+  "current_eda_final": {
+    "first_pass": {
+      "uuid": "3f1ac29b33a177de",
+      "counts": {
+        "lines": 199,
+        "vias": 48,
+        "pours": 2,
+        "pads": 147
+      },
+      "rat": {
+        "total": 0,
+        "listed": 0
+      },
+      "drc_len": 0
+    },
+    "final": {
+      "saved": "true",
+      "drc_len": 0,
+      "rat": {
+        "total": 0,
+        "listed": 0
+      },
+      "counts": {
+        "lines": 199,
+        "vias": 48,
+        "pours": 2
+      }
+    },
+    "reopen": {
+      "sch_pin": 140,
+      "pcb_pin": 140,
+      "pins_match": true,
+      "rat": {
+        "total": 0
+      },
+      "counts": {
+        "lines": 199,
+        "vias": 48,
+        "pours": 2
+      },
+      "gerber_bytes": 11516
+    },
+    "gerber": {
+      "pass_gate": true,
+      "failures": [],
+      "pending": [],
+      "via_count": 48,
+      "bottom_lines": 26,
+      "gerber_track_segments": 26,
+      "gerber_via_flashes": 48,
+      "pcb_sha256": "241079ca39f44940d69556cca1b7fe983f98e42eab80b0bedc6bdbb5d63fe43c",
+      "gerber_sha256": "c6486bb3dbddaa1bdb16d7ff6feec2713209dd2ca3473819b84e688d940f215d"
+    }
+  },
+  "gerber_consistency": {
+    "pass_gate": true,
+    "failures": [],
+    "pending": [],
+    "via_count": 48,
+    "bottom_lines": 26,
+    "gerber_track_segments": 26,
+    "gerber_via_flashes": 48,
+    "pcb_sha256": "241079ca39f44940d69556cca1b7fe983f98e42eab80b0bedc6bdbb5d63fe43c",
+    "gerber_sha256": "c6486bb3dbddaa1bdb16d7ff6feec2713209dd2ca3473819b84e688d940f215d",
+    "scope": "design data consistency only; no fabrication or pour-coverage claim"
+  },
+  "files": {
+    "first_pass_raw": {
+      "path": "../20261222-2020-ab-terminal/captures/B_first_pass_raw.json",
+      "sha256": "0229ac743f294e32ae14dc338bc2aea77415fe058bfe2cc52ca5600ef65ed046",
+      "bytes": 60778
+    },
+    "final": {
+      "path": "../20261222-2020-ab-terminal/captures/B_final.json",
+      "sha256": "23f820ae797b1a728147cdcd8c987a35d5bbf983794c6774cf5d17e64edb9abd",
+      "bytes": 61038
+    },
+    "reopen": {
+      "path": "../20261222-2020-ab-terminal/captures/B_reopen.json",
+      "sha256": "362d7f506ba19e76e3b4b1afeb33f4950419b3d95f6cea81c780e273669f1057",
+      "bytes": 335
+    },
+    "format": {
+      "path": "../20261222-2020-ab-terminal/captures/B_format.json",
+      "sha256": "0f0704b06fe2aac531fb05c47eec6fdf41207db3b2900d065a43cef0ce7ee83e",
+      "bytes": 5706
+    },
+    "gerber": {
+      "path": "../20261222-2020-ab-terminal/captures/B_gerber.json",
+      "sha256": "1340fbd19454a26bf84a06603651b5cd5f7661de8e3f31a4fd57cac130c78176",
+      "bytes": 15482
+    },
+    "sealed": {
+      "path": "../20261222-2020-ab-terminal/B_sealed.json",
+      "sha256": "2a0218a035f0a529ab1246b40541cfe3b89b18ccab034bb4cc4e4e45440544db",
+      "bytes": 175359
+    },
+    "bound": {
+      "path": "../20261222-2020-ab-terminal/B_bound.json",
+      "sha256": "f1710070e689859e4c7be7d001dac4b2aab18e75cdd221cf42a6d255217c38ac",
+      "bytes": 188051
+    },
+    "verdict_ab": {
+      "path": "../20261222-2020-ab-terminal/verdict.json",
+      "sha256": "9e707774535ae3d7edfc6e45266cee461612d013239326ef62067381742bafb2",
+      "bytes": 8617
+    },
+    "gerber_consistency": {
+      "path": "../20261222-2020-ab-terminal/gerber_consistency_B.json",
+      "sha256": "7ff472a743230af7f308194833ffe12a234288e484adb8582af73ab12c7f32b0",
+      "bytes": 1288
+    },
+    "gbl": {
+      "path": "../20261222-2020-ab-terminal/B-bottom.GBL",
+      "sha256": "c6486bb3dbddaa1bdb16d7ff6feec2713209dd2ca3473819b84e688d940f215d",
+      "bytes": 11516
+    },
+    "live_drc_cli": {
+      "path": "../p03-cli-20261222T115413477580Z/cli.json",
+      "sha256": "4e29f0184ec792b613f64a071ddc614001736970c840751323d1c601d17d0b89",
+      "bytes": 10471
+    },
+    "result_c26": {
+      "path": "../20261222-0915-r2/result.json",
+      "sha256": "0af75898e6844f0b4dc471d3037e2111abe0b6c46b2db6387d36db87bc25d269",
+      "bytes": 5281
+    }
+  },
+  "note": "CLI captures belong to the 20261222-2020-ab-terminal current-EDA run whose geometry is equivalent (evidence/equivalence.json) but whose PCB digest is 241079ca...; the candidate-26 source digest is 0343af42.... Both are recorded, no digest is substituted."
+}

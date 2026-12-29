@@ -1,0 +1,39 @@
+{
+  "schema": "candidate26-current-eda-equivalence-v1",
+  "utc": "2026-12-22T12:52:23.739347+00:00",
+  "candidate26_source": {
+    "path": "pcb/PCB1.epcb2",
+    "sha256": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26"
+  },
+  "current_eda_recheck": {
+    "path": "../20261222-2020-ab-terminal/B/pcb/PCB1.epcb2",
+    "sha256": "241079ca39f44940d69556cca1b7fe983f98e42eab80b0bedc6bdbb5d63fe43c",
+    "origin": "20261222-2020-ab-terminal A/B terminal chain, B side, close/reopen final after repour and 5 BLUE teardrops"
+  },
+  "geometry_signatures": {
+    "candidate26": {
+      "LINE": "9a362a0a8e9c0a8348905d921e3db8136651a951243f823b79aa918b01fef542",
+      "VIA": "416968a896906f4057185768bd2a5c43fc78c933109ca1c5fef9d53facf7f2d3",
+      "TEARDROP": "8ebb9486f6f9a576f211623e1c86aa5a04d46229b9e1dcccf962410c234e69a8",
+      "POUR": "21106884ee0f028edf11c584871346eee67fc71f79c12f861b3b2d8466b0204e",
+      "POURED": "a91b94ab24359c92c0d7af4f0db9e5bd8e11768945b5a5311a8113c2d557c420",
+      "COMPONENT": "1144e76f744b16f56d9a6e9dc9f9b4a02c25b1ea53d1021d633e9697f6fdb7e3",
+      "PAD_NET": "b8abb1e4bded0fe7398f0dbbb16f0356f9b4995232b1e2916ae2e2b568fd6d4e"
+    },
+    "current_eda_recheck": {
+      "LINE": "9a362a0a8e9c0a8348905d921e3db8136651a951243f823b79aa918b01fef542",
+      "VIA": "416968a896906f4057185768bd2a5c43fc78c933109ca1c5fef9d53facf7f2d3",
+      "TEARDROP": "8ebb9486f6f9a576f211623e1c86aa5a04d46229b9e1dcccf962410c234e69a8",
+      "POUR": "21106884ee0f028edf11c584871346eee67fc71f79c12f861b3b2d8466b0204e",
+      "POURED": "a91b94ab24359c92c0d7af4f0db9e5bd8e11768945b5a5311a8113c2d557c420",
+      "COMPONENT": "1144e76f744b16f56d9a6e9dc9f9b4a02c25b1ea53d1021d633e9697f6fdb7e3",
+      "PAD_NET": "b8abb1e4bded0fe7398f0dbbb16f0356f9b4995232b1e2916ae2e2b568fd6d4e"
+    },
+    "identical": true
+  },
+  "recomputed_reports_identical_except_digest": {
+    "geometry": true,
+    "copper": true
+  },
+  "conclusion": "same routing/placement/teardrop/pour geometry; byte difference is save/repour metadata. Current-EDA live evidence is therefore applicable to candidate 26, but the two files are NOT byte-identical and the distinction is recorded."
+}

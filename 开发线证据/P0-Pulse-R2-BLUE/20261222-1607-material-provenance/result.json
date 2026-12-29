@@ -1,0 +1,71 @@
+{
+  "task": "ROADMAP P0 · 确认材料归属与评审可访问性",
+  "run_id": "20261222-1607-material-provenance",
+  "generated_local": "2026-12-22 16:07 GMT+8",
+  "overall": "PARTIAL",
+  "production_release": false,
+  "submission_commit_sha": "9413a8c5dba4aabd062ef87d903a44a3e465bf58",
+  "remote": "https://github.com/mengqy2022/BoardCraft.git",
+  "official_rules": {
+    "source": "https://oshwhub.com/article/article_lmhssouw",
+    "faq_4_10": "开发期间可使用私有仓库，提交作品时须在 GitHub 公开源码，并确保评审期间可访问。赛事不指定某一种开源协议，但不接受仅以闭源形式交付的作品。",
+    "faq_5_05": "知识产权归作者所有",
+    "faq_5_07": "不允许部分闭源",
+    "redistribution_clause_for_original_exercise_package": "NOT_FOUND",
+    "note": "赛事规则约束参赛作品开源交付，未授予 D/E 练习题与考试原题包的再分发权；docs/SOURCES.md 的谨慎声明继续成立"
+  },
+  "redistribution_scope_gap": {
+    "status": "NEEDS_CONFIRMATION",
+    "declaration": "docs/SOURCES.md: 未将原题包、供应商 PDF 或私人备份作为发布包提供",
+    "observed": "公开 GitHub main 跟踪 examples/E_STM32G474RET6/输入资料/ 下 9 个文件，含 2 个原题 PDF、1 个 BOM XLSX 及提取派生物",
+    "files": [
+      "PCB Layout 工程师（初级）专业技术证书考试说明.pdf",
+      "原理图.pdf",
+      "物料清单 .xlsx",
+      "_extract/sch_pages/page-0001.png",
+      "_extract/原理图.md",
+      "_extract/考试说明.md",
+      "_extract/sch_png.log",
+      "_extract/原理图.log",
+      "_extract/考试说明.log"
+    ],
+    "action": "未擅自删除或改写合规声明；待提交人/主办方确认再分发范围"
+  },
+  "file_classification": {
+    "tracked_total": 1668,
+    "native_design_approx": 135,
+    "screenshots_and_media": { "png": 289, "gif": 39, "mp4": 5, "jpg": 2, "svg": 2, "approx_total": 337 },
+    "rules_evidence_code": { "json": 431, "js": 416, "py": 137, "md": 104, "html": 12 },
+    "third_party_input_package": 9,
+    "license_txt": "SPDX-License-Identifier: CC-BY-SA-4.0",
+    "github_api_license": { "key": "other", "spdx_id": "NOASSERTION" }
+  },
+  "public_access_no_login": {
+    "client": "curl (no credentials); first attempt blocked by schannel CRYPT_E_NO_REVOCATION_CHECK, retried with --ssl-no-revoke",
+    "video": {
+      "url": "https://raw.githubusercontent.com/mengqy2022/BoardCraft/main/assets/boardcraft-contest.mp4",
+      "http": 200, "bytes": 1324579,
+      "sha256": "376fbfe7d7f3676e5098250828a4799fc4d60908604b560abb2067dd41f7a7d1",
+      "matches_local": true, "container": "ftypisom"
+    },
+    "archive": {
+      "url": "https://github.com/mengqy2022/BoardCraft/archive/refs/heads/main.zip",
+      "http": 200, "bytes": 188795848, "magic": "PK\\x03\\x04", "extracted_entries": 1846
+    },
+    "demo_from_public_checkout": { "command": "python -B tools/judge_demo.py", "exit": 0, "verified": true, "note": "Demo verified. PCB-V07 blocked on all six. No live DRC." },
+    "demo_from_local_copy": { "command": "python -B tools/judge_demo.py", "exit": 0 },
+    "repo_metadata": {
+      "private": false, "created_at": "2026-12-11T07:32:43Z",
+      "pushed_at": "2026-12-22T07:47:42Z", "default_branch": "main",
+      "license": "Other/NOASSERTION"
+    }
+  },
+  "not_verified": [
+    "未调用 GUI 播放器实际播放视频画面（仅验证公开源可下载、字节一致、容器有效）",
+    "D/E 原题包再分发授权无独立确认文本",
+    "公开仓库含原题 PDF/BOM 与 SOURCES.md 口径的范围差异待提交人确认",
+    "未做浏览器人工点击演示"
+  ],
+  "next_step": "按用户 1+4：做第 4 项补交 7 个实例 E evidence JSON；材料归属授权确认与声明澄清作为独立决策项",
+  "boundaries": "生产 HOLD、不排名、分差 null；CLI live / V07 / V09 仍 BLOCKED；counts_collision 未修；候选 26、原版、工具源码未改；未提交未推送"
+}

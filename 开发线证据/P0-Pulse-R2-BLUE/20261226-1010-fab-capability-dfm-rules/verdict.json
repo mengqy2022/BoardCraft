@@ -1,0 +1,21 @@
+{
+  "verdict": "DFM_FAB_CAPABILITY_RULES_PASS",
+  "summary": {
+    "total": 12,
+    "pass": 10,
+    "fail": 0,
+    "not_applicable": 1,
+    "manual_review": 1
+  },
+  "bindings": {
+    "rules": "3140aee5f104ab3ec6618d37df2807c3ab04a757768f151df59c403cde0568f7",
+    "jlc_html": "ec737686c836c5583980093e554280075a124b947d395ac71927c52fac06b9d3",
+    "public_source_probe": "91dda72f91f4261588c28d8921249d795db29dd52bf6ba779c2ed78e572436bd",
+    "a2_pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3"
+  },
+  "markers": [
+    "DFM_FAB_CAPABILITY_RULES_PASS",
+    "RULE_TABLE_DRIVEN_STATIC_GEOMETRY_ONLY",
+    "NO_PHYSICAL_TEST_IN_SOFTWARE"
+  ]
+}

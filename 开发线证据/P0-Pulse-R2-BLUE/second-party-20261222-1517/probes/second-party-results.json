@@ -1,0 +1,75 @@
+{
+  "label": "second-party rerun of two P0.3 gates",
+  "generated_utc": "2026-12-22T07:18:31Z",
+  "independent_copy": "E:\\Temp\\BC-secondparty-jI7wH8\\BoardCraft",
+  "fixture_hashes": {
+    "PCB_B.epcb2": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26",
+    "B-bottom.GBL": "c5227678785c557e00889d49690e6dca75774329e96247e1bb519faa5e75ed91"
+  },
+  "tool_hashes": {
+    "tools/eda_cli.py": "4d8338e3fbf453300c39230e1e377c8603f59a10b1ffcc526b534c8564db4ee9",
+    "tools/gerber_consistency.py": "e40945b0780e8aee2dc1b90453326f7e89d75bb323a656f35ac8d09290504890"
+  },
+  "gates": [
+    {
+      "gate": "gerber_pad_aperture",
+      "clean": {
+        "pass_gate": true,
+        "failures": [],
+        "via_count": 48,
+        "gerber_pad_flashes": 20,
+        "native_bottom_pads": 20
+      },
+      "mutations": {
+        "aperture_id_16_to_12": {
+          "pass_gate": false,
+          "failures": [
+            "pad_aperture_mismatch"
+          ],
+          "pad_shape_bad_count": 3
+        },
+        "aperture_size_c16_1p7_to_2p2": {
+          "pass_gate": false,
+          "failures": [
+            "pad_aperture_mismatch"
+          ],
+          "pad_shape_bad_count": 9
+        },
+        "pad_shape_d14_to_d16": {
+          "pass_gate": false,
+          "failures": [
+            "pad_aperture_mismatch"
+          ],
+          "pad_shape_bad_count": 1
+        },
+        "aperture_shape_r14_to_c14": {
+          "pass_gate": false,
+          "failures": [
+            "pad_aperture_mismatch"
+          ],
+          "pad_shape_bad_count": 3
+        }
+      },
+      "verdict": "PASS",
+      "acceptance": "clean passes; every pad aperture/shape/size mutation is rejected by pad_aperture_mismatch"
+    },
+    {
+      "gate": "cli_summary_null",
+      "null_summary": {
+        "rejected": true,
+        "message": "second-party format validate: summary is not an object: None"
+      },
+      "valid_summary": {
+        "accepted": true,
+        "detail": {
+          "error": 0,
+          "warning": 0
+        }
+      },
+      "verdict": "PASS",
+      "acceptance": "null summary rejected with explicit message; valid zero-counter summary accepted"
+    }
+  ],
+  "overall": "PASS",
+  "scope": "two hardened gates only; not a production release decision"
+}

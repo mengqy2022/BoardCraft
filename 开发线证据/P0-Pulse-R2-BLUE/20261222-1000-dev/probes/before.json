@@ -1,0 +1,22 @@
+{
+  "purpose": "PRE-FIX false-pass baseline recorded 2026-12-22 09:59 UTC on the unmodified tools; mutations were in-memory/temporary only",
+  "pcb_sha256_B": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26",
+  "tool_state": "original tools before P0.3 fixes (gerber_consistency total-D03 gate, blue_teardrop_rebuild unbound first pass, eda_cli permissive check)",
+  "gerber": {
+    "remove_one_via_flash": {"pass_gate": true, "endpoint_coverage": 1.0, "via_count": 48, "gerber_flashes": 67, "verdict": "FALSE_PASS"},
+    "shift_one_via": {"pass_gate": true, "endpoint_coverage": 1.0, "via_count": 48, "gerber_flashes": 68, "verdict": "FALSE_PASS", "note": "original total-count gate; shift does not change totals"},
+    "change_track_width": {"pass_gate": true, "endpoint_coverage": 1.0, "via_count": 48, "gerber_flashes": 68, "verdict": "FALSE_PASS"},
+    "break_track_middle": {"pass_gate": true, "endpoint_coverage": 1.0, "via_count": 48, "gerber_flashes": 68, "verdict": "FALSE_PASS"}
+  },
+  "teardrop": {
+    "A_firstpass_for_B": {"accepted": true, "verdict": "FALSE_PASS", "note": "unbound CLI envelope; A and B share pcb_uuid 3f1ac29b33a177de so no identity check fired"},
+    "actual_B": {"accepted": true, "verdict": "PASS"},
+    "failed_envelope_missing_drc": {"accepted": true, "verdict": "FALSE_PASS", "note": "not result.get('drc') treats a missing drc field as clean"}
+  },
+  "cli": {
+    "empty_value": {"accepted": true, "summary": null, "verdict": "FALSE_PASS", "note": "value.get('ok') is not False is True for {}; no summary means no counter check"},
+    "inner_fail": {"accepted": false, "verdict": "rejected"},
+    "missing_count": {"accepted": true, "summary": {"error": 0}, "verdict": "FALSE_PASS", "note": "summary.get('warning', 0) defaulted to zero; missing warning not detected"}
+  },
+  "cross_check": "Codex gate-probes.json (codex-review-20261222-0938) independently recorded the same false passes: A_used_for_B accepted+5, failed_envelope_missing_drc accepted+5, empty_validation_accepted=true, missing_via_case pass_gate=true."
+}

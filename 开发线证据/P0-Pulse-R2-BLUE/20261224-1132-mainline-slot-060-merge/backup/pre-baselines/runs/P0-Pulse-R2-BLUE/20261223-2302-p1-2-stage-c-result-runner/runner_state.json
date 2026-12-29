@@ -1,0 +1,14 @@
+{
+  "schema": "p1-2-stage-c-result-runner-state-v1",
+  "utc": "2026-12-23T15:01:20+00:00",
+  "status": "MAINLINE_READY_NOT_EXECUTED",
+  "result_packages_emitted": 0,
+  "bindings_ok": true,
+  "plan_sha256": "9412a28b2bc6ee632d7cc986a10de7480de8c498abac7cf4873a56d27f1d517f",
+  "stage_c_plan_py_sha256": "7fee0bf660fe311aa117e5193a35ee55fd53e43c2c77d0d8e54f9884a0c3306e",
+  "result_dir_exists": false,
+  "result_files_present": 0,
+  "attached_validator": "stage_c_plan.validate_stage_c_result",
+  "runner_sha256": "84d582fe43dc638634d8fb59a10a809f9c01cb9737f45b46c7966400bf58d7f7",
+  "errors": []
+}

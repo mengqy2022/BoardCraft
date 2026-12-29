@@ -1,0 +1,109 @@
+{
+  "rawA_bound_as_B": {
+    "accepted": true,
+    "added": 5,
+    "produced": true
+  },
+  "clean_teardrop": {
+    "accepted": true,
+    "added": 5,
+    "produced": true
+  },
+  "negative_rat": {
+    "accepted": true
+  },
+  "bad_utc": {
+    "accepted": true
+  },
+  "wrong_inner_uuid": {
+    "accepted": true
+  },
+  "missing_drc": {
+    "accepted": false,
+    "code": "drc_missing",
+    "reason": "missing or non-array drc field"
+  },
+  "real_drc_error": {
+    "accepted": false,
+    "code": "drc_errors",
+    "reason": "real DRC errors: 1"
+  },
+  "real_ratline": {
+    "accepted": false,
+    "code": "ratlines",
+    "reason": "real ratlines: 1"
+  },
+  "clean_GBL": {
+    "pass_gate": true,
+    "failures": [],
+    "pending": [],
+    "pads": 20,
+    "tracks": 26,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "omit_drill": {
+    "pass_gate": true,
+    "failures": [],
+    "pending": [
+      "via_drill:missing via drill file"
+    ],
+    "pads": 20,
+    "tracks": 26,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "delete_pad": {
+    "pass_gate": true,
+    "failures": [],
+    "pending": [],
+    "pads": 19,
+    "tracks": 26,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "delete_via": {
+    "pass_gate": false,
+    "failures": [
+      "via_flash_mismatch"
+    ],
+    "pending": [],
+    "pads": 20,
+    "tracks": 26,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "extra_segment": {
+    "pass_gate": true,
+    "failures": [],
+    "pending": [],
+    "pads": 20,
+    "tracks": 27,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "remove_ground": {
+    "pass_gate": true,
+    "failures": [],
+    "pending": [],
+    "pads": 20,
+    "tracks": 26,
+    "regions": [
+      8,
+      8
+    ]
+  },
+  "missing_input": {
+    "accepted": true
+  }
+}

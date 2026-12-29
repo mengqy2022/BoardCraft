@@ -1,0 +1,53 @@
+{
+  "schema": "intake-precheck-probes-v1",
+  "utc": "2026-12-23T02:42:52+00:00",
+  "passed": 6,
+  "total": 6,
+  "verdict": "PASS",
+  "probes": [
+    {
+      "name": "only_template_empty_original",
+      "expect": "EMPTY_ORIGINAL",
+      "got": "EMPTY_ORIGINAL",
+      "status": "PASS"
+    },
+    {
+      "name": "original_without_attestation",
+      "expect": "ATTESTATION_MISSING",
+      "got": "ATTESTATION_MISSING",
+      "status": "PASS"
+    },
+    {
+      "name": "placeholder_signer_rejected",
+      "expect": "ATTESTATION_INVALID",
+      "got": "ATTESTATION_INVALID",
+      "status": "PASS",
+      "errors": [
+        "template placeholder not replaced: signer"
+      ]
+    },
+    {
+      "name": "sha_mismatch_rejected",
+      "expect": "ATTESTATION_INVALID",
+      "got": "ATTESTATION_INVALID",
+      "status": "PASS",
+      "errors": [
+        "original SHA mismatch: disk f524fff3e8bd12e09a2114cafdf5f48ba595690b04eb99d318f5fceaf72592c2 vs attestation 0000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    {
+      "name": "fully_valid_ready",
+      "expect": "READY_FOR_DRY_RUN",
+      "got": "READY_FOR_DRY_RUN",
+      "status": "PASS"
+    },
+    {
+      "name": "real_slots_all_empty",
+      "expect": "all EMPTY_ORIGINAL",
+      "got": {
+        "EMPTY_ORIGINAL": 5
+      },
+      "status": "PASS"
+    }
+  ]
+}

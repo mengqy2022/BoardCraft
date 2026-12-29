@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "criteria": 16,
+  "status_counts": {
+    "closed": 6,
+    "blocked": 8,
+    "partial": 2
+  },
+  "expected_exit_now": 2,
+  "attestations": 0
+}

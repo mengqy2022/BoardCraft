@@ -1,0 +1,12 @@
+{
+  "purpose": "实证 sif 模板不可直接执行求解、不产生场量",
+  "elmer_solver": "26.2-main (Rev: b9ae2cf)",
+  "exit_code": 1,
+  "key_error": "ERROR:: LoadInputFile: There are no Solvers in the system!",
+  "files_after_run": [
+    "ELMERSOLVER_STARTINFO",
+    "case_template.sif"
+  ],
+  "field_quantities_produced": false,
+  "is_field_solve_evidence": false
+}

@@ -1,0 +1,528 @@
+{
+  "schema": "p1-2-stitching-sensitivity-v1",
+  "utc": "2026-12-25T01:13:27+00:00",
+  "scope": "假设性候选 GND 缝合过孔的纯几何距离敏感性；不改 PCB、不重铺铜、不验证 DRC/制造/回流",
+  "markers": [
+    "HYPOTHETICAL_GEOMETRY_SENSITIVITY_ONLY_NOT_EVIDENCE",
+    "NOT_EVIDENCE",
+    "NOT_FIELD_SOLVE",
+    "NOT_RETURN_CURRENT_PROOF",
+    "NOT_DRC_OR_DFM_APPROVAL",
+    "DOES_NOT_MODIFY_PCB_OR_CLOSE_A3_OR_STAGE_B"
+  ],
+  "bindings_sha256": {
+    "a2_pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+    "topology": "09caea3ecd241fa805dc43e2e1e06333d8aabe5197738eb4be6ac2f34980dde9",
+    "gap_intervals": "88ef8df31bd4446e862ed053b2b71235125fcdfc9d3b6b07b9a6a7ccfe4f2ebc",
+    "pulse_geometry": "f6871e567f3691e92a8deb53f0f272e81cc3f2749ba9dfdbe61eefd137d4bd7d",
+    "contest_pins": "4713959a44d5eb0d9ca0ba630853106bb550c52e93278c5bba0e47031be6582e",
+    "a2_script": "a52982d50d6298da58682df5a79cc76c686dd5a98134ae68b42bf36847fadfb8"
+  },
+  "geometry_rules": {
+    "sample_step_mil": 10.0,
+    "normal_offsets_mil": [
+      30.0,
+      50.0,
+      70.0,
+      100.0
+    ],
+    "min_center_to_blue_centerline_mil": 17.0,
+    "min_center_to_existing_via_center_mil": 24.0,
+    "rule_note": "17/24 mil 仅为 24 mil 过孔盘与 10 mil 线/24 mil 盘几何不相交条件，非板厂 DRC 间距或可制造性判据",
+    "stitching_feasibility": "候选中心点须严格落在 L1 与 L2 两层 GND 铺铜多边形内（Point.within）；未计焊盘重叠、热焊盘、阻焊与电气连接"
+  },
+  "baseline": {
+    "existing_gnd_via_centers": [
+      [
+        1126,
+        1340
+      ],
+      [
+        1101,
+        1185
+      ],
+      [
+        1305,
+        1159
+      ]
+    ],
+    "existing_gnd_all_within_both_pours": true,
+    "blue_layer_change_via_centers": [
+      [
+        1254,
+        1414
+      ],
+      [
+        1520,
+        1514
+      ]
+    ],
+    "gnd_pour_area_mm2": {
+      "1": 1771.498,
+      "2": 2208.52
+    },
+    "metric": {
+      "v1_nearest_gnd_via_mil": 147.8513,
+      "v2_nearest_gnd_via_mil": 415.0301,
+      "minimax_layer_change_mil": 415.0301,
+      "route_max_nearest_mil": 443.0011,
+      "route_mean_nearest_mil": 227.9716,
+      "route_sample_count": 59
+    },
+    "opposite_plane_covered_ratio_unchanged": 0.522903,
+    "opposite_plane_covered_ratio_note": "新增缝合过孔不改变已铺铜多边形；本评估不声称覆盖率变化"
+  },
+  "candidate_pool": {
+    "count": 485,
+    "both_layer_gnd_count": 192,
+    "all_geometry_non_overlapping": true,
+    "feasible_sample": [
+      {
+        "center": [
+          1100.0,
+          1303.2308
+        ],
+        "anchor_segment": "fa009a0263e8f389",
+        "anchor_t_mil": 66.2308,
+        "normal_offset_mil": 100.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_007"
+      },
+      {
+        "center": [
+          1100.0,
+          1341.0769
+        ],
+        "anchor_segment": "fa009a0263e8f389",
+        "anchor_t_mil": 104.0769,
+        "normal_offset_mil": 100.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_011"
+      },
+      {
+        "center": [
+          1176.5393,
+          1477.9607
+        ],
+        "anchor_segment": "0fc33c368b33ad2f",
+        "anchor_t_mil": 66.8216,
+        "normal_offset_mil": 100.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_064"
+      },
+      {
+        "center": [
+          1183.2893,
+          1484.7107
+        ],
+        "anchor_segment": "0fc33c368b33ad2f",
+        "anchor_t_mil": 76.3675,
+        "normal_offset_mil": 100.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_068"
+      },
+      {
+        "center": [
+          1185.5368,
+          1387.9632
+        ],
+        "anchor_segment": "0fc33c368b33ad2f",
+        "anchor_t_mil": 9.5459,
+        "normal_offset_mil": 30.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_071"
+      },
+      {
+        "center": [
+          1192.2868,
+          1394.7132
+        ],
+        "anchor_segment": "0fc33c368b33ad2f",
+        "anchor_t_mil": 19.0919,
+        "normal_offset_mil": 30.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_074"
+      },
+      {
+        "center": [
+          1199.0368,
+          1401.4632
+        ],
+        "anchor_segment": "0fc33c368b33ad2f",
+        "anchor_t_mil": 28.6378,
+        "normal_offset_mil": 30.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_077"
+      },
+      {
+        "center": [
+          1205.7868,
+          1408.2132
+        ],
+        "anchor_segment": "0fc33c368b33ad2f",
+        "anchor_t_mil": 38.1838,
+        "normal_offset_mil": 30.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_080"
+      },
+      {
+        "center": [
+          1212.5368,
+          1414.9632
+        ],
+        "anchor_segment": "0fc33c368b33ad2f",
+        "anchor_t_mil": 47.7297,
+        "normal_offset_mil": 30.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_082"
+      },
+      {
+        "center": [
+          1219.2868,
+          1421.7132
+        ],
+        "anchor_segment": "0fc33c368b33ad2f",
+        "anchor_t_mil": 57.2756,
+        "normal_offset_mil": 30.0,
+        "both_layer_gnd_covered": true,
+        "id": "HYP_084"
+      }
+    ]
+  },
+  "objectives": {
+    "MINIMAX_LAYER_CHANGE": [
+      {
+        "added_count": 1,
+        "added_candidate": {
+          "center": [
+            1445.4535,
+            1481.8799
+          ],
+          "anchor_segment": "abf926da0ab7e795",
+          "anchor_t_mil": 65.9966,
+          "normal_offset_mil": 30.0,
+          "both_layer_gnd_covered": true,
+          "id": "HYP_354"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 147.8513,
+          "v2_nearest_gnd_via_mil": 81.1719,
+          "minimax_layer_change_mil": 147.8513,
+          "route_max_nearest_mil": 173.8316,
+          "route_mean_nearest_mil": 94.4963,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -267.1788,
+        "delta_minimax_layer_change_mil": -267.1788,
+        "delta_route_max_mil": -269.1695,
+        "delta_route_mean_mil": -133.4753
+      },
+      {
+        "added_count": 2,
+        "added_candidate": {
+          "center": [
+            1293.0588,
+            1444.0
+          ],
+          "anchor_segment": "29ebc9cc7e14bc45",
+          "anchor_t_mil": 39.0588,
+          "normal_offset_mil": 30.0,
+          "both_layer_gnd_covered": true,
+          "id": "HYP_194"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 49.2503,
+          "v2_nearest_gnd_via_mil": 81.1719,
+          "minimax_layer_change_mil": 81.1719,
+          "route_max_nearest_mil": 128.6217,
+          "route_mean_nearest_mil": 70.3594,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -66.6794,
+        "delta_minimax_layer_change_mil": -66.6794,
+        "delta_route_max_mil": -45.2099,
+        "delta_route_mean_mil": -24.1369
+      },
+      {
+        "added_count": 3,
+        "added_candidate": {
+          "center": [
+            1520.0,
+            1484.0
+          ],
+          "anchor_segment": "ceec212c4a4e5b79",
+          "anchor_t_mil": 0.0,
+          "normal_offset_mil": -30.0,
+          "both_layer_gnd_covered": true,
+          "id": "HYP_411"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 49.2503,
+          "v2_nearest_gnd_via_mil": 30.0,
+          "minimax_layer_change_mil": 49.2503,
+          "route_max_nearest_mil": 116.5269,
+          "route_mean_nearest_mil": 61.3172,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -31.9216,
+        "delta_minimax_layer_change_mil": -31.9216,
+        "delta_route_max_mil": -12.0948,
+        "delta_route_mean_mil": -9.0422
+      }
+    ],
+    "MINIMAX_ROUTE_COVERAGE": [
+      {
+        "added_count": 1,
+        "added_candidate": {
+          "center": [
+            1447.8799,
+            1399.4535
+          ],
+          "anchor_segment": "abf926da0ab7e795",
+          "anchor_t_mil": 9.4281,
+          "normal_offset_mil": -30.0,
+          "both_layer_gnd_covered": true,
+          "id": "HYP_355"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 147.8513,
+          "v2_nearest_gnd_via_mil": 135.3596,
+          "minimax_layer_change_mil": 147.8513,
+          "route_max_nearest_mil": 167.4342,
+          "route_mean_nearest_mil": 99.6776,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -275.5669,
+        "delta_minimax_layer_change_mil": -267.1788,
+        "delta_route_max_mil": -275.5669,
+        "delta_route_mean_mil": -128.294
+      },
+      {
+        "added_count": 2,
+        "added_candidate": {
+          "center": [
+            1520.0,
+            1484.0
+          ],
+          "anchor_segment": "ceec212c4a4e5b79",
+          "anchor_t_mil": 0.0,
+          "normal_offset_mil": -30.0,
+          "both_layer_gnd_covered": true,
+          "id": "HYP_411"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 147.8513,
+          "v2_nearest_gnd_via_mil": 30.0,
+          "minimax_layer_change_mil": 147.8513,
+          "route_max_nearest_mil": 165.2274,
+          "route_mean_nearest_mil": 80.4142,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -2.2068,
+        "delta_minimax_layer_change_mil": 0.0,
+        "delta_route_max_mil": -2.2068,
+        "delta_route_mean_mil": -19.2634
+      },
+      {
+        "added_count": 3,
+        "added_candidate": {
+          "center": [
+            1290.9607,
+            1309.5393
+          ],
+          "anchor_segment": "0fc33c368b33ad2f",
+          "anchor_t_mil": 28.6378,
+          "normal_offset_mil": -100.0,
+          "both_layer_gnd_covered": true,
+          "id": "HYP_189"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 110.8067,
+          "v2_nearest_gnd_via_mil": 30.0,
+          "minimax_layer_change_mil": 110.8067,
+          "route_max_nearest_mil": 112.2761,
+          "route_mean_nearest_mil": 72.7113,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -52.9513,
+        "delta_minimax_layer_change_mil": -37.0446,
+        "delta_route_max_mil": -52.9513,
+        "delta_route_mean_mil": -7.7029
+      }
+    ]
+  },
+  "objectives_unfiltered_reference": {
+    "MINIMAX_LAYER_CHANGE": [
+      {
+        "added_count": 1,
+        "added_candidate": {
+          "center": [
+            1391.3113,
+            1456.022
+          ],
+          "anchor_segment": "abf926da0ab7e795",
+          "anchor_t_mil": 9.4281,
+          "normal_offset_mil": 50.0,
+          "both_layer_gnd_covered": false,
+          "id": "HYP_311"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 143.5975,
+          "v2_nearest_gnd_via_mil": 141.1461,
+          "minimax_layer_change_mil": 143.5975,
+          "route_max_nearest_mil": 187.8593,
+          "route_mean_nearest_mil": 95.077,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -271.4326,
+        "delta_minimax_layer_change_mil": -271.4326,
+        "delta_route_max_mil": -255.1418,
+        "delta_route_mean_mil": -132.8946
+      },
+      {
+        "added_count": 2,
+        "added_candidate": {
+          "center": [
+            1221.2132,
+            1338.7868
+          ],
+          "anchor_segment": "0fc33c368b33ad2f",
+          "anchor_t_mil": 0.0,
+          "normal_offset_mil": -30.0,
+          "both_layer_gnd_covered": false,
+          "id": "HYP_085"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 82.0488,
+          "v2_nearest_gnd_via_mil": 141.1461,
+          "minimax_layer_change_mil": 141.1461,
+          "route_max_nearest_mil": 187.8593,
+          "route_mean_nearest_mil": 76.1083,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -2.4514,
+        "delta_minimax_layer_change_mil": -2.4514,
+        "delta_route_max_mil": 0.0,
+        "delta_route_mean_mil": -18.9687
+      },
+      {
+        "added_count": 3,
+        "added_candidate": {
+          "center": [
+            1520.0,
+            1484.0
+          ],
+          "anchor_segment": "ceec212c4a4e5b79",
+          "anchor_t_mil": 0.0,
+          "normal_offset_mil": -30.0,
+          "both_layer_gnd_covered": true,
+          "id": "HYP_411"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 82.0488,
+          "v2_nearest_gnd_via_mil": 30.0,
+          "minimax_layer_change_mil": 82.0488,
+          "route_max_nearest_mil": 104.0136,
+          "route_mean_nearest_mil": 54.2895,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -59.0973,
+        "delta_minimax_layer_change_mil": -59.0973,
+        "delta_route_max_mil": -83.8457,
+        "delta_route_mean_mil": -21.8188
+      }
+    ],
+    "MINIMAX_ROUTE_COVERAGE": [
+      {
+        "added_count": 1,
+        "added_candidate": {
+          "center": [
+            1410.5025,
+            1503.4975
+          ],
+          "anchor_segment": "abf926da0ab7e795",
+          "anchor_t_mil": 56.5685,
+          "normal_offset_mil": 70.0,
+          "both_layer_gnd_covered": false,
+          "id": "HYP_333"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 147.8513,
+          "v2_nearest_gnd_via_mil": 110.0,
+          "minimax_layer_change_mil": 147.8513,
+          "route_max_nearest_mil": 163.6198,
+          "route_mean_nearest_mil": 104.0642,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -279.3813,
+        "delta_minimax_layer_change_mil": -267.1788,
+        "delta_route_max_mil": -279.3813,
+        "delta_route_mean_mil": -123.9074
+      },
+      {
+        "added_count": 2,
+        "added_candidate": {
+          "center": [
+            1275.2132,
+            1392.7868
+          ],
+          "anchor_segment": "0fc33c368b33ad2f",
+          "anchor_t_mil": 76.3675,
+          "normal_offset_mil": -30.0,
+          "both_layer_gnd_covered": false,
+          "id": "HYP_172"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 30.0,
+          "v2_nearest_gnd_via_mil": 110.0,
+          "minimax_layer_change_mil": 110.0,
+          "route_max_nearest_mil": 159.8429,
+          "route_mean_nearest_mil": 78.8769,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -3.7769,
+        "delta_minimax_layer_change_mil": -37.8513,
+        "delta_route_max_mil": -3.7769,
+        "delta_route_mean_mil": -25.1873
+      },
+      {
+        "added_count": 3,
+        "added_candidate": {
+          "center": [
+            1520.0,
+            1484.0
+          ],
+          "anchor_segment": "ceec212c4a4e5b79",
+          "anchor_t_mil": 0.0,
+          "normal_offset_mil": -30.0,
+          "both_layer_gnd_covered": true,
+          "id": "HYP_411"
+        },
+        "metric": {
+          "v1_nearest_gnd_via_mil": 30.0,
+          "v2_nearest_gnd_via_mil": 30.0,
+          "minimax_layer_change_mil": 30.0,
+          "route_max_nearest_mil": 116.5269,
+          "route_mean_nearest_mil": 62.6348,
+          "route_sample_count": 59
+        },
+        "delta_target_mil": -43.316,
+        "delta_minimax_layer_change_mil": -80.0,
+        "delta_route_max_mil": -43.316,
+        "delta_route_mean_mil": -16.2421
+      }
+    ]
+  },
+  "unfiltered_note": "仅几何不相交、未要求两面 GND 铜覆盖的理论下界对照；其中选点可能不构成有效缝合过孔，不得作为布局建议",
+  "verdict": "HYPOTHETICAL_GEOMETRY_SENSITIVITY_ONLY_NOT_EVIDENCE",
+  "interpretation_limits": [
+    "候选点是假设性位置，不写回 PCB、不重铺铜、不跑 EDA、不验证 DRC/DFM/电气连接。",
+    "主 objectives 的候选中心点严格位于 L1/L2 两层 GND 铺铜内（与现有 3 个 GND 过孔同口径），但不计焊盘重叠、热焊盘与阻焊。",
+    "新增 GND 缝合过孔不改变对面层 GND 铺铜多边形，故覆盖率 0.522903 保持不变；本评估不声称覆盖率提升。",
+    "换层点与沿线最近 GND 过孔距离是几何邻近度，不等于回流路径长度、回路电感、阻抗或场量。",
+    "17/24 mil 是铜盘几何不相交条件，不是板厂间距规则；候选点是否可实际放置须后续 EDA 与板厂确认。",
+    "不调用 validate_solve_result、不写 solve_result.json、不关闭 A3 或阶段 B、不放宽生产 HOLD。"
+  ],
+  "errors": []
+}

@@ -1,0 +1,62 @@
+{
+  "verdict": "PASS",
+  "passed": 11,
+  "total": 11,
+  "probes": [
+    {
+      "name": "development_line_ready_while_release_blocked",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "development_does_not_claim_release",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "b_group_does_not_block_release",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "require_ready_now_2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "release_nine_criteria_non_closed",
+      "status": "PASS",
+      "detail": "9"
+    },
+    {
+      "name": "u1_attested_u2_to_5_empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "option_1_session_isolation_closed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "option_3_accepted_unblocks_review_only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "option_1_alone_not_independent_review",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "acceptance_alone_does_not_unlock_release",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "development_cannot_bypass_production_hold",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

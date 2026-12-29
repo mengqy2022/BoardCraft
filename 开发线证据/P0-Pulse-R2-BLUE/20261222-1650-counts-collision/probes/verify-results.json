@@ -1,0 +1,37 @@
+{
+  "label": "P0.3-04 counts_collision closure (self-test, NOT independent review)",
+  "overall": "PASS",
+  "false_pass": [],
+  "results": [
+    {
+      "name": "legacy_unsealed_capture",
+      "verdict": "rejected",
+      "detail": "inner_sha_missing missing/malformed CLI pcb_sha256: first pass must be sealed by first_pass_probe"
+    },
+    {
+      "name": "seal_matches_pcb",
+      "verdict": "PASS_expected",
+      "detail": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26"
+    },
+    {
+      "name": "sealed_bind_and_rebuild",
+      "verdict": "PASS_expected",
+      "detail": "added=0"
+    },
+    {
+      "name": "counts_collision_setup",
+      "verdict": "PASS_expected",
+      "detail": "counts={\"lines\": 199, \"vias\": 48, \"pours\": 2, \"pads\": 147}"
+    },
+    {
+      "name": "counts_collision_mutated_pcb",
+      "verdict": "rejected",
+      "detail": "inner_sha_mismatch CLI pcb_sha256 does not match input PCB bytes (wrong revision)"
+    },
+    {
+      "name": "bound_record_on_mutated_pcb",
+      "verdict": "rejected",
+      "detail": "pcb_sha_mismatch"
+    }
+  ]
+}

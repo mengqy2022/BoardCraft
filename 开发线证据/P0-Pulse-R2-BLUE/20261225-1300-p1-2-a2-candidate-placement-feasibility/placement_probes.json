@@ -1,0 +1,143 @@
+{
+  "total": 27,
+  "passed": 27,
+  "positive": 18,
+  "negative": 9,
+  "probes": [
+    {
+      "name": "P1_192_rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P2_baseline_hard_gates_pass",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P3_bindings_present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P4_no_errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "P5_focus_includes_top5",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P6_focus_includes_greedy_key_point",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P7_uniform_via_geometry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P8_hard_threshold_from_rules",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P9_info_items_declared",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P10_grade_partition",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P11_verdict_marker",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P12_center_cover_all_192",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P13_full_pad_subset_of_center",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P14_spoke_subset_of_full_pad",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P15_baseline_l1_full_pad_zero",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P16_baseline_same_net_contact_allowed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P17_no_solve_result",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P18_ranking_ids_consistent",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N1_hard_gates_inconsistency_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N2_missing_row_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N3_binding_drift_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N4_baseline_fail_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N5_grade_count_tamper_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N6_forbidden_phrase_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N7_focus_grade_tamper_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N8_existing_gnd_via_detected_as_via_overlap",
+      "status": "PASS",
+      "detail": "0.0"
+    },
+    {
+      "name": "N9_hyp411_track_gap_below_6mil",
+      "status": "PASS",
+      "detail": "4.2132"
+    }
+  ]
+}

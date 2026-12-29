@@ -1,0 +1,303 @@
+{
+  "schema": "candidate26-current-eda-equivalence-v2",
+  "utc": "2026-12-22T13:45:32.905643+00:00",
+  "status": "P0-1 evidence hardening; append-only, does not rewrite equivalence.json",
+  "supersedes_nothing": "equivalence.json is kept as historical evidence; this file strengthens its geometric claim",
+  "inputs": {
+    "candidate26_source": {
+      "path": "pcb/PCB1.epcb2",
+      "sha256": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "role": "bound object of PCB_STAGE_FINAL.json"
+    },
+    "current_eda_recheck": {
+      "path": "../../20261222-2020-ab-terminal/B/pcb/PCB1.epcb2",
+      "sha256": "241079ca39f44940d69556cca1b7fe983f98e42eab80b0bedc6bdbb5d63fe43c",
+      "role": "live CLI evidence origin"
+    },
+    "original_equivalence": {
+      "path": "evidence/equivalence.json",
+      "sha256": "9aa7813bd1d598fc6357c232aa79f849dd1268a48cb83fca7dea64f4aa8a5f13"
+    },
+    "stage_record": {
+      "path": "PCB_STAGE_FINAL.json",
+      "sha256": "9b7cc0ebaf80c084a70342d51f660c85d29dbb23074641c664318adbbee409f8"
+    }
+  },
+  "method": {
+    "signature": "canonical per-record JSON (full attrs) sorted then SHA-256; overall = SHA-256 of (type,signature) pairs",
+    "numeric_normalization": "floats formatted with .15g to remove textual representation noise",
+    "excluded_fields": {
+      "header": [
+        "ticket"
+      ],
+      "attrs_by_type": {
+        "DOCHEAD": [
+          "client",
+          "updateTime",
+          "version"
+        ]
+      },
+      "pourFill_segment": [
+        "id"
+      ]
+    },
+    "coverage": "path, pourFill numeric contours, refs, attrs, footprintPrimitives, padNet, angles, widths, layers are all included",
+    "note": "unlike equivalence.json (POUR/POURED signed only netName+layerId), a changed pourFill contour is now detectable"
+  },
+  "signatures": {
+    "candidate26": {
+      "by_type": {
+        "LINE": "8b27f2bb2cd2ea2b994c947f4db27a8c96f9c140d2a068e256bb396a60e4b2f7",
+        "VIA": "f4f9e881700dc68727858855bfc983e48b72bdd7da110c23cbdc1056ce5fe0c5",
+        "TEARDROP": "84f8fafeebe5ea032dce44409e76d96a7005c15e3e2fa6959f7dbccde28db61a",
+        "POUR": "e6db7cc3fcb59e1b0a5d216b686bd1f4a32e7162324d55aa9c050b8e10ee865c",
+        "POURED": "f427629f1d09eff7d8376495128cee1a33e75e48c363adb6f8e4231f832b52f9",
+        "COMPONENT": "4aa424b1bfab6cf69fe806292463b1e462386542f4e44af12fe008ab709b51d2",
+        "PAD_NET": "255c4c0a42c4df1a03127d3e0db7e51434afce1937c62bb3d4e98237998fb14c",
+        "DOCHEAD": "0db4305bfae4e5e5e06b2f0642f3ab79f8170eed84eb189d281a9237f79c3100"
+      },
+      "overall": "d0c95b3ce68cc4a42335aa8f6af0ce975808dea5619181c54d2558eee4ccf3bd",
+      "record_counts": {
+        "LINE": 199,
+        "VIA": 48,
+        "TEARDROP": 55,
+        "POUR": 2,
+        "POURED": 2,
+        "COMPONENT": 36,
+        "PAD_NET": 143,
+        "DOCHEAD": 44
+      }
+    },
+    "current_eda_recheck": {
+      "by_type": {
+        "LINE": "8b27f2bb2cd2ea2b994c947f4db27a8c96f9c140d2a068e256bb396a60e4b2f7",
+        "VIA": "f4f9e881700dc68727858855bfc983e48b72bdd7da110c23cbdc1056ce5fe0c5",
+        "TEARDROP": "84f8fafeebe5ea032dce44409e76d96a7005c15e3e2fa6959f7dbccde28db61a",
+        "POUR": "e6db7cc3fcb59e1b0a5d216b686bd1f4a32e7162324d55aa9c050b8e10ee865c",
+        "POURED": "f427629f1d09eff7d8376495128cee1a33e75e48c363adb6f8e4231f832b52f9",
+        "COMPONENT": "4aa424b1bfab6cf69fe806292463b1e462386542f4e44af12fe008ab709b51d2",
+        "PAD_NET": "255c4c0a42c4df1a03127d3e0db7e51434afce1937c62bb3d4e98237998fb14c",
+        "DOCHEAD": "0db4305bfae4e5e5e06b2f0642f3ab79f8170eed84eb189d281a9237f79c3100"
+      },
+      "overall": "d0c95b3ce68cc4a42335aa8f6af0ce975808dea5619181c54d2558eee4ccf3bd",
+      "record_counts": {
+        "LINE": 199,
+        "VIA": 48,
+        "TEARDROP": 55,
+        "POUR": 2,
+        "POURED": 2,
+        "COMPONENT": 36,
+        "PAD_NET": 143,
+        "DOCHEAD": 44
+      }
+    },
+    "identical": true
+  },
+  "diff_attribution": {
+    "differing_raw_lines": [
+      8,
+      8
+    ],
+    "entries": [
+      {
+        "type": "DOCHEAD",
+        "id": "None",
+        "classification": "metadata_regeneration",
+        "fields": [
+          "client",
+          "updateTime",
+          "version"
+        ],
+        "before": {
+          "client": "ca741d717fbed6c8",
+          "updateTime": 1797902759258,
+          "version": "1797902759258"
+        },
+        "after": {
+          "client": "7b3cbd04b293df08",
+          "updateTime": 1797942208944,
+          "version": "1797942208944"
+        }
+      },
+      {
+        "type": "POURED",
+        "id": "[\"POURED\",\"09b316b8ed4e293f\"]",
+        "classification": "metadata_regeneration",
+        "fields": [
+          "pourFill[].id"
+        ],
+        "before": {},
+        "after": {}
+      },
+      {
+        "type": "POURED",
+        "id": "[\"POURED\",\"e504a91c8ca73e1c\"]",
+        "classification": "metadata_regeneration",
+        "fields": [
+          "pourFill[].id"
+        ],
+        "before": {},
+        "after": {}
+      },
+      {
+        "type": "TEARDROP",
+        "id": "1b886d449569e33c",
+        "classification": "metadata_regeneration",
+        "fields": [
+          "ticket"
+        ],
+        "before": {
+          "ticket": 9019
+        },
+        "after": {
+          "ticket": 2561
+        }
+      },
+      {
+        "type": "TEARDROP",
+        "id": "2468ae6d68ac8980",
+        "classification": "metadata_regeneration",
+        "fields": [
+          "ticket"
+        ],
+        "before": {
+          "ticket": 9017
+        },
+        "after": {
+          "ticket": 2559
+        }
+      },
+      {
+        "type": "TEARDROP",
+        "id": "738b4fe446ff95f7",
+        "classification": "metadata_regeneration",
+        "fields": [
+          "ticket"
+        ],
+        "before": {
+          "ticket": 9021
+        },
+        "after": {
+          "ticket": 2563
+        }
+      },
+      {
+        "type": "TEARDROP",
+        "id": "7882ff6d98784854",
+        "classification": "metadata_regeneration",
+        "fields": [
+          "ticket"
+        ],
+        "before": {
+          "ticket": 9020
+        },
+        "after": {
+          "ticket": 2562
+        }
+      },
+      {
+        "type": "TEARDROP",
+        "id": "e688eab3c973618a",
+        "classification": "metadata_regeneration",
+        "fields": [
+          "ticket"
+        ],
+        "before": {
+          "ticket": 9018
+        },
+        "after": {
+          "ticket": 2560
+        }
+      }
+    ],
+    "pourfill_numeric_contours": {
+      "[\"POURED\",\"09b316b8ed4e293f\"]": {
+        "numeric_count": [
+          2748,
+          2748
+        ],
+        "max_abs_diff": 0.0,
+        "sequence_equal": true
+      },
+      "[\"POURED\",\"e504a91c8ca73e1c\"]": {
+        "numeric_count": [
+          605,
+          605
+        ],
+        "max_abs_diff": 0.0,
+        "sequence_equal": true
+      }
+    },
+    "all_geometry_metadata_only": true
+  },
+  "corrigendum": "The 8 differing raw lines are TEARDROP ticket renumbering (5), DOCHEAD client/updateTime/version (1) and POURED pourFill segment id regeneration (2); pourFill numeric contours are identical. The original phrase 'byte difference is save/repour metadata' in equivalence.json is imprecise: the difference is metadata plus regenerated pourFill segment ids, not a change in poured-copper geometry.",
+  "negative_probes": {
+    "baseline_signature": "d0c95b3ce68cc4a42335aa8f6af0ce975808dea5619181c54d2558eee4ccf3bd",
+    "cases": [
+      {
+        "case": "pourfill_value",
+        "category": "geometry",
+        "expected": "reject",
+        "signature_changed": true,
+        "passed": true,
+        "signature": "eaa61e9aff0ab0f04e65bad2a37e6542107242031dcc46c033a26eb3b89d6818"
+      },
+      {
+        "case": "teardrop_path",
+        "category": "geometry",
+        "expected": "reject",
+        "signature_changed": true,
+        "passed": true,
+        "signature": "fbd62eb3cd9729dd222eaa59b09ee28d5bf6c782ad1803f21648574913f9c575"
+      },
+      {
+        "case": "line_start",
+        "category": "geometry",
+        "expected": "reject",
+        "signature_changed": true,
+        "passed": true,
+        "signature": "b4df5905e78da3372439e4fad29a12e8af7a9a03c8d98dfacda2c55b09287296"
+      },
+      {
+        "case": "component_x",
+        "category": "geometry",
+        "expected": "reject",
+        "signature_changed": true,
+        "passed": true,
+        "signature": "d73b5598569ca8653ae4759f679f59fdfdc71ad717c20901456dfe53395aa96b"
+      },
+      {
+        "case": "ticket_only",
+        "category": "metadata",
+        "expected": "allow",
+        "signature_changed": false,
+        "passed": true,
+        "signature": "d0c95b3ce68cc4a42335aa8f6af0ce975808dea5619181c54d2558eee4ccf3bd"
+      },
+      {
+        "case": "dochead_only",
+        "category": "metadata",
+        "expected": "allow",
+        "signature_changed": false,
+        "passed": true,
+        "signature": "d0c95b3ce68cc4a42335aa8f6af0ce975808dea5619181c54d2558eee4ccf3bd"
+      },
+      {
+        "case": "pourfill_id_only",
+        "category": "metadata",
+        "expected": "allow",
+        "signature_changed": false,
+        "passed": true,
+        "signature": "d0c95b3ce68cc4a42335aa8f6af0ce975808dea5619181c54d2558eee4ccf3bd"
+      }
+    ],
+    "all_passed": true,
+    "scope": "temporary copies only; neither PCB on disk was modified"
+  },
+  "conclusion": "candidate 26 and the current-EDA recheck are geometrically identical under full-field numeric signatures; CLI live evidence from 20261222-2020-ab-terminal applies to candidate 26. The two files remain NOT byte-identical and the distinction is preserved.",
+  "boundaries": [
+    "does not run EDA, does not prove fabrication, pour coverage or hardware performance",
+    "not registered in PCB_STAGE_FINAL.json artifacts yet; registration is part of P0-3",
+    "signature normalization uses .15g; differences below that precision are not claimed to be detectable"
+  ]
+}

@@ -1,0 +1,7 @@
+[rejected      ] legacy_unsealed_capture                inner_sha_missing missing/malformed CLI pcb_sha256: first pass must be sealed by first_pass_probe
+[PASS_expected ] seal_matches_pcb                       0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26
+[PASS_expected ] sealed_bind_and_rebuild                added=0
+[PASS_expected ] counts_collision_setup                 counts={"lines": 199, "vias": 48, "pours": 2, "pads": 147}
+[rejected      ] counts_collision_mutated_pcb           inner_sha_mismatch CLI pcb_sha256 does not match input PCB bytes (wrong revision)
+[rejected      ] bound_record_on_mutated_pcb            pcb_sha_mismatch
+OVERALL PASS verdicts ['PASS_expected', 'rejected']

@@ -1,0 +1,48 @@
+{
+  "schema": "batch1-apply-result-v1",
+  "utc": "2026-12-24T01:17:27+00:00",
+  "mode": "apply",
+  "accept_c1b": false,
+  "contract": "runs/P0-Pulse-R2-BLUE/20261222-2218-p1-1-preflight-closure/preflight_closure.json",
+  "contract_sha256_before": "bb922d515c8daeded2545fecc1d558d7f13ca430121e3cc7fd2ecbc8408af4e4",
+  "manifest_sha256": "a0cedd90c3d063bb0d7c4706dbd8ec8d34efdd956c2a3e2b58b6081a6e2b230b",
+  "curves_sha256": "2355c651517d9b7d0d2620e215af999f390ea81a76ebacfc1ad5ec73f4c50ccd",
+  "criteria": {
+    "U1": {
+      "status_now": "partial",
+      "evidence_type": "supplier_confirmation",
+      "attestation_required": true,
+      "can_close": true,
+      "reason": "原件与 attestation 齐备且 SHA 一致",
+      "inbox": "inbox/U1"
+    },
+    "U2": {
+      "status_now": "blocked",
+      "evidence_type": "supplier_confirmation",
+      "attestation_required": true,
+      "can_close": false,
+      "reason": "inbox/U2/attestation.json missing",
+      "inbox": "inbox/U2"
+    },
+    "C1b": {
+      "status_now": "partial",
+      "evidence_type": "datasheet",
+      "attestation_required": false,
+      "can_close": false,
+      "curves_present": true,
+      "reason": "需 --accept-c1b 明示口径决策；老化逐点系列与精确封装码归属仍为 open caveat",
+      "open_caveats": [
+        "无独立 aging 逐点系列",
+        "官方图表为族级口径、典型数据可变更",
+        "精确封装码 E 的归属确认待厂家"
+      ]
+    }
+  },
+  "gate": {
+    "exit": 0,
+    "stdout": "preflight closure gate OK: 4 groups, 16 criteria, {'closed': 7, 'partial': 1, 'blocked': 8} | no fabricated closure; --require-ready expected exit 2\ndesign-side recompute only: does not release production or replace supplier/sample/measurement evidence.",
+    "stderr": ""
+  },
+  "errors": [],
+  "contract_sha256_after": "51fdcafa59a0d33bc30b471bdc54e9791546ed0b6dc094f71c898d0df2cb7db5"
+}

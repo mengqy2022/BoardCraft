@@ -1,0 +1,50 @@
+{
+  "task": "P0-Pulse-R2-BLUE",
+  "source_commit": "abd71ee6945728b7f0307225b14d37bfd700f640",
+  "mode": "offline-identical-inputs",
+  "input_sha256": {
+    "BoardCraft_F_Pulse_R2.eprj3": "31d93d1b838568bc9c244a301ac0bbac9007fcca738928225899a87f2b8e3963",
+    "pcb/PCB1.epcb2": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "sch/Main/Main.ecfg": "06207cec5ebc6767a17ef738e2e5b8831a1f09fc0c98f4335a5b953da4aeaa9d",
+    "sch/Main/P1.esch2": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13"
+  },
+  "command": "python -B tools/quality.py <before> --compare <after> --out <control>",
+  "exit_code": 0,
+  "live": false,
+  "pcb_modified": false,
+  "html_generated": true,
+  "same_scene": true,
+  "same_checks": true,
+  "both_stats": {
+    "parts": 36,
+    "pins": 140,
+    "nets": 22,
+    "vias": 48,
+    "edge_mm": 1.0116,
+    "gap_mm": 0.2297,
+    "widths": {
+      "10": 13,
+      "20": 97
+    },
+    "narrow_ids": [],
+    "line_mm": 516.946,
+    "lines": 200,
+    "odd_ids": [],
+    "changes": []
+  },
+  "both_summary": {
+    "earned": 31,
+    "assessed": 31,
+    "applicable": 100,
+    "coverage": 31.0,
+    "veto": []
+  },
+  "comparison": {
+    "reasons": [
+      "专业版证据不一致",
+      "制造条件未确认"
+    ],
+    "delta": null
+  },
+  "production_release": false
+}

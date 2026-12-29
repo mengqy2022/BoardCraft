@@ -1,0 +1,18 @@
+{
+  "launched": true,
+  "elmer_solver": ".toolchain/elmer/install/bin/ElmerSolver.exe",
+  "elmer_solver_sha256": "5c482392e575b73201a263c843b2f3bbaa97a3dee72b5d93d6f6fed615033381",
+  "sif_path": "probe.sif",
+  "exit_code": 1,
+  "refused": true,
+  "result_files": [],
+  "log_excerpt_tail": [
+    "LoadInputFile: Scanning only size info",
+    "LoadInputFile: First time visiting",
+    "LoadInputFile: Reading base load of sif file",
+    "ERROR:: SectionContents: Non-numeric characters for integer for keyword \"steady state max iterations\": <required_a3_4_max_iterations>",
+    "",
+    "STOP 1"
+  ],
+  "scope": "隔离临时目录真实调用 ElmerSolver；证明占位模板不可执行、无场量输出"
+}

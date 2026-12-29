@@ -1,0 +1,198 @@
+{
+  "schema": "p1-2-assumed-condition-drill-v1",
+  "utc": "2026-12-24T08:24:45.902322+00:00",
+  "verdict": "ASSUMED_CONDITION_DRILL_ONLY_NOT_EVIDENCE",
+  "synthetic_not_physical": true,
+  "not_evidence": true,
+  "closes_any_criterion": false,
+  "validate_solve_result_called": false,
+  "user_decision": "用户 2026-12-24 14:52 明示无法获得板厂回函，选 A 假设工况演练 + B 放弃声明；开发线改走不依赖外部原件的离线演练",
+  "purpose": "在隔离副本真调已编译验证的 ElmerSolver 跑两档网格，验证求解链/工具链/网格可用并给将来真实 A1/A3 输入预演；不产出 BLUE 回流场量结论",
+  "binding_chain": {
+    "ok": true,
+    "actual": {
+      "solver": "5c482392e575b73201a263c843b2f3bbaa97a3dee72b5d93d6f6fed615033381",
+      "coarse_header": "d7fe2fe20332be39790de379b73b6be78763197503b3b74793aa8f9f721d1bb0",
+      "fine_header": "b6acc4b689716cc7f0ef792ce3f3d0664d380d5b2fd6b3141e944571ce5e0ce6",
+      "mesh_manifest": "af926e98cc19840049b03a7c9f8ba844cef7a2a0b391295e7163ed994c6feada",
+      "a3_4_lock": "766ad050d89bb5fa6cc8e12798de21b70bd36350612fb13d402ceb33daeefe3c",
+      "sif_coarse": "4b84c2b0a73ec08978c7ce01b720468de5ae71d0d179c539541b87852bc7a45a",
+      "sif_fine": "ed7c02301b2a18d054e443bdd2da9afb29e0cd7da3f46b8370be2afb519e048e",
+      "stage_abc_gate": "97a05654c49a006f7f5f56b8aa4da4ef0e25cd49acbadabad9e4e1f4b672ac48",
+      "a3_b_skeleton": "cbe069e78967dc43334edb3a8f47869d128bfd2e9e497097a013812f2af6ad84",
+      "p1_readiness": "37e5c1b3eeb78326172a8fe6c815f0d46a69b5218fc8d8c6942c99d78e4a9930",
+      "contract": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+      "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a"
+    },
+    "expected": {
+      "solver": "5c482392e575b73201a263c843b2f3bbaa97a3dee72b5d93d6f6fed615033381",
+      "coarse_header": "d7fe2fe20332be39790de379b73b6be78763197503b3b74793aa8f9f721d1bb0",
+      "fine_header": "b6acc4b689716cc7f0ef792ce3f3d0664d380d5b2fd6b3141e944571ce5e0ce6",
+      "mesh_manifest": "af926e98cc19840049b03a7c9f8ba844cef7a2a0b391295e7163ed994c6feada",
+      "a3_4_lock": "766ad050d89bb5fa6cc8e12798de21b70bd36350612fb13d402ceb33daeefe3c",
+      "sif_coarse": "4b84c2b0a73ec08978c7ce01b720468de5ae71d0d179c539541b87852bc7a45a",
+      "sif_fine": "ed7c02301b2a18d054e443bdd2da9afb29e0cd7da3f46b8370be2afb519e048e",
+      "stage_abc_gate": "97a05654c49a006f7f5f56b8aa4da4ef0e25cd49acbadabad9e4e1f4b672ac48",
+      "a3_b_skeleton": "cbe069e78967dc43334edb3a8f47869d128bfd2e9e497097a013812f2af6ad84",
+      "p1_readiness": "37e5c1b3eeb78326172a8fe6c815f0d46a69b5218fc8d8c6942c99d78e4a9930",
+      "contract": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+      "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a"
+    },
+    "drift": [],
+    "paths": {
+      "solver": ".toolchain/elmer/install/bin/ElmerSolver.exe",
+      "coarse_header": "runs/P0-Pulse-R2-BLUE/20261223-1625-p1-2-mesh-inputs/meshes/coarse/elmer_view_L1/mesh.header",
+      "fine_header": "runs/P0-Pulse-R2-BLUE/20261223-1625-p1-2-mesh-inputs/meshes/fine/elmer_view_L1/mesh.header",
+      "mesh_manifest": "runs/P0-Pulse-R2-BLUE/20261223-1625-p1-2-mesh-inputs/mesh_inputs_manifest.json",
+      "a3_4_lock": "runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/a3_4_lock.json",
+      "sif_coarse": "runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/sif/coarse/case.sif",
+      "sif_fine": "runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/sif/fine/case.sif",
+      "stage_abc_gate": "runs/P0-Pulse-R2-BLUE/20261223-1647-p1-2-stage-gate/p1_2_stage_gate.json",
+      "a3_b_skeleton": "runs/P0-Pulse-R2-BLUE/20261223-1518-p1-2-a3-b-skeleton/a3_b_skeleton.json",
+      "p1_readiness": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/p1_readiness.json",
+      "contract": "runs/P0-Pulse-R2-BLUE/20261222-2218-p1-1-preflight-closure/preflight_closure.json",
+      "preflight": "contest/BoardCraft/examples/F_Pulse_R2/evidence/preflight.json"
+    }
+  },
+  "assumed_inputs": {
+    "schema": "p1-2-assumed-condition-drill-inputs-v1",
+    "status": "ENGINEERING_ASSUMPTION_NOT_SOURCED",
+    "synthetic_not_physical": true,
+    "not_evidence": true,
+    "user_decision": "用户 2026-12-24 14:52 明示无法获得板厂回函，选 A 假设工况演练 + B 放弃声明；开发线改走不依赖外部原件的离线演练",
+    "purpose": "在隔离副本真调已编译验证的 ElmerSolver 跑两档网格，验证求解链/工具链/网格可用并给将来真实 A1/A3 输入预演；不产出 BLUE 回流场量结论",
+    "does_not_close": [
+      "U2 板厂能力原件与 attestation",
+      "A1 层叠与材料来源值",
+      "A3-1 激励 / A3-2 端口 / A3-3 边界来源值",
+      "A3-4 容差责任人确认",
+      "阶段 A / B / C 任一判据或总准入"
+    ],
+    "drill_parameters": {
+      "equation": {
+        "value": "Static Current",
+        "basis": "Elmer 自带 StatCurrentSolve 标准算例方程，数值方法参数；非 A3-3 来源值"
+      },
+      "solver_procedure": {
+        "value": "StatCurrentSolve / StatCurrentSolver",
+        "basis": "本地编译模块 .toolchain/elmer/install/share/elmersolver/lib/StatCurrentSolve.dll，实测存在"
+      },
+      "material_name": {
+        "value": "ASSUMED_COPPER_SYNTHETIC",
+        "basis": "通用铜导电率假设，非板厂层叠材料原件"
+      },
+      "electric_conductivity_S_per_m": {
+        "value": 59600000.0,
+        "basis": "通用铜导电率工程假设值；不是 A1 板厂能力原件，不带 attestation"
+      },
+      "current_source_A_per_m3": {
+        "value": 1000000.0,
+        "basis": "纯数值驱动源，用于产生非平凡解以验证链路；非 A3-1 激励波形/频率/上升沿"
+      },
+      "boundary_potential_V": {
+        "value": 0.0,
+        "basis": "窗口边界接地，数值边界条件；非 A3-2 端口定义、非 A3-3 参考地边界来源值"
+      },
+      "steady_state_max_iterations": {
+        "value": 2,
+        "basis": "数值方法参数，与 A3-4 10% 收敛容差无关"
+      },
+      "post_file": {
+        "value": "assumed_case.vtu",
+        "basis": "输出文件名，数值方法参数"
+      }
+    },
+    "formal_template_contract": {
+      "note": "正式 .sif 模板的 20 个 <REQUIRED_*> 占位符一律保持不动；演练另写标准 Elmer 语法的 assumed_case.sif，不替换模板、不写入任何来源值",
+      "template_paths": [
+        "runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/sif/coarse/case.sif",
+        "runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/sif/fine/case.sif"
+      ],
+      "placeholders": [
+        "<REQUIRED_A1_MATERIAL_ID>",
+        "<REQUIRED_A1_DK>",
+        "<REQUIRED_A1_DF>",
+        "<REQUIRED_A1_COPPER_CONDUCTIVITY>",
+        "<REQUIRED_A1_COPPER_THICKNESS>",
+        "<REQUIRED_A3_1_EXCITATION_V>",
+        "<REQUIRED_A3_1_FREQUENCY_HZ>",
+        "<REQUIRED_A3_1_RISE_TIME_S>",
+        "<REQUIRED_A3_1_TIMESTEPPING_METHOD>",
+        "<REQUIRED_A3_2_SOURCE_PAD>",
+        "<REQUIRED_A3_3_SIMULATION_TYPE>",
+        "<REQUIRED_A3_4_MAX_ITERATIONS>",
+        "<REQUIRED_A3_4_POST_FILE>",
+        "<REQUIRED_A3_3_ACTIVE_SOLVER_COUNT>",
+        "<REQUIRED_A3_3_EQUATION>",
+        "<REQUIRED_A3_3_SOLVER_MODULE>",
+        "<REQUIRED_A3_3_SOLVER_ROUTINE>",
+        "<REQUIRED_A3_3_SOURCE_BOUNDARY_ID>",
+        "<REQUIRED_A3_3_GROUND_BOUNDARY_ID>",
+        "<REQUIRED_A3_3_GROUND_FLAG>"
+      ]
+    },
+    "grounding_model_assumption": "按用户 2026-12-23 15:18 口径登记为模型假设；演练只用单层 2D 窗口网格 L1，不证明双面 GND 铺铜/缝合过孔的高频回流",
+    "forbidden_interpretations": [
+      "不得把演练结果说成 BLUE 回流阻抗 / 电流密度 / 回流路径长度",
+      "不得把演练结果说成 A/B/C 阶段证据、场求解已执行或 BLUE 回流已证实/证伪",
+      "不得把演练结果写入 a3_b_skeleton.json、solve_result.json 或总准入",
+      "不得用本文件参数回填正式模板或 sourced_inputs.json"
+    ]
+  },
+  "levels": {
+    "coarse": {
+      "level": "coarse",
+      "exit_code": 0,
+      "ok": true,
+      "case_sha256": "c974c51f392c35be4bc2d6bcb4a3b22d5157167b4ae931902858c00221f90dd7",
+      "placeholder_count": 0,
+      "result_files": [
+        {
+          "path": "work/coarse/results/assumed_case_t0001.vtu",
+          "sha256": "6af98a1019a5543e72ec75dc09528255f201fd598d75b6a7753abe3ceebf0d31",
+          "bytes": 25
+        },
+        {
+          "path": "work/coarse/results/assumed_case_t0002.vtu",
+          "sha256": "6af98a1019a5543e72ec75dc09528255f201fd598d75b6a7753abe3ceebf0d31",
+          "bytes": 25
+        }
+      ],
+      "stdout_path": "work/coarse/elmer_stdout.log",
+      "stderr_path": "work/coarse/elmer_stderr.log",
+      "steady_state_norm_observations": [
+        "0.22797574",
+        "0.22797574"
+      ],
+      "solver_total_time_line": "SOLVER TOTAL TIME(CPU,REAL):         0.35        0.35"
+    },
+    "fine": {
+      "level": "fine",
+      "exit_code": 0,
+      "ok": true,
+      "case_sha256": "c974c51f392c35be4bc2d6bcb4a3b22d5157167b4ae931902858c00221f90dd7",
+      "placeholder_count": 0,
+      "result_files": [
+        {
+          "path": "work/fine/results/assumed_case_t0001.vtu",
+          "sha256": "1a783eb0af3fe95ace647021a48f665b8b217b46a11dfa9e27dc8e32675624fd",
+          "bytes": 25
+        },
+        {
+          "path": "work/fine/results/assumed_case_t0002.vtu",
+          "sha256": "1a783eb0af3fe95ace647021a48f665b8b217b46a11dfa9e27dc8e32675624fd",
+          "bytes": 25
+        }
+      ],
+      "stdout_path": "work/fine/elmer_stdout.log",
+      "stderr_path": "work/fine/elmer_stderr.log",
+      "steady_state_norm_observations": [
+        "0.22905601",
+        "0.22905601"
+      ],
+      "solver_total_time_line": "SOLVER TOTAL TIME(CPU,REAL):         0.79        0.79"
+    }
+  },
+  "observations_scope": "两档 exit 0 / 结果文件 / 求解器日志中的收敛 NRM 与耗时，仅证明工具链与网格可用，不是物理量、不是 BLUE 回流场量、不是两档收敛验收",
+  "errors": []
+}

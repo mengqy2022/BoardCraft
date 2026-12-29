@@ -1,0 +1,40 @@
+{
+  "schema": "p1-2-stage-a-probes-v1",
+  "utc": "2026-12-24T16:05:51+00:00",
+  "scope": "isolated copies of inputs and board; real PCB/evidence untouched",
+  "probes": [
+    {
+      "name": "pcb_sha_mismatch_in_baseline",
+      "status": "PASS",
+      "expect": "pcb_sha256 mismatch"
+    },
+    {
+      "name": "pcb_sha_mismatch_in_copper",
+      "status": "PASS",
+      "expect": "pcb_sha256 mismatch"
+    },
+    {
+      "name": "published_rounded_length_tampered",
+      "status": "PASS",
+      "expect": "BLUE length disagrees with published copper.json"
+    },
+    {
+      "name": "blue_segment_removed_detected",
+      "status": "PASS",
+      "expect": "BLUE length disagrees with"
+    },
+    {
+      "name": "near_radius_changes_window",
+      "status": "PASS",
+      "expect": "window bounds follow explicit radius"
+    },
+    {
+      "name": "untampered_baseline_pass",
+      "status": "PASS",
+      "expect": "no provenance error"
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "verdict": "PASS"
+}

@@ -1,0 +1,13 @@
+test_null_summary_rejected (tests.test_p03_gates.CliGate.test_null_summary_rejected)
+A declared summary that is null carries no counters; never a pass. ... ok
+test_recovered_valid_reply_passes (tests.test_p03_gates.CliGate.test_recovered_valid_reply_passes) ... ok
+test_pad_aperture_swap_rejected (tests.test_p03_gates.GerberGate.test_pad_aperture_swap_rejected)
+Red-team: a pad flashed with a different aperture must be rejected. ... ok
+test_pad_size_rejected (tests.test_p03_gates.GerberGate.test_pad_size_rejected)
+Red-team: changing an aperture definition's size must be rejected. ... ok
+test_recovered_clean_gerber_passes (tests.test_p03_gates.GerberGate.test_recovered_clean_gerber_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.171s
+
+OK

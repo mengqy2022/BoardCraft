@@ -1,0 +1,14 @@
+{
+  "schema": "p1-2-stage-a-input-runner-state-v1",
+  "state": "MAINLINE_READY_NOT_EXECUTED",
+  "sop_step": 3,
+  "read_only": true,
+  "writes_back_stage_a_status": false,
+  "writes_back_lock_or_contract": false,
+  "bindings_ok": true,
+  "self_test_passed": 27,
+  "self_test_total": 27,
+  "blank_template_refusal": "REFUSED_PAYLOAD",
+  "blank_template_error_count": 26,
+  "note": "主体就绪 ≠ A1/A3 来源到位；真实工作区 inbox/U2/attestation.json 仍缺失，A3-4 锁 owner_confirmed 仍为 false。"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "p1-2-stage-a-inputs-v1",
+  "_notice": "TEMPLATE_ONLY_NOT_EVIDENCE：全 null 模板，禁止直接作为正式输入；由责任人按正式流程填写并签署，执行器绝不代填。",
+  "a1_capability": {
+    "shared_with_u2": null,
+    "capability_version": null,
+    "original_file": null,
+    "original_sha256": null,
+    "attestation": {
+      "signer": null,
+      "date": null,
+      "original_sha256": null
+    }
+  },
+  "a3_1_excitation": {
+    "value": null,
+    "unit": null,
+    "source_type": null,
+    "citation": null,
+    "owner": null,
+    "source_file": null,
+    "source_sha256": null
+  },
+  "a3_2_ports": {
+    "value": null,
+    "unit": null,
+    "source_type": null,
+    "citation": null,
+    "owner": null,
+    "source_file": null,
+    "source_sha256": null
+  },
+  "a3_3_boundary": {
+    "value": null,
+    "unit": null,
+    "source_type": null,
+    "citation": null,
+    "owner": null,
+    "source_file": null,
+    "source_sha256": null
+  },
+  "a3_4_tolerance": {
+    "owner_confirmed": null,
+    "owner": null,
+    "pct": null,
+    "confirmation_file": null,
+    "confirmation_sha256": null
+  },
+  "grounding_policy_acknowledged": null
+}

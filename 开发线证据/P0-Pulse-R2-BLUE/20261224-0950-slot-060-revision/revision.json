@@ -1,0 +1,130 @@
+{
+  "schema": "usb1-slot-060-revision-candidate/1",
+  "utc": "2026-12-24T01:56:30+00:00",
+  "scope": "isolated candidate copy only; frozen mainline PCB/profile/contract/production status untouched",
+  "mainline_inputs": {
+    "pcb": "contest/BoardCraft/examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/pcb/PCB1.epcb2",
+    "pcb_sha256": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "profile": "contest/BoardCraft/profiles/pulse-land-patterns.json",
+    "profile_sha256": "9a1971000233fa2ed254b49ac136e029ba8d0bc772842e62397153b569c42566",
+    "hro_drawing_pdf_sha256": "a0596b55eb62ae0ae0d24c077d11e7e51a4a60b6e20179eb5e8fd59eafbd4a8d",
+    "jlc_capability_html_sha256": "ec737686c836c5583980093e554280075a124b947d395ac71927c52fac06b9d3"
+  },
+  "patch": {
+    "field": "PAD.hole.height for TYPE-C-31-M-17.1 shell slot PADs",
+    "before_mil": 19.685,
+    "after_mil": 23.622,
+    "before_mm": 0.5,
+    "after_mm": 0.6,
+    "replaced_count": 4,
+    "unchanged": "PAD.hole.width=47.2441 mil (1.20 mm), defaultPad 39.3701x66.9291 mil (1.00x1.70 mm), all coordinates, routes, vias, pours, teardrops",
+    "candidate_pcb": "runs/P0-Pulse-R2-BLUE/20261224-0950-slot-060-revision/project/pcb/PCB1.epcb2",
+    "candidate_pcb_sha256": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+    "candidate_profile": "runs/P0-Pulse-R2-BLUE/20261224-0950-slot-060-revision/pulse-land-patterns.rev.json",
+    "candidate_profile_sha256": "ca9b770b8049078a3a7d069704a51e0f591c1d66ffb615b2088876473c605f8c"
+  },
+  "geometry": {
+    "usb1_slots": [
+      {
+        "record_id": "e35",
+        "center_x_mm": 19.306,
+        "center_y_mm": 8.2016,
+        "plated": true,
+        "slot_x_mm": 0.6,
+        "slot_y_mm": 1.2,
+        "pad_x_mm": 1.0,
+        "pad_y_mm": 1.7,
+        "annular_ring_x_mm": 0.2,
+        "annular_ring_y_mm": 0.25
+      },
+      {
+        "record_id": "e36",
+        "center_x_mm": 10.666,
+        "center_y_mm": 8.2016,
+        "plated": true,
+        "slot_x_mm": 0.6,
+        "slot_y_mm": 1.2,
+        "pad_x_mm": 1.0,
+        "pad_y_mm": 1.7,
+        "annular_ring_x_mm": 0.2,
+        "annular_ring_y_mm": 0.25
+      },
+      {
+        "record_id": "e37",
+        "center_x_mm": 19.306,
+        "center_y_mm": 4.4016,
+        "plated": true,
+        "slot_x_mm": 0.6,
+        "slot_y_mm": 1.2,
+        "pad_x_mm": 1.0,
+        "pad_y_mm": 1.7,
+        "annular_ring_x_mm": 0.2,
+        "annular_ring_y_mm": 0.25
+      },
+      {
+        "record_id": "e38",
+        "center_x_mm": 10.666,
+        "center_y_mm": 4.4016,
+        "plated": true,
+        "slot_x_mm": 0.6,
+        "slot_y_mm": 1.2,
+        "pad_x_mm": 1.0,
+        "pad_y_mm": 1.7,
+        "annular_ring_x_mm": 0.2,
+        "annular_ring_y_mm": 0.25
+      }
+    ],
+    "slot_pitch_x_mm": 8.64,
+    "slot_pitch_y_mm": 3.8,
+    "slot_length_to_width_ratio": 2.0,
+    "bottom_slot_center_to_board_edge_mm": 1.8616,
+    "bottom_slot_end_to_board_edge_mm": 1.2616,
+    "bottom_pad_end_to_board_edge_mm": 1.0116,
+    "pad_to_pin1_copper_gap_mm": 0.62,
+    "pad_to_nearest_signal_line_mm": 0.8228,
+    "nearest_signal_line": {
+      "net": "GND",
+      "layer": 1,
+      "width_mm": 0.508
+    },
+    "pad_to_nearest_via_mm": 0.8248,
+    "nearest_via": {
+      "x_mm": 12.2428,
+      "y_mm": 7.0104
+    }
+  },
+  "capability_checks": {
+    "jlc_plated_slot_min_width_0p5": true,
+    "jlc_plated_slot_min_length_1p0": true,
+    "jlc_prefer_length_ge_2x_width": true,
+    "hro_recommended_0p60x1p20_matched": true,
+    "hro_shell_pad_1p00x1p70_kept": true,
+    "annular_ring_x_mm": 0.2,
+    "annular_ring_y_mm": 0.25,
+    "open_dfm_question": "X 向 0.20 mm 环宽、镀后成品槽宽公差/换算/检验口径需板厂书面确认（U2）"
+  },
+  "pattern_recheck": {
+    "status": "matched",
+    "pads": 24,
+    "differences": 0,
+    "checked_refs": [
+      "USB1",
+      "LED1",
+      "SW1",
+      "SW2"
+    ],
+    "blocked": {},
+    "production_release": false
+  },
+  "mainline_integration": {
+    "status": "BLOCKED_EDA_BRIDGE_UNAVAILABLE",
+    "reason": "主线 PCB SHA 绑定 47 处冻结证据；v07-v09 候选 26 的 PCB_STAGE_FINAL 与 EDA 录制链、当前版 EDA DRC 无法在桥接不可用时重建，故仅交付隔离候选副本与可复跑补丁。",
+    "required_before_mainline_merge": [
+      "恢复 lceda-pro 桥接（解除 WMIC 黑名单或手动启动客户端）",
+      "将同一 4 处 hole.height 补丁应用到参赛版 A 与候选 26 B 两份 PCB",
+      "重跑 EDA DRC 与导出/CAM/DRC 证据，重生成受影响派生证据与活跃基线登记",
+      "待板厂签署原件入槽后按 SOP 第①步（U2）→第③步（阶段 A）推进"
+    ]
+  },
+  "verdict": "CANDIDATE_0P60X1P20_VERIFIED_MAINLINE_HOLD"
+}

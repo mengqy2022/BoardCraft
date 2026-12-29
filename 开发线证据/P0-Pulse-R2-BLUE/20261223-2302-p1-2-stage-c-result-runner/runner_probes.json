@@ -1,0 +1,348 @@
+{
+  "schema": "p1-2-stage-c-result-runner-probes-v1",
+  "utc": "2026-12-29T08:07:38+00:00",
+  "verdict": "PASS",
+  "total": 48,
+  "passed": 48,
+  "failed": 0,
+  "synthetic_not_physical": true,
+  "real_stage_c_results_written": 0,
+  "cases": [
+    {
+      "name": "runtime_bindings_intact",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "blank_template_refused",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['template notice still present; not a signed original', 'plan_sha256 mismatch', 'unknown item_id', 'source_of_truth missing or placeholder', 'attestation.original_file missing or placeholder', 'attestation.signer missing or placeholder', 'attestation.date missing or placeholder', 'attestation.original_sha256 missing or placeholder', 'attestation.original_sha256 != envelope.original_sha256', 'atte"
+    },
+    {
+      "name": "stage_c_results_absent_on_real_root",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "real result dir must stay absent"
+    },
+    {
+      "name": "synthetic_payload_accepted_in_isolated_root",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "synthetic_marker_rejected_at_real_entry",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "[\"synthetic fixture marker '_synthetic_fixture' rejected at real entry\", \"synthetic fixture marker 'SYNTHETIC_NOT_PHYSICAL' rejected at real entry\"]"
+    },
+    {
+      "name": "real_entry_refuses_synthetic_run",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "REFUSED_PAYLOAD"
+    },
+    {
+      "name": "dry_run_writes_nothing",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "DRY_RUN_VALIDATED"
+    },
+    {
+      "name": "emit_wrong_dir_refused",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "REFUSED_EMIT_TARGET"
+    },
+    {
+      "name": "emit_to_contract_dir_validated",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "EMITTED_VALIDATED"
+    },
+    {
+      "name": "schema_mismatch",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['schema mismatch', 'result schema mismatch']"
+    },
+    {
+      "name": "pcb_sha_mismatch",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['pcb_sha256 mismatch', 'pcb_sha256 not bound to 0343af42...']"
+    },
+    {
+      "name": "plan_sha_tampered",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['plan_sha256 mismatch', 'plan_sha256 not bound to current plan']"
+    },
+    {
+      "name": "unknown_item_id",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['unknown item_id', 'unknown item_id']"
+    },
+    {
+      "name": "owner_placeholder",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['owner missing or placeholder']"
+    },
+    {
+      "name": "owner_empty",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['owner missing or placeholder']"
+    },
+    {
+      "name": "no_simulation_flag_false",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['no_simulation_as_measurement must be true', 'must explicitly forbid simulation-as-measurement']"
+    },
+    {
+      "name": "attestation_missing",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "exception: 'NoneType' object has no attribute 'get'"
+    },
+    {
+      "name": "attestation_signer_placeholder",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.signer missing or placeholder', 'attestation.signer missing or placeholder']"
+    },
+    {
+      "name": "attestation_date_bad_format",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.date must be YYYY-MM-DD', 'attestation.date must be YYYY-MM-DD']"
+    },
+    {
+      "name": "attestation_sha_not_hex64",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_sha256 != envelope.original_sha256', 'attestation.original_sha256 must be 64 lowercase hex', 'attestation.original_sha256 mismatch', 'attestation.original_sha256 must be 64 lowercase hex', 'attestation.original_sha256 mismatch']"
+    },
+    {
+      "name": "attestation_sha_mismatch_original",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_sha256 != envelope.original_sha256', 'attestation.original_sha256 mismatch', 'attestation.original_sha256 mismatch']"
+    },
+    {
+      "name": "attestation_file_mismatch",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_file != envelope.original_file']"
+    },
+    {
+      "name": "original_file_absolute",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_file != envelope.original_file', 'original_file must be a safe relative path', 'original_file must be a safe relative path']"
+    },
+    {
+      "name": "original_file_parent_escape",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_file != envelope.original_file', 'original_file must be a safe relative path', 'original_file must be a safe relative path']"
+    },
+    {
+      "name": "original_file_missing",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_file != envelope.original_file', 'original_file does not exist', 'original_file does not exist']"
+    },
+    {
+      "name": "original_sha_mismatch",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_sha256 != envelope.original_sha256', 'original_sha256 mismatch', 'original_sha256 mismatch']"
+    },
+    {
+      "name": "original_points_to_requests_template",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_file != envelope.original_file', 'original_file cannot be a request template, runner template or emitted result', 'original_file does not exist', 'original_file does not exist', 'request template cannot be used as signed original']"
+    },
+    {
+      "name": "original_points_to_runner_template",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_file != envelope.original_file', 'original_file cannot be a request template, runner template or emitted result', 'original_file does not exist', 'original_file does not exist']"
+    },
+    {
+      "name": "raw_data_empty",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['raw_data_files missing or empty', 'raw_data_files missing or empty']"
+    },
+    {
+      "name": "raw_sha_missing",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['raw_data_files[0].sha256 must be 64 lowercase hex', 'raw_data_files[0] missing or sha256 mismatch', 'raw data entry must carry sha256', 'raw data file missing or sha mismatch']"
+    },
+    {
+      "name": "raw_sha_mismatch",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['raw_data_files[0] missing or sha256 mismatch', 'raw data file missing or sha mismatch']"
+    },
+    {
+      "name": "raw_path_escape",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['raw_data_files[0].path must be a safe relative path', 'raw data entry must have safe relative path', 'raw data file missing or sha mismatch']"
+    },
+    {
+      "name": "raw_points_to_requests_template",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['raw_data_files[0] cannot be a template/request/emitted result', 'raw_data_files[0] missing or sha256 mismatch', 'raw data file missing or sha mismatch']"
+    },
+    {
+      "name": "raw_points_to_emitted_result",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['raw_data_files[0] cannot be a template/request/emitted result', 'raw_data_files[0] missing or sha256 mismatch', 'raw data file missing or sha mismatch']"
+    },
+    {
+      "name": "source_field_solve",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['forbidden measurement source_of_truth', 'forbidden measurement source_of_truth']"
+    },
+    {
+      "name": "source_design_recheck",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['forbidden measurement source_of_truth', 'forbidden measurement source_of_truth']"
+    },
+    {
+      "name": "source_estimate",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['forbidden measurement source_of_truth', 'forbidden measurement source_of_truth']"
+    },
+    {
+      "name": "source_placeholder",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['source_of_truth missing or placeholder']"
+    },
+    {
+      "name": "instrument_model_empty",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['instrument_settings.model missing or placeholder', 'instrument_settings.model missing or placeholder']"
+    },
+    {
+      "name": "instrument_model_placeholder",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['instrument_settings.model missing or placeholder', 'instrument_settings.model missing or placeholder']"
+    },
+    {
+      "name": "instrument_settings_placeholder",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['instrument_settings.settings contains placeholder']"
+    },
+    {
+      "name": "c3_prerequisites_not_frozen",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['C3 prerequisites_frozen must freeze all 5 prerequisites', 'C3 prerequisites not all frozen']"
+    },
+    {
+      "name": "c3_prerequisites_wrong_keys",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['C3 prerequisites_frozen must freeze all 5 prerequisites', 'C3 prerequisites not all frozen']"
+    },
+    {
+      "name": "template_notice_present",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['template notice still present; not a signed original']"
+    },
+    {
+      "name": "conclusion_placeholder",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['conclusion contains placeholder']"
+    },
+    {
+      "name": "measured_values_synthetic",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['measured_values contains synthetic marker']"
+    },
+    {
+      "name": "c3_prerequisites_all_true_accepted_isolated",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "binding_drift_refuses_dry_run",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "REFUSED_BINDINGS"
+    }
+  ]
+}

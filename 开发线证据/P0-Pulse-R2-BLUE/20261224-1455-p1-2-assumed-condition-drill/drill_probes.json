@@ -1,0 +1,104 @@
+{
+  "schema": "p1-2-assumed-condition-drill-probes-v1",
+  "scope": "tempdir fixtures + read-only real evidence checks",
+  "passed": 19,
+  "total": 19,
+  "verdict": "PASS",
+  "cases": [
+    {
+      "name": "real_verdict_present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real_bindings_ok",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "formal_template_untouched",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no_solve_result_written",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "two_levels_exit0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "two_levels_have_results",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no_placeholder_in_drill_case",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "evidence_markers",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reject_evidence_flag_flip",
+      "status": "PASS",
+      "detail": "evidence_marker_drift"
+    },
+    {
+      "name": "reject_synthetic_flag_flip",
+      "status": "PASS",
+      "detail": "evidence_marker_drift"
+    },
+    {
+      "name": "reject_claims_criterion_closed",
+      "status": "PASS",
+      "detail": "closes_any_criterion"
+    },
+    {
+      "name": "reject_validator_called",
+      "status": "PASS",
+      "detail": "solve_result_validator_called"
+    },
+    {
+      "name": "reject_verdict_drift",
+      "status": "PASS",
+      "detail": "verdict_marker_drift"
+    },
+    {
+      "name": "reject_level_missing",
+      "status": "PASS",
+      "detail": "level_not_run_fine"
+    },
+    {
+      "name": "reject_placeholder_leak",
+      "status": "PASS",
+      "detail": "placeholder_in_drill_case_coarse"
+    },
+    {
+      "name": "reject_missing_forbidden",
+      "status": "PASS",
+      "detail": "missing_forbidden_interpretations"
+    },
+    {
+      "name": "sandbox_bindings_ok",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reject_tampered_solver",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reject_assumed_value_in_formal_template",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

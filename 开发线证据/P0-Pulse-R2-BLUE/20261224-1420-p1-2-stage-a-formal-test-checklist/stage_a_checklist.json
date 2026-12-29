@@ -1,0 +1,253 @@
+{
+  "schema": "p1-2-stage-a-formal-test-checklist-v1",
+  "utc": "2026-12-24T06:29:34.296771+00:00",
+  "verdict": "FORMAL_TEST_CHECKLIST_READY_NOT_EXECUTED",
+  "decision_source": "用户 2026-12-23 22:06：跳过需要现实依据的内容，正式测试时再提供",
+  "scope": "P1-2 阶段 A 正式测试执行顺序；只读固化，不执行任何回填",
+  "binding_chain": {
+    "ok": true,
+    "expected": {
+      "pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "closure_contract": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+      "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+      "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+      "a3_b_skeleton": "cbe069e78967dc43334edb3a8f47869d128bfd2e9e497097a013812f2af6ad84",
+      "a3_4_lock": "766ad050d89bb5fa6cc8e12798de21b70bd36350612fb13d402ceb33daeefe3c",
+      "sif_template_manifest": "518512dcb74b96f2df59d8d0b26bd0993dcb45fe063b126b1a40e64181793338",
+      "stage_abc_gate": "97a05654c49a006f7f5f56b8aa4da4ef0e25cd49acbadabad9e4e1f4b672ac48",
+      "p1_readiness": "37e5c1b3eeb78326172a8fe6c815f0d46a69b5218fc8d8c6942c99d78e4a9930"
+    },
+    "actual": {
+      "pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "closure_contract": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+      "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+      "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+      "a3_b_skeleton": "cbe069e78967dc43334edb3a8f47869d128bfd2e9e497097a013812f2af6ad84",
+      "a3_4_lock": "766ad050d89bb5fa6cc8e12798de21b70bd36350612fb13d402ceb33daeefe3c",
+      "sif_template_manifest": "518512dcb74b96f2df59d8d0b26bd0993dcb45fe063b126b1a40e64181793338",
+      "stage_abc_gate": "97a05654c49a006f7f5f56b8aa4da4ef0e25cd49acbadabad9e4e1f4b672ac48",
+      "p1_readiness": "37e5c1b3eeb78326172a8fe6c815f0d46a69b5218fc8d8c6942c99d78e4a9930"
+    },
+    "drift": [],
+    "paths": {
+      "pcb": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/pcb/PCB1.epcb2",
+      "closure_contract": "runs/P0-Pulse-R2-BLUE/20261222-2218-p1-1-preflight-closure/preflight_closure.json",
+      "preflight": "contest/BoardCraft/examples/F_Pulse_R2/evidence/preflight.json",
+      "a2_geometry": "runs/P0-Pulse-R2-BLUE/20261223-0920-p1-2-stage-a/stage_a_geometry.json",
+      "a3_b_skeleton": "runs/P0-Pulse-R2-BLUE/20261223-1518-p1-2-a3-b-skeleton/a3_b_skeleton.json",
+      "a3_4_lock": "runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/a3_4_lock.json",
+      "sif_template_manifest": "runs/P0-Pulse-R2-BLUE/20261223-1710-p1-2-stage-b-sif/sif_template_manifest.json",
+      "stage_abc_gate": "runs/P0-Pulse-R2-BLUE/20261223-1647-p1-2-stage-gate/p1_2_stage_gate.json",
+      "p1_readiness": "runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/p1_readiness.json"
+    }
+  },
+  "request_docs": {
+    "U1": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/requests/U1_supplier_confirmation.md",
+    "U2": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/requests/U2_pcb_fab_confirmation.md",
+    "C1b": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/requests/C1b_datasheet_request.md",
+    "slot_3": "runs/P0-Pulse-R2-BLUE/20261222-2340-batch23-inputs/requests/B2_3_stencil_assembly.md",
+    "slot_4": "runs/P0-Pulse-R2-BLUE/20261222-2340-batch23-inputs/requests/B2_4_sample_mechanical.md",
+    "slot_5": "runs/P0-Pulse-R2-BLUE/20261222-2340-batch23-inputs/requests/B3_5_prototype_measurement.md",
+    "C1_dfm": "runs/P0-Pulse-R2-BLUE/20261223-1636-p1-2-stage-c-plan/requests/C1_fab_assembly_dfm.md",
+    "C2_measurement": "runs/P0-Pulse-R2-BLUE/20261223-1636-p1-2-stage-c-plan/requests/C2_prototype_measurement.md",
+    "C3_emc_thermal": "runs/P0-Pulse-R2-BLUE/20261223-1636-p1-2-stage-c-plan/requests/C3_emc_thermal_plan.md"
+  },
+  "missing_request_docs": [],
+  "items": [
+    {
+      "id": "FT-0.1",
+      "sop_step": 0,
+      "group": "开工前复放",
+      "title": "清单自检与 errors 为空",
+      "kind": "replay_now",
+      "owner": "提交人",
+      "acceptance": "--self-test 全 PASS，errors=[]"
+    },
+    {
+      "id": "FT-0.2",
+      "sop_step": 0,
+      "group": "开工前复放",
+      "title": "9 份关键文件 SHA 绑定一致",
+      "kind": "replay_now",
+      "owner": "提交人",
+      "acceptance": "binding_chain.drift=[]"
+    },
+    {
+      "id": "FT-0.3",
+      "sop_step": 0,
+      "group": "开工前复放",
+      "title": "9 份作业单在位",
+      "kind": "replay_now",
+      "owner": "提交人",
+      "acceptance": "missing_request_docs=[]"
+    },
+    {
+      "id": "FT-1.1",
+      "sop_step": 1,
+      "group": "前置·契约批次1",
+      "title": "U2 板厂能力原件与 attestation 入槽",
+      "kind": "deferred",
+      "owner": "板厂/提交人",
+      "acceptance": "四字段合规且原件 SHA 一致，U2 判据 closed"
+    },
+    {
+      "id": "FT-1.2",
+      "sop_step": 1,
+      "group": "前置·契约批次1",
+      "title": "C1b 厂家逐点数据与严格口径",
+      "kind": "deferred",
+      "owner": "厂家/用户",
+      "acceptance": "逐点系列与 ...E 归属官方确认，--accept-c1b 明示"
+    },
+    {
+      "id": "FT-2.1",
+      "sop_step": 2,
+      "group": "前置·契约批次2/3",
+      "title": "3/4/5 原件与 16 项全 closed",
+      "kind": "deferred",
+      "owner": "责任方/提交人",
+      "acceptance": "check_preflight_closure 16/16 closed"
+    },
+    {
+      "id": "FT-3.1",
+      "sop_step": 3,
+      "group": "阶段A回填",
+      "title": "A1 层叠与材料（与 U2 共用同一份原件）",
+      "kind": "deferred",
+      "owner": "板厂/求解责任人",
+      "acceptance": "a1_capability 全字段非占位且 SHA 与 U2 原件一致"
+    },
+    {
+      "id": "FT-3.2",
+      "sop_step": 3,
+      "group": "阶段A回填",
+      "title": "A3-4 容差与 GND 口径确认",
+      "kind": "deferred",
+      "owner": "求解责任人",
+      "acceptance": "owner_confirmed=true、pct 三项仍为 10.0、GND ack=true"
+    },
+    {
+      "id": "FT-3.3",
+      "sop_step": 3,
+      "group": "阶段A回填",
+      "title": "A3-1/A3-2/A3-3 有来源数值",
+      "kind": "deferred",
+      "owner": "设计侧",
+      "acceptance": "validate_a3_sourced 通过，附 citation/source_file/source_sha256"
+    },
+    {
+      "id": "FT-3.4",
+      "sop_step": 3,
+      "group": "阶段A回填",
+      "title": "执行器 --run 只读验收",
+      "kind": "deferred",
+      "owner": "提交人",
+      "acceptance": "DRY_RUN_VALIDATED 且 errors=[]；空白模板仍 REFUSED_PAYLOAD"
+    },
+    {
+      "id": "FT-3.5",
+      "sop_step": 3,
+      "group": "阶段A回填",
+      "title": "人工确认后由提交人回填阶段 A 状态与锁",
+      "kind": "deferred",
+      "owner": "用户确认/提交人",
+      "acceptance": "stage_a.status 不再是 PARTIAL_A2_A3_REGISTERED_ONLY"
+    },
+    {
+      "id": "FT-3.6",
+      "sop_step": 3,
+      "group": "阶段A回填",
+      "title": "复放总准入与阶段 B 执行器",
+      "kind": "deferred",
+      "owner": "提交人",
+      "acceptance": "A 的 3 项阻断转 ok，validate_solve_result 通过"
+    },
+    {
+      "id": "FT-4.1",
+      "sop_step": 3,
+      "group": "关闭判据",
+      "title": "stage_a.ok=true",
+      "kind": "criteria",
+      "owner": "门禁",
+      "acceptance": "p1_2_stage_gate.json stage_a.ok=true"
+    },
+    {
+      "id": "FT-4.2",
+      "sop_step": 3,
+      "group": "关闭判据",
+      "title": "A2 绑定链与负例探针仍通过",
+      "kind": "criteria",
+      "owner": "门禁",
+      "acceptance": "a2_binds_pcb / a2_verdict_binds_pcb ok，6/6"
+    },
+    {
+      "id": "FT-4.3",
+      "sop_step": 3,
+      "group": "关闭判据",
+      "title": "生产 HOLD 完整",
+      "kind": "criteria",
+      "owner": "门禁",
+      "acceptance": "--require-ready 退出 2，effective_uf 全 null，仍 ABC_NOT_ADMITTED"
+    }
+  ],
+  "redlines": [
+    "不得代签或构造 attestation",
+    "不得用模板/作业单/OCR/设计复算/族级典型曲线/公开器件页冒充原件或来源值",
+    "不得猜测 effective_uf，不得把场求解/插算/估算冒充实测",
+    "不得直接改 production_release / hardware_tested / preflight.json 绕过 --require-ready",
+    "不得把离线主体就绪或机器门禁通过说成 BLUE 回流已证实 / DFM 批准 / ABC_ADMITTED",
+    "不得跳步或并行关闭依赖；A1 与 U2 必须同一份原件"
+  ],
+  "current_state": {
+    "deferred_policy": "DEFERRED_TO_FORMAL_TEST_POLICY_ACTIVE",
+    "sop_next_step": 1,
+    "slot_attested": "1/5",
+    "slots": {
+      "U1": {
+        "attested": true,
+        "detail": "ok"
+      },
+      "U2": {
+        "attested": false,
+        "detail": "missing_attestation"
+      },
+      "3": {
+        "attested": false,
+        "detail": "missing_attestation"
+      },
+      "4": {
+        "attested": false,
+        "detail": "missing_attestation"
+      },
+      "5": {
+        "attested": false,
+        "detail": "missing_attestation"
+      }
+    },
+    "stage_a_status": "PARTIAL_A2_A3_REGISTERED_ONLY",
+    "stage_a_checks": {
+      "a_stage_closed": false,
+      "a1_materials_attested": false,
+      "a2_geometry_replayable": true,
+      "a3_sourced_values_filled": false,
+      "a_negative_probes_pass": true
+    },
+    "a3_4_owner_confirmed": false,
+    "a3_4_pct": {
+      "return_impedance_ohm_pct": 10.0,
+      "peak_current_density_A_per_m2_pct": 10.0,
+      "return_path_length_mm_pct": 10.0
+    },
+    "development_line": "READY_FOR_OFFLINE_DEVELOPMENT",
+    "release_line": "BLOCKED",
+    "blocking_count": 10,
+    "production_hold": true,
+    "require_ready_exit": 2
+  },
+  "close_criteria": [
+    "p1_2_stage_gate.json stage_a.ok=true 且 A 的 3 项阻断转 ok",
+    "A2 绑定链仍 ok、6/6 负例探针通过",
+    "--r2 --require-ready 仍退出 2、effective_uf 全 null、仍 ABC_NOT_ADMITTED"
+  ],
+  "errors": []
+}

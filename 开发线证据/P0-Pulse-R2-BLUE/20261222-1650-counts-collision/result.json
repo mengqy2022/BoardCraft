@@ -1,0 +1,54 @@
+{
+  "task": "P0.3-04 close counts_collision_mutated_pcb",
+  "label": "self-test, NOT independent review",
+  "overall": "PASS",
+  "root_cause": "CLI first-pass envelope value carried only pcb_uuid and aggregate counts; outer pcb_sha256 was recomputed by bind from the PCB handed to it, so an old envelope could be re-bound to a content-mutated PCB with identical counts.",
+  "contract_change": "upstream seal step writes value.pcb_sha256 (sha256 of the exact PCB bytes the CLI checked); bind/validate require a 64-char lowercase hex digest equal to the input PCB digest",
+  "files_changed": [
+    "tools/first_pass_probe.py (new)",
+    "tools/blue_teardrop_rebuild.py",
+    "tests/test_p03_gates.py",
+    "tests/fixtures/p03/first_pass_A.json",
+    "tests/fixtures/p03/first_pass_B.json"
+  ],
+  "probe": {
+    "path": "probes/verify_counts_collision.py",
+    "results": "probes/verify-results.json",
+    "overall": "PASS",
+    "false_pass": [],
+    "counts_collision_mutated_pcb": "rejected (inner_sha_mismatch)",
+    "legacy_unsealed_capture": "rejected (inner_sha_missing)",
+    "sealed_bind_and_rebuild": "PASS_expected",
+    "seal_digest": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26"
+  },
+  "tests": {
+    "targeted": "23 OK",
+    "full_suite": "231 OK",
+    "standalone_copy": "/e/Temp/BC-p0304-RrO3wW/BoardCraft, 231 OK, 0 ERROR",
+    "new_counterexamples": 10
+  },
+  "gates": {
+    "pcb_rule_gate": "PASS (document rule entry only)",
+    "quality_check": "PASS (83/83, veto [], HOLD)",
+    "electrical_check": "PASS (140 pins, 5 paths, HOLD)"
+  },
+  "boundaries": {
+    "production_release": false,
+    "ranking": null,
+    "score_delta": null,
+    "cli_live": "BLOCKED (WMIC.exe Program Blacklist)",
+    "v07": "BLOCKED",
+    "v09": "BLOCKED",
+    "independent_review": "not performed (WorkBuddy self-test only)",
+    "candidate_26_unchanged": true,
+    "original_unchanged": true,
+    "no_reroute": true,
+    "no_threshold_reduction": true
+  },
+  "unverified": [
+    "real EDA first pass / live DRC (CLI bridge blocked)",
+    "V07 assembly clearance and per-power-pin material basis",
+    "V09 PI/SI/EMC/THERMAL/FAB current-revision evidence",
+    "common manufacturing conditions, BLUE field solve, measurements"
+  ]
+}

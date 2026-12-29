@@ -1,0 +1,14 @@
+{
+  "schema": "mainline-slot-060-baseline-sync/1",
+  "utc": "2026-12-24T04:02:51+00:00",
+  "mode": "verify-only",
+  "mapping_size_initial": 94,
+  "rounds": [
+    {
+      "round": 0,
+      "files_changed": 0,
+      "total_replacements": 0
+    }
+  ],
+  "files": []
+}

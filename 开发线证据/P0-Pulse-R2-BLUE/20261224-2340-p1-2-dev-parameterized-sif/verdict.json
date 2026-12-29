@@ -1,0 +1,34 @@
+{
+  "schema": "dev-parameterized-sif-verdict/1",
+  "utc": "2026-12-29T08:07:47+00:00",
+  "verdict": "DEV_PARAMETERIZED_SIF_ONLY_NOT_EVIDENCE",
+  "probes": {
+    "verdict": "PASS",
+    "passed": 14,
+    "total": 14
+  },
+  "parameters_sif_keyword": 13,
+  "parameters_comment_only": 7,
+  "levels": [
+    {
+      "level": "coarse",
+      "exit_code": 0,
+      "nrm": 147989580000.0,
+      "cpu_s": 0.4,
+      "result_files": 2
+    },
+    {
+      "level": "fine",
+      "exit_code": 0,
+      "nrm": 146526130000.0,
+      "cpu_s": 0.93,
+      "result_files": 2
+    }
+  ],
+  "nrm_last_rel_diff": 0.0098888719057112,
+  "production_hold": true,
+  "ranking": false,
+  "score_delta": null,
+  "require_ready_exit": 2,
+  "errors": []
+}

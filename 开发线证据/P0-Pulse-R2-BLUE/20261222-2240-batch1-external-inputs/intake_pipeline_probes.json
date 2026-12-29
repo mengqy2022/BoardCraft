@@ -1,0 +1,27 @@
+{
+  "verdict": "PASS",
+  "passed": 4,
+  "total": 4,
+  "probes": [
+    {
+      "name": "real_baseline_all_slots_empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real_baseline_all_dry_false",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real_baseline_not_ready_for_apply",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "stale_binding_detected_readonly",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

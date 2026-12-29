@@ -1,0 +1,7 @@
+test_diff_is_symmetric_and_bounded (test_blue_route_apply.Apply.test_diff_is_symmetric_and_bounded) ... ok
+test_only_blue_changes_and_source_untouched (test_blue_route_apply.Apply.test_only_blue_changes_and_source_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.145s
+
+OK

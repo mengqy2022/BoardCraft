@@ -1,0 +1,51 @@
+{
+  "method": "saved native PCB vs exported GBL labelled Pad/Via/Track/Copper sections + via drill; mil",
+  "pcb_sha256": "241079ca39f44940d69556cca1b7fe983f98e42eab80b0bedc6bdbb5d63fe43c",
+  "gerber_sha256": "c6486bb3dbddaa1bdb16d7ff6feec2713209dd2ca3473819b84e688d940f215d",
+  "gerber_entries": [
+    "Gerber_BottomLayer.GBL",
+    "Drill_PTH_Through.DRL",
+    "Drill_NPTH_Through.DRL",
+    "Drill_PTH_Through_Via.DRL",
+    "PCB下单必读.txt"
+  ],
+  "bottom_lines": 26,
+  "via_count": 48,
+  "gerber_via_flashes": 48,
+  "drill_via_holes": 48,
+  "via_diameter_mil": [
+    24
+  ],
+  "via_drill_diameter_mil": 12.0,
+  "gerber_pad_flashes": 20,
+  "native_bottom_pads": 20,
+  "pad_extra": [],
+  "pad_missing": [],
+  "pad_shape_bad": [],
+  "gerber_track_segments": 26,
+  "region_pairs": [
+    9,
+    9
+  ],
+  "copper_regions": [
+    1,
+    1
+  ],
+  "teardrop_regions": [
+    8,
+    8
+  ],
+  "native_bottom_pours": 1,
+  "native_bottom_teardrops": 8,
+  "via_extra": [],
+  "via_missing": [],
+  "via_diameter_bad": [],
+  "drill_extra": [],
+  "drill_missing": [],
+  "bad_tracks": [],
+  "extra_tracks": [],
+  "failures": [],
+  "pending": [],
+  "pass_gate": true,
+  "scope": "design data consistency only; no fabrication or pour-coverage claim"
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "mainline-slot-060-merge-verdict/1",
+  "utc": "2026-12-24T04:11:17+00:00",
+  "task": "把同一 4 处 hole.height 补丁应用到主线 A/B 并同步 profile，继续完成主线合入闭环",
+  "verdict": "MAINLINE_MERGED_REGISTRATIONS_CONVERGED_PRODUCTION_HOLD",
+  "patch": {
+    "field": "PAD.hole.height of 4 USB1 shell SLOT PADs e35..e38",
+    "before_mil": 19.685,
+    "after_mil": 23.622,
+    "before_mm": 0.5,
+    "after_mm": 0.6,
+    "count_per_pcb": 4,
+    "unchanged": "hole.width 47.2441 mil (1.20 mm), defaultPad 39.3701x66.9291 mil (1.00x1.70 mm), plated=true, relativeAngle=90, all coordinates/routes/vias/pours/teardrops"
+  },
+  "sha256": {
+    "A_pcb_before": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "A_pcb_after": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+    "B_pcb_before": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26",
+    "B_pcb_after": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "profile_before": "9a1971000233fa2ed254b49ac136e029ba8d0bc772842e62397153b569c42566",
+    "profile_after": "ca9b770b8049078a3a7d069704a51e0f591c1d66ffb615b2088876473c605f8c",
+    "schematic_before": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13",
+    "schematic_after": "9313c6a60c771796dd1d43978d4d219b41c40cd088a64fd5b6eb256ef3fb0e48",
+    "layout_snapshot_before": "54f147d83ee7b31f15a8147fcd71ca487d7812be3e1359085731f290ec958452",
+    "layout_snapshot_after": "9aa64ce9d7261d575f105b402b0d46dbb63070b40a32d2e01134e713afb659d7",
+    "preflight_closure_after": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+    "preflight_after": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+    "PCB_STAGE_FINAL_after": "c5b3d9414fdf176f19b8cf61d35b2d914ed0ff971d3812fbcbfa0d0799a702c2"
+  },
+  "extra_patch_locations": [
+    "contest/BoardCraft/examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/sch/Main/P1.esch2: 4 处 hole.height（原理图页内嵌 USB1 封装，pulse_revision.check_revision 要求 PCB 与原理图内嵌封装相等）",
+    "contest/BoardCraft/examples/F_Pulse_R2/evidence/layout/layout.epcb2: 4 处 hole.height（layout 阶段中间态快照，check_revision 要求其匹配当前 profile）"
+  ],
+  "equivalence": {
+    "method": "build_equivalence_v2.signatures() canonical per-record full-field JSON, floats .15g",
+    "candidate26_by_type_identical": true,
+    "overall_identical": true,
+    "overall": "d0c95b3ce68cc4a42335aa8f6af0ce975808dea5619181c54d2558eee4ccf3bd",
+    "record_counts_identical": true,
+    "reason": "签名只覆盖 LINE/VIA/TEARDROP/POUR/POURED/COMPONENT/PAD_NET/DOCHEAD；补丁只改 PAD 记录的 hole.height"
+  },
+  "live_eda": {
+    "evidence_dir": "runs/P0-Pulse-R2-BLUE/20261224-1155-mainline-a-final-live-drc",
+    "tool": "JLCEDA Pro 4.1.128.eafc08c8",
+    "method": "CLI copy / rebuildAllCopperRegions / check(true,false,true) / getRatlines",
+    "sch_drc": [],
+    "pcb_drc": [],
+    "ratlines_total": 0,
+    "parts": 36,
+    "pins": 140,
+    "nets": 22,
+    "lines": 200,
+    "vias": 48,
+    "gbl_bytes": 37488,
+    "gbl_sha256": "4c6c976b5794470d414b423abf9c4f0ce9d82a9f4edb0f9f222a8c251363c488",
+    "quality_points": "51/51",
+    "coverage": 51.0,
+    "veto": [],
+    "production": "HOLD",
+    "note": "三次 headless 运行的 GBL SHA 不同但 sources/DRC/网表/质量点一致；差异来自临时副本重铺铜的非确定性，不作为可复现制造级导出"
+  },
+  "regression": {
+    "evidence_pack_manifest": "472 files",
+    "verify_evidence_pack": "472/472 ok, missing=0, mismatch=0",
+    "replay_all": "PASS_REPLAY_ONLY: 26 artifacts, 9 evidence, 7 gates, hold=OK",
+    "p1_readiness": "READY_FOR_OFFLINE_DEVELOPMENT | BLOCKED; contract=7725b866f812; non_closed=9; slots_empty=4/5",
+    "check_pcb_rule_gate": "OK",
+    "p1_2_stage_gate": "ABC_NOT_ADMITTED, blocking=10, binding_chain ok=True, production_hold ok=True, self-test 17/17 PASS",
+    "check_v09_review": "OK",
+    "check_preflight_closure": "OK, closed=7 partial=1 blocked=8",
+    "project_gate_recompute": "ok / offline design review",
+    "quality_check": "exit 0, R2 83/83 points coverage 92.2%, production HOLD",
+    "electrical_check": "exit 0, production HOLD",
+    "stage_a_self_test": "27/27 PASS",
+    "stage_c_self_test": "failed=0",
+    "deferred_to_formal_test": "errors=0, deferred=13, not_deferred=5",
+    "formal_backfill_readiness": "EXTERNAL_INPUTS_DETECTED_VERIFY_MANUALLY, attested=1/5",
+    "require_ready_exit": 2
+  },
+  "unchanged_status": {
+    "production": "HOLD",
+    "ranking": "not ranked",
+    "score_delta": null,
+    "stage_a": "not advanced",
+    "U2": "blocked",
+    "U3": "sample measurement pending",
+    "effective_uf": null,
+    "git": "no commit, no push"
+  },
+  "open_items": [
+    "inbox/U2 缺板厂签署原件与 attestation.json；X 向 0.20 mm 环宽、镀后成品槽宽公差/换算/检验口径、能力版本号与生效日期待书面确认",
+    "Pulse_R2_Review.zip 仍为改版前 CAM 归档，Drill_PTH_Through.DRL 对应 0.50 mm 槽宽，制造级导出未随新槽宽重录",
+    "U3 下排槽心到板边 1.8616 mm 待样件实测（HRO 图示 2.60 mm）",
+    "阶段 A/B/C 10 项阻断未推进"
+  ],
+  "next_steps": [
+    "板厂回函 + 签署原件入 inbox/U2 并按正式流程回填 attestation（不得代签）",
+    "重导出当前版一键 CAM/Gerber 包，逐项复核钻孔文件 0.60 mm 槽宽命令",
+    "按 SOP 第①步（U2）→ 第③步（阶段 A）顺序推进"
+  ],
+  "historical_evidence_preserved": true,
+  "scripts": [
+    "apply_mainline_patch.py",
+    "sync_registrations.py",
+    "finish_mainline_merge.py",
+    "converge_registrations.py",
+    "sync_baselines.py"
+  ]
+}

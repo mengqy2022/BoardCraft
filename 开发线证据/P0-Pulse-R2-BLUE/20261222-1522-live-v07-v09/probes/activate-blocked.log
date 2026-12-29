@@ -1,0 +1,8 @@
+[1222/152236.886:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+{"ok":false,"error":{"code":"SPAWN_OWNER_FAILED","message":"Failed to spawn the server copy: spawn EPERM (start the client manually and retry, or run \"doctor\" to diagnose)"}}
+SPAWN_OWNER_FAILED: Failed to spawn the server copy: spawn EPERM (start the client manually and retry, or run "doctor" to diagnose)
+
+Host security policy:
+PROGRAM BLOCKED BY SECURITY POLICY - The sandbox prevented a program on the configured Program Blacklist from starting:
+  - WMIC.exe (C:\WINDOWS\System32\wbem\WMIC.exe)
+This block cannot be approved or bypassed from the current command. Do NOT retry this program, launch it through another shell or script, or attempt an equivalent workaround.

@@ -1,0 +1,556 @@
+{
+  "schema": "p1-2-stage-c-plan-v1",
+  "utc": "2026-12-23T08:38:29+00:00",
+  "status": "PLANNING_ONLY_NOT_EXECUTED",
+  "scope": "P1-2 阶段 C 实测 / DFM / EMC-热计划框架；只定义条目、测点、责任方作业单与验收契约，不产出实测或 DFM 结论",
+  "input_bindings": {
+    "pcb_sha256": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "a2_geometry_sha256": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+    "files_sha256": {
+      "pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "stage_final": "c5b3d9414fdf176f19b8cf61d35b2d914ed0ff971d3812fbcbfa0d0799a702c2",
+      "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+      "a2_verdict": "5211167ccb51167dda21d37e8cd1f0736370f2fc848327df5b601f227c3c68ac",
+      "skeleton": "cbe069e78967dc43334edb3a8f47869d128bfd2e9e497097a013812f2af6ad84",
+      "mesh_manifest": "af926e98cc19840049b03a7c9f8ba844cef7a2a0b391295e7163ed994c6feada",
+      "plan_md": "455626b789a9dc5df76691d7197e9a94ebc4307e19cd3a9f2bbcb9b45c0bd2db",
+      "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+      "closure": "b9e1402c6295b564fc2a389de1b5d6e4ffecad3484342f81b58846467bbc4905",
+      "batch1_manifest": "a0cedd90c3d063bb0d7c4706dbd8ec8d34efdd956c2a3e2b58b6081a6e2b230b",
+      "batch23_manifest": "f17336844424aae68ea3a4cae1ab33f5915966b05a1255336db327b03b6ad859"
+    }
+  },
+  "plan_baseline": {
+    "source": "runs/P0-Pulse-R2-BLUE/20261222-2350-p1-2-plan/PLAN.md#阶段-C",
+    "stage_a": "A2 DONE_REPLAYABLE；A1 BLOCKED_EXTERNAL_INPUT；A3 SOURCES_REGISTERED_NO_VALUES_FILLED(filled_values=0)",
+    "stage_b": "NOT_EXECUTED；已具备两档网格输入与空 .sif 模板，无场量结果",
+    "stage_a_b_c_all_closed": false
+  },
+  "grounding_policy": {
+    "source": "用户明示 2026-12-23 15:18（登记于 a3_b_skeleton.json）",
+    "statement_1": "GND 不需要刻意使用过孔去连接；节点连线阶段可以不先考虑 GND 节点之间的连接。",
+    "statement_2": "两层板顶层和底层铺铜都设为 GND，只需使用过孔连接两个铜片即可完成整个设备的 GND 布局。",
+    "usable_as_model_assumption": true,
+    "usable_as_excitation": false,
+    "implication_for_stage_c": "L1/L2 双面 GND 铺铜 + 缝合过孔为结构口径；实测须检验实际回流与近场，不得因无 BLUE 专用回流过孔预判失效，也不得以结构口径豁免实测"
+  },
+  "a2_anchors": {
+    "source": "20261223-0920-p1-2-stage-a/stage_a_geometry.json",
+    "pcb_sha256": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "near_region": {
+      "definition": "BLUE 走线 + 过孔包围盒按明示半径扩张（mil），仅作局部细化窗口",
+      "radius_mil": 200.0,
+      "bounds_mil": [
+        1000.0,
+        1037.0,
+        1770.0,
+        1714.0
+      ]
+    },
+    "blue_segments": [
+      {
+        "id": "fa009a0263e8f389",
+        "layerId": 1,
+        "width_mil": 10.0,
+        "start": [
+          1200,
+          1237
+        ],
+        "end": [
+          1200,
+          1360
+        ],
+        "length_mil": 123.0,
+        "length_mm": 3.1242
+      },
+      {
+        "id": "0fc33c368b33ad2f",
+        "layerId": 1,
+        "width_mil": 10.0,
+        "start": [
+          1200,
+          1360
+        ],
+        "end": [
+          1254,
+          1414
+        ],
+        "length_mil": 76.367532,
+        "length_mm": 1.939735
+      },
+      {
+        "id": "29ebc9cc7e14bc45",
+        "layerId": 2,
+        "width_mil": 10.0,
+        "start": [
+          1254,
+          1414
+        ],
+        "end": [
+          1420,
+          1414
+        ],
+        "length_mil": 166.0,
+        "length_mm": 4.2164
+      },
+      {
+        "id": "abf926da0ab7e795",
+        "layerId": 2,
+        "width_mil": 10.0,
+        "start": [
+          1420,
+          1414
+        ],
+        "end": [
+          1520,
+          1514
+        ],
+        "length_mil": 141.421356,
+        "length_mm": 3.592102
+      },
+      {
+        "id": "ceec212c4a4e5b79",
+        "layerId": 1,
+        "width_mil": 10.0,
+        "start": [
+          1520,
+          1514
+        ],
+        "end": [
+          1570,
+          1514
+        ],
+        "length_mil": 50.0,
+        "length_mm": 1.27
+      }
+    ],
+    "blue_vias": [
+      {
+        "id": "ffc409e3fd595bc0",
+        "center": [
+          1254,
+          1414
+        ],
+        "holeDiameter_mil": 12,
+        "viaDiameter_mil": 24.0
+      },
+      {
+        "id": "34a9432b9ba7d60f",
+        "center": [
+          1520,
+          1514
+        ],
+        "holeDiameter_mil": 12,
+        "viaDiameter_mil": 24.0
+      }
+    ],
+    "gnd_stitch_vias": [
+      {
+        "id": "35636d884e0dbed9",
+        "netName": "GND",
+        "center": [
+          1126,
+          1340
+        ],
+        "holeDiameter_mil": 12,
+        "viaDiameter_mil": 24,
+        "distance_to_blue_copper_mil": 74.0,
+        "distance_to_blue_copper_mm": 1.8796,
+        "is_blue": false,
+        "is_ground": true,
+        "proven_return_for_blue": false
+      },
+      {
+        "id": "f7726e11942ddc52",
+        "netName": "GND",
+        "center": [
+          1101,
+          1185
+        ],
+        "holeDiameter_mil": 12,
+        "viaDiameter_mil": 24,
+        "distance_to_blue_copper_mil": 111.8258,
+        "distance_to_blue_copper_mm": 2.840374,
+        "is_blue": false,
+        "is_ground": true,
+        "proven_return_for_blue": false
+      },
+      {
+        "id": "ec93c9d8b2d6bd98",
+        "netName": "GND",
+        "center": [
+          1305,
+          1159
+        ],
+        "holeDiameter_mil": 12,
+        "viaDiameter_mil": 24,
+        "distance_to_blue_copper_mil": 130.8014,
+        "distance_to_blue_copper_mm": 3.322355,
+        "is_blue": false,
+        "is_ground": true,
+        "proven_return_for_blue": false
+      }
+    ],
+    "reference_plane_gap": {
+      "total_gap_length_mm": 6.747318,
+      "total_gap_length_mil": 265.6424,
+      "min_covered_ratio": 0.192049,
+      "scope": "POUR/POURED 解析出的 GND 铺铜轮廓，对面层覆盖；非场求解、非平面完整性结论"
+    },
+    "proven_return_for_blue": false
+  },
+  "measurement_point_protocol": {
+    "sampling_and_trigger_source": "A3 激励/边界有来源数值冻结后填写；当前全 null，不预设频率/上升沿/带宽",
+    "control_variable_required": true,
+    "raw_data_required": true,
+    "screenshot_alone_insufficient": true
+  },
+  "c_items": [
+    {
+      "id": "C1_fab_assembly_dfm",
+      "title": "板厂 / 装配厂：能力版本、DFM 报告、钢网与贴装文件",
+      "owner": "PCB 板厂 + 贴片厂/钢网厂（责任方签署）",
+      "target_type": "assembly_document",
+      "status": "PLANNING_ONLY_NOT_EXECUTED",
+      "dfm_report_sha256": null,
+      "conclusion": null,
+      "required_originals": [
+        {
+          "item": "板厂能力版本（层叠、Dk/Df、铜厚、阻焊、槽孔与外形公差、生效日期）",
+          "cross_check": "preflight 输入② + inbox/U2 + 阶段 A1（共用同一份能力版本）"
+        },
+        {
+          "item": "板厂 DFM 报告（含 0.50 mm 钻刀 / 0.70 mm 刀程 NPTH 槽、镀后成品槽宽、铜到边与阻焊桥）",
+          "cross_check": "preflight 输入② + U2 判据"
+        },
+        {
+          "item": "钢网开口图（LED1 六垫及 USB1/SW1/SW2，含开口尺寸、比例、钢网厚度）",
+          "cross_check": "preflight 输入③ + inbox/3 + L2 判据；cam.json 无钢网层"
+        },
+        {
+          "item": "1:1 贴装图与首件极性照片（LED1 公共阴极、USB1 焊端重叠、SW 触点方向）",
+          "cross_check": "preflight 输入③ + inbox/3 + inbox/4 + L2/U4b/S2"
+        }
+      ],
+      "common_manufacturing_conditions": {
+        "confirmed_by_board_fab": null,
+        "confirmed_by_assembly_fab": null,
+        "shared_capability_version_sha256": null,
+        "status": "PENDING_EXTERNAL_CONFIRMATION"
+      },
+      "prohibited_substitutes": [
+        "公开工艺能力网页",
+        "cam.json 设计复算",
+        "设计侧自评 DFM",
+        "场求解结果"
+      ],
+      "request_template": "requests/C1_fab_assembly_dfm.md"
+    },
+    {
+      "id": "C2_prototype_measurement",
+      "title": "样机实测：BLUE 时域/频域波形、回流近场扫描与控制变量",
+      "owner": "样机实测（责任方签署）",
+      "target_type": "measurement",
+      "status": "PLANNING_ONLY_NOT_EXECUTED",
+      "measurement_points": [
+        {
+          "id": "MP-01",
+          "name": "U2.30 源端 BLUE 对 GND 时域波形",
+          "anchor": {
+            "kind": "blue_segment_start",
+            "coordinate_mil": [
+              1200,
+              1237
+            ],
+            "layer_id": 1,
+            "segment_id": "fa009a0263e8f389"
+          },
+          "quantity": "上升沿 / 过冲 / 振铃 / 高电平",
+          "method": "示波器 + 高阻低电容有源探头，地弹簧就近接地；禁止长地线",
+          "instrument_settings": {
+            "model": null,
+            "bandwidth_hz": null,
+            "sample_rate_hz": null,
+            "probe_model": null,
+            "probe_capacitance_pf": null,
+            "trigger": null,
+            "ambient": null
+          },
+          "measured_value": null,
+          "raw_data_files": [],
+          "status": "PLANNING_ONLY"
+        },
+        {
+          "id": "MP-02",
+          "name": "R8.1 负载端 BLUE 对 GND 时域波形",
+          "anchor": {
+            "kind": "blue_segment_end",
+            "coordinate_mil": [
+              1570,
+              1514
+            ],
+            "layer_id": 1,
+            "segment_id": "ceec212c4a4e5b79"
+          },
+          "quantity": "与 MP-01 配对的传输延迟 / 振铃差 / 反射",
+          "method": "同 MP-01 同次同步采集；两探头等长等型号，通道延迟已校准",
+          "instrument_settings": {
+            "model": null,
+            "bandwidth_hz": null,
+            "sample_rate_hz": null,
+            "probe_model": null,
+            "probe_capacitance_pf": null,
+            "trigger": null,
+            "ambient": null
+          },
+          "measured_value": null,
+          "raw_data_files": [],
+          "status": "PLANNING_ONLY"
+        },
+        {
+          "id": "MP-03",
+          "name": "BLUE 换层过孔 V1 近端磁场扫描",
+          "anchor": {
+            "kind": "blue_via",
+            "coordinate_mil": [
+              1254,
+              1414
+            ],
+            "via_id": "ffc409e3fd595bc0",
+            "hole_mil": 12,
+            "pad_mil": 24.0
+          },
+          "quantity": "换层处近场相对幅值分布与最近 GND 缝合过孔（[1126, 1340], 74.0 mil）电流转移线索",
+          "method": "近场 H 探头 + 频谱仪/示波器扫掠，固定探头高度与步进；不剖板、不割铜",
+          "instrument_settings": {
+            "model": null,
+            "bandwidth_hz": null,
+            "rbw_hz": null,
+            "probe_model": null,
+            "probe_height_mm": null,
+            "step_mm": null,
+            "trigger": null,
+            "ambient": null
+          },
+          "measured_value": null,
+          "raw_data_files": [],
+          "status": "PLANNING_ONLY"
+        },
+        {
+          "id": "MP-04",
+          "name": "BLUE 换层过孔 V2 近端磁场扫描",
+          "anchor": {
+            "kind": "blue_via",
+            "coordinate_mil": [
+              1520,
+              1514
+            ],
+            "via_id": "34a9432b9ba7d60f",
+            "hole_mil": 12,
+            "pad_mil": 24.0
+          },
+          "quantity": "第二换层处近场相对幅值分布与参考面切换线索",
+          "method": "同 MP-03；与 MP-03 使用同一探头高度、步进与扫掠参数以便可比",
+          "instrument_settings": {
+            "model": null,
+            "bandwidth_hz": null,
+            "rbw_hz": null,
+            "probe_model": null,
+            "probe_height_mm": null,
+            "step_mm": null,
+            "trigger": null,
+            "ambient": null
+          },
+          "measured_value": null,
+          "raw_data_files": [],
+          "status": "PLANNING_ONLY"
+        },
+        {
+          "id": "MP-05",
+          "name": "对面参考铜最低覆盖段近场扫描",
+          "anchor": {
+            "kind": "reference_plane_gap_segment",
+            "segment_id": "29ebc9cc7e14bc45",
+            "signal_layer": 2,
+            "reference_layer": 1,
+            "covered_ratio": 0.192049,
+            "gap_length_mm": 3.406647
+          },
+          "quantity": "参考铜缺口附近场强热点与回流绕行线索",
+          "method": "近场 H/E 探头定点与线性扫掠；与 MP-03/04 同设置对照",
+          "instrument_settings": {
+            "model": null,
+            "bandwidth_hz": null,
+            "rbw_hz": null,
+            "probe_model": null,
+            "probe_height_mm": null,
+            "step_mm": null,
+            "trigger": null,
+            "ambient": null
+          },
+          "measured_value": null,
+          "raw_data_files": [],
+          "status": "PLANNING_ONLY"
+        },
+        {
+          "id": "MP-06",
+          "name": "3V3 电源轨纹波对照（排除电源耦合误判）",
+          "anchor": {
+            "kind": "control_variable",
+            "scope": "U2.30 BLUE Toggle 同步 3V3 Rail",
+            "related_evidence": "L3 / C1d 样机实测作业单"
+          },
+          "quantity": "BLUE 翻转同步的 3V3 纹波，作为控制变量",
+          "method": "示波器 AC 耦合 + 短地弹簧，与 MP-01 同步触发",
+          "instrument_settings": {
+            "model": null,
+            "bandwidth_hz": null,
+            "sample_rate_hz": null,
+            "probe_model": null,
+            "trigger": null,
+            "ambient": null
+          },
+          "measured_value": null,
+          "raw_data_files": [],
+          "status": "PLANNING_ONLY"
+        }
+      ],
+      "excitation_conditions": {
+        "source": "A3 有来源数值（当前 filled_values=0，不得预设）",
+        "waveform_frequency_rise_time": null,
+        "port_definition": null,
+        "boundary_and_domain": null
+      },
+      "cross_check_inbox": [
+        "inbox/5（L3 / C1c / C1d）",
+        "inbox/4（U3 / U4b / S2 结构实测）"
+      ],
+      "required_deliverables": [
+        "每个测点的原始采样数据（CSV/TDMS/二进制原始格式，非仅截图）",
+        "仪表/探头/带宽/采样率/触发/环境与校准记录",
+        "测量点相对 A2 坐标的标定照片与位置说明",
+        "签署 attestation（original_file / signer / date / original_sha256）"
+      ],
+      "prohibited_substitutes": [
+        "Elmer 场求解结果",
+        "A2 几何覆盖比例",
+        "电源脚去耦回路直流网格复算",
+        "数据手册估算",
+        "unproven_return_for_blue=true 声明"
+      ],
+      "request_template": "requests/C2_prototype_measurement.md"
+    },
+    {
+      "id": "C3_emc_thermal",
+      "title": "EMC 认证与热实测计划（冻结后执行）",
+      "owner": "EMC / 热责任方（责任方签署）",
+      "target_type": "certification_plan",
+      "status": "PLANNING_ONLY_NOT_EXECUTED",
+      "execution_allowed": false,
+      "prerequisites": {
+        "a1_originals_closed": false,
+        "a3_sourced_values_closed": false,
+        "b_two_mesh_converged": false,
+        "c1_common_manufacturing_conditions_frozen": false,
+        "c2_prototype_measurements_closed": false
+      },
+      "plan_items": [
+        {
+          "item": "EMC 预扫描与认证范围/标准/场地计划",
+          "measured_value": null,
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "item": "热实测点、热电偶布置、环境箱与稳态判据计划",
+          "measured_value": null,
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "prohibited_substitutes": [
+        "热仿真估算写成实测",
+        "近场扫描写成认证通过",
+        "未冻结设计/制造条件下出结论"
+      ],
+      "request_template": "requests/C3_emc_thermal_plan.md"
+    }
+  ],
+  "inbox_crosswalk": [
+    {
+      "slot": "U1",
+      "p1_1_criterion": "U1",
+      "stage_c_ref": "C1 DFM 对照基准（连接器配合尺寸）",
+      "role": "只读交叉，不重复收集"
+    },
+    {
+      "slot": "U2",
+      "p1_1_criterion": "U2",
+      "stage_c_ref": "C1 板厂能力版本 / DFM 输入",
+      "role": "共用同一份板厂能力版本"
+    },
+    {
+      "slot": "3",
+      "p1_1_criterion": "L2",
+      "stage_c_ref": "C1 钢网开口与贴装文件",
+      "role": "共用同一份贴片厂原件"
+    },
+    {
+      "slot": "4",
+      "p1_1_criterion": "U3/U4b/S2",
+      "stage_c_ref": "C1 1:1 贴装与 C2 结构对照",
+      "role": "只读交叉"
+    },
+    {
+      "slot": "5",
+      "p1_1_criterion": "L3/C1c/C1d",
+      "stage_c_ref": "C2 样机实测交叉",
+      "role": "不得重复计数或互相替代"
+    }
+  ],
+  "result_validation_contract": {
+    "schema": "p1-2-stage-c-result-v1",
+    "required_fields": [
+      "schema",
+      "pcb_sha256",
+      "plan_sha256",
+      "item_id",
+      "owner",
+      "original_file",
+      "original_sha256",
+      "attestation",
+      "no_simulation_as_measurement",
+      "raw_data_files"
+    ],
+    "attestation_fields": [
+      "original_file",
+      "signer",
+      "date",
+      "original_sha256"
+    ],
+    "forbidden_measurement_sources": [
+      "datasheet_interpolation",
+      "design_recheck",
+      "estimate",
+      "field_solve",
+      "ocr",
+      "public_datasheet_page",
+      "schematic_simulation"
+    ],
+    "c3_requires_all_prerequisites_frozen": true,
+    "note": "未来成果包必须过 validate_stage_c_result 才可进入阶段 C 关闭讨论；不自动关闭契约或生产 HOLD"
+  },
+  "boundaries": {
+    "measured_values_filled": 0,
+    "dfm_report_present": false,
+    "prototype_measurement_present": false,
+    "emc_thermal_executed": false,
+    "request_templates_are_originals": false,
+    "request_templates_are_attestations": false,
+    "contract_or_preflight_modified": false,
+    "cannot_prove": [
+      "BLUE 回流路径已证实或已证伪",
+      "可制造性 / DFM 批准",
+      "样机电气或 EMC/热实测结论",
+      "16 项契约关闭 / --require-ready 退出 0 / 分差与排名"
+    ]
+  }
+}

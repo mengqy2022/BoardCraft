@@ -1,0 +1,74 @@
+{
+  "schema": "batch1-external-web-lookup-v1",
+  "utc": "2026-12-22T14:43:53+00:00",
+  "scope": "批次 1 / 输入 ⑥ 的公开检索留证：两个精确 BOM 料号族的厂家逐点曲线；并登记 ① ② 的公开资料只能作为 supporting、不能作为签署确认。",
+  "disclaimer": "公开检索资料入口登记，不是供应商签署、样件验收、实测数据或投产授权；逐条写明能支持什么与不能证明什么。本轮对新独立公开来源做正常检索，不是对历史失败 hroparts PDF URL 的重试或绕过。",
+  "queries": [
+    {"query": "Samsung CL21A106KAYNNNE datasheet pdf DC Bias Characteristics 0805 X5R 10uF", "method": "WebSearch lite", "results": 8},
+    {"query": "Samsung CL21A475KAQNNNE DC bias 官方 数据手册 4.7uF 25V X5R 0805", "method": "WebSearch lite", "results": 8},
+    {"tool": "WebFetch", "url": "https://product.samsungsem.com/cn/mlcc/CL21A475KAQNNN.do", "purpose": "核对官方产品页的图表入口、测量条件与封装代码列表"},
+    {"tool": "curl --ssl-no-revoke", "url": "https://weblib.samsungsem.com/cn/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A106KAYNNN", "local": "probes/samsung_weblib_CL21A106KAYNNN.html"},
+    {"tool": "curl --ssl-no-revoke", "url": "https://weblib.samsungsem.com/cn/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KAQNNN", "local": "probes/samsung_weblib_CL21A475KAQNNN.html"}
+  ],
+  "entries": [
+    {
+      "ref": "SAMSUNG-WEBLIB-CL21A106KAYNNN",
+      "url": "https://weblib.samsungsem.com/cn/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A106KAYNNN",
+      "source": "Samsung Electro-Mechanics 官方 weblib 规格书页（内嵌 var datasheetData）",
+      "local_copy": "probes/samsung_weblib_CL21A106KAYNNN.html",
+      "local_sha256": "9b3ca3d6f7dce97d1d0933a2afd2ebf1b9efa921f60d074993f2ee04c712efe1",
+      "supports": "逐点 DCBias 121 点（x 0–25 V）、TCC、ACVolt、RippleCurr、|Z|_R 系列；页内条件字段 dsDcFre=1000 / dsDcSign=1.0 / degC=25；partsName=CL21A106KAYNNN；可插算 3.37 V 偏压点 DeltaC 约 -31.40%。",
+      "cannot_prove": "无独立 aging 逐点系列；图表为族级口径（页面列出 CL21A106KAYNNNE 等封装代码）；官方声明典型数据仅供设计参考、可变更、有疑问联系销售或 AE；不能填 effective_uf、不能关闭 measurement 类判据。"
+    },
+    {
+      "ref": "SAMSUNG-WEBLIB-CL21A475KAQNNN",
+      "url": "https://weblib.samsungsem.com/cn/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KAQNNN",
+      "source": "Samsung Electro-Mechanics 官方 weblib 规格书页（内嵌 var datasheetData）",
+      "local_copy": "probes/samsung_weblib_CL21A475KAQNNN.html",
+      "local_sha256": "5f6862ece03d17f96aab3710d89984682d84a1bf0c326e6f372d65ccdf97af9a",
+      "supports": "逐点 DCBias 111 点（x 0–25 V）、TCC、ACVolt、RippleCurr、|Z|_R 系列；可插算 5.25 V 偏压点 DeltaC 约 -33.96%。",
+      "cannot_prove": "同族级与典型数据限制；无 aging 逐点系列；不对应封装码 E 的单独确认。"
+    },
+    {
+      "ref": "SAMSUNG-PRODUCT-CL21A475KAQNNN",
+      "url": "https://product.samsungsem.com/cn/mlcc/CL21A475KAQNNN.do",
+      "source": "Samsung 官方产品检索页",
+      "supports": "型号族 CL21A475KAQNNN# 下列出 CL21A475KAQNNNE / F / G / R；4.7 µF / ±10% / 25 Vdc / X5R / 0805；列有 DC Bias Characteristics（1 kHz 1 Vrms）、Bias TCC（12.5 Vdc）、TCC 图表入口。",
+      "cannot_prove": "产品页本身不提供逐点数值；不证明老化、精确封装码归属或本工程工况下的有效容量。"
+    },
+    {
+      "ref": "SAMSUNG-PRODUCT-CL21A106KAYNNN",
+      "url": "https://product.samsungsem.com/cn/mlcc/CL21A106KAYNNN.do",
+      "source": "Samsung 官方产品检索页（22:18 已登记，本轮复核）",
+      "supports": "型号族下含 CL21A106KAYNNNE；10 µF / 25 V / X5R / 0805；DC Bias / Bias TCC / TCC 图表入口与测量条件。",
+      "cannot_prove": "不提供逐点数值，不能填 effective_uf。"
+    },
+    {
+      "ref": "THIRD-PARTY-SPEC-PDFS",
+      "url": "https://www.part-elec.com/datasheet/samsung-electro/CL21A106KAYNNNE.pdf ; https://www1.futureelectronics.com/doc/Samsung%20Electro-Mechanics/CL21A475KAQNNNE.pdf ; https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5545/CL21A106KAYNNNE%20Spec.pdf ; https://atta.szlcsc.com/upload/public/pdf/source/20200817/C722528_5350C3E40C4E8FC5DEB4A13ABE1ABC16.pdf",
+      "source": "第三方托管的 Samsung 规格书（Reference sheet）PDF",
+      "supports": "确认两个精确料号的规格书存在、结构与尺寸、可靠性试验条件、X5R 温度特性要求；规格书提醒需考虑 DC Bias、TCC、老化。",
+      "cannot_prove": "其中 DC Bias 曲线标注 Sample: X5R 10uF, Rated voltage 6.3V，属示例曲线，不是本 BOM 两料号在 5.25 V / 3.37 V 偏压的逐点数据；不能用于插算，也不能替代厂家官方数据表。"
+    },
+    {
+      "ref": "USB-FACTORY-DRAWING-OCR",
+      "url": "http://hroparts.com/item/filedown.asp?Ext=pdf&fname=3&id=4928",
+      "source": "22:18 external_sources.json 已登记的韩荣厂家图纸 OCR 文本",
+      "supports": "同图出现 PCB EDGE 与 2.60±0.1 / 3.80±0.1 等带公差尺寸。",
+      "cannot_prove": "OCR 丢失尺寸箭头对应关系，不能证明 2.60 的基准线与公差带；不能替代供应商书面确认（U1）。"
+    }
+  ],
+  "failures": [
+    {
+      "tool": "WebFetch",
+      "url": "http://hroparts.com/item/filedown.asp?Ext=pdf&fname=3&id=4928",
+      "error": "fetch failed（22:18 历史失败，本轮沿用既有口径）",
+      "handling": "不重试、不换 shell、不绕过；仅使用已取得的搜索结果正文。本轮 curl/WebFetch 均为对不同独立公开来源的新查证。"
+    }
+  ],
+  "caveats": [
+    "官方 weblib 页逐点数据由页面内嵌 JavaScript 变量提供，非签署文件；族级口径与典型数据声明已记录",
+    "U1 / U2 的公开资料（器件页、OCR、能力网页）均不构成 supplier_confirmation，关闭需责任方原件 + attestation",
+    "本轮未取得老化逐点系列、精确封装码归属确认、板厂成品槽宽公差与供应商对 2.60 的书面定义"
+  ]
+}

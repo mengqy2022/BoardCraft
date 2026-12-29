@@ -1,0 +1,76 @@
+ELMER SOLVER (v 26.2) STARTED AT: 2026/12/29 16:07:46
+ParCommInit: Initialize #PEs: 1
+MAIN: OMP_NUM_THREADS not set. Using only 1 thread per task.
+MAIN: 
+MAIN: =============================================================
+MAIN: ElmerSolver finite element software, Welcome!
+MAIN: This program is free software licensed under (L)GPL
+MAIN: Copyright 1st April 1995 - , CSC - IT Center for Science Ltd.
+MAIN: Webpage http://www.csc.fi/elmer, Email elmeradm@csc.fi
+MAIN: Version: 26.2-main (Rev: b9ae2cf, Compiled: 2026-12-23)
+MAIN:  Running one task without MPI parallelization.
+MAIN:  Running with just one thread per task.
+MAIN: =============================================================
+MAIN: 
+MAIN: 
+MAIN: -------------------------------------
+MAIN: Reading Model: dev_case.sif
+LoadInputFile: Scanning input file: dev_case.sif
+LoadInputFile: Scanning only size info
+LoadInputFile: First time visiting
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Loading input file: dev_case.sif
+LoadInputFile: Reading base load of sif file
+CheckKeyword:  Unlisted keyword: [dielectric loss tangent] in section: [material 2]
+LoadInputFile: Number of BCs: 1
+LoadInputFile: Number of Body Forces: 2
+LoadInputFile: Number of Initial Conditions: 0
+LoadInputFile: Number of Materials: 2
+LoadInputFile: Number of Equations: 1
+LoadInputFile: Number of Solvers: 1
+LoadInputFile: Number of Bodies: 2
+ElmerMeshReader: Base mesh name: ./elmer_view_L1
+LoadMesh: Elapsed REAL time:     0.2750 (s)
+MAIN: -------------------------------------
+AddVtuOutputSolverHack: Adding ResultOutputSolver to write VTU output in file: assumed_case
+OptimizeBandwidth: Initial bandwidth for static current: 24542
+OptimizeBandwidth: Optimized bandwidth for static current: 218
+MAIN: Number of timesteps to be saved: 2
+MAIN: 
+MAIN: -------------------------------------
+MAIN:  Steady state iteration:            1
+MAIN: -------------------------------------
+MAIN: 
+StatCurrentSolve: -------------------------------------
+StatCurrentSolve: STAT CURRENT SOLVER:
+StatCurrentSolve: -------------------------------------
+StatCurrentSolve:  Assembly (s)          :  0.10599999999999998
+ComputeChange: NS (ITER=1) (NRM,RELC): ( 0.14652613E+12  2.0000000     ) :: static current
+StatCurrentSolve:  Solve (s)             :   7.7999999999999958E-002
+ComputeChange: SS (ITER=1) (NRM,RELC): ( 0.14652613E+12  2.0000000     ) :: static current
+ResultOutputSolver: -------------------------------------
+ResultOutputSolver: Saving with prefix: assumed_case
+CreateListForSaving: Field Variables for Saving
+ResultOutputSolver: Saving in unstructured VTK XML (.vtu) format
+VtuOutputSolver: Saving results in VTK XML format with prefix: assumed_case
+VtuOutputSolver: Saving number of partitions: 1
+ResultOutputSolver: -------------------------------------
+MAIN: 
+MAIN: -------------------------------------
+MAIN:  Steady state iteration:            2
+MAIN: -------------------------------------
+MAIN: 
+StatCurrentSolve: -------------------------------------
+StatCurrentSolve: STAT CURRENT SOLVER:
+StatCurrentSolve: -------------------------------------
+StatCurrentSolve:  Assembly (s)          :   8.2999999999999963E-002
+ComputeChange: NS (ITER=1) (NRM,RELC): ( 0.14652613E+12  0.0000000     ) :: static current
+StatCurrentSolve:  Solve (s)             :   8.1000000000000072E-002
+ComputeChange: SS (ITER=2) (NRM,RELC): ( 0.14652613E+12  0.0000000     ) :: static current
+ResultOutputSolver: -------------------------------------
+ResultOutputSolver: Saving in unstructured VTK XML (.vtu) format
+ResultOutputSolver: -------------------------------------
+MAIN: *** Elmer Solver: ALL DONE ***
+MAIN: The end
+SOLVER TOTAL TIME(CPU,REAL):         0.93        0.93
+ELMER SOLVER FINISHED AT: 2026/12/29 16:07:47

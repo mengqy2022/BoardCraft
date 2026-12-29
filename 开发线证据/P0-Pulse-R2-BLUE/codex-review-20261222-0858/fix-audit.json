@@ -1,0 +1,19 @@
+{
+  "removed": {
+    "ef660400543bf4db": "LINE",
+    "c2e0a15980ea8f77": "LINE",
+    "db48d698733da54a": "VIA",
+    "55240ab9f635b55f": "VIA",
+    "3346c3438e7a7e7f": "LINE",
+    "4b55bf09297c8c6b": "LINE",
+    "01a26ad00e383ecd": "LINE",
+    "750c49ba11ed7f8d": "LINE",
+    "5328ac84e46e49b3": "TEARDROP",
+    "1aaa2faf771a3325": "TEARDROP",
+    "a3673702e1bf9f64": "TEARDROP",
+    "761b8095b8f12501": "TEARDROP"
+  },
+  "source": "e304c21ee6958c702f7c97e8815848d93148321ec71362192f81d6e534720c47",
+  "generated": "d8e8f200edf0cab4ceff1e96818479c63aef3c51fafb2ff87198f68ec3d0ffdc",
+  "same_parsed_atoms": true
+}

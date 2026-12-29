@@ -1,0 +1,8 @@
+{
+  "project": "BoardCraft_F_Pulse_R2",
+  "pcb_sha256": "54f147d83ee7b31f15a8147fcd71ca487d7812be3e1359085731f290ec958452",
+  "command": "python -B engineering/tools/check_pcb_rule_gate.py",
+  "time": "2026-12-18T21:10:43.889597+08:00",
+  "exit_code": 0,
+  "output": "PCB rule gate OK: required rule IDs and source-review entry are present in startup and checklist documents; this is not a PCB geometry or DRC check.\r\n"
+}

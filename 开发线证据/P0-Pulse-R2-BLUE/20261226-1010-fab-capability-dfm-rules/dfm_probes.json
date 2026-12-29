@@ -1,0 +1,126 @@
+{
+  "schema": "dfm_probes-v1",
+  "positive": 12,
+  "negative": 10,
+  "passed": 22,
+  "total": 22,
+  "probes": [
+    {
+      "name": "P01_rules_binding_matches_probe",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P02_all_official_anchors_found",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P03_all_rules_evaluated",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P04_slot_060x120_passes_three_rules",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P05_slot_width_is_060_not_120",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P06_via_48_hole_12_pad_24",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P07_trace_width_and_spacing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P08_board_edge_clearance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P09_silkscreen_manual_review",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P10_no_nonplated_slot_not_applicable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P11_verdict_pass_and_no_physical_test",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "P12_validate_clean",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N01_raise_threshold_flips_fail",
+      "status": "PASS",
+      "detail": {
+        "sample_count": 4,
+        "status": "MEASURED",
+        "worst_instance": "USB1.0@e35",
+        "note": "有铜槽孔槽宽 = min(hole.width, hole.height)",
+        "value_mm": 0.599999,
+        "measured_mil": 23.622
+      }
+    },
+    {
+      "name": "N02_narrow_slot_flips_fail",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N03_bad_ratio_flips_fail",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N04_small_via_hole_flips_fail",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N05_zero_trace_spacing_flips_fail",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N06_missing_anchor_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N07_manual_review_auto_pass_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N08_forbidden_phrase_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N09_duplicate_rule_id_rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "N10_missing_version_disclosure_rejected",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

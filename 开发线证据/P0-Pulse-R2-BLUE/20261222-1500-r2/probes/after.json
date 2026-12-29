@@ -1,0 +1,124 @@
+{
+  "rawA_bound_as_B": {
+    "accepted": false,
+    "reason": "CLI counts.lines=200 != native 199 (wrong revision)",
+    "code": "counts_mismatch:lines"
+  },
+  "clean_teardrop": {
+    "accepted": true,
+    "added": 5,
+    "produced": true
+  },
+  "negative_rat": {
+    "accepted": false,
+    "code": "rat_negative",
+    "reason": "negative ratline counters"
+  },
+  "bad_utc": {
+    "accepted": false,
+    "code": "utc_invalid",
+    "reason": "invalid utc format: yesterday"
+  },
+  "wrong_inner_uuid": {
+    "accepted": false,
+    "code": "inner_uuid_mismatch",
+    "reason": "inner pcb_uuid does not match input PCB"
+  },
+  "missing_drc": {
+    "accepted": false,
+    "code": "drc_missing",
+    "reason": "missing or non-array drc field"
+  },
+  "real_drc_error": {
+    "accepted": false,
+    "code": "drc_errors",
+    "reason": "real DRC errors: 1"
+  },
+  "real_ratline": {
+    "accepted": false,
+    "code": "ratlines",
+    "reason": "real ratlines: 1"
+  },
+  "clean_GBL": {
+    "pass_gate": true,
+    "failures": [],
+    "pending": [],
+    "pads": 20,
+    "tracks": 26,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "omit_drill": {
+    "pass_gate": false,
+    "failures": [
+      "via_drill_missing"
+    ],
+    "pending": [
+      "via_drill:missing via drill file"
+    ],
+    "pads": 20,
+    "tracks": 26,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "delete_pad": {
+    "pass_gate": false,
+    "failures": [
+      "pad_flash_mismatch"
+    ],
+    "pending": [],
+    "pads": 19,
+    "tracks": 26,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "delete_via": {
+    "pass_gate": false,
+    "failures": [
+      "via_flash_mismatch"
+    ],
+    "pending": [],
+    "pads": 20,
+    "tracks": 26,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "extra_segment": {
+    "pass_gate": false,
+    "failures": [
+      "track_extra_segment"
+    ],
+    "pending": [],
+    "pads": 20,
+    "tracks": 27,
+    "regions": [
+      9,
+      9
+    ]
+  },
+  "remove_ground": {
+    "pass_gate": false,
+    "failures": [
+      "copper_region_count_mismatch"
+    ],
+    "pending": [],
+    "pads": 20,
+    "tracks": 26,
+    "regions": [
+      8,
+      8
+    ]
+  },
+  "missing_input": {
+    "accepted": false,
+    "reason": "B-bottom.GBL: CLI reply has no non-empty input.path"
+  }
+}

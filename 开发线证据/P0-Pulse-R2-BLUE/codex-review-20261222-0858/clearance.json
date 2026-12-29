@@ -1,0 +1,99 @@
+{
+  "before": {
+    "length_mm": 14.32098547676728,
+    "min_clearance_mil": 9.217,
+    "near": [
+      [
+        9.217,
+        "line ef660400543bf4db",
+        "RED",
+        "pad U2.29"
+      ],
+      [
+        9.522,
+        "line ef660400543bf4db",
+        "",
+        "pad U2.31"
+      ],
+      [
+        10.0,
+        "line ef660400543bf4db",
+        "RED",
+        "line 9f9a45dcff5c1126"
+      ],
+      [
+        10.0,
+        "line ef660400543bf4db",
+        "RED",
+        "line a313664dc51f7b90"
+      ],
+      [
+        11.28427,
+        "line 4b55bf09297c8c6b",
+        "GREEN",
+        "via 841ca415ecab122f"
+      ],
+      [
+        18.28427,
+        "line 4b55bf09297c8c6b",
+        "GREEN",
+        "line 2c100656cc7147d3"
+      ]
+    ],
+    "per_net": {
+      "GREEN": 11.28427,
+      "RED": 9.217,
+      "3V3": 54.0,
+      "GND": 57.0
+    }
+  },
+  "after": {
+    "length_mm": 13.785342358201236,
+    "min_clearance_mil": 8.45584,
+    "near": [
+      [
+        8.45584,
+        "via f55e7469108afbbe",
+        "RED",
+        "line 9f9a45dcff5c1126"
+      ],
+      [
+        9.217,
+        "line 5fb720a0873e61d6",
+        "RED",
+        "pad U2.29"
+      ],
+      [
+        9.522,
+        "line 5fb720a0873e61d6",
+        "",
+        "pad U2.31"
+      ],
+      [
+        10.0,
+        "line 5fb720a0873e61d6",
+        "RED",
+        "line 9f9a45dcff5c1126"
+      ],
+      [
+        10.0,
+        "line 5fb720a0873e61d6",
+        "RED",
+        "line a313664dc51f7b90"
+      ],
+      [
+        15.45584,
+        "line a9718d1ea805e0ed",
+        "RED",
+        "line 9f9a45dcff5c1126"
+      ]
+    ],
+    "per_net": {
+      "GREEN": 19.76955,
+      "RED": 8.45584,
+      "3V3": 30.0,
+      "GND": 57.10803
+    }
+  },
+  "scope": "BLUE via barrels with annular rings and line strokes to foreign lines, pads and vias by layer. Round endpoints. No pours or teardrops. Unit mil."
+}

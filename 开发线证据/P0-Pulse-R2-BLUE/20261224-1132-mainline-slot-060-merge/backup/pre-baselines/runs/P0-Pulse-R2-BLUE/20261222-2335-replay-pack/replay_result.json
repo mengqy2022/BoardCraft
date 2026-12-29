@@ -1,0 +1,275 @@
+{
+  "schema": "pulse-replay-pack-v1",
+  "utc": "2026-12-24T03:58:55+00:00",
+  "root": "D:\\workplace\\workplace_Embedded",
+  "python": "3.14.0",
+  "scope": "read-only replay of offline gates, artifact freshness and production HOLD; not EDA, geometry measurement, prototype/simulation/compliance proof, or organizationally independent review",
+  "checks": [
+    {
+      "id": "artifact_freshness",
+      "count": 26,
+      "passed": 26,
+      "status": "PASS"
+    },
+    {
+      "id": "evidence_presence",
+      "count": 9,
+      "status": "PASS"
+    },
+    {
+      "id": "production_hold",
+      "status": "PASS",
+      "detail": {
+        "production_release": false,
+        "hardware_tested": false,
+        "status": "needs_review",
+        "status_counts": {
+          "closed": 7,
+          "partial": 1,
+          "blocked": 8
+        },
+        "require_ready_exit": 2
+      }
+    }
+  ],
+  "errors": [],
+  "artifacts": [
+    {
+      "name": "pcb",
+      "path": "pcb/PCB1.epcb2",
+      "sha256": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "status": "ok"
+    },
+    {
+      "name": "inventory",
+      "path": "evidence/stage-inventory.json",
+      "sha256": "70c03e155f2c7301e7fcda311ddb3a814fe650edd5502a69dae591c1d0c2b53c",
+      "status": "ok"
+    },
+    {
+      "name": "geometry",
+      "path": "evidence/geometry.json",
+      "sha256": "f4000eb35ef82d7809f6ffc99eeffebe0dddad78aa0c88544a5c82b396514647",
+      "status": "ok"
+    },
+    {
+      "name": "copper",
+      "path": "evidence/copper.json",
+      "sha256": "fa3ef4104d4cfdc6b393948d68941d2a2c0ad022ee0fdf3c2504de7383036fed",
+      "status": "ok"
+    },
+    {
+      "name": "classification",
+      "path": "evidence/inventory-export.json",
+      "sha256": "8449132ec2af7aabb9004ccc620c6803cdb25b6510127216a67524fceb96a68d",
+      "status": "ok"
+    },
+    {
+      "name": "engineering",
+      "path": "evidence/engineering-review.json",
+      "sha256": "be21d5d4fbc17b33c3c5b7159ca10256cfe66a703d4a26521821965c62571bb5",
+      "status": "ok"
+    },
+    {
+      "name": "equivalence",
+      "path": "evidence/equivalence.json",
+      "sha256": "9aa7813bd1d598fc6357c232aa79f849dd1268a48cb83fca7dea64f4aa8a5f13",
+      "status": "ok"
+    },
+    {
+      "name": "cli",
+      "path": "evidence/cli-evidence.json",
+      "sha256": "4a9d6e8828a8be0ef3b3b5bbb793183e2ef1eca612a54a9e75b5084ae0946853",
+      "status": "ok"
+    },
+    {
+      "name": "rule_gate",
+      "path": "evidence/rule-gate.json",
+      "sha256": "0ba1de564366ed88bb8cd2303de3c48afbad7363345443b88c4e359825f1c0ad",
+      "status": "ok"
+    },
+    {
+      "name": "pin_check",
+      "path": "../../../contest/BoardCraft/examples/F_Pulse_R2/evidence/pin-check.json",
+      "sha256": "25f52f38c98bef922e2cdbddaf892dd776f31925ba4a8317d3490e97bf719c3e",
+      "status": "ok"
+    },
+    {
+      "name": "design",
+      "path": "../../../contest/BoardCraft/examples/F_Pulse_R2/DESIGN.md",
+      "sha256": "19140d48e580ba1c311e5e98bfe1055fbbfe18b1cd3f3a31ec727a65cd4a7151",
+      "status": "ok"
+    },
+    {
+      "name": "review_md",
+      "path": "../../../contest/BoardCraft/examples/F_Pulse_R2/REVIEW.md",
+      "sha256": "c02d99f6316ef2aae7a0f62fdf3e17f003b4cb26bd4614c6e78d98b1a80bdd96",
+      "status": "ok"
+    },
+    {
+      "name": "preflight_md",
+      "path": "../../../contest/BoardCraft/examples/F_Pulse_R2/PREFLIGHT.md",
+      "sha256": "e4299b6aee82042845e6f444a7aff030437b1bf4fbaf7fa3de381c80d05a5686",
+      "status": "ok"
+    },
+    {
+      "name": "first_pass_raw",
+      "path": "../20261222-2020-ab-terminal/captures/B_first_pass_raw.json",
+      "sha256": "0229ac743f294e32ae14dc338bc2aea77415fe058bfe2cc52ca5600ef65ed046",
+      "status": "ok"
+    },
+    {
+      "name": "final_capture",
+      "path": "../20261222-2020-ab-terminal/captures/B_final.json",
+      "sha256": "23f820ae797b1a728147cdcd8c987a35d5bbf983794c6774cf5d17e64edb9abd",
+      "status": "ok"
+    },
+    {
+      "name": "reopen_capture",
+      "path": "../20261222-2020-ab-terminal/captures/B_reopen.json",
+      "sha256": "362d7f506ba19e76e3b4b1afeb33f4950419b3d95f6cea81c780e273669f1057",
+      "status": "ok"
+    },
+    {
+      "name": "format_capture",
+      "path": "../20261222-2020-ab-terminal/captures/B_format.json",
+      "sha256": "0f0704b06fe2aac531fb05c47eec6fdf41207db3b2900d065a43cef0ce7ee83e",
+      "status": "ok"
+    },
+    {
+      "name": "gerber_capture",
+      "path": "../20261222-2020-ab-terminal/captures/B_gerber.json",
+      "sha256": "1340fbd19454a26bf84a06603651b5cd5f7661de8e3f31a4fd57cac130c78176",
+      "status": "ok"
+    },
+    {
+      "name": "sealed",
+      "path": "../20261222-2020-ab-terminal/B_sealed.json",
+      "sha256": "2a0218a035f0a529ab1246b40541cfe3b89b18ccab034bb4cc4e4e45440544db",
+      "status": "ok"
+    },
+    {
+      "name": "bound",
+      "path": "../20261222-2020-ab-terminal/B_bound.json",
+      "sha256": "f1710070e689859e4c7be7d001dac4b2aab18e75cdd221cf42a6d255217c38ac",
+      "status": "ok"
+    },
+    {
+      "name": "verdict_ab",
+      "path": "../20261222-2020-ab-terminal/verdict.json",
+      "sha256": "9e707774535ae3d7edfc6e45266cee461612d013239326ef62067381742bafb2",
+      "status": "ok"
+    },
+    {
+      "name": "gerber",
+      "path": "../20261222-2020-ab-terminal/gerber_consistency_B.json",
+      "sha256": "7ff472a743230af7f308194833ffe12a234288e484adb8582af73ab12c7f32b0",
+      "status": "ok"
+    },
+    {
+      "name": "gbl",
+      "path": "../20261222-2020-ab-terminal/B-bottom.GBL",
+      "sha256": "c6486bb3dbddaa1bdb16d7ff6feec2713209dd2ca3473819b84e688d940f215d",
+      "status": "ok"
+    },
+    {
+      "name": "live_drc",
+      "path": "../p03-cli-20261222T115413477580Z/cli.json",
+      "sha256": "4e29f0184ec792b613f64a071ddc614001736970c840751323d1c601d17d0b89",
+      "status": "ok"
+    },
+    {
+      "name": "result_c26",
+      "path": "../20261222-0915-r2/result.json",
+      "sha256": "0af75898e6844f0b4dc471d3037e2111abe0b6c46b2db6387d36db87bc25d269",
+      "status": "ok"
+    },
+    {
+      "name": "equivalence_v2",
+      "path": "evidence/equivalence-v2.json",
+      "sha256": "dd34fef396245211b25ce0aacd704134503aa28ba1e2a2c5dd7c30b902a83fe6",
+      "status": "ok"
+    }
+  ],
+  "evidence_sha256": {
+    "stage": "bd42d39e4880143bbf19e114877d708073150a9a1319b5d9a2f3d863dbbeddd1",
+    "review": "be21d5d4fbc17b33c3c5b7159ca10256cfe66a703d4a26521821965c62571bb5",
+    "pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "contract": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+    "equivalence_v2": "dd34fef396245211b25ce0aacd704134503aa28ba1e2a2c5dd7c30b902a83fe6",
+    "curves": "2355c651517d9b7d0d2620e215af999f390ea81a76ebacfc1ad5ec73f4c50ccd",
+    "manifest": "a0cedd90c3d063bb0d7c4706dbd8ec8d34efdd956c2a3e2b58b6081a6e2b230b",
+    "guide": "5b4131b15073a86cea52476e94b436ccc515775736906c46e8e7ffe4777617fb",
+    "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a"
+  },
+  "gates": [
+    {
+      "id": "rule_gate",
+      "command": "D:\\workplace\\workplace_Embedded\\engineering\\tools/check_pcb_rule_gate.py",
+      "expect": 0,
+      "exit": 0,
+      "status": "PASS",
+      "tail": "PCB rule gate OK: rule IDs, source-review entry, V09 gate/regression tool, equivalence-v2 registration, preflight four-group closure gate and rule-entry documents are present; this is not a PCB geometry or DRC check."
+    },
+    {
+      "id": "v07_stage_final",
+      "command": "D:\\workplace\\workplace_Embedded\\engineering\\tools/check_pcb_stage.py D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2046-v07-v09\\PCB_STAGE_FINAL.json --pcb D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2046-v07-v09\\pcb\\PCB1.epcb2 --stage final",
+      "expect": 0,
+      "exit": 0,
+      "status": "PASS",
+      "tail": "PCB stage review evidence OK: coverage and file hashes match. Review accuracy, live EDA, geometry and hardware performance still require their own checks."
+    },
+    {
+      "id": "v09_review_gate",
+      "command": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\tools/check_v09_review.py D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2046-v07-v09\\evidence\\engineering-review.json --stage D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2046-v07-v09\\PCB_STAGE_FINAL.json",
+      "expect": 0,
+      "exit": 0,
+      "status": "PASS",
+      "tail": "PCB-V09 review gate OK: six categories, evidence keys, artifact freshness, checks mapping, numeric reproducibility and open-item discipline match. This does not run EDA, measure geometry, or prove prototype/simulation/compliance results."
+    },
+    {
+      "id": "preflight_closure_gate",
+      "command": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\tools/check_preflight_closure.py D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2218-p1-1-preflight-closure\\preflight_closure.json",
+      "expect": 0,
+      "exit": 0,
+      "status": "PASS",
+      "tail": "preflight closure gate OK: 4 groups, 16 criteria, {'closed': 7, 'blocked': 8, 'partial': 1} | no fabricated closure; --require-ready expected exit 2\ndesign-side recompute only: does not release production or replace supplier/sample/measurement evidence."
+    },
+    {
+      "id": "pulse_preflight_require_ready",
+      "command": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\tools/pulse_preflight.py --r2 --require-ready",
+      "expect": 2,
+      "exit": 2,
+      "status": "PASS",
+      "tail": "Pulse R2 | drawing comparison reproducible | production HOLD\n  USB1 : USB-C 插合深度\n  LED1 : RGB 亮度与钢网\n  SW1, SW2 : 按键装配\n  C1, C3 : 稳压器有效电容"
+    },
+    {
+      "id": "quality_check",
+      "command": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\tools/quality.py --check",
+      "expect": 0,
+      "exit": 0,
+      "status": "PASS",
+      "tail": "erified points 83 / 83 coverage 92.2 veto [] production HOLD\nBoardCraft_A_Codex verified points 48 / 51 coverage 61.4 veto [] production HOLD\nBoardCraft_B_Codex verified points 49 / 60 coverage 60.0 veto [] production HOLD\nBoardCraft_B_R2 verified points 63 / 68 coverage 68.0 veto [] production HOLD"
+    },
+    {
+      "id": "electrical_check",
+      "command": "D:\\workplace\\workplace_Embedded\\contest\\BoardCraft\\tools/electrical.py --check",
+      "expect": 0,
+      "exit": 0,
+      "status": "PASS",
+      "tail": "ft_A_Codex | 14 pins | 0 bypass candidates | 0 paths | 2 review items | HOLD\nBoardCraft_B_Codex | 102 pins | 6 bypass candidates | 7 paths | 11 review items | HOLD\nBoardCraft_B_R2 | 110 pins | 6 bypass candidates | 7 paths | 7 review items | HOLD\nReview generated or verified. No production approval."
+    }
+  ],
+  "hold": {
+    "production_release": false,
+    "hardware_tested": false,
+    "status": "needs_review",
+    "status_counts": {
+      "closed": 7,
+      "partial": 1,
+      "blocked": 8
+    },
+    "require_ready_exit": 2
+  },
+  "verdict": "PASS_REPLAY_ONLY"
+}

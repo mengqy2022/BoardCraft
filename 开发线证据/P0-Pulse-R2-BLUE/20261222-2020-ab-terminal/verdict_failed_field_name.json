@@ -1,0 +1,119 @@
+{
+  "task": "P0.3-Pulse-R2-BLUE",
+  "run_id": "20261222-2020-ab-terminal",
+  "command": "run_ab_terminal.py",
+  "utc": "2026-12-22T12:21:01.173735+00:00",
+  "cli": "E:\\Software\\lceda-pro\\lceda-pro.exe",
+  "overall": "BLOCKED",
+  "steps": [
+    {
+      "step": "doctor",
+      "connected": true,
+      "versionMatch": true
+    },
+    {
+      "step": "prepare A",
+      "pcb_sha256": "0f8c4bad9c519a612842b228fad285f27bf674b745989baa38eef0c18ac05d70",
+      "project": "D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\A_original"
+    },
+    {
+      "step": "prepare B",
+      "pcb_sha256": "3961f7fcf52092dd1c5297f27a12650ede994fd3e2b1df7f83532836ec391ec5",
+      "project": "D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\B_c26"
+    },
+    {
+      "step": "A format",
+      "error": 0,
+      "warning": 0
+    },
+    {
+      "step": "A input snapshot",
+      "pcb_sha256": "0f8c4bad9c519a612842b228fad285f27bf674b745989baa38eef0c18ac05d70"
+    },
+    {
+      "step": "A_open1",
+      "sessionId": "ab104928-05d3-498e-af2e-09c37078d47c"
+    },
+    {
+      "step": "A first pass",
+      "uuid": "3f1ac29b33a177de",
+      "counts": {
+        "lines": 200,
+        "vias": 48,
+        "pours": 2,
+        "pads": 147
+      },
+      "rat": {
+        "total": 0,
+        "listed": 0
+      },
+      "drc_len": 0
+    },
+    {
+      "step": "close ab104928",
+      "destroyed": true
+    },
+    {
+      "step": "A seal+bind",
+      "pcb_sha256": "0f8c4bad9c519a612842b228fad285f27bf674b745989baa38eef0c18ac05d70",
+      "stage": "first_pass_before_teardrop"
+    },
+    {
+      "step": "A_open2",
+      "sessionId": "cebc3ff5-d9de-40ee-83e7-f18b5aa7f7b1"
+    },
+    {
+      "step": "A final(rebuild+save)",
+      "saved": "true",
+      "drc_len": 0,
+      "rat": {
+        "total": 0,
+        "listed": 0
+      },
+      "counts": {
+        "lines": 200,
+        "vias": 48,
+        "pours": 2
+      }
+    },
+    {
+      "step": "close cebc3ff5",
+      "destroyed": true
+    },
+    {
+      "step": "A_open3",
+      "sessionId": "9a47b438-6ebd-430f-86a4-62378b8658be"
+    },
+    {
+      "step": "A gerber export",
+      "bytes": 11449,
+      "sha256": "83b21e6a5542cfa48549fd7afa87aa62adf6ec79d2a9e335967754db10f16b3d",
+      "eda_reported": {
+        "saved": "D:/workplace/workplace_Embedded/runs/P0-Pulse-R2-BLUE/20261222-2020-ab-terminal/A-bottom.GBL",
+        "size": 11446
+      }
+    },
+    {
+      "step": "A reopen final",
+      "sch_pin": 140,
+      "pcb_pin": 140,
+      "pins_match": true,
+      "rat": {
+        "total": 0
+      },
+      "counts": {
+        "lines": 200,
+        "vias": 48,
+        "pours": 2
+      },
+      "gerber_bytes": 11449
+    },
+    {
+      "step": "close 9a47b438",
+      "destroyed": true
+    }
+  ],
+  "sides": {},
+  "error": "'endpoint_coverage'",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2020-ab-terminal\\run_ab_terminal.py\", line 236, in main\n    verdict[\"sides\"][side] = side_flow(side)\n                             ~~~~~~~~~^^^^^^\n  File \"D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2020-ab-terminal\\run_ab_terminal.py\", line 219, in side_flow\n    result[\"gerber\"] = dict(pass_gate=g[\"pass_gate\"], endpoint_coverage=g[\"endpoint_coverage\"],\n                                                                        ~^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'endpoint_coverage'\n"
+}

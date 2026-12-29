@@ -1,0 +1,73 @@
+{
+  "task": "P0.3-Pulse-R2-BLUE",
+  "run_id": "20261222-1000-dev",
+  "generated_utc": "2026-12-22T02:07:32.574087+00:00",
+  "source_commit": "abd71ee6945728b7f0307225b14d37bfd700f640",
+  "baseline_sha256": "045f590127a994a429618ec5d193fa1c742955fbfba0d6117b299df259fb6076",
+  "status": "ready_for_review",
+  "production_release": false,
+  "cli_live": {
+    "state": "BLOCKED",
+    "error": "WMIC.exe blocked by host Program Blacklist; open --headless exit 3",
+    "preflight": "PASS: JLCEDA Pro 4.1.128.eafc08c8, Python 3.14.0, four source digests OK, native format OK, doctor.connected=False",
+    "note": "Codex 端 09:52 真实 CLI 证据见 p03-cli-20261222T015151428691Z；本轮不重复声称已连接终检"
+  },
+  "gates": {
+    "01_first_pass_binding": "PASS: bound schema p03-first-pass-v1 (project/PCB UUID, SHA-256, CLI version, stage, utc)",
+    "02_teardrop_first_pass": "PASS: A-for-B / failed envelope / missing drc / unfinished rat / real DRC all rejected; clean bound record adds 5 BLUE teardrops",
+    "03_gerber_features": "PASS: per-via centre+diameter, drill holes, pad flashes, real track segments+width, copper region pairing; four counterexamples rejected",
+    "04_cli_envelope": "PASS: empty value / missing+non-int counters / inner failure / input mismatch / nonzero exit rejected; legal Electron banner readable",
+    "05_status_semantics": "PASS: PASS=complete+clean, FAIL=real violation, BLOCKED=missing/identity/env; unknown=null",
+    "06_negative_regression": "PASS: 21 new tests, full suite 209 tests green",
+    "07_historical_layout": "PASS: 36 components / 143 PAD_NET / 60 LAYER / 112 ATTR / 18 RULE; layout.epcb2 sha256 54f147d8… matches stage-layout.json",
+    "08_single_decision_source": "PASS: this decision object drives JSON/HTML/MD; ranking_blockers non-empty, score delta null, no ranking",
+    "09_blue_return": "PASS: five supply-pin DC meshes stable on 6/4 mil grid; not a substitute for BLUE signal return or EMC; near-end return still pending",
+    "10_full_replay": "BLOCKED: real A/B EDA terminal check not re-run this host; prior evidence retained offline"
+  },
+  "checks": {
+    "rule_gate": "PASS",
+    "V07": "PENDING: assembly clearance, BOM datasheet and supply-pin sign-off not closed",
+    "V08": "BLOCKED this round: prior version evidence retained; no new CLI DRC/teardrop/reopen due to host policy",
+    "V09": "PENDING: electrical/plane PASS; PI/SI/EMC/thermal/FAB pending"
+  },
+  "ranking_blockers": [
+    "专业版证据不一致",
+    "制造条件未确认",
+    "当前宿主 CLI live 被安全策略阻断（WMIC.exe 黑名单），未取得本轮真实 EDA 终检"
+  ],
+  "delta_after_minus_before": {
+    "net_length_mm": -0.178547,
+    "net_vias": 0,
+    "score_points": null,
+    "ranking": null
+  },
+  "mesh": {
+    "pitches_mil": [
+      6,
+      4
+    ],
+    "paths": {
+      "U2.1": {
+        "stable": true,
+        "difference_pct": 1.2
+      },
+      "U2.9": {
+        "stable": true,
+        "difference_pct": 0.74
+      },
+      "U2.24": {
+        "stable": true,
+        "difference_pct": 0.94
+      },
+      "U2.36": {
+        "stable": true,
+        "difference_pct": 0.5
+      },
+      "U2.48": {
+        "stable": true,
+        "difference_pct": 1.2
+      }
+    }
+  },
+  "selected_id": "candidate 26 (v1=(1254,1414) v2=(1520,1514) mil, 5 segments, 14.142438 mm)"
+}

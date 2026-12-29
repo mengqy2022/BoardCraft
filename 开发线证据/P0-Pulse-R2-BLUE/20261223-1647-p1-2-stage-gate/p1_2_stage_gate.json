@@ -1,0 +1,298 @@
+{
+  "schema": "p1-2-stage-abc-gate-v1",
+  "utc": "2026-12-24T04:09:16+00:00",
+  "verdict": "ABC_NOT_ADMITTED",
+  "stage_abc_admitted": false,
+  "can_enter_p1_3": false,
+  "scope": "P1-2 阶段 A/B/C 三阶段总准入检查；直接编排底层验收器，不替换也不放宽任何判据",
+  "binding_chain": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "pcb_sha256",
+        "ok": true,
+        "detail": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3"
+      },
+      {
+        "id": "a2_geometry_sha256",
+        "ok": true,
+        "detail": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673"
+      },
+      {
+        "id": "a2_binds_pcb",
+        "ok": true,
+        "detail": "ok"
+      },
+      {
+        "id": "a2_verdict_binds_pcb",
+        "ok": true,
+        "detail": "ok"
+      },
+      {
+        "id": "mesh_manifest_binds_chain",
+        "ok": true,
+        "detail": "ok"
+      },
+      {
+        "id": "c_plan_binds_chain",
+        "ok": true,
+        "detail": "ok"
+      },
+      {
+        "id": "b_skeleton_binds_chain",
+        "ok": true,
+        "detail": "ok"
+      }
+    ],
+    "sha256": {
+      "pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+      "closure": "7725b866f812cdcb6a4629cd13dddc243d6f346945b50e8f2f16cc07e448f96b",
+      "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a",
+      "a2_geometry": "833c285a144c14e354afa265f8cf4c897ce3f89e7cc687da8183fef94476b673",
+      "a2_verdict": "5211167ccb51167dda21d37e8cd1f0736370f2fc848327df5b601f227c3c68ac",
+      "a2_probes": "d2322a41b1c3d2b4deb8c76fc23820fc2d7fba106eeca36cf9cc9191a27aeca3",
+      "b_skeleton": "cbe069e78967dc43334edb3a8f47869d128bfd2e9e497097a013812f2af6ad84",
+      "b_skeleton_probes": "6f74791a27b7f4cc37d2627a55d2483273b7408ee01d780d970abf0696d2b94f",
+      "b_mesh_manifest": "af926e98cc19840049b03a7c9f8ba844cef7a2a0b391295e7163ed994c6feada",
+      "b_mesh_probes": "93393ce89963d825c65171b37749e90442f0a699203df19d74c10e0f0fd53c29",
+      "c_plan": "3e629e80862862a87bb56207b97da80ff3fd01aaca864978ccf58261642c6d3b",
+      "c_probes": "8a03ff6af94864e08a7f2fac903d52f56a3ff4e7e32476475af9d4f0fc000f04",
+      "readiness": "37e5c1b3eeb78326172a8fe6c815f0d46a69b5218fc8d8c6942c99d78e4a9930"
+    }
+  },
+  "stage_a": {
+    "ok": false,
+    "status": "PARTIAL_A2_A3_REGISTERED_ONLY",
+    "checks": [
+      {
+        "id": "a_stage_closed",
+        "ok": false,
+        "detail": "PARTIAL_A2_A3_REGISTERED_ONLY"
+      },
+      {
+        "id": "a1_materials_attested",
+        "ok": false,
+        "detail": "A1 board-fab capability original + attestation missing"
+      },
+      {
+        "id": "a2_geometry_replayable",
+        "ok": true,
+        "detail": "14.142438 mm / 5 segments"
+      },
+      {
+        "id": "a3_sourced_values_filled",
+        "ok": false,
+        "detail": "A3 sourced excitation/port/boundary values missing"
+      },
+      {
+        "id": "a_negative_probes_pass",
+        "ok": true,
+        "detail": "6/6"
+      }
+    ]
+  },
+  "stage_b": {
+    "ok": false,
+    "status": "NOT_EXECUTED",
+    "checks": [
+      {
+        "id": "b_mesh_input_validator",
+        "ok": true,
+        "detail": "ok"
+      },
+      {
+        "id": "b_two_level_mesh_inputs",
+        "ok": true,
+        "detail": "coarse/fine present with boundary elements"
+      },
+      {
+        "id": "b_converged_solve_present",
+        "ok": false,
+        "detail": "B status=NOT_EXECUTED, grid=NOT_EXECUTED, results=0"
+      },
+      {
+        "id": "b_validate_solve_result_called",
+        "ok": false,
+        "detail": "no solve result -> validate_solve_result has no subject"
+      }
+    ],
+    "validator_reports": [],
+    "mesh_info": {
+      "gnd_vias": [
+        {
+          "id": "35636d884e0dbed9",
+          "netName": "GND",
+          "center": [
+            1126,
+            1340
+          ],
+          "holeDiameter_mil": 12,
+          "viaDiameter_mil": 24,
+          "distance_to_blue_copper_mil": 74.0,
+          "distance_to_blue_copper_mm": 1.8796,
+          "is_blue": false,
+          "is_ground": true,
+          "proven_return_for_blue": false
+        },
+        {
+          "id": "f7726e11942ddc52",
+          "netName": "GND",
+          "center": [
+            1101,
+            1185
+          ],
+          "holeDiameter_mil": 12,
+          "viaDiameter_mil": 24,
+          "distance_to_blue_copper_mil": 111.8258,
+          "distance_to_blue_copper_mm": 2.840374,
+          "is_blue": false,
+          "is_ground": true,
+          "proven_return_for_blue": false
+        },
+        {
+          "id": "ec93c9d8b2d6bd98",
+          "netName": "GND",
+          "center": [
+            1305,
+            1159
+          ],
+          "holeDiameter_mil": 12,
+          "viaDiameter_mil": 24,
+          "distance_to_blue_copper_mil": 130.8014,
+          "distance_to_blue_copper_mm": 3.322355,
+          "is_blue": false,
+          "is_ground": true,
+          "proven_return_for_blue": false
+        }
+      ]
+    }
+  },
+  "stage_c": {
+    "ok": false,
+    "status": "PLANNING_ONLY_NOT_EXECUTED",
+    "checks": [
+      {
+        "id": "c_input_contract_validator",
+        "ok": true,
+        "detail": "ok"
+      },
+      {
+        "id": "c_plan_closed",
+        "ok": false,
+        "detail": "PLANNING_ONLY_NOT_EXECUTED"
+      },
+      {
+        "id": "c1_dfm_and_common_conditions",
+        "ok": false,
+        "detail": "DFM report or mutual manufacturing conditions missing"
+      },
+      {
+        "id": "c2_all_measurement_points_recorded",
+        "ok": false,
+        "detail": "BLUE measurement points have no measured values / raw data"
+      },
+      {
+        "id": "c3_prerequisites_frozen",
+        "ok": false,
+        "detail": "EMC/thermal prerequisites not all frozen"
+      },
+      {
+        "id": "c_validate_result_called",
+        "ok": false,
+        "detail": "no signed result package -> validate_stage_c_result has no subject"
+      }
+    ],
+    "validator_reports": []
+  },
+  "production_hold": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "closure_sha_unchanged",
+        "ok": true,
+        "detail": "51fdcafa..."
+      },
+      {
+        "id": "preflight_sha_unchanged",
+        "ok": true,
+        "detail": "63707777..."
+      },
+      {
+        "id": "production_hold_intact",
+        "ok": true,
+        "detail": "false/false"
+      },
+      {
+        "id": "effective_uf_all_null",
+        "ok": true,
+        "detail": "null"
+      }
+    ]
+  },
+  "blocking_count": 10,
+  "blocking_items": [
+    {
+      "stage": "stage_a",
+      "id": "a_stage_closed",
+      "reason": "PARTIAL_A2_A3_REGISTERED_ONLY"
+    },
+    {
+      "stage": "stage_a",
+      "id": "a1_materials_attested",
+      "reason": "A1 board-fab capability original + attestation missing"
+    },
+    {
+      "stage": "stage_a",
+      "id": "a3_sourced_values_filled",
+      "reason": "A3 sourced excitation/port/boundary values missing"
+    },
+    {
+      "stage": "stage_b",
+      "id": "b_converged_solve_present",
+      "reason": "B status=NOT_EXECUTED, grid=NOT_EXECUTED, results=0"
+    },
+    {
+      "stage": "stage_b",
+      "id": "b_validate_solve_result_called",
+      "reason": "no solve result -> validate_solve_result has no subject"
+    },
+    {
+      "stage": "stage_c",
+      "id": "c_plan_closed",
+      "reason": "PLANNING_ONLY_NOT_EXECUTED"
+    },
+    {
+      "stage": "stage_c",
+      "id": "c1_dfm_and_common_conditions",
+      "reason": "DFM report or mutual manufacturing conditions missing"
+    },
+    {
+      "stage": "stage_c",
+      "id": "c2_all_measurement_points_recorded",
+      "reason": "BLUE measurement points have no measured values / raw data"
+    },
+    {
+      "stage": "stage_c",
+      "id": "c3_prerequisites_frozen",
+      "reason": "EMC/thermal prerequisites not all frozen"
+    },
+    {
+      "stage": "stage_c",
+      "id": "c_validate_result_called",
+      "reason": "no signed result package -> validate_stage_c_result has no subject"
+    }
+  ],
+  "p1_3_entry_requires": [
+    "A/B/C 三阶段全 admitted（本门禁）",
+    "16 项 preflight_closure 判据全 closed（6 类责任方原件 + attestation）",
+    "提交人改写 preflight.json 使 --r2 --require-ready 退出 0",
+    "共同制造条件板厂/装配厂双方确认、材料授权与 SOURCES.md 澄清",
+    "ranking_blockers 清零；B 组对照实验 waive 由用户明示"
+  ],
+  "cannot_prove": [
+    "BLUE 回流已证实或证伪",
+    "可投板 / 生产放行",
+    "分差与排名",
+    "组织意义独立复核已替代责任方原件"
+  ]
+}

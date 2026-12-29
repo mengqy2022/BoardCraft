@@ -1,0 +1,71 @@
+{
+  "schema": "p1-1-preflight-closure-verdict-v1",
+  "task": "P0.4 / P1-1 preflight 四组收敛",
+  "utc": "2026-12-22T14:24:52+00:00",
+  "overall": "CONVERGED_WITH_BLOCKED_INPUTS",
+  "meaning": "四组已收敛为逐项可判定验收契约并登记设计侧闭环证据；四组本身未关闭，--require-ready 仍退出 2，生产 HOLD。",
+  "closure": {
+    "contract": "preflight_closure.json",
+    "groups": 4,
+    "criteria": 16,
+    "status_counts": {"closed": 6, "partial": 2, "blocked": 8},
+    "closed_are_design_recheck_only": true,
+    "attestations": 0,
+    "expected_exit_now": 2,
+    "external_input_categories": 6
+  },
+  "offline_recheck": {
+    "file": "offline_recheck.json",
+    "usb1_shell_center_to_edge_mm": 1.862,
+    "agrees_with_published": true,
+    "usb1_baseline_meaning_confirmed": false,
+    "led1_steel_stencil_layer_present": false,
+    "c1_retention_pct": 23.64,
+    "c3_retention_pct": 11.11,
+    "effective_uf_filled": false
+  },
+  "external_sources": {
+    "file": "external_sources.json",
+    "entries": 4,
+    "queries": 2,
+    "failures": 1,
+    "usb_260_baseline_proven": false,
+    "samsung_dc_bias_curve_points_obtained": false,
+    "webfetch_retried_or_bypassed": false
+  },
+  "gates": {
+    "closure_gate": "PASS",
+    "negative_probes": {"passed": 16, "total": 16, "control": 1},
+    "rule_gate_probes": {"passed": 11, "total": 11, "control": 1},
+    "unittest": {"tests": 244, "status": "OK"},
+    "rule_gate": "PASS",
+    "v07_stage_final": "PASS",
+    "v09_gate": "PASS",
+    "preflight_check": "PASS",
+    "preflight_require_ready_real_exit": 2,
+    "quality_check": "PASS",
+    "electrical_check": "PASS",
+    "doctor_connected": true
+  },
+  "registration": {
+    "tool": "contest/BoardCraft/tools/check_preflight_closure.py",
+    "test": "contest/BoardCraft/tests/test_check_preflight_closure.py",
+    "documents": ["AGENTS.md", "engineering/standards/HARDWARE_RULE_ROUTING.md", "engineering/standards/PCB_STAGE_REVIEW.md"],
+    "rule_gate": "engineering/tools/check_pcb_rule_gate.py"
+  },
+  "unchanged": ["preflight.json", "bom.json", "purchase.csv", "project PCB", "pulse_preflight.py", "candidate 26", "global Skill", "security policy"],
+  "boundaries": [
+    "设计侧复算与公开资料入口不构成共同制造条件",
+    "四组实质关闭需 6 类外部输入与高信任类 attestation",
+    "BLUE 近端回流场求解、实测/EMC 认证/热实测/DFM 待处理",
+    "ranking_blockers、材料归属授权与 SOURCES.md 澄清、组织意义上的独立复核仍缺位",
+    "生产 HOLD、不排名、分差 null",
+    "未调 EDA 写操作；未提交、未推送"
+  ],
+  "next_stage": {
+    "id": "P1-1-close",
+    "note": "四组实质关闭不由本轮完成；需用户/供应商/板厂/贴片厂/样机实测按 external_inputs_required 逐项补齐后重放门禁。",
+    "parallel": "P0-4 用户确认后提交推送当前文档改动与新工具/证据目录",
+    "then": ["P1-2 BLUE 近端回流场求解与实测/DFM 计划", "P1-3 ranking_blockers 清零、分差与 P1 功能开发"]
+  }
+}

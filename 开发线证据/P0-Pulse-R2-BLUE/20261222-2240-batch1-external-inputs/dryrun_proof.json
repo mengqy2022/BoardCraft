@@ -1,0 +1,180 @@
+{
+  "schema": "dryrun-proof-v1",
+  "utc": "2026-12-23T08:58:03+00:00",
+  "question": "先跑一遍 dry-run，看 6 个槽位真能过",
+  "answer": "真实槽位当前 6 项全 false（缺原件与 attestation）；隔离副本在合规输入下 6 项全 true，--apply 门禁亦通过。证明的是管道可用性，不是真实判据已关闭。",
+  "readonly_on_real_workspace": true,
+  "sandbox_files_from_manifest": 472,
+  "probe_originals": {
+    "U1": {
+      "original": "probe_placeholder_U1.txt",
+      "sha256": "dd4de20a26f95eac17e1d38b88291124adf2ef49bc1a61d25c10b1025dbf31a8"
+    },
+    "U2": {
+      "original": "probe_placeholder_U2.txt",
+      "sha256": "c596c701f3048d9f4f1d5eb88c7fae0858c8b14d2a7762cbe60bd86995680aba"
+    },
+    "3": {
+      "original": "probe_placeholder_3.txt",
+      "sha256": "6d167073b500f38ad3b1d393ef9b9fa0b71b1e0aa860dcaa349ff509ee201804"
+    },
+    "4": {
+      "original": "probe_placeholder_4.txt",
+      "sha256": "13fd3c97038607af27457c324493e6bf65de28078a951e52edfd4edbed243847"
+    },
+    "5": {
+      "original": "probe_placeholder_5.txt",
+      "sha256": "75b6a12c3425402b2412174047b00ed46fe279f91c24cbdb57309da084f4fe6c"
+    }
+  },
+  "probe_signer": "PROBE PLACEHOLDER / NOT A REAL SIGNATURE",
+  "sandbox_cleaned": true,
+  "passed": 7,
+  "total": 7,
+  "verdict": "PASS",
+  "probes": [
+    {
+      "name": "real_baseline_all_false",
+      "status": "PASS",
+      "detail": {
+        "batch1": {
+          "U1": false,
+          "U2": false,
+          "C1b": false
+        },
+        "batch23": {
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "exit": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "sandbox_u1_u2_true",
+      "status": "PASS",
+      "detail": {
+        "exit": 0,
+        "dry": {
+          "U1": true,
+          "U2": true,
+          "C1b": false
+        }
+      }
+    },
+    {
+      "name": "sandbox_c1b_needs_explicit_decision",
+      "status": "PASS",
+      "detail": {
+        "dry": {
+          "U1": true,
+          "U2": true,
+          "C1b": false
+        },
+        "note": "--accept-c1b 是明示口径决策，不能由脚本默认给出"
+      }
+    },
+    {
+      "name": "sandbox_all_six_can_close",
+      "status": "PASS",
+      "detail": {
+        "batch1": {
+          "U1": true,
+          "U2": true,
+          "C1b": true
+        },
+        "batch23": {
+          "3": true,
+          "4": true,
+          "5": true
+        },
+        "exit": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "sandbox_apply_gate_ok",
+      "status": "PASS",
+      "detail": {
+        "batch1": {
+          "exit": 0,
+          "mode": "apply",
+          "gate_exit": 0,
+          "errors": [],
+          "contract_sha_after": "4a2308b2ec9fe0229a985faf602337eada487fa13dfccb5c1773c094f952051f",
+          "tail": "applied: ['U1', 'U2', 'C1b'] gate exit 0\npreflight closure gate OK: 4 groups, 16 criteria, {'blocked': 7, 'partial': 0, 'closed': 9} | no fabricated closure; --require-ready expected exit 2\ndesign-side recompute only: does not release production or replace supplier/sample/measurement evidence."
+        },
+        "batch23": {
+          "exit": 0,
+          "mode": "apply",
+          "gate_exit": 0,
+          "errors": [],
+          "contract_sha_after": "a2134dbd210b43cb4defc9886e9a79695b57bf7a005ae0307f1dd990062e8b25",
+          "tail": "applied: ['3', '4', '5'] gate exit 0\npreflight closure gate OK: 4 groups, 16 criteria, {'partial': 2, 'blocked': 1, 'closed': 13} | no fabricated closure; --require-ready expected exit 2\ndesign-side recompute only: does not release production or replace supplier/sample/measurement evidence."
+        }
+      }
+    },
+    {
+      "name": "sequential_apply_binding_stale",
+      "status": "PASS",
+      "detail": {
+        "batch1_apply_exit": 0,
+        "batch23_apply_exit": 1,
+        "manifest_binding_ok": false,
+        "errors": [
+          "manifest binding sha mismatch: refresh binding after any contract change"
+        ],
+        "tail": "manifest binding stale; no writeback performed"
+      }
+    },
+    {
+      "name": "real_workspace_untouched",
+      "status": "PASS",
+      "detail": {
+        "contract_sha_before": "bb922d515c8daeded2545fecc1d558d7f13ca430121e3cc7fd2ecbc8408af4e4",
+        "contract_sha_after": "bb922d515c8daeded2545fecc1d558d7f13ca430121e3cc7fd2ecbc8408af4e4",
+        "inbox_before": [
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/3/attestation.template.json",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/4/attestation.template.json",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/5/attestation.template.json",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/ATTESTATION_GUIDE.md",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/U1/attestation.template.json",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/U2/attestation.template.json"
+        ],
+        "inbox_after": [
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/3/attestation.template.json",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/4/attestation.template.json",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/5/attestation.template.json",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/ATTESTATION_GUIDE.md",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/U1/attestation.template.json",
+          "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/U2/attestation.template.json"
+        ],
+        "tracked_changes_before": [
+          " M .workbuddy/memory/2026-12-23.md",
+          " M HANDOFF.md"
+        ],
+        "tracked_changes_after": [
+          " M .workbuddy/memory/2026-12-23.md",
+          " M HANDOFF.md"
+        ]
+      }
+    }
+  ],
+  "declared_not": [
+    "supplier_signed_original",
+    "real_attestation",
+    "physical_sample",
+    "prototype_measurement",
+    "simulation",
+    "field_solve",
+    "criteria_closed_in_real_contract",
+    "production_release",
+    "organizationally_independent_review"
+  ],
+  "boundary_note": "沙箱内 --apply 各用独立干净副本；顺序对同一契约 --apply 时，第二个 batch 因 manifest binding stale 被拒（已实测探针 sequential_apply_binding_stale）。这是设计上的 binding 刷新要求，不是管道缺陷；真实工作区未触发。真实回填时两个 batch 之间须由提交人刷新 manifest 的 closure_contract.sha256。"
+}

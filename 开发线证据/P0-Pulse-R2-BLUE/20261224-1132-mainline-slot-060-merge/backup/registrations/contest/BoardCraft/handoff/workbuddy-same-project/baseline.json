@@ -1,0 +1,89 @@
+{
+  "task": "P0-Pulse-R2-BLUE",
+  "source_commit": "abd71ee6945728b7f0307225b14d37bfd700f640",
+  "project_dir": "examples/F_Pulse_R2/BoardCraft_F_Pulse_R2",
+  "sha256": {
+    "BoardCraft_F_Pulse_R2.eprj3": "31d93d1b838568bc9c244a301ac0bbac9007fcca738928225899a87f2b8e3963",
+    "pcb/PCB1.epcb2": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "sch/Main/Main.ecfg": "06207cec5ebc6767a17ef738e2e5b8831a1f09fc0c98f4335a5b953da4aeaa9d",
+    "sch/Main/P1.esch2": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13"
+  },
+  "target": {
+    "net": "BLUE",
+    "pads": [
+      "R8.1",
+      "U2.30"
+    ],
+    "line_count": 6,
+    "line_length_mm": 14.320985,
+    "width_mil": 10,
+    "via_count": 2,
+    "via_diameter_mil": 24,
+    "via_hole_mil": 12,
+    "original_ids": {
+      "LINE": [
+        "ef660400543bf4db",
+        "c2e0a15980ea8f77",
+        "3346c3438e7a7e7f",
+        "4b55bf09297c8c6b",
+        "01a26ad00e383ecd",
+        "750c49ba11ed7f8d"
+      ],
+      "VIA": [
+        "db48d698733da54a",
+        "55240ab9f635b55f"
+      ],
+      "TEARDROP": [
+        "5328ac84e46e49b3",
+        "1aaa2faf771a3325",
+        "a3673702e1bf9f64",
+        "761b8095b8f12501"
+      ]
+    }
+  },
+  "archive": {
+    "path": "evidence/quality.json",
+    "sha256": "f349bb3851cc234f5a9c54f366a3f10cd1f14c716fd4ec5b177a20262781476d",
+    "project": "BoardCraft_F_Pulse_R2",
+    "cli": {
+      "utc": "2026-12-21T23:55:32.395718+00:00",
+      "tool": "JLCEDA Pro 4.1.128.eafc08c8",
+      "pcb": 0,
+      "rat": 0,
+      "errors": 0,
+      "warnings": []
+    },
+    "stats": {
+      "parts": 36,
+      "pins": 140,
+      "nets": 22,
+      "vias": 48,
+      "edge_mm": 1.0116,
+      "gap_mm": 0.2297,
+      "assembly_mm": 0.7797,
+      "widths": {
+        "10": 13,
+        "20": 97
+      },
+      "narrow_ids": [],
+      "line_mm": 516.946,
+      "lines": 200,
+      "odd_ids": [],
+      "changes": []
+    },
+    "summary": {
+      "earned": 83,
+      "assessed": 83,
+      "applicable": 90,
+      "coverage": 92.2,
+      "veto": []
+    },
+    "holds": [
+      "USB-C 插合深度",
+      "RGB 亮度与钢网",
+      "按键装配",
+      "稳压器有效电容"
+    ]
+  },
+  "production_release": false
+}

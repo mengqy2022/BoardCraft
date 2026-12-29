@@ -1,0 +1,205 @@
+{
+  "schema": "u2-gate-probes-v1",
+  "summary": {
+    "controls": "2/2",
+    "rejects": "11/11",
+    "no_state_change": "1/1",
+    "boundary_disclosures": "2/2",
+    "require_ready_exit": 2,
+    "sentinel_drift": 0,
+    "verdict": "PASS"
+  },
+  "probes": [
+    {
+      "name": "C0_real_contract_baseline",
+      "category": "control",
+      "status": "PASS",
+      "gate_exit": 0,
+      "require_ready_exit": 2,
+      "u2_status_after": "blocked",
+      "expect_label": null,
+      "gate_errors": []
+    },
+    {
+      "name": "C1_inbox_u2_absence",
+      "category": "control",
+      "status": "PASS",
+      "gate_exit": 0,
+      "require_ready_exit": 2,
+      "u2_status_after": "blocked",
+      "expect_label": null,
+      "gate_errors": []
+    },
+    {
+      "name": "A1_u2_closed_empty_evidence",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "USB1/U2: closed without any evidence",
+      "gate_errors": [
+        "USB1/U2: closed without any evidence",
+        "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+        "status_counts disagrees with actual statuses"
+      ]
+    },
+    {
+      "name": "A2_u2_closed_with_verdict",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+      "gate_errors": [
+        "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+        "status_counts disagrees with actual statuses"
+      ]
+    },
+    {
+      "name": "A3_u2_closed_with_typical_parameters",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+      "gate_errors": [
+        "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+        "status_counts disagrees with actual statuses"
+      ]
+    },
+    {
+      "name": "A4_u2_closed_with_external_originals_waiver",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+      "gate_errors": [
+        "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+        "status_counts disagrees with actual statuses"
+      ]
+    },
+    {
+      "name": "A5_u2_closed_with_topology_reachability",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+      "gate_errors": [
+        "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+        "status_counts disagrees with actual statuses"
+      ]
+    },
+    {
+      "name": "A6_u2_blocked_plus_cam060_evidence",
+      "category": "no_state_change",
+      "status": "PASS",
+      "gate_exit": 0,
+      "require_ready_exit": 2,
+      "u2_status_after": "blocked",
+      "expect_label": null,
+      "gate_errors": []
+    },
+    {
+      "name": "A7_u2_closed_with_unfilled_template_attestation",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "USB1/U2.evidence[0]: neither local path nor external url",
+      "gate_errors": [
+        "USB1/U2.evidence[0]: neither local path nor external url",
+        "status_counts disagrees with actual statuses"
+      ]
+    },
+    {
+      "name": "A8_u2_closed_with_fabricated_missing_original",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "evidence runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/U2/fab_reply.pdf missing or SHA mismatch",
+      "gate_errors": [
+        "USB1/U2.evidence[0]: evidence runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/inbox/U2/fab_reply.pdf missing or SHA mismatch (stale)",
+        "status_counts disagrees with actual statuses"
+      ]
+    },
+    {
+      "name": "B1_u2_closed_with_self_signed_design_artifact",
+      "category": "boundary_disclosure",
+      "status": "BOUNDARY_DISCLOSURE_NOT_AUTHORIZED",
+      "gate_exit": 0,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": null,
+      "gate_errors": []
+    },
+    {
+      "name": "B2_u2_evidence_type_downgraded_to_design_recheck",
+      "category": "boundary_disclosure",
+      "status": "BOUNDARY_DISCLOSURE_NOT_AUTHORIZED",
+      "gate_exit": 0,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": null,
+      "gate_errors": []
+    },
+    {
+      "name": "C1_u2_closed_without_counts_recompute",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "status_counts disagrees with actual statuses",
+      "gate_errors": [
+        "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+        "status_counts disagrees with actual statuses"
+      ]
+    },
+    {
+      "name": "C2_u2_closed_without_exit_expectation_recompute",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "closed",
+      "expect_label": "USB1/U2: high-trust supplier_confirmation closed without a signed attestation",
+      "gate_errors": [
+        "USB1/U2: high-trust supplier_confirmation closed without a signed attestation"
+      ]
+    },
+    {
+      "name": "C3_u2_blocked_with_attestation",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "blocked",
+      "expect_label": "USB1/U2: blocked but carries an attestation",
+      "gate_errors": [
+        "USB1/U2: blocked but carries an attestation"
+      ]
+    },
+    {
+      "name": "C4_u2_forbidden_claim_in_contract",
+      "category": "reject",
+      "status": "PASS",
+      "gate_exit": 1,
+      "require_ready_exit": 2,
+      "u2_status_after": "blocked",
+      "expect_label": "forbidden claim present",
+      "gate_errors": [
+        "forbidden claim present: 供应商已确认"
+      ]
+    }
+  ]
+}

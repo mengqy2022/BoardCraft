@@ -1,0 +1,1104 @@
+{
+  "schema_version": 1,
+  "stage": "layout",
+  "project": "BoardCraft_F_Pulse_R2",
+  "revision": "R2-layout",
+  "time": "2026-12-18T21:10:43.891039+08:00",
+  "components": {
+    "USB1": {
+      "status": "pass",
+      "rationale": "邻近 D1，本体含焊盘或螺钉包络净距 0.9276 mm，焊盘或安装包络至边 1.0116 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R1": {
+      "status": "pass",
+      "rationale": "邻近 D1，本体含焊盘或螺钉包络净距 1.1067 mm，焊盘或安装包络至边 7.3779 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R2": {
+      "status": "pass",
+      "rationale": "邻近 D2，本体含焊盘或螺钉包络净距 1.1067 mm，焊盘或安装包络至边 9.474 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "D1": {
+      "status": "pass",
+      "rationale": "邻近 USB1，本体含焊盘或螺钉包络净距 0.9276 mm，焊盘或安装包络至边 7.7956 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "D2": {
+      "status": "pass",
+      "rationale": "邻近 USB1，本体含焊盘或螺钉包络净距 0.9276 mm，焊盘或安装包络至边 7.7956 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "U1": {
+      "status": "pass",
+      "rationale": "邻近 C2，本体含焊盘或螺钉包络净距 0.7797 mm，焊盘或安装包络至边 11.3883 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C1": {
+      "status": "pass",
+      "rationale": "邻近 R1，本体含焊盘或螺钉包络净距 1.179 mm，焊盘或安装包络至边 9.6742 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C2": {
+      "status": "pass",
+      "rationale": "邻近 U1，本体含焊盘或螺钉包络净距 0.7797 mm，焊盘或安装包络至边 8.1965 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C3": {
+      "status": "pass",
+      "rationale": "邻近 R4，本体含焊盘或螺钉包络净距 1.812 mm，焊盘或安装包络至边 11.503 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C4": {
+      "status": "pass",
+      "rationale": "邻近 U1，本体含焊盘或螺钉包络净距 0.7797 mm，焊盘或安装包络至边 8.1965 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "U2": {
+      "status": "pass",
+      "rationale": "邻近 C8，本体含焊盘或螺钉包络净距 1.205 mm，焊盘或安装包络至边 16.0821 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C5": {
+      "status": "pass",
+      "rationale": "邻近 U2，本体含焊盘或螺钉包络净距 1.408 mm，焊盘或安装包络至边 16.8833 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C6": {
+      "status": "pass",
+      "rationale": "邻近 U2，本体含焊盘或螺钉包络净距 1.4082 mm，焊盘或安装包络至边 13.774 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C7": {
+      "status": "pass",
+      "rationale": "邻近 U2，本体含焊盘或螺钉包络净距 1.408 mm，焊盘或安装包络至边 20.3377 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C8": {
+      "status": "pass",
+      "rationale": "邻近 U2，本体含焊盘或螺钉包络净距 1.205 mm，焊盘或安装包络至边 17.5332 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C9": {
+      "status": "pass",
+      "rationale": "邻近 C13，本体含焊盘或螺钉包络净距 1.1022 mm，焊盘或安装包络至边 17.5332 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C10": {
+      "status": "pass",
+      "rationale": "邻近 C14，本体含焊盘或螺钉包络净距 1.5892 mm，焊盘或安装包络至边 12.4024 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C11": {
+      "status": "pass",
+      "rationale": "邻近 R3，本体含焊盘或螺钉包络净距 1.9628 mm，焊盘或安装包络至边 17.3808 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C12": {
+      "status": "pass",
+      "rationale": "邻近 R4，本体含焊盘或螺钉包络净距 1.1667 mm，焊盘或安装包络至边 17.2942 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C14": {
+      "status": "pass",
+      "rationale": "邻近 C10，本体含焊盘或螺钉包络净距 1.5892 mm，焊盘或安装包络至边 14.8916 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R3": {
+      "status": "pass",
+      "rationale": "邻近 C11，本体含焊盘或螺钉包络净距 1.9628 mm，焊盘或安装包络至边 14.554 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R4": {
+      "status": "pass",
+      "rationale": "邻近 C12，本体含焊盘或螺钉包络净距 1.1667 mm，焊盘或安装包络至边 16.4711 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R5": {
+      "status": "pass",
+      "rationale": "邻近 RT1，本体含焊盘或螺钉包络净距 2.946 mm，焊盘或安装包络至边 6.9848 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "RT1": {
+      "status": "pass",
+      "rationale": "邻近 R5，本体含焊盘或螺钉包络净距 2.946 mm，焊盘或安装包络至边 3.1748 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "C13": {
+      "status": "pass",
+      "rationale": "邻近 C9，本体含焊盘或螺钉包络净距 1.1022 mm，焊盘或安装包络至边 17.076 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "LED1": {
+      "status": "pass",
+      "rationale": "邻近 NPTH4，本体含焊盘或螺钉包络净距 1.6204 mm，焊盘或安装包络至边 5.7772 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R6": {
+      "status": "pass",
+      "rationale": "邻近 R7，本体含焊盘或螺钉包络净距 0.8124 mm，焊盘或安装包络至边 6.0196 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R7": {
+      "status": "pass",
+      "rationale": "邻近 R6，本体含焊盘或螺钉包络净距 0.8124 mm，焊盘或安装包络至边 7.696 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R8": {
+      "status": "pass",
+      "rationale": "邻近 R7，本体含焊盘或螺钉包络净距 0.8124 mm，焊盘或安装包络至边 9.3724 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "SW1": {
+      "status": "pass",
+      "rationale": "邻近 SW2，本体含焊盘或螺钉包络净距 7.0104 mm，焊盘或安装包络至边 4.6788 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "SW2": {
+      "status": "pass",
+      "rationale": "邻近 NPTH2，本体含焊盘或螺钉包络净距 4.0386 mm，焊盘或安装包络至边 4.6788 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R9": {
+      "status": "pass",
+      "rationale": "邻近 R10，本体含焊盘或螺钉包络净距 1.93 mm，焊盘或安装包络至边 10.7307 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "R10": {
+      "status": "pass",
+      "rationale": "邻近 R9，本体含焊盘或螺钉包络净距 1.93 mm，焊盘或安装包络至边 10.7307 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "J1": {
+      "status": "pass",
+      "rationale": "邻近 NPTH3，本体含焊盘或螺钉包络净距 0.9144 mm，焊盘或安装包络至边 1.436 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "J2": {
+      "status": "pass",
+      "rationale": "邻近 R6，本体含焊盘或螺钉包络净距 4.8498 mm，焊盘或安装包络至边 1.436 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "J3": {
+      "status": "pass",
+      "rationale": "邻近 RT1，本体含焊盘或螺钉包络净距 3.6187 mm，焊盘或安装包络至边 1.436 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "NPTH1": {
+      "status": "pass",
+      "rationale": "邻近 USB1，本体含焊盘或螺钉包络净距 0.9712 mm，焊盘或安装包络至边 0.5588 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "NPTH2": {
+      "status": "pass",
+      "rationale": "邻近 J3，本体含焊盘或螺钉包络净距 3.7592 mm，焊盘或安装包络至边 0.5588 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "NPTH3": {
+      "status": "pass",
+      "rationale": "邻近 J1，本体含焊盘或螺钉包络净距 0.9144 mm，焊盘或安装包络至边 0.5588 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "NPTH4": {
+      "status": "pass",
+      "rationale": "邻近 LED1，本体含焊盘或螺钉包络净距 1.6204 mm，焊盘或安装包络至边 0.5588 mm。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    }
+  },
+  "power_pins": {
+    "USB1.6": {
+      "status": "pass",
+      "rationale": "USB1.6 就近接双面 GND，预留过孔 [731.0, 363.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "USB1.5": {
+      "status": "pass",
+      "rationale": "VBUS 入口至 C1/C2 后供应 U1，USB1.1/.6 回地。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "USB1.2": {
+      "status": "pass",
+      "rationale": "VBUS 入口至 C1/C2 后供应 U1，USB1.1/.6 回地。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "USB1.1": {
+      "status": "pass",
+      "rationale": "USB1.1 就近接双面 GND，预留过孔 [449.0, 363.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "USB1.0": {
+      "status": "pass",
+      "rationale": "USB1.0 就近接双面 GND，通孔直接接地，屏蔽脚逐孔核验。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "R1.2": {
+      "status": "pass",
+      "rationale": "R1.2 就近接双面 GND，预留过孔 [374.0, 490.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "R2.2": {
+      "status": "pass",
+      "rationale": "R2.2 就近接双面 GND，预留过孔 [806.0, 490.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "D1.2": {
+      "status": "pass",
+      "rationale": "D1.2 就近接双面 GND，预留过孔 [500.0, 438.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "D2.2": {
+      "status": "pass",
+      "rationale": "D2.2 就近接双面 GND，预留过孔 [680.0, 438.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U1.5": {
+      "status": "pass",
+      "rationale": "3V3 → C4.1 → U1.5，C4.2 → GND → U1.2，10 mil 试布 1.7059 mm，异网间隙 34.366 mil。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U1.1": {
+      "status": "pass",
+      "rationale": "VBUS → C2.1 → U1.1，C2.2 → GND → U1.2，10 mil 试布 1.7095 mm，异网间隙 20.118 mil。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U1.2": {
+      "status": "pass",
+      "rationale": "U1.2 就近接双面 GND，预留过孔 [598.0, 782.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U1.3": {
+      "status": "pass",
+      "rationale": "EN 与 VIN 共用 C1/C2，常开，不独立供电。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C1.2": {
+      "status": "pass",
+      "rationale": "C1.2 就近接双面 GND，预留过孔 [509.0, 622.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C1.1": {
+      "status": "pass",
+      "rationale": "C1.1 为 VBUS 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C2.2": {
+      "status": "pass",
+      "rationale": "C2.2 就近接双面 GND，预留过孔 [406.0, 738.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C2.1": {
+      "status": "pass",
+      "rationale": "C2.1 为 VBUS 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C3.2": {
+      "status": "pass",
+      "rationale": "C3.2 就近接双面 GND，预留过孔 [659.0, 1028.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C3.1": {
+      "status": "pass",
+      "rationale": "C3.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C4.2": {
+      "status": "pass",
+      "rationale": "C4.2 就近接双面 GND，预留过孔 [406.0, 850.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C4.1": {
+      "status": "pass",
+      "rationale": "C4.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.1": {
+      "status": "pass",
+      "rationale": "3V3 → C8.1 → U2.1，C8.2 → GND → U2.8，10 mil 试布 2.4073 mm，异网间隙 9.385 mil。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.8": {
+      "status": "pass",
+      "rationale": "U2.8 就近接双面 GND，预留过孔 [1220.0, 949.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.9": {
+      "status": "pass",
+      "rationale": "3V3 → C9.1 → U2.9，C9.2 → GND → U2.8，10 mil 试布 2.405 mm，异网间隙 9.291 mil。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.23": {
+      "status": "pass",
+      "rationale": "U2.23 就近接双面 GND，预留过孔 [1403.0, 1159.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.24": {
+      "status": "pass",
+      "rationale": "3V3 → C5.1 → U2.24，C5.2 → GND → U2.23，10 mil 试布 2.8111 mm，异网间隙 9.375 mil。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.35": {
+      "status": "pass",
+      "rationale": "U2.35 就近接双面 GND，预留过孔 [1101.0, 1283.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.36": {
+      "status": "pass",
+      "rationale": "3V3 → C6.1 → U2.36，C6.2 → GND → U2.35，10 mil 试布 2.893 mm，异网间隙 9.385 mil。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.47": {
+      "status": "pass",
+      "rationale": "U2.47 就近接双面 GND，预留过孔 [1069.0, 981.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "U2.48": {
+      "status": "pass",
+      "rationale": "3V3 → C7.1 → U2.48，C7.2 → GND → U2.47，10 mil 试布 2.8505 mm，异网间隙 9.376 mil。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C5.2": {
+      "status": "pass",
+      "rationale": "C5.2 就近接双面 GND，预留过孔 [1460.0, 1132.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C5.1": {
+      "status": "pass",
+      "rationale": "C5.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C6.2": {
+      "status": "pass",
+      "rationale": "C6.2 就近接双面 GND，预留过孔 [1120.0, 1340.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C6.1": {
+      "status": "pass",
+      "rationale": "C6.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C7.2": {
+      "status": "pass",
+      "rationale": "C7.2 就近接双面 GND，预留过孔 [920.0, 1004.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C7.1": {
+      "status": "pass",
+      "rationale": "C7.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C8.2": {
+      "status": "pass",
+      "rationale": "C8.2 就近接双面 GND，预留过孔 [990.0, 808.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C8.1": {
+      "status": "pass",
+      "rationale": "C8.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C9.2": {
+      "status": "pass",
+      "rationale": "C9.2 就近接双面 GND，预留过孔 [1152.0, 808.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C9.1": {
+      "status": "pass",
+      "rationale": "C9.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C10.2": {
+      "status": "pass",
+      "rationale": "C10.2 就近接双面 GND，预留过孔 [1152.0, 606.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C10.1": {
+      "status": "pass",
+      "rationale": "C10.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C11.2": {
+      "status": "pass",
+      "rationale": "C11.2 就近接双面 GND，预留过孔 [780.0, 802.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C12.2": {
+      "status": "pass",
+      "rationale": "C12.2 就近接双面 GND，预留过孔 [954.0, 1191.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C12.1": {
+      "status": "pass",
+      "rationale": "C12.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C14.2": {
+      "status": "pass",
+      "rationale": "C14.2 就近接双面 GND，预留过孔 [1152.0, 704.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C14.1": {
+      "status": "pass",
+      "rationale": "C14.1 为 3V3 并联无源支路，电容另一端就近回 GND。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "R3.1": {
+      "status": "pass",
+      "rationale": "R3.1 为 3V3 并联无源支路，上拉或分压，负载返回公共地。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "R4.2": {
+      "status": "pass",
+      "rationale": "R4.2 就近接双面 GND，预留过孔 [732.0, 1066.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "R5.1": {
+      "status": "pass",
+      "rationale": "R5.1 为 3V3 并联无源支路，上拉或分压，负载返回公共地。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "RT1.2": {
+      "status": "pass",
+      "rationale": "RT1.2 就近接双面 GND，预留过孔 [1364.0, 242.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "C13.2": {
+      "status": "pass",
+      "rationale": "C13.2 就近接双面 GND，预留过孔 [1402.0, 790.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "LED1.3": {
+      "status": "pass",
+      "rationale": "LED1.3 就近接双面 GND，预留过孔 [1949.0, 1689.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "LED1.2": {
+      "status": "pass",
+      "rationale": "LED1.2 就近接双面 GND，预留过孔 [1991.0, 1582.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "LED1.1": {
+      "status": "pass",
+      "rationale": "LED1.1 就近接双面 GND，预留过孔 [1949.0, 1475.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "SW1.3": {
+      "status": "pass",
+      "rationale": "SW1.3 就近接双面 GND，预留过孔 [1860.0, 1056.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "SW1.4": {
+      "status": "pass",
+      "rationale": "SW1.4 就近接双面 GND，预留过孔 [2096.0, 1056.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "SW2.3": {
+      "status": "pass",
+      "rationale": "SW2.3 就近接双面 GND，预留过孔 [1860.0, 578.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "SW2.4": {
+      "status": "pass",
+      "rationale": "SW2.4 就近接双面 GND，预留过孔 [2096.0, 578.0]",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "R9.1": {
+      "status": "pass",
+      "rationale": "R9.1 为 3V3 并联无源支路，上拉或分压，负载返回公共地。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "R10.1": {
+      "status": "pass",
+      "rationale": "R10.1 为 3V3 并联无源支路，上拉或分压，负载返回公共地。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "J1.1": {
+      "status": "pass",
+      "rationale": "J1.1 就近接双面 GND，通孔直接接地，屏蔽脚逐孔核验。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "J1.4": {
+      "status": "pass",
+      "rationale": "U1 输出经 C3 至 3V3 排针，1 脚回地。J2 仅供参考。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "J2.1": {
+      "status": "pass",
+      "rationale": "J2.1 就近接双面 GND，通孔直接接地，屏蔽脚逐孔核验。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "J2.4": {
+      "status": "pass",
+      "rationale": "U1 输出经 C3 至 3V3 排针，1 脚回地。J2 仅供参考。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "J3.1": {
+      "status": "pass",
+      "rationale": "J3.1 就近接双面 GND，通孔直接接地，屏蔽脚逐孔核验。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    },
+    "J3.4": {
+      "status": "pass",
+      "rationale": "U1 输出经 C3 至 3V3 排针，1 脚回地。J2 仅供参考。",
+      "evidence": [
+        "geometry",
+        "design",
+        "pins"
+      ]
+    }
+  },
+  "checks": {
+    "INVENTORY": {
+      "status": "pass",
+      "rationale": "40 个装配对象，22 个网络，67 个电源和地端点。",
+      "evidence": [
+        "classification",
+        "geometry",
+        "pins"
+      ]
+    },
+    "RULE_GATE": {
+      "status": "pass",
+      "rationale": "工作区规则文档检查退出码 0，独立参赛版分类未决项为零。",
+      "evidence": [
+        "gate",
+        "plan"
+      ]
+    },
+    "PCB-P01": {
+      "status": "pass",
+      "rationale": "55.88 × 45.72 mm，4 个 Ø3.2 非金属化孔，USB 朝下，排针沿边。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "PCB-P09": {
+      "status": "pass",
+      "rationale": "读回 TOP 和 BOTTOM，无内层。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "PCB-P10": {
+      "status": "not_applicable",
+      "rationale": "无分区电源平面，3V3 及 VBUS 采用导线。",
+      "evidence": [
+        "design",
+        "plan"
+      ]
+    },
+    "PCB-P11": {
+      "status": "pass",
+      "rationale": "板框、孔、USB 及 J1–J3 锁定，按原生坐标核对。",
+      "evidence": [
+        "geometry"
+      ]
+    },
+    "PCB-P12": {
+      "status": "pass",
+      "rationale": "两层通道可用，最窄引脚直出仍有 ≥6 mil 净距。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "PCB-V04": {
+      "status": "pass",
+      "rationale": "实体及工具净空 ≥0.70 mm。逐对测同网焊盘，独立焊盘不接触。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "PCB-L01/L17/L20": {
+      "status": "pass",
+      "rationale": "芯片与旁路同面，七处去耦支路均可直出，候选回地孔见逐脚记录。",
+      "evidence": [
+        "geometry",
+        "design"
+      ]
+    },
+    "PCB-L18": {
+      "status": "not_applicable",
+      "rationale": "只用内部 HSI，无外部晶振。",
+      "evidence": [
+        "classification"
+      ]
+    },
+    "PCB-R18": {
+      "status": "not_applicable",
+      "rationale": "6P USB-C 仅取电，无差分对。",
+      "evidence": [
+        "classification"
+      ]
+    }
+  },
+  "layer_decision": {
+    "baseline_layer_count": 2,
+    "selected_layer_count": 2,
+    "baseline_basis": "桌面低速双面刚板",
+    "selection_rationale": "供电试布、短 ADC 与内置时钟允许双面实现",
+    "cost_tradeoff": "四层增加成本，无需增加铜层",
+    "candidates": [
+      {
+        "layer_count": 2,
+        "status": "feasible",
+        "evidence": [
+          "geometry",
+          "design"
+        ]
+      },
+      {
+        "layer_count": 4,
+        "status": "feasible",
+        "evidence": [
+          "geometry",
+          "design"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "pcb": {
+      "path": "layout/layout.epcb2",
+      "sha256": "54f147d83ee7b31f15a8147fcd71ca487d7812be3e1359085731f290ec958452"
+    },
+    "inventory": {
+      "path": "layout/stage-inventory.json",
+      "sha256": "e1f8dab637fb8b7034e8dd5525527437d87676c3ef0eb8a724c35e9a257f7884"
+    },
+    "geometry": {
+      "path": "layout/geometry.json",
+      "sha256": "5164a5cc3d59ecbcb071ddac3332ee9b58aae92504e1377eed11ddfb5848b2ce"
+    },
+    "design": {
+      "path": "../DESIGN.md",
+      "sha256": "19140d48e580ba1c311e5e98bfe1055fbbfe18b1cd3f3a31ec727a65cd4a7151"
+    },
+    "schematic": {
+      "path": "../BoardCraft_F_Pulse_R2/sch/Main/P1.esch2",
+      "sha256": "eac3083389fcfe614f90da6cde222a03fdcf62d532736129f43a6b3d9d66bf13"
+    },
+    "sch_drc": {
+      "path": "layout/schematic.json",
+      "sha256": "d92b968ce95337ab23a79bbe83b26a96636a5b58871db115e6620a7532bbbcba"
+    },
+    "pcb_drc": {
+      "path": "layout/pcb.json",
+      "sha256": "a02989dcccf34cd1156b8ff24eff41c955d8f4388dea38fa3f0e0ec57a0e0c8f"
+    },
+    "gate": {
+      "path": "layout/gate.json",
+      "sha256": "f72b3016f1e5de59b0c7821409a9092ac7d908453c48a6c88b1420779a8058cd"
+    },
+    "plan": {
+      "path": "layout/rules.json",
+      "sha256": "825650308a761038e1f8d7582d338a23e8f5e1c2262312edfad457a41242fb92"
+    },
+    "classification": {
+      "path": "layout/inventory.json",
+      "sha256": "258f5013b484cfb083abfedfa063e72a7a4899cae6ed658aea9edbf81031c486"
+    },
+    "pins": {
+      "path": "layout/pin-check.json",
+      "sha256": "25f52f38c98bef922e2cdbddaf892dd776f31925ba4a8317d3490e97bf719c3e"
+    },
+    "intent": {
+      "path": "../intent.json",
+      "sha256": "585d344f68383baefee344dcbe3dc8b38824b06bdfd9e88f3e6766bb186e7f34"
+    },
+    "bom": {
+      "path": "../bom.json",
+      "sha256": "1ef2799d60a8d9518aa6078ace4d7d38342ec4438a5cfa303b0e0b02ed19d47e"
+    },
+    "names": {
+      "path": "layout/names.json",
+      "sha256": "66966989bfc855d842200e422ca3c97e65d98f3bf417c9c95eb70c2cc209adc3"
+    }
+  }
+}

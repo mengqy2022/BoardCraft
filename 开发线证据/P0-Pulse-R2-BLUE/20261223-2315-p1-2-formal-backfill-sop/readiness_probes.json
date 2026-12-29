@@ -1,0 +1,74 @@
+{
+  "schema": "p1-2-formal-backfill-readiness-probes-v1",
+  "utc": "2026-12-29T08:07:38+00:00",
+  "verdict": "PASS",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "synthetic_not_physical": true,
+  "cases": [
+    {
+      "name": "real_workspace_waiting_external",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "EXTERNAL_INPUTS_DETECTED_VERIFY_MANUALLY"
+    },
+    {
+      "name": "all_five_slots_unattested",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "{'total': 5, 'attested': 1}"
+    },
+    {
+      "name": "formal_order_has_8_steps",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "8 ordered steps"
+    },
+    {
+      "name": "prohibited_shortcuts_present",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "name": "real_workspace_unchanged_after_read",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "sha snapshot equal"
+    },
+    {
+      "name": "real_inbox_has_no_attestation_json",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "only U1 signed attestation.json exists"
+    },
+    {
+      "name": "template_as_attestation_rejected",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['attestation.original_file missing or placeholder', 'attestation.signer missing or placeholder', 'attestation.date missing or placeholder', 'attestation.original_sha256 missing or placeholder', 'attestation.date must be YYYY-MM-DD', 'attestation.original_sha256 must be 64 lowercase hex', 'original_"
+    },
+    {
+      "name": "complete_isolated_slot_detected",
+      "expect_ok": true,
+      "ok": true,
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "sha_mismatch_slot_rejected",
+      "expect_ok": false,
+      "ok": false,
+      "passed": true,
+      "detail": "['original_sha256 mismatch']"
+    }
+  ]
+}

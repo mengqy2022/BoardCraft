@@ -239,7 +239,7 @@ python tools/judge_demo.py
 - 参赛版独立运行。早期 boardcraft v3.0.2 的规则与测试、12 月 8 日和 10 日的素材及本次新增贡献均在 [provenance.json](provenance.json) 单列。继承内容保留原始日期。
 - [历史案例和提示词](examples/README.md)保留 WorkBuddy 版本。[复现对照](repro_codex/README.md)记录各版原始数据。C 沿用原板几何，D 保留大量铜段，E 不同版本网络拓扑有差异，不作模型效率排名。
 - [来源及许可](docs/SOURCES.md)列明原版电路、练习资料及自有开发范围。D、E 的上游再分发许可未独立核实。赛事资格与报名状态由主办方确认。
-- [下一阶段建议](docs/ROADMAP.md) · [历史立项声明](参赛标的与合规声明.md) · [阶段验收表](目标验收表.md) · [开发记录](CHANGELOG.md)
+- [赛事交付包](赛事交付包/README.md)（发布文案与简介、封面、跨模型结论详版、规则 02-1 脱敏说明） · [开发线证据](开发线证据/README.md)（64 个可复现验证目录） · [下一阶段建议](docs/ROADMAP.md) · [历史立项声明](参赛标的与合规声明.md) · [阶段验收表](目标验收表.md) · [开发记录](CHANGELOG.md)
 
 ## 安装与运行
 

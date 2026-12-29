@@ -1,0 +1,16 @@
+{
+  "schema": "a2-topology-reachability-verdict-v1",
+  "utc": "2026-12-24T15:10:36.060831+00:00",
+  "verdict": "TOPOLOGY_REACHABLE_DIRECT_PROJECTION_DEGRADED_NOT_RETURN_PROOF",
+  "markers": [
+    "GEOMETRY_TOPOLOGY_ANALYSIS_ONLY_NOT_EVIDENCE",
+    "NOT_EVIDENCE",
+    "NOT_FIELD_SOLVE",
+    "NOT_RETURN_CURRENT_PROOF",
+    "NOT_MEASUREMENT",
+    "DOES_NOT_CLOSE_A3_OR_STAGE_B"
+  ],
+  "analysis_sha256": "57c899f11f0d28376c073e452362108517a95fe6cb71f408a37fdde422e7c7da",
+  "binding_chain_ok": true,
+  "errors": []
+}

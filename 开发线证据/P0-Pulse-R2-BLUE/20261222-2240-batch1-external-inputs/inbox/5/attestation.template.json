@@ -1,0 +1,6 @@
+{
+  "original_file": "<填：原件文件名（含扩展名），该文件必须放在 inbox/5/ 本目录下>",
+  "signer": "<填：样机实测签署方，例如 XX 硬件测试 / 赵六>",
+  "date": "<填：签署日期，严格 YYYY-MM-DD，例如 2026-12-23>",
+  "original_sha256": "<填：原件的 SHA-256 实测值，64 位小写 hex；求法见 inbox/ATTESTATION_GUIDE.md 第 2 步>"
+}

@@ -1,0 +1,203 @@
+{
+  "unit": "mm",
+  "parts": {
+    "C283540": {
+      "file": "C283540.pdf",
+      "page": "1",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/26d9c5bff410f020782d77a1fd4062b2.pdf",
+      "sha256": "e38df7ca56f6fa10a78f0c84ee40d26c90af25a1c6c3a692508e46bee2ee11d1",
+      "part": "TYPE-C-31-M-17",
+      "datum": "x=0 on the centreline. Upper shell row at y=1.75, lower at -2.05. Component side.",
+      "pads": [
+        [
+          "1",
+          "RECT",
+          -2.75,
+          1.93,
+          0.9,
+          1.6
+        ],
+        [
+          "2",
+          "RECT",
+          -1.52,
+          1.93,
+          0.8,
+          1.6
+        ],
+        [
+          "3",
+          "RECT",
+          -0.5,
+          1.93,
+          0.7,
+          1.6
+        ],
+        [
+          "4",
+          "RECT",
+          0.5,
+          1.93,
+          0.7,
+          1.6
+        ],
+        [
+          "5",
+          "RECT",
+          1.52,
+          1.93,
+          0.8,
+          1.6
+        ],
+        [
+          "6",
+          "RECT",
+          2.75,
+          1.93,
+          0.9,
+          1.6
+        ],
+        [
+          "0",
+          "OVAL_SLOT",
+          -4.32,
+          1.75,
+          1,
+          1.7,
+          0.5,
+          1.2
+        ],
+        [
+          "0",
+          "OVAL_SLOT",
+          -4.32,
+          -2.05,
+          1,
+          1.7,
+          0.5,
+          1.2
+        ],
+        [
+          "0",
+          "OVAL_SLOT",
+          4.32,
+          1.75,
+          1,
+          1.7,
+          0.5,
+          1.2
+        ],
+        [
+          "0",
+          "OVAL_SLOT",
+          4.32,
+          -2.05,
+          1,
+          1.7,
+          0.5,
+          1.2
+        ]
+      ]
+    },
+    "C2843868": {
+      "file": "C2843868.pdf",
+      "page": "9",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/c7b4bb8841da5973ba31f9cd1a1b23d8.pdf",
+      "sha256": "90013a22e93332e0329fac4b2ac6c0a08290e5b4e9828270227f2c4f1ce760a2",
+      "part": "XL-5050RGBC",
+      "datum": "Array centre. Pin 1 top left in local axes. Rotated 180 degrees relative to the drawing. Equal pitch inferred.",
+      "pads": [
+        [
+          "1",
+          "RECT",
+          -2.2,
+          1.7,
+          1.3,
+          1.2
+        ],
+        [
+          "2",
+          "RECT",
+          -2.2,
+          0,
+          1.3,
+          1.2
+        ],
+        [
+          "3",
+          "RECT",
+          -2.2,
+          -1.7,
+          1.3,
+          1.2
+        ],
+        [
+          "4",
+          "RECT",
+          2.2,
+          -1.7,
+          1.3,
+          1.2
+        ],
+        [
+          "5",
+          "RECT",
+          2.2,
+          0,
+          1.3,
+          1.2
+        ],
+        [
+          "6",
+          "RECT",
+          2.2,
+          1.7,
+          1.3,
+          1.2
+        ]
+      ]
+    },
+    "C318884": {
+      "file": "C318884.pdf",
+      "page": "1",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf",
+      "sha256": "64b75233cadaceb75ab3f3e33b532af8d04de98821c910ea13eb76c5fd1eed34",
+      "part": "TS-1187A-B-A-B",
+      "datum": "Array centre. 7 by 4.5 outside, 5 by 3 inside. Pad 1 upper left.",
+      "pads": [
+        [
+          "1",
+          "RECT",
+          -3,
+          1.875,
+          1,
+          0.75
+        ],
+        [
+          "2",
+          "RECT",
+          3,
+          1.875,
+          1,
+          0.75
+        ],
+        [
+          "3",
+          "RECT",
+          -3,
+          -1.875,
+          1,
+          0.75
+        ],
+        [
+          "4",
+          "RECT",
+          3,
+          -1.875,
+          1,
+          0.75
+        ]
+      ]
+    }
+  }
+}

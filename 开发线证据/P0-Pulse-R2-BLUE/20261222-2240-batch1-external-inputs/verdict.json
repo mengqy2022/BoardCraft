@@ -1,0 +1,125 @@
+{
+  "schema": "batch1-verdict-v1",
+  "utc": "2026-12-22T14:43:53+00:00",
+  "task": "P1-1 批次 1 外部输入补齐（① ② ⑥ / U1 U2 C1b）",
+  "overall": "EXECUTED_NO_FABRICATED_CLOSURE",
+  "target_criteria": {
+    "U1": {
+      "status": "partial",
+      "evidence_type": "supplier_confirmation",
+      "closed_this_round": false,
+      "reason": "需连接器供应商/厂家 AE 书面原件 + attestation；现有 OCR 与器件页不构成签署确认",
+      "artifact": "requests/U1_supplier_confirmation.md"
+    },
+    "U2": {
+      "status": "blocked",
+      "evidence_type": "supplier_confirmation",
+      "closed_this_round": false,
+      "reason": "需 PCB 板厂书面成品槽宽公差与能力版本原件 + attestation",
+      "artifact": "requests/U2_pcb_fab_confirmation.md"
+    },
+    "C1b": {
+      "status": "partial",
+      "evidence_type": "datasheet",
+      "closed_this_round": false,
+      "reason": "已取得 Samsung 官方两料号族逐点 DCBias/TCC 数据并可插算 5.25/3.37 V，但缺老化逐点系列与精确封装码归属确认；族级典型数据口径需用户当次决策",
+      "artifact": "c1b_official_curves.json",
+      "evidence_registered": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/c1b_official_curves.json"
+    }
+  },
+  "official_curves": {
+    "CL21A475KAQNNNE": {
+      "family": "CL21A475KAQNNN",
+      "dcbias_points": 111,
+      "x_range_v": [
+        0.0,
+        25.0
+      ],
+      "own_rail_v": 5.25,
+      "delta_c_pct_at_own_rail": -33.9639245857507
+    },
+    "CL21A106KAYNNNE": {
+      "family": "CL21A106KAYNNN",
+      "dcbias_points": 121,
+      "x_range_v": [
+        0.0,
+        25.0
+      ],
+      "own_rail_v": 3.37,
+      "delta_c_pct_at_own_rail": -31.398459979193444
+    },
+    "conditions": "1 kHz / 1 Vrms / 25 degC, DeltaC(%) from official weblib embedded datasheetData",
+    "curves_sha256": "2355c651517d9b7d0d2620e215af999f390ea81a76ebacfc1ad5ec73f4c50ccd"
+  },
+  "gates": {
+    "check_preflight_closure": {
+      "exit": 0,
+      "status": "PASS",
+      "criteria": 16,
+      "status_counts": {
+        "closed": 6,
+        "partial": 2,
+        "blocked": 8
+      },
+      "expected_exit_now": 2
+    },
+    "check_pcb_rule_gate": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "pulse_preflight_r2_require_ready": {
+      "exit": 2,
+      "note": "production HOLD, four groups still open"
+    },
+    "apply_batch1_dry_run": {
+      "exit": 0,
+      "can_close": {
+        "U1": false,
+        "U2": false,
+        "C1b": false
+      }
+    },
+    "targeted_unittests": {
+      "test_check_preflight_closure": "10/10 OK",
+      "test_check_v09_review": "3/3 OK"
+    }
+  },
+  "regression_environment_issue": {
+    "reproduced_244_ok": false,
+    "current_python": "3.13.14",
+    "geometry_dep": "E:/Temp/BoardCraftGeometry shapely 2.2.0 cp314 (_geos.cp314-win_amd64.pyd)",
+    "symptom": "unittest discover 144 tests, 2 failures, 7 loader ImportError (shapely.lib / PIL); quality.py --check and electrical.py --check report No module named shapely",
+    "assessment": "environment interpreter/ABI mismatch, not a code regression; this round changed no contest/BoardCraft tool or test source",
+    "follow_up": "restore matching Python 3.14 (or rebuild geometry deps for 3.13) and replay the full 244-test suite"
+  },
+  "production_state": {
+    "production_release": false,
+    "hardware_tested": false,
+    "ranking": "not ranked",
+    "score_delta": null,
+    "committed": false,
+    "pushed": false
+  },
+  "unchanged": [
+    "preflight.json",
+    "bom.json",
+    "purchase.csv",
+    "engineering PCB",
+    "contest/BoardCraft tool and test sources",
+    "global Skill and security policy"
+  ],
+  "next": [
+    "provide ① ② signed originals into inbox with attestation.json, then apply_batch1.py --apply",
+    "user decision on ⑥: accept family-level official per-point curves as C1b scope with aging as open caveat (--accept-c1b), or require aging series / exact packaging-code attribution",
+    "batch 2 (③ ④) and batch 3 (⑤) after batch 1 baselines",
+    "replay full regression once Python/geometry ABI matches"
+  ],
+  "closure_change": {
+    "utc": "2026-12-22T14:56:59+00:00",
+    "status_unchanged": "partial",
+    "evidence_added": "runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/c1b_official_curves.json",
+    "remaining_narrowed": "已取得两族官方逐点 DCBias/TCC 数据并可插算 5.25 V / 3.37 V 偏压点；仍缺独立老化逐点系列与精确封装码 ...E 归属族数据的官方确认，族级典型数据口径亦需厂家澄清。",
+    "contract_sha256_before": "bfec9775263472c2f0d83175c5d63fb43c7f97fe380fc32e7329ca179a1c41dd",
+    "contract_sha256_after": "bb922d515c8daeded2545fecc1d558d7f13ca430121e3cc7fd2ecbc8408af4e4"
+  }
+}

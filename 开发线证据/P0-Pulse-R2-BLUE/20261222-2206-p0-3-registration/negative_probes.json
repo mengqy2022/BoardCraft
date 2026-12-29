@@ -1,0 +1,90 @@
+{
+  "tool": "probe_negative.py",
+  "target": "engineering/tools/check_pcb_rule_gate.py",
+  "method": "isolated throwaway workspace skeleton + subprocess run of the real gate",
+  "baseline": "PASS",
+  "controls": 1,
+  "probes": 9,
+  "probes_passed": 9,
+  "cases": [
+    {
+      "case": "control_untouched_skeleton",
+      "category": "positive_control",
+      "passed": true,
+      "exit": 0,
+      "output": "PCB rule gate OK: rule IDs, source-review entry, V09 gate/regression tool, equivalence-v2 registration and rule-entry documents are present; this is not a PCB geometry or DRC check."
+    },
+    {
+      "case": "missing_v09_gate_tool",
+      "category": "negative_probe",
+      "expected_marker": "P0-3 required V09 review gate tool missing",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\missing_v09_gate_tool\\engineering\\tools\\check_pcb_rule_gate.py\", line 59, in <module>\n    assert path.is_file(), f\"P0-3 required {label} missing: {path}\"\n           ~~~~~~~~~~~~^^\nAssertionError: P0-3 required V09 review gate tool missing: E:\\Temp\\tmpqqqeteuw\\missing_v09_gate_tool\\contest\\BoardCraft\\tools\\check_v09_review.py"
+    },
+    {
+      "case": "missing_v09_gate_test",
+      "category": "negative_probe",
+      "expected_marker": "P0-3 required V09 gate regression test missing",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\missing_v09_gate_test\\engineering\\tools\\check_pcb_rule_gate.py\", line 59, in <module>\n    assert path.is_file(), f\"P0-3 required {label} missing: {path}\"\n           ~~~~~~~~~~~~^^\nAssertionError: P0-3 required V09 gate regression test missing: E:\\Temp\\tmpqqqeteuw\\missing_v09_gate_test\\contest\\BoardCraft\\tests\\test_check_v09_review.py"
+    },
+    {
+      "case": "missing_equivalence_v2",
+      "category": "negative_probe",
+      "expected_marker": "P0-3 required equivalence-v2 evidence missing",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\missing_equivalence_v2\\engineering\\tools\\check_pcb_rule_gate.py\", line 59, in <module>\n    assert path.is_file(), f\"P0-3 required {label} missing: {path}\"\n           ~~~~~~~~~~~~^^\nAssertionError: P0-3 required equivalence-v2 evidence missing: E:\\Temp\\tmpqqqeteuw\\missing_equivalence_v2\\runs\\P0-Pulse-R2-BLUE\\20261222-2046-v07-v09\\eviden"
+    },
+    {
+      "case": "v09_entry_removed_AGENTS",
+      "category": "negative_probe",
+      "expected_marker": "V09 gate entry missing from AGENTS.md",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\v09_entry_removed_AGENTS\\engineering\\tools\\check_pcb_rule_gate.py\", line 64, in <module>\n    assert \"check_v09_review.py\" in content, f\"V09 gate entry missing from {label}\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: V09 gate entry missing from AGENTS.md"
+    },
+    {
+      "case": "v09_entry_removed_routing",
+      "category": "negative_probe",
+      "expected_marker": "V09 gate entry missing from rule routing",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\v09_entry_removed_routing\\engineering\\tools\\check_pcb_rule_gate.py\", line 64, in <module>\n    assert \"check_v09_review.py\" in content, f\"V09 gate entry missing from {label}\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: V09 gate entry missing from rule routing"
+    },
+    {
+      "case": "v2_entry_removed_stage_standard",
+      "category": "negative_probe",
+      "expected_marker": "equivalence-v2 entry missing from stage-review standard",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\v2_entry_removed_stage_standard\\engineering\\tools\\check_pcb_rule_gate.py\", line 65, in <module>\n    assert \"equivalence-v2.json\" in content, f\"equivalence-v2 entry missing from {label}\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: equivalence-v2 entry missing from stage-review standard"
+    },
+    {
+      "case": "v2_not_registered",
+      "category": "negative_probe",
+      "expected_marker": "equivalence_v2 missing from stage artifacts",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\v2_not_registered\\engineering\\tools\\check_pcb_rule_gate.py\", line 68, in <module>\n    assert isinstance(entry, dict), \"equivalence_v2 missing from stage artifacts\"\n           ~~~~~~~~~~^^^^^^^^^^^^^\nAssertionError: equivalence_v2 missing from stage artifacts"
+    },
+    {
+      "case": "v2_registered_sha_stale",
+      "category": "negative_probe",
+      "expected_marker": "equivalence_v2 SHA-256 is stale",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\v2_registered_sha_stale\\engineering\\tools\\check_pcb_rule_gate.py\", line 71, in <module>\n    assert hashlib.sha256(v2.read_bytes()).hexdigest() == entry[\"sha256\"], \"equivalence_v2 SHA-256 is stale\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: equivalence_v2 SHA-256 is stale"
+    },
+    {
+      "case": "v2_registered_path_wrong",
+      "category": "negative_probe",
+      "expected_marker": "equivalence_v2 artifact path mismatch",
+      "passed": true,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"E:\\Temp\\tmpqqqeteuw\\v2_registered_path_wrong\\engineering\\tools\\check_pcb_rule_gate.py\", line 69, in <module>\n    assert entry.get(\"path\") == \"evidence/equivalence-v2.json\", \"equivalence_v2 artifact path mismatch\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: equivalence_v2 artifact path mismatch"
+    }
+  ]
+}

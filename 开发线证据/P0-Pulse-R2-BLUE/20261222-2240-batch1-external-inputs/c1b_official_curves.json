@@ -1,0 +1,566 @@
+{
+  "schema": "batch1-official-mlcc-curves-v1",
+  "utc": "2026-12-22T14:41:12+00:00",
+  "purpose": "P1-1 batch 1 / input 6: manufacturer per-point DC Bias / TCC curves for the two exact BOM part families",
+  "disclaimer": "Manufacturer web-library typical data for design reference only; family-level (not individual packaging-code) series; no aging per-point series, no supplier-signed attestation, no physical sample, no measurement and no production release. Must not be used to fill effective_uf in preflight.json, and must not be used to close measurement / physical_sample / supplier_confirmation criteria.",
+  "method": "curl --ssl-no-revoke of official weblib datasheet pages; parse embedded var datasheetData = [...] via json.JSONDecoder.raw_decode; linear interpolation",
+  "pages": [
+    {
+      "part": "CL21A475KAQNNNE",
+      "family": "CL21A475KAQNNN",
+      "url": "https://weblib.samsungsem.com/cn/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KAQNNN",
+      "source_file": "probes/samsung_weblib_CL21A475KAQNNN.html",
+      "source_sha256": "5f6862ece03d17f96aab3710d89984682d84a1bf0c326e6f372d65ccdf97af9a",
+      "source_bytes": 176803,
+      "graph_types": [
+        "ACVolt",
+        "DCBias",
+        "RippleCurr",
+        "TCC",
+        "|Z|_R"
+      ],
+      "series": [
+        {
+          "graphType": "|Z|_R",
+          "graphSubType": "|Z|",
+          "asixYOption": null,
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 300,
+          "x_range": [
+            0.0001,
+            6000.000000000003
+          ],
+          "y_range": [
+            0.0064621799282318215,
+            460.4362940919453
+          ]
+        },
+        {
+          "graphType": "|Z|_R",
+          "graphSubType": "R",
+          "asixYOption": null,
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 300,
+          "x_range": [
+            0.0001,
+            6000.000000000003
+          ],
+          "y_range": [
+            0.004795774262373932,
+            9.01167886223292
+          ]
+        },
+        {
+          "graphType": "TCC",
+          "graphSubType": "TCC",
+          "asixYOption": "DeltaC",
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": 1000,
+            "dsTccSign": 1.0,
+            "tccType": "X5R"
+          },
+          "point_count": 61,
+          "x_range": [
+            -55.0,
+            85.0
+          ],
+          "y_range": [
+            -13.87362572062866,
+            0.15469549023558846
+          ]
+        },
+        {
+          "graphType": "DCBias",
+          "graphSubType": null,
+          "asixYOption": "DeltaC",
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": 1000,
+            "dsDcSign": 1.0,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 111,
+          "x_range": [
+            0.0,
+            25.0
+          ],
+          "y_range": [
+            -87.89676001433695,
+            0.4455509934455674
+          ],
+          "delta_c_pct_at_rails": {
+            "5.25": -33.9639245857507,
+            "3.37": -16.77282383770319
+          },
+          "delta_c_pct_at_own_rail": -33.9639245857507
+        },
+        {
+          "graphType": "TCC",
+          "graphSubType": "BiasTCC",
+          "asixYOption": "DeltaC",
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": 1000,
+            "dsDcSign": 1.0,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": "X5R"
+          },
+          "point_count": 61,
+          "x_range": [
+            -55.0,
+            85.0
+          ],
+          "y_range": [
+            -74.53153366791841,
+            -70.68819249689889
+          ]
+        },
+        {
+          "graphType": "ACVolt",
+          "graphSubType": null,
+          "asixYOption": "DeltaC",
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": 1000,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 501,
+          "x_range": [
+            0.01,
+            2.0
+          ],
+          "y_range": [
+            -29.060777733513174,
+            10.7105951251868
+          ]
+        },
+        {
+          "graphType": "RippleCurr",
+          "graphSubType": null,
+          "asixYOption": "DeltaT",
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 61,
+          "x_range": [
+            0.5029,
+            1.99300003
+          ],
+          "y_range": [
+            10.070001599999998,
+            60.80000114000001
+          ]
+        },
+        {
+          "graphType": "RippleCurr",
+          "graphSubType": null,
+          "asixYOption": "DeltaT",
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 81,
+          "x_range": [
+            0.64039999,
+            4.34899998
+          ],
+          "y_range": [
+            1.520000460000002,
+            61.180000310000004
+          ]
+        },
+        {
+          "graphType": "RippleCurr",
+          "graphSubType": null,
+          "asixYOption": "DeltaT",
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 101,
+          "x_range": [
+            0.53850001,
+            5.06400013
+          ],
+          "y_range": [
+            0.1899986299999981,
+            48.25999832
+          ]
+        },
+        {
+          "graphType": "RippleCurr",
+          "graphSubType": null,
+          "asixYOption": "DeltaT",
+          "partsName": "CL21A475KAQNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 81,
+          "x_range": [
+            0.53420001,
+            4.04699993
+          ],
+          "y_range": [
+            0.11000000000001721,
+            31.349998469999996
+          ]
+        }
+      ]
+    },
+    {
+      "part": "CL21A106KAYNNNE",
+      "family": "CL21A106KAYNNN",
+      "url": "https://weblib.samsungsem.com/cn/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A106KAYNNN",
+      "source_file": "probes/samsung_weblib_CL21A106KAYNNN.html",
+      "source_sha256": "9b3ca3d6f7dce97d1d0933a2afd2ebf1b9efa921f60d074993f2ee04c712efe1",
+      "source_bytes": 164753,
+      "graph_types": [
+        "ACVolt",
+        "DCBias",
+        "RippleCurr",
+        "TCC",
+        "|Z|_R"
+      ],
+      "series": [
+        {
+          "graphType": "|Z|_R",
+          "graphSubType": "|Z|",
+          "asixYOption": null,
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 300,
+          "x_range": [
+            0.0001,
+            6000.000000000003
+          ],
+          "y_range": [
+            0.004270790728811206,
+            189.5578916105416
+          ]
+        },
+        {
+          "graphType": "|Z|_R",
+          "graphSubType": "R",
+          "asixYOption": null,
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 300,
+          "x_range": [
+            0.0001,
+            6000.000000000003
+          ],
+          "y_range": [
+            0.0028572209119493543,
+            3.4618988810847116
+          ]
+        },
+        {
+          "graphType": "TCC",
+          "graphSubType": "TCC",
+          "asixYOption": "DeltaC",
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": 1000,
+            "dsTccSign": 1.0,
+            "tccType": "X5R"
+          },
+          "point_count": 61,
+          "x_range": [
+            -55.0,
+            85.0
+          ],
+          "y_range": [
+            -14.57850338574542,
+            0.3572591391113109
+          ]
+        },
+        {
+          "graphType": "DCBias",
+          "graphSubType": null,
+          "asixYOption": "DeltaC",
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": 1000,
+            "dsDcSign": 1.0,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 121,
+          "x_range": [
+            0.0,
+            25.0
+          ],
+          "y_range": [
+            -92.7122865043978,
+            0.0
+          ],
+          "delta_c_pct_at_rails": {
+            "5.25": -52.60056081016339,
+            "3.37": -31.398459979193444
+          },
+          "delta_c_pct_at_own_rail": -31.398459979193444
+        },
+        {
+          "graphType": "TCC",
+          "graphSubType": "BiasTCC",
+          "asixYOption": "DeltaC",
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": 1000,
+            "dsDcSign": 1.0,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": "X5R"
+          },
+          "point_count": 61,
+          "x_range": [
+            -55.0,
+            85.0
+          ],
+          "y_range": [
+            -82.74869698331896,
+            -80.33076577288024
+          ]
+        },
+        {
+          "graphType": "ACVolt",
+          "graphSubType": null,
+          "asixYOption": "DeltaC",
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": 1000,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 501,
+          "x_range": [
+            0.01,
+            2.0
+          ],
+          "y_range": [
+            -26.702053659657533,
+            6.448771953917936
+          ]
+        },
+        {
+          "graphType": "RippleCurr",
+          "graphSubType": null,
+          "asixYOption": "DeltaT",
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 61,
+          "x_range": [
+            1.4005,
+            2.8584
+          ],
+          "y_range": [
+            4.900000000000001,
+            20.000000000000004
+          ]
+        },
+        {
+          "graphType": "RippleCurr",
+          "graphSubType": null,
+          "asixYOption": "DeltaT",
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 61,
+          "x_range": [
+            2.1119,
+            4.1361
+          ],
+          "y_range": [
+            5.000000000000001,
+            19.9
+          ]
+        },
+        {
+          "graphType": "RippleCurr",
+          "graphSubType": null,
+          "asixYOption": "DeltaT",
+          "partsName": "CL21A106KAYNNN",
+          "conditions": {
+            "vdc": 0.0,
+            "adc": 0.0,
+            "degC": 25.0,
+            "dsDcFre": null,
+            "dsDcSign": null,
+            "dsTccFre": null,
+            "dsTccSign": null,
+            "tccType": null
+          },
+          "point_count": 61,
+          "x_range": [
+            2.1924,
+            4.3774
+          ],
+          "y_range": [
+            4.900000000000001,
+            19.9
+          ]
+        }
+      ]
+    }
+  ],
+  "interpolations": [
+    {
+      "part": "CL21A475KAQNNNE",
+      "family": "CL21A475KAQNNN",
+      "own_rail_v": 5.25,
+      "delta_c_pct_at_own_rail": -33.9639245857507,
+      "delta_c_pct_at_rails": {
+        "5.25": -33.9639245857507,
+        "3.37": -16.77282383770319
+      },
+      "point_count": 111,
+      "x_range": [
+        0.0,
+        25.0
+      ]
+    },
+    {
+      "part": "CL21A106KAYNNNE",
+      "family": "CL21A106KAYNNN",
+      "own_rail_v": 3.37,
+      "delta_c_pct_at_own_rail": -31.398459979193444,
+      "delta_c_pct_at_rails": {
+        "5.25": -52.60056081016339,
+        "3.37": -31.398459979193444
+      },
+      "point_count": 121,
+      "x_range": [
+        0.0,
+        25.0
+      ]
+    }
+  ],
+  "caveats": [
+    "graph data is keyed by family (e.g. CL21A106KAYNNN) while BOM uses exact packaging code (e.g. CL21A106KAYNNNE); official page lists the exact code under the family",
+    "DC Bias and TCC per-point series present; no separate aging per-point series found on the pages",
+    "web-library page states typical data only, subject to change, and directs questions to sales/AE",
+    "values are DeltaC (%) at 1 kHz / 1 Vrms / 25 degC per embedded conditions, not absolute capacitance"
+  ]
+}

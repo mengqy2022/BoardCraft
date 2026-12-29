@@ -1,0 +1,167 @@
+{
+  "schema": "p1-2-dev-parameterized-sif-v1",
+  "utc": "2026-12-29T08:07:47+00:00",
+  "verdict": "DEV_PARAMETERIZED_SIF_ONLY_NOT_EVIDENCE",
+  "synthetic_not_physical": true,
+  "not_evidence": true,
+  "does_not_fill_formal_template": true,
+  "does_not_close_any_criterion": true,
+  "development_line_only": true,
+  "parameter_truth_source": "runs/P0-Pulse-R2-BLUE/20261224-1455-p1-2-assumed-condition-drill/typical_parameters.json",
+  "parameters_total": 20,
+  "parameters_sif_keyword": 13,
+  "parameters_comment_only": 7,
+  "new_capability_vs_assumed_drill": [
+    "Body 按 mesh.header 真实 Elmer 分区：body 2=WINDOW_VIEW_L1 窗口介质、body 3=BLUE/GND 铜结构合并体（原演练为单一均质 Body 2）；mesh.names 的 7 个 BLUE + 6 个 GND Gmsh 物理组在 Elmer 网格中合并，如实登记不假拆",
+    "通用参数 Dk=4.3 / Df=0.02 / 铜厚=3.5e-5 真正进入 Material 段并被 Elmer 解析（原演练仅登记）",
+    "20 项逐项消费状态可执行核对，7 项受 StatCurrentSolve/Steady 模型限制明确注释登记而非编造消费"
+  ],
+  "numerical_regularization_note": "Material 2 的 Electric Conductivity=1.0e-12 S/m 为防奇异的数值正则化假设，非 A1 板厂绝缘规范；曾误把 mesh.names 的 Gmsh 物理组 3..15 当作 Elmer body 逐块绑定，空 body 导致 fine 网格 NaN，按 mesh.header 修正为 [2,3] 后两档稳定。NRM 仅作数值健康观察，非 BLUE 回流场量、不作 A3-4 10% 收敛验收",
+  "binding_ok": true,
+  "binding_actual": {
+    "solver": "5c482392e575b73201a263c843b2f3bbaa97a3dee72b5d93d6f6fed615033381",
+    "typical": "f52d5197fa05929f7a364c328a2f6eba9cccc15c1219a707ab6da7274e3f3cc6",
+    "assumed": "d909c934a813540a8ba5521c05779517ecb8ea98b904faa62efff4b24863c869",
+    "mesh_manifest": "af926e98cc19840049b03a7c9f8ba844cef7a2a0b391295e7163ed994c6feada",
+    "coarse_header": "d7fe2fe20332be39790de379b73b6be78763197503b3b74793aa8f9f721d1bb0",
+    "fine_header": "b6acc4b689716cc7f0ef792ce3f3d0664d380d5b2fd6b3141e944571ce5e0ce6",
+    "coarse_names": "b94a6ed85b2cea79ce128e8401677a91d06eaf9c0c63995f1e9b8a829a4cbcf0",
+    "fine_names": "b94a6ed85b2cea79ce128e8401677a91d06eaf9c0c63995f1e9b8a829a4cbcf0",
+    "sif_coarse": "4b84c2b0a73ec08978c7ce01b720468de5ae71d0d179c539541b87852bc7a45a",
+    "sif_fine": "ed7c02301b2a18d054e443bdd2da9afb29e0cd7da3f46b8370be2afb519e048e",
+    "a3_4_lock": "766ad050d89bb5fa6cc8e12798de21b70bd36350612fb13d402ceb33daeefe3c",
+    "stage_abc_gate": "97a05654c49a006f7f5f56b8aa4da4ef0e25cd49acbadabad9e4e1f4b672ac48",
+    "contract": "b9e1402c6295b564fc2a389de1b5d6e4ffecad3484342f81b58846467bbc4905",
+    "preflight": "4ffde6de2acbf7aef26a5e9101b105df8335298c58a6210f29098777de10cc1a"
+  },
+  "levels": [
+    {
+      "level": "coarse",
+      "exit_code": 0,
+      "ok": true,
+      "case_sha256": "4be21afb4780e7f0592b075f26f51e620c2baf57b8b4dea85747b45426043a43",
+      "placeholder_count": 0,
+      "partition": {
+        "elmer_bodies": [
+          2,
+          3
+        ],
+        "window_body": 2,
+        "copper_body": 3,
+        "blue_groups": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "gnd_groups": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "boundary": 1
+      },
+      "result_files": [
+        {
+          "path": "work/coarse/results/assumed_case_t0001.vtu",
+          "sha256": "6af98a1019a5543e72ec75dc09528255f201fd598d75b6a7753abe3ceebf0d31",
+          "bytes": 25
+        },
+        {
+          "path": "work/coarse/results/assumed_case_t0002.vtu",
+          "sha256": "6af98a1019a5543e72ec75dc09528255f201fd598d75b6a7753abe3ceebf0d31",
+          "bytes": 25
+        }
+      ],
+      "stdout_path": "work/coarse/elmer_stdout.log",
+      "stderr_path": "work/coarse/elmer_stderr.log",
+      "nrm_relc": [
+        {
+          "nrm": 147989580000.0,
+          "relc": 2.0
+        },
+        {
+          "nrm": 147989580000.0,
+          "relc": 0.0
+        }
+      ],
+      "solver_cpu_s": 0.4
+    },
+    {
+      "level": "fine",
+      "exit_code": 0,
+      "ok": true,
+      "case_sha256": "4be21afb4780e7f0592b075f26f51e620c2baf57b8b4dea85747b45426043a43",
+      "placeholder_count": 0,
+      "partition": {
+        "elmer_bodies": [
+          2,
+          3
+        ],
+        "window_body": 2,
+        "copper_body": 3,
+        "blue_groups": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "gnd_groups": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "boundary": 1
+      },
+      "result_files": [
+        {
+          "path": "work/fine/results/assumed_case_t0001.vtu",
+          "sha256": "1a783eb0af3fe95ace647021a48f665b8b217b46a11dfa9e27dc8e32675624fd",
+          "bytes": 25
+        },
+        {
+          "path": "work/fine/results/assumed_case_t0002.vtu",
+          "sha256": "1a783eb0af3fe95ace647021a48f665b8b217b46a11dfa9e27dc8e32675624fd",
+          "bytes": 25
+        }
+      ],
+      "stdout_path": "work/fine/elmer_stdout.log",
+      "stderr_path": "work/fine/elmer_stderr.log",
+      "nrm_relc": [
+        {
+          "nrm": 146526130000.0,
+          "relc": 2.0
+        },
+        {
+          "nrm": 146526130000.0,
+          "relc": 0.0
+        }
+      ],
+      "solver_cpu_s": 0.93
+    }
+  ],
+  "nrm_last_rel_diff": 0.0098888719057112,
+  "probes": {
+    "verdict": "PASS",
+    "passed": 14,
+    "total": 14
+  },
+  "errors": [],
+  "boundaries": [
+    "不回填正式 .sif 模板 20 个 <REQUIRED_*> 占位符、不写 sourced_inputs.json / stage_a_inputs.json",
+    "不调用 validate_solve_result、不写 solve_result.json、不改 a3_b_skeleton.json 与总准入",
+    "不代签 attestation、不冒充 A1 板厂原件或 A3 来源值、不解除生产 HOLD、不排名、不算分差"
+  ]
+}

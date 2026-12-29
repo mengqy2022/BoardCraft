@@ -1,0 +1,59 @@
+{
+  "schema": "blue-return-offline-baseline-v1",
+  "utc": "2026-12-22T15:40:04+00:00",
+  "inputs_sha256": {
+    "copper": "8626a5bb963ce7e21fe4b31a0ab4b1a7930372447c90cd882c4dd3bf026abe0d",
+    "geometry": "27388156369917eb6dbab6a1a9ff4f934c64200ca75ecf1aac205cf1de8862ee",
+    "review": "b36f3883025957716e933bf41de61b32048b43d2233f0fd206a6a159f498ab46",
+    "equivalence_v2": "b7fa9e8186567f261797e6b196a405a9338a39ab72579c83cc0ad605666a3f44",
+    "stage": "40d12bcb30cf4a0b0862f647d093b6f1f9d3d3dca7d3cd278e3b61d9d8dea6db",
+    "selected_c26": "b4ee48b1f32fc84d644dd79332801b114806f2d2a0b62adf3629eae492ec7625"
+  },
+  "pcb_sha256": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26",
+  "pcb_sha_consistent": true,
+  "anchors": {
+    "blue_track_length_mm_rounded_in_copper_evidence": 14.142,
+    "blue_candidate_exact_mm": 14.142438,
+    "blue_baseline_length_mm": 14.320985,
+    "blue_length_delta_mm": 0.178547,
+    "blue_length_delta_pct": 1.2468,
+    "right_angles": 0,
+    "paths": 117,
+    "loops": 7,
+    "loops_mentioning_blue": [],
+    "gnd_area_mm2": {
+      "1": 1771.498,
+      "2": 2208.52
+    },
+    "via_count": 48,
+    "teardrops": 55,
+    "neckdowns": 13,
+    "minimum_pad_gap_mil": [
+      9.043999999999869,
+      "U2.30",
+      "U2.31"
+    ],
+    "physical_pads": 143
+  },
+  "what_current_evidence_does_not_contain": [
+    "BLUE 近端回流的专用回流路径/回流过孔记录：7 个 loops 均为电源脚去耦回路，loops_mentioning_blue 为空",
+    "层叠、介质常数、铜厚、损耗角等场求解材料输入",
+    "激励波形/频率范围、边界条件、端口定义与求解器版本",
+    "网格收敛与自适应细化结果、场分布/电流密度/回流阻抗数值",
+    "参考铜缺口与邻近过孔的局部细化几何",
+    "任何实测、EMC 认证、热实测或 DFM 批准记录"
+  ],
+  "field_solve_inputs_required": [
+    "stackup / Dk / Df / copper thickness (板厂能力版本)",
+    "BLUE 网络激励与频率范围、端口与边界条件定义",
+    "求解器名称与版本、网格划分与收敛判据、结果原始数据",
+    "参考铜平面缺口、邻近过孔与回流过孔的局部几何",
+    "与实测/DFM 计划的对应关系（条件、责任方、验收测试）"
+  ],
+  "boundaries": [
+    "纯离线证据抽取与数值复算，不跑 EDA、不测几何、不做场求解、不证明样机性能/仿真/合规。",
+    "不改变 V09 六类结论、不关闭 P1-2、不改变生产 HOLD、不排名、不计算分差。",
+    "场求解与实测/DFM 计划见同目录 PLAN.md；执行前不进入 P1-3。"
+  ],
+  "errors": []
+}

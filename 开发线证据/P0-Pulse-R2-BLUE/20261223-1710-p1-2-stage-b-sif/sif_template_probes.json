@@ -1,0 +1,77 @@
+{
+  "schema": "p1-2-stage-b-sif-probes-v1",
+  "utc": "2026-12-29T08:07:37+00:00",
+  "verdict": "PASS",
+  "passed": 14,
+  "total": 14,
+  "scope": "只读绑定校验 + 隔离目录真实调用 ElmerSolver；不产生任何场量或真实求解结果",
+  "cases": [
+    {
+      "id": "build_bindings_and_templates_ok",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "a3_4_locked_solver_and_tolerance",
+      "status": "PASS"
+    },
+    {
+      "id": "original_skeleton_untouched",
+      "status": "PASS"
+    },
+    {
+      "id": "two_levels_no_physics_values",
+      "status": "PASS"
+    },
+    {
+      "id": "a3_4_lock_validator_accepts",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_zero_tolerance",
+      "status": "PASS",
+      "detail": "invalid_tolerance"
+    },
+    {
+      "id": "reject_unlocked_solver_sha",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_guessed_dk_value",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_missing_a1_placeholder",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_missing_a3_placeholder",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_unbound_solver_sha_in_sif",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_unproven_return_claim",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_tampered_pcb_sha",
+      "status": "PASS",
+      "detail": "pcb_sha_drift: expected 2e186399c2d2 got 490e08281e07"
+    },
+    {
+      "id": "elmer_solver_refuses_template",
+      "status": "PASS",
+      "detail": "exit=1 results=[]"
+    }
+  ]
+}

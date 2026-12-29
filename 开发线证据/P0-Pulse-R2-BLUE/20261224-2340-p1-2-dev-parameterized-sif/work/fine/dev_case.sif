@@ -1,0 +1,75 @@
+! P1-2 DEVELOPMENT-LINE PARAMETERIZED SIF - SYNTHETIC_NOT_PHYSICAL - NOT_EVIDENCE
+! 唯一参数真源 typical_parameters.json（20 项 ENGINEERING_ASSUMPTION_NOT_SOURCED /
+! TOPOLOGY_CLUE_NOT_SOURCED_EXCITATION）+ assumed_inputs.json（数值方法参数）。
+! 不是 A1 板厂能力原件、不是 A3 来源值、不产出 BLUE 回流场量、不参与任何判据关闭。
+! mesh.header 实际仅有 2 个 Elmer body：2=WINDOW_VIEW_L1（窗口介质）、
+! 3=BLUE/GND 铜结构合并体（mesh.names 的 7 个 BLUE + 6 个 GND
+! Gmsh 物理组在 Elmer 网格中合并，无法拆成独立 Body，也不构成物理回流证明）。
+! 仅注释登记的 7 项（受 StatCurrentSolve / Steady 模型限制，未编造消费）：
+!   REQUIRED_A3_1_EXCITATION_V = 3.3 (comment only: StatCurrentSolve 无独立电压源关键字；3.3 V 仅登记，不充当激励)
+!   REQUIRED_A3_1_FREQUENCY_HZ = 1000.0 (comment only: Steady 稳态不消费频率；仅登记)
+!   REQUIRED_A3_1_RISE_TIME_S = 2e-09 (comment only: Steady 稳态不消费上升沿；仅登记)
+!   REQUIRED_A3_1_TIMESTEPPING_METHOD = BDF (comment only: Steady 稳态不消费瞬态积分法；仅登记)
+!   REQUIRED_A3_2_SOURCE_PAD = U2.30 (comment only: 拓扑线索非来源激励；仅注释登记 U2.30)
+!   REQUIRED_A3_3_SOURCE_BOUNDARY_ID = 1 (comment only: 网格仅 1 个边界且作参考地，未建独立源边界 BC；仅注释登记)
+!   REQUIRED_A3_3_GROUND_BOUNDARY_ID = 2 (comment only: 网格无编号 2 的边界，未建 BC2；仅注释登记)
+Check Keywords "Warn"
+Header
+  Mesh DB "." "elmer_view_L1"
+  Results Directory "results"
+End
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 2D
+  Simulation Type = Steady
+  Steady State Max Iterations = 2
+  Output Intervals = 1
+  Post File = "assumed_case.vtu"
+End
+Body 1
+  Target Bodies(1) = 2
+  Equation = 1
+  Material = 2
+  Body Force = 1
+End
+Body 2
+  Target Bodies(1) = 3
+  Equation = 1
+  Material = 1
+  Body Force = 2
+End
+Body Force 1
+  Current Source = Real 0.0
+End
+Body Force 2
+  Current Source = Real 1000000.0
+End
+Equation 1
+  Active Solvers(1) = 1
+End
+Solver 1
+  Equation = Static Current
+  Variable = Potential
+  Variable DOFs = 1
+  Procedure = "StatCurrentSolve" "StatCurrentSolver"
+  Linear System Solver = Direct
+  Linear System Direct Method = UMFPack
+  Linear System Max Iterations = 500
+  Linear System Convergence Tolerance = 1.0e-8
+  Steady State Convergence Tolerance = 1.0e-4
+End
+Material 1
+  Name = "ASSUMED_COPPER_SYNTHETIC"
+  Electric Conductivity = Real 5.960e+07
+  Thickness = Real 3.500e-05
+End
+Material 2
+  Name = "ASSUMED_FR4_DIELECTRIC_SYNTHETIC"
+  Relative Permittivity = Real 4.3
+  Dielectric Loss Tangent = Real 0.02
+  Electric Conductivity = Real 1.0e-12
+End
+Boundary Condition 1
+  Target Boundaries(1) = 1
+  Potential = Real 0.0
+End

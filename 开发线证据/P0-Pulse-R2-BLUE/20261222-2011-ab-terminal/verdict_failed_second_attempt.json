@@ -1,0 +1,54 @@
+{
+  "task": "P0.3-Pulse-R2-BLUE",
+  "run_id": "20261222-2011-ab-terminal",
+  "command": "run_ab_terminal.py",
+  "utc": "2026-12-22T12:15:49.167469+00:00",
+  "cli": "E:\\Software\\lceda-pro\\lceda-pro.exe",
+  "overall": "BLOCKED",
+  "steps": [
+    {
+      "step": "doctor",
+      "connected": true,
+      "versionMatch": true
+    },
+    {
+      "step": "prepare A (reuse)",
+      "pcb_sha256": "0f8c4bad9c519a612842b228fad285f27bf674b745989baa38eef0c18ac05d70"
+    },
+    {
+      "step": "prepare B (reuse)",
+      "pcb_sha256": "3961f7fcf52092dd1c5297f27a12650ede994fd3e2b1df7f83532836ec391ec5"
+    },
+    {
+      "step": "A format",
+      "error": 0,
+      "warning": 0
+    },
+    {
+      "step": "A_open1",
+      "sessionId": "67a3c57c-65f6-4af5-8937-ac199f4bec16"
+    },
+    {
+      "step": "A first pass",
+      "uuid": "3f1ac29b33a177de",
+      "counts": {
+        "lines": 200,
+        "vias": 48,
+        "pours": 2,
+        "pads": 147
+      },
+      "rat": {
+        "total": 0,
+        "listed": 0
+      },
+      "drc_len": 0
+    },
+    {
+      "step": "close 67a3c57c",
+      "destroyed": true
+    }
+  ],
+  "sides": {},
+  "error": "A sealed digest mismatch",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2011-ab-terminal\\run_ab_terminal.py\", line 225, in main\n    verdict[\"sides\"][side] = side_flow(side)\n                             ~~~~~~~~~^^^^^^\n  File \"D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2011-ab-terminal\\run_ab_terminal.py\", line 158, in side_flow\n    need(seal[\"pcb_sha256\"] == EXPECT_PCB[side], side + \" sealed digest mismatch\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\workplace\\workplace_Embedded\\runs\\P0-Pulse-R2-BLUE\\20261222-2011-ab-terminal\\run_ab_terminal.py\", line 40, in need\n    raise TerminalError(message)\nTerminalError: A sealed digest mismatch\n"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "intake-pipeline-v1",
+  "utc": "2026-12-23T07:23:56+00:00",
+  "contract_sha256": "bb922d515c8daeded2545fecc1d558d7f13ca430121e3cc7fd2ecbc8408af4e4",
+  "exit_codes": {
+    "intake_precheck": 0,
+    "apply_batch1_dry": 0,
+    "apply_batch23_dry": 0
+  },
+  "slots": {
+    "U1": {
+      "criteria": "U1",
+      "owner": "连接器供应商 / 厂家 AE",
+      "request_doc": "requests/U1_supplier_confirmation.md",
+      "originals": [],
+      "attestation": false,
+      "state": "EMPTY_ORIGINAL",
+      "can_close": false
+    },
+    "U2": {
+      "criteria": "U2",
+      "owner": "PCB 板厂",
+      "request_doc": "requests/U2_pcb_fab_confirmation.md",
+      "originals": [],
+      "attestation": false,
+      "state": "EMPTY_ORIGINAL",
+      "can_close": false
+    },
+    "3": {
+      "criteria": "L2",
+      "owner": "贴片厂 / 钢网厂",
+      "request_doc": "../20261222-2340-batch23-inputs/requests/B2_3_stencil_assembly.md",
+      "originals": [],
+      "attestation": false,
+      "state": "EMPTY_ORIGINAL",
+      "can_close": false
+    },
+    "4": {
+      "criteria": "U3 / U4b / S2",
+      "owner": "样件装配 / 结构",
+      "request_doc": "../20261222-2340-batch23-inputs/requests/B2_4_sample_mechanical.md",
+      "originals": [],
+      "attestation": false,
+      "state": "EMPTY_ORIGINAL",
+      "can_close": false
+    },
+    "5": {
+      "criteria": "L3 / C1c / C1d",
+      "owner": "样机实测",
+      "request_doc": "../20261222-2340-batch23-inputs/requests/B3_5_prototype_measurement.md",
+      "originals": [],
+      "attestation": false,
+      "state": "EMPTY_ORIGINAL",
+      "can_close": false
+    }
+  },
+  "dry_run": {
+    "batch1": {
+      "U1": false,
+      "U2": false,
+      "C1b": false
+    },
+    "batch23": {
+      "3": false,
+      "4": false,
+      "5": false
+    }
+  },
+  "batch23_manifest_binding": {
+    "expected_sha256": "bb922d515c8daeded2545fecc1d558d7f13ca430121e3cc7fd2ecbc8408af4e4",
+    "actual_sha256": "bb922d515c8daeded2545fecc1d558d7f13ca430121e3cc7fd2ecbc8408af4e4",
+    "ok": true
+  },
+  "ready_for_human_confirmation": false,
+  "human_confirmation_required": true,
+  "readonly_on_real_workspace": true,
+  "writes_only_result_jsons": [
+    "intake_pipeline.json",
+    "intake_precheck.json",
+    "batch1_result.json",
+    "batch23_result.json"
+  ],
+  "next_step": "WAITING_EXTERNAL_ORIGINALS",
+  "commands_after_human_confirmation": [
+    "# 0) 责任方原件 + 签署 attestation 入槽（外部动作，执行方不得代签）",
+    "\"D:\\software\\FreeCAD 1.1\\bin\\python.exe\" -B runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/intake_precheck.py",
+    "\"D:\\software\\FreeCAD 1.1\\bin\\python.exe\" -B runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/apply_batch1.py [--accept-c1b]",
+    "\"D:\\software\\FreeCAD 1.1\\bin\\python.exe\" -B runs/P0-Pulse-R2-BLUE/20261222-2340-batch23-inputs/apply_batch23.py",
+    "# 人工核对上述 dry-run 全部 can_close=true 后，才逐条执行：",
+    "\"D:\\software\\FreeCAD 1.1\\bin\\python.exe\" -B runs/P0-Pulse-R2-BLUE/20261222-2240-batch1-external-inputs/apply_batch1.py [--accept-c1b] --apply",
+    "# batch1 改写契约后，刷新 batch23_inputs_manifest.json 的 binding.closure_contract.sha256 为新契约 SHA，再重跑其 dry-run 与 --apply：",
+    "\"D:\\software\\FreeCAD 1.1\\bin\\python.exe\" -B runs/P0-Pulse-R2-BLUE/20261222-2340-batch23-inputs/apply_batch23.py",
+    "\"D:\\software\\FreeCAD 1.1\\bin\\python.exe\" -B runs/P0-Pulse-R2-BLUE/20261222-2340-batch23-inputs/apply_batch23.py --apply",
+    "\"D:\\software\\FreeCAD 1.1\\bin\\python.exe\" -B runs/P0-Pulse-R2-BLUE/20261222-2335-replay-pack/replay_all.py"
+  ]
+}

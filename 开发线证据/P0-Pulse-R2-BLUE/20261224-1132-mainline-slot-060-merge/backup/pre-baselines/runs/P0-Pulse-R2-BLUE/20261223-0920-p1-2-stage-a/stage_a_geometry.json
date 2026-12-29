@@ -1,0 +1,493 @@
+{
+  "schema": "p1-2-stage-a-geometry-v1",
+  "utc": "2026-12-23T03:39:16+00:00",
+  "inputs_sha256": {
+    "pcb": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+    "stage": "40d12bcb30cf4a0b0862f647d093b6f1f9d3d3dca7d3cd278e3b61d9d8dea6db",
+    "copper": "8626a5bb963ce7e21fe4b31a0ab4b1a7930372447c90cd882c4dd3bf026abe0d",
+    "geometry": "27388156369917eb6dbab6a1a9ff4f934c64200ca75ecf1aac205cf1de8862ee",
+    "review": "b36f3883025957716e933bf41de61b32048b43d2233f0fd206a6a159f498ab46",
+    "baseline": "2f49a954646a4ab43048e1155d7d119c7796bd330711fe38b5b0926119c205a3"
+  },
+  "pcb_sha256": "2e186399c2d2df3456c3bb820daac289cdf39eb3c32e5c9359c0058f2a280ab3",
+  "pcb_sha_consistent": true,
+  "near_region": {
+    "definition": "BLUE 走线 + 过孔包围盒按明示半径扩张（mil），仅作局部细化窗口",
+    "radius_mil": 200.0,
+    "bounds_mil": [
+      1000.0,
+      1037.0,
+      1770.0,
+      1714.0
+    ]
+  },
+  "blue": {
+    "segment_count": 5,
+    "via_count": 2,
+    "pad_net_count": 2,
+    "total_length_mil": 556.788888,
+    "total_length_mm": 14.142438,
+    "published_rounded_mm": 14.142,
+    "published_exact_mm": 14.142438,
+    "segments": [
+      {
+        "id": "fa009a0263e8f389",
+        "layerId": 1,
+        "width_mil": 10.0,
+        "start": [
+          1200,
+          1237
+        ],
+        "end": [
+          1200,
+          1360
+        ],
+        "length_mil": 123.0,
+        "length_mm": 3.1242
+      },
+      {
+        "id": "0fc33c368b33ad2f",
+        "layerId": 1,
+        "width_mil": 10.0,
+        "start": [
+          1200,
+          1360
+        ],
+        "end": [
+          1254,
+          1414
+        ],
+        "length_mil": 76.367532,
+        "length_mm": 1.939735
+      },
+      {
+        "id": "29ebc9cc7e14bc45",
+        "layerId": 2,
+        "width_mil": 10.0,
+        "start": [
+          1254,
+          1414
+        ],
+        "end": [
+          1420,
+          1414
+        ],
+        "length_mil": 166.0,
+        "length_mm": 4.2164
+      },
+      {
+        "id": "abf926da0ab7e795",
+        "layerId": 2,
+        "width_mil": 10.0,
+        "start": [
+          1420,
+          1414
+        ],
+        "end": [
+          1520,
+          1514
+        ],
+        "length_mil": 141.421356,
+        "length_mm": 3.592102
+      },
+      {
+        "id": "ceec212c4a4e5b79",
+        "layerId": 1,
+        "width_mil": 10.0,
+        "start": [
+          1520,
+          1514
+        ],
+        "end": [
+          1570,
+          1514
+        ],
+        "length_mil": 50.0,
+        "length_mm": 1.27
+      }
+    ],
+    "vias": [
+      {
+        "id": "ffc409e3fd595bc0",
+        "center": [
+          1254,
+          1414
+        ],
+        "holeDiameter_mil": 12,
+        "viaDiameter_mil": 24.0
+      },
+      {
+        "id": "34a9432b9ba7d60f",
+        "center": [
+          1520,
+          1514
+        ],
+        "holeDiameter_mil": 12,
+        "viaDiameter_mil": 24.0
+      }
+    ],
+    "pad_nets": [
+      {
+        "pad_net_key": "[\"PAD_NET\",\"e7279b91a50d4303\",\"30\",\"e133\"]",
+        "padNet": "BLUE"
+      },
+      {
+        "pad_net_key": "[\"PAD_NET\",\"48674a480a831255\",\"1\",\"e8\"]",
+        "padNet": "BLUE"
+      }
+    ]
+  },
+  "adjacent_vias": [
+    {
+      "id": "ffc409e3fd595bc0",
+      "netName": "BLUE",
+      "center": [
+        1254,
+        1414
+      ],
+      "holeDiameter_mil": 12,
+      "viaDiameter_mil": 24.0,
+      "distance_to_blue_copper_mil": 0.0,
+      "distance_to_blue_copper_mm": 0.0,
+      "is_blue": true,
+      "is_ground": false,
+      "proven_return_for_blue": false
+    },
+    {
+      "id": "34a9432b9ba7d60f",
+      "netName": "BLUE",
+      "center": [
+        1520,
+        1514
+      ],
+      "holeDiameter_mil": 12,
+      "viaDiameter_mil": 24.0,
+      "distance_to_blue_copper_mil": 0.0,
+      "distance_to_blue_copper_mm": 0.0,
+      "is_blue": true,
+      "is_ground": false,
+      "proven_return_for_blue": false
+    },
+    {
+      "id": "841ca415ecab122f",
+      "netName": "GREEN",
+      "center": [
+        1422,
+        1468
+      ],
+      "holeDiameter_mil": 12,
+      "viaDiameter_mil": 24,
+      "distance_to_blue_copper_mil": 36.7696,
+      "distance_to_blue_copper_mm": 0.933947,
+      "is_blue": false,
+      "is_ground": false,
+      "proven_return_for_blue": false
+    },
+    {
+      "id": "35636d884e0dbed9",
+      "netName": "GND",
+      "center": [
+        1126,
+        1340
+      ],
+      "holeDiameter_mil": 12,
+      "viaDiameter_mil": 24,
+      "distance_to_blue_copper_mil": 74.0,
+      "distance_to_blue_copper_mm": 1.8796,
+      "is_blue": false,
+      "is_ground": true,
+      "proven_return_for_blue": false
+    },
+    {
+      "id": "f7726e11942ddc52",
+      "netName": "GND",
+      "center": [
+        1101,
+        1185
+      ],
+      "holeDiameter_mil": 12,
+      "viaDiameter_mil": 24,
+      "distance_to_blue_copper_mil": 111.8258,
+      "distance_to_blue_copper_mm": 2.840374,
+      "is_blue": false,
+      "is_ground": true,
+      "proven_return_for_blue": false
+    },
+    {
+      "id": "c30c99fdcef326d4",
+      "netName": "GREEN",
+      "center": [
+        1496,
+        1646
+      ],
+      "holeDiameter_mil": 12,
+      "viaDiameter_mil": 24,
+      "distance_to_blue_copper_mil": 122.1659,
+      "distance_to_blue_copper_mm": 3.103013,
+      "is_blue": false,
+      "is_ground": false,
+      "proven_return_for_blue": false
+    },
+    {
+      "id": "ec93c9d8b2d6bd98",
+      "netName": "GND",
+      "center": [
+        1305,
+        1159
+      ],
+      "holeDiameter_mil": 12,
+      "viaDiameter_mil": 24,
+      "distance_to_blue_copper_mil": 130.8014,
+      "distance_to_blue_copper_mm": 3.322355,
+      "is_blue": false,
+      "is_ground": true,
+      "proven_return_for_blue": false
+    },
+    {
+      "id": "7c6d9d6eda643c2b",
+      "netName": "3V3",
+      "center": [
+        1032,
+        1402
+      ],
+      "holeDiameter_mil": 12,
+      "viaDiameter_mil": 24,
+      "distance_to_blue_copper_mil": 173.1704,
+      "distance_to_blue_copper_mm": 4.398529,
+      "is_blue": false,
+      "is_ground": false,
+      "proven_return_for_blue": false
+    }
+  ],
+  "neighbor_net_clearance": {
+    "scope": "仅同层异网 LINE 对 BLUE LINE；中心线距与边缘距分别列出，不含焊盘与过孔",
+    "cross_layer_pairs_excluded": 94,
+    "comparisons": 116,
+    "minimum_edge_to_edge_mil": 10.0,
+    "nearest": [
+      {
+        "line_id": "a313664dc51f7b90",
+        "netName": "RED",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "fa009a0263e8f389",
+        "centerline_distance_mil": 20.0,
+        "edge_to_edge_mil": 10.0,
+        "edge_to_edge_mm": 0.254
+      },
+      {
+        "line_id": "9f9a45dcff5c1126",
+        "netName": "RED",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "fa009a0263e8f389",
+        "centerline_distance_mil": 20.0,
+        "edge_to_edge_mil": 10.0,
+        "edge_to_edge_mm": 0.254
+      },
+      {
+        "line_id": "2c100656cc7147d3",
+        "netName": "GREEN",
+        "layerId": 2,
+        "width_mil": 10,
+        "blue_segment": "abf926da0ab7e795",
+        "centerline_distance_mil": 36.7696,
+        "edge_to_edge_mil": 26.7696,
+        "edge_to_edge_mm": 0.679947
+      },
+      {
+        "line_id": "7a0d9c2c0f1dfa47",
+        "netName": "SWDIO",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "fa009a0263e8f389",
+        "centerline_distance_mil": 38.0,
+        "edge_to_edge_mil": 28.0,
+        "edge_to_edge_mm": 0.7112
+      },
+      {
+        "line_id": "05b1d62642b33d5c",
+        "netName": "SWDIO",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "fa009a0263e8f389",
+        "centerline_distance_mil": 38.0,
+        "edge_to_edge_mil": 28.0,
+        "edge_to_edge_mm": 0.7112
+      },
+      {
+        "line_id": "05b1d62642b33d5c",
+        "netName": "SWDIO",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "0fc33c368b33ad2f",
+        "centerline_distance_mil": 38.0,
+        "edge_to_edge_mil": 28.0,
+        "edge_to_edge_mm": 0.7112
+      },
+      {
+        "line_id": "e22c9164181e6cb7",
+        "netName": "GREEN",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "fa009a0263e8f389",
+        "centerline_distance_mil": 39.0,
+        "edge_to_edge_mil": 29.0,
+        "edge_to_edge_mm": 0.7366
+      },
+      {
+        "line_id": "33f9d0f2f030521b",
+        "netName": "GREEN",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "fa009a0263e8f389",
+        "centerline_distance_mil": 39.0,
+        "edge_to_edge_mil": 29.0,
+        "edge_to_edge_mm": 0.7366
+      },
+      {
+        "line_id": "9f9a45dcff5c1126",
+        "netName": "RED",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "0fc33c368b33ad2f",
+        "centerline_distance_mil": 42.4264,
+        "edge_to_edge_mil": 32.4264,
+        "edge_to_edge_mm": 0.823631
+      },
+      {
+        "line_id": "a313664dc51f7b90",
+        "netName": "RED",
+        "layerId": 1,
+        "width_mil": 10,
+        "blue_segment": "0fc33c368b33ad2f",
+        "centerline_distance_mil": 44.7214,
+        "edge_to_edge_mil": 34.7214,
+        "edge_to_edge_mm": 0.881923
+      }
+    ]
+  },
+  "reference_plane_gaps": {
+    "scope": "POUR/POURED 解析出的 GND 铺铜轮廓，对面层覆盖；非场求解、非平面完整性结论",
+    "gnd_area_mm2": {
+      "1": 1771.498,
+      "2": 2208.52
+    },
+    "total_gap_length_mil": 265.6424,
+    "total_gap_length_mm": 6.747318,
+    "segments": [
+      {
+        "blue_segment": "fa009a0263e8f389",
+        "signal_layer": 1,
+        "reference_layer": 2,
+        "segment_length_mil": 123.0,
+        "covered_length_mil": 76.9,
+        "gap_length_mil": 46.1,
+        "gap_length_mm": 1.17094,
+        "covered_ratio": 0.625203
+      },
+      {
+        "blue_segment": "0fc33c368b33ad2f",
+        "signal_layer": 1,
+        "reference_layer": 2,
+        "segment_length_mil": 76.367532,
+        "covered_length_mil": 43.1404,
+        "gap_length_mil": 33.2271,
+        "gap_length_mm": 0.843969,
+        "covered_ratio": 0.564905
+      },
+      {
+        "blue_segment": "29ebc9cc7e14bc45",
+        "signal_layer": 2,
+        "reference_layer": 1,
+        "segment_length_mil": 166.0,
+        "covered_length_mil": 31.8801,
+        "gap_length_mil": 134.1199,
+        "gap_length_mm": 3.406647,
+        "covered_ratio": 0.192049
+      },
+      {
+        "blue_segment": "abf926da0ab7e795",
+        "signal_layer": 2,
+        "reference_layer": 1,
+        "segment_length_mil": 141.421356,
+        "covered_length_mil": 115.3237,
+        "gap_length_mil": 26.0977,
+        "gap_length_mm": 0.662881,
+        "covered_ratio": 0.815462
+      },
+      {
+        "blue_segment": "ceec212c4a4e5b79",
+        "signal_layer": 1,
+        "reference_layer": 2,
+        "segment_length_mil": 50.0,
+        "covered_length_mil": 23.9023,
+        "gap_length_mil": 26.0977,
+        "gap_length_mm": 0.662881,
+        "covered_ratio": 0.478046
+      }
+    ]
+  },
+  "a1_stackup_materials": {
+    "status": "BLOCKED_EXTERNAL_INPUT",
+    "required": "板厂能力版本：层叠、Dk/Df、铜厚、阻焊与公差",
+    "acceptance": "责任方原件 + attestation（与 preflight 输入 ② 共用能力版本），写入共同制造条件清单",
+    "reason": "设计侧复算或资料页不得冒充；契约禁止捷径"
+  },
+  "a3_excitation_and_boundaries": {
+    "policy": "无依据的数值不填；只登记可引用线索与缺口，不得由设计侧复算冒充",
+    "only_related_clue": {
+      "path": "runs/P0-Pulse-R2-BLUE/20261222-2046-v07-v09/PCB_STAGE_FINAL.json",
+      "text": "无阻抗控制组，按 SWD ≤1 MHz / I²C 100 kHz 条件评估边沿与负载；实测与仿真未做。",
+      "usable_as_blue_excitation": false,
+      "why": "整板 SI 评估条件，非 BLUE 端口激励/频率范围定义，且明示实测与仿真未做"
+    },
+    "items": [
+      {
+        "id": "A3-1",
+        "item": "BLUE 激励波形 / 频率范围 / 上升沿",
+        "status": "missing_sourced_value",
+        "value": null,
+        "source": null,
+        "required_from": "设计侧给出并标注来源",
+        "note": "现有证据只有整板评估条件，不能作为 BLUE 专用激励定义"
+      },
+      {
+        "id": "A3-2",
+        "item": "端口定义（源端/负载端、参考地）",
+        "status": "missing_sourced_value",
+        "value": null,
+        "source": null,
+        "required_from": "设计侧 + 原理图/BOM 依据",
+        "note": ""
+      },
+      {
+        "id": "A3-3",
+        "item": "边界条件与求解域",
+        "status": "missing_sourced_value",
+        "value": null,
+        "source": null,
+        "required_from": "求解责任人",
+        "note": ""
+      },
+      {
+        "id": "A3-4",
+        "item": "求解器名称/版本、网格与收敛判据",
+        "status": "not_executed",
+        "value": null,
+        "source": null,
+        "required_from": "阶段 B",
+        "note": "本轮不执行场求解"
+      }
+    ],
+    "filled_values": 0
+  },
+  "stage_a_status": "PARTIAL_A2_A3_REGISTERED_ONLY",
+  "boundaries": [
+    "纯离线几何重算与来源登记，不跑 EDA、不做场求解、不测样机、不证明仿真/合规。",
+    "几何改动需重跑本脚本生成新基线；不得改写候选 26 正式字节。",
+    "A1 需责任方原件；A3 不填无依据数值；阶段 B/C 未执行，P1-2 未关闭。",
+    "不改变 V09 六类结论、契约状态、生产 HOLD；不排名、不计算分差、不进入 P1-3。"
+  ],
+  "errors": []
+}

@@ -1,0 +1,40 @@
+{
+  "A": {
+    "cli": {
+      "utc": "2026-12-22T01:00:43.116820+00:00",
+      "tool": "JLCEDA Pro 4.1.128.eafc08c8",
+      "pcb": 0,
+      "rat": 0,
+      "errors": 0,
+      "warnings": []
+    },
+    "pcb_sha256": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "gbl_sha256": "6d0920eae007dc1a53198aacd0af1abb0398a3137653930fc7095ee9487f979e",
+    "saved_core_same_as_A": true,
+    "missing_fraction": 5.7895310654515555e-09,
+    "limit_exclusive": 0.001,
+    "area_ratio": 1.0250128568541164,
+    "geometry": "Polygon",
+    "drill_and_pour_finalized": false,
+    "blue_teardrops": 4
+  },
+  "B": {
+    "cli": {
+      "utc": "2026-12-22T01:01:17.490582+00:00",
+      "tool": "JLCEDA Pro 4.1.128.eafc08c8",
+      "pcb": 0,
+      "rat": 0,
+      "errors": 0,
+      "warnings": []
+    },
+    "pcb_sha256": "eaeb21674c6749ef5176178e48832f29aec555d44792f6dd76ba294970b74534",
+    "gbl_sha256": "a78a92bee54ad5025fc10dbc7d504764dc209bf165dec3bd9c1fe063f0150fca",
+    "saved_core_same_as_A": true,
+    "missing_fraction": 0.001274095253977305,
+    "limit_exclusive": 0.001,
+    "area_ratio": 1.0249935149620786,
+    "geometry": "Polygon",
+    "drill_and_pour_finalized": false,
+    "blue_teardrops": 0
+  }
+}

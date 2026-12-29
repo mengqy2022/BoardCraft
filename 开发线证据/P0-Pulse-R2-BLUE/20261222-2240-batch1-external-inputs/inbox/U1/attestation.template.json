@@ -1,0 +1,6 @@
+{
+  "original_file": "<填：原件文件名（含扩展名），该文件必须放在 inbox/U1/ 本目录下>",
+  "signer": "<填：连接器供应商/厂家 AE 的签署方，例如 韩国韩荣 HRO 厂家 AE / 张三>",
+  "date": "<填：签署日期，严格 YYYY-MM-DD，例如 2026-12-23>",
+  "original_sha256": "<填：原件的 SHA-256 实测值，64 位小写 hex；求法见 inbox/ATTESTATION_GUIDE.md 第 2 步>"
+}

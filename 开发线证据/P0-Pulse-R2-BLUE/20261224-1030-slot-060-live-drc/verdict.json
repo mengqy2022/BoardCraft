@@ -1,0 +1,38 @@
+{
+  "schema": "usb1-slot-060-isolated-live-drc/1",
+  "utc": "2026-12-24T02:32:43.823563+00:00",
+  "scope": "isolated candidate copy only; mainline A and B PCBs untouched",
+  "candidate_project": "runs/P0-Pulse-R2-BLUE/20261224-0950-slot-060-revision/project",
+  "candidate_pcb_sha256": "ad55990d24eb561c070ba0b49fb686650d506806d73abc50fbeeb432243a050f",
+  "mainline_pcb_sha256": {
+    "A_contest": "0ee4813d49db598498e0b63171718c8f6f0d40623ceb99c38e9a7922b2686f32",
+    "B_c26": "0343af426f904608dfe89237bf2e5e55cf64f45fbb28be10b7ca43bf26b0cf26"
+  },
+  "method": "CLI copy / rebuildAllCopperRegions / check(true,false,true) / getRatlines",
+  "tool": "JLCEDA Pro 4.1.128.eafc08c8",
+  "schema_drc": [],
+  "pcb_drc": [],
+  "ratlines_total": 0,
+  "pins": 140,
+  "components": 36,
+  "nets": 22,
+  "lines": 200,
+  "vias": 48,
+  "gerber_bottom_layer": {
+    "file": "Gerber_BottomLayer.GBL",
+    "size_bytes": 37488,
+    "sha256": "9527b6feebd9b79a148ec3d5532ea8b882bdedf082c5e8de6d0da93811df48a2"
+  },
+  "quality": {
+    "points": "51/51",
+    "coverage": "51.0",
+    "veto": [],
+    "production_hold": true
+  },
+  "open_caveats": [
+    "U2 board-fab written confirmation of plated slot finished width tolerance and 0.20 mm X annular ring still missing",
+    "U3 sample insertion depth / bottom slot center to board edge 1.8616 mm still unverified",
+    "Mainline A/B merge, current-version DRC, 26 equivalence and active baseline regeneration not performed"
+  ],
+  "verdict": "ISOLATED_CANDIDATE_LIVE_DRC_PASS_PRODUCTION_HOLD"
+}

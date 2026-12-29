@@ -1,0 +1,92 @@
+{
+  "verdict": "PASS",
+  "total": 17,
+  "passed": 17,
+  "cases": [
+    {
+      "id": "current_state_not_admitted",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "current_binding_chain_intact",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "current_three_stages_individually_blocked",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "production_hold_intact",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "underlying_validators_imported",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "b_validator_rejects_single_level_mesh",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "b_validator_rejects_unclosed_a1_a3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "c_validator_accepts_complete_isolated_result",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "c_validator_rejects_missing_attestation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "c_validator_rejects_field_solve_as_measurement",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_pcb_tamper",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_a2_geometry_tamper",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_fake_a_closed_without_a1_a3",
+      "status": "PASS",
+      "detail": "['a1_materials_attested', 'a3_sourced_values_filled']"
+    },
+    {
+      "id": "reject_fake_b_solve_result",
+      "status": "PASS",
+      "detail": "['b_validate_solve_result_0']"
+    },
+    {
+      "id": "reject_fake_c_result_package",
+      "status": "PASS",
+      "detail": "['c1_dfm_and_common_conditions', 'c2_all_measurement_points_recorded', 'c3_prerequisites_frozen', 'c_validate_result_fake']"
+    },
+    {
+      "id": "reject_production_release_flip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "reject_contract_sha_drift",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

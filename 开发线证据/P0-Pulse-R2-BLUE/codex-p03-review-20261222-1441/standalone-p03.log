@@ -1,0 +1,269 @@
+test_empty_value_is_not_a_pass (test_p03_gates.CliGate.test_empty_value_is_not_a_pass) ... ok
+test_inner_failure_rejected (test_p03_gates.CliGate.test_inner_failure_rejected) ... ok
+test_input_mismatch_rejected (test_p03_gates.CliGate.test_input_mismatch_rejected) ... ok
+test_legal_banner_prefix_still_readable (test_p03_gates.CliGate.test_legal_banner_prefix_still_readable) ... ok
+test_missing_counter_is_not_defaulted_to_zero (test_p03_gates.CliGate.test_missing_counter_is_not_defaulted_to_zero) ... ok
+test_non_integer_counter_rejected (test_p03_gates.CliGate.test_non_integer_counter_rejected) ... ok
+test_recovered_valid_reply_passes (test_p03_gates.CliGate.test_recovered_valid_reply_passes) ... ok
+test_broken_track_middle_rejected (test_p03_gates.GerberGate.test_broken_track_middle_rejected) ... ERROR
+test_changed_track_width_rejected (test_p03_gates.GerberGate.test_changed_track_width_rejected) ... ERROR
+test_recovered_clean_gerber_passes (test_p03_gates.GerberGate.test_recovered_clean_gerber_passes) ... ERROR
+test_remove_one_via_flash_rejected (test_p03_gates.GerberGate.test_remove_one_via_flash_rejected) ... ERROR
+test_shifted_via_rejected (test_p03_gates.GerberGate.test_shifted_via_rejected) ... ERROR
+test_a_first_pass_for_b_blocked (test_p03_gates.TeardropGate.test_a_first_pass_for_b_blocked) ... ERROR
+test_clean_bound_first_pass_adds_five_blue_teardrops (test_p03_gates.TeardropGate.test_clean_bound_first_pass_adds_five_blue_teardrops) ... ERROR
+test_failed_envelope_blocked (test_p03_gates.TeardropGate.test_failed_envelope_blocked) ... ERROR
+test_missing_drc_blocked (test_p03_gates.TeardropGate.test_missing_drc_blocked) ... ERROR
+test_real_drc_error_is_fail (test_p03_gates.TeardropGate.test_real_drc_error_is_fail) ... ERROR
+test_recovered_bound_record_passes_after_fault (test_p03_gates.TeardropGate.test_recovered_bound_record_passes_after_fault) ... ERROR
+test_unbound_record_blocked_no_output (test_p03_gates.TeardropGate.test_unbound_record_blocked_no_output) ... ERROR
+test_unfinished_ratline_blocked (test_p03_gates.TeardropGate.test_unfinished_ratline_blocked) ... ERROR
+test_wrong_cli_version_blocked (test_p03_gates.TeardropGate.test_wrong_cli_version_blocked) ... ERROR
+
+======================================================================
+ERROR: test_broken_track_middle_rejected (test_p03_gates.GerberGate.test_broken_track_middle_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 99, in setUp
+    self.clean = gc.check(PCB_C26, GBL_ZIP)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\gerber_consistency.py", line 150, in check
+    _, board, _ = native(Path(pcb), "PCB", "FOOTPRINT")
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\contest_pins.py", line 24, in native
+    with path.open(encoding="utf-8-sig") as file:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\B_c26\\pcb\\PCB1.epcb2'
+
+======================================================================
+ERROR: test_changed_track_width_rejected (test_p03_gates.GerberGate.test_changed_track_width_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 99, in setUp
+    self.clean = gc.check(PCB_C26, GBL_ZIP)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\gerber_consistency.py", line 150, in check
+    _, board, _ = native(Path(pcb), "PCB", "FOOTPRINT")
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\contest_pins.py", line 24, in native
+    with path.open(encoding="utf-8-sig") as file:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\B_c26\\pcb\\PCB1.epcb2'
+
+======================================================================
+ERROR: test_recovered_clean_gerber_passes (test_p03_gates.GerberGate.test_recovered_clean_gerber_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 99, in setUp
+    self.clean = gc.check(PCB_C26, GBL_ZIP)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\gerber_consistency.py", line 150, in check
+    _, board, _ = native(Path(pcb), "PCB", "FOOTPRINT")
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\contest_pins.py", line 24, in native
+    with path.open(encoding="utf-8-sig") as file:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\B_c26\\pcb\\PCB1.epcb2'
+
+======================================================================
+ERROR: test_remove_one_via_flash_rejected (test_p03_gates.GerberGate.test_remove_one_via_flash_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 99, in setUp
+    self.clean = gc.check(PCB_C26, GBL_ZIP)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\gerber_consistency.py", line 150, in check
+    _, board, _ = native(Path(pcb), "PCB", "FOOTPRINT")
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\contest_pins.py", line 24, in native
+    with path.open(encoding="utf-8-sig") as file:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\B_c26\\pcb\\PCB1.epcb2'
+
+======================================================================
+ERROR: test_shifted_via_rejected (test_p03_gates.GerberGate.test_shifted_via_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 99, in setUp
+    self.clean = gc.check(PCB_C26, GBL_ZIP)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\gerber_consistency.py", line 150, in check
+    _, board, _ = native(Path(pcb), "PCB", "FOOTPRINT")
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\contest_pins.py", line 24, in native
+    with path.open(encoding="utf-8-sig") as file:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\B_c26\\pcb\\PCB1.epcb2'
+
+======================================================================
+ERROR: test_a_first_pass_for_b_blocked (test_p03_gates.TeardropGate.test_a_first_pass_for_b_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+======================================================================
+ERROR: test_clean_bound_first_pass_adds_five_blue_teardrops (test_p03_gates.TeardropGate.test_clean_bound_first_pass_adds_five_blue_teardrops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+======================================================================
+ERROR: test_failed_envelope_blocked (test_p03_gates.TeardropGate.test_failed_envelope_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+======================================================================
+ERROR: test_missing_drc_blocked (test_p03_gates.TeardropGate.test_missing_drc_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+======================================================================
+ERROR: test_real_drc_error_is_fail (test_p03_gates.TeardropGate.test_real_drc_error_is_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+======================================================================
+ERROR: test_recovered_bound_record_passes_after_fault (test_p03_gates.TeardropGate.test_recovered_bound_record_passes_after_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+======================================================================
+ERROR: test_unbound_record_blocked_no_output (test_p03_gates.TeardropGate.test_unbound_record_blocked_no_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+======================================================================
+ERROR: test_unfinished_ratline_blocked (test_p03_gates.TeardropGate.test_unfinished_ratline_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+======================================================================
+ERROR: test_wrong_cli_version_blocked (test_p03_gates.TeardropGate.test_wrong_cli_version_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tests\test_p03_gates.py", line 152, in setUp
+    bt.bind_first_pass(PCB_PRE, FP_B, PRJ_C26, self.bound, utc="2026-12-22T10:00:00Z")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\BC-standalone-cjgcn2yr\contest\BoardCraft\tools\blue_teardrop_rebuild.py", line 106, in bind_first_pass
+    raw = Path(envelope_path).read_text(encoding="utf-8")
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\Programming\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Temp\\BC-standalone-cjgcn2yr\\runs\\P0-Pulse-R2-BLUE\\20261222-0915-r2\\first_pass_B.json'
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.024s
+
+FAILED (errors=14)

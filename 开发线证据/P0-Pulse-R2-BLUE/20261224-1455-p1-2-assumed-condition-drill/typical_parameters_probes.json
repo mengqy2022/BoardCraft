@@ -1,0 +1,94 @@
+{
+  "schema": "p1-2-typical-parameters-probes-v1",
+  "scope": "tempdir fixtures + read-only real evidence checks",
+  "passed": 17,
+  "total": 17,
+  "verdict": "PASS",
+  "cases": [
+    {
+      "name": "real_clean",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real_placeholder_set_ok",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real_formal_template_untouched",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real_drill_case_rendered_from_assumed_inputs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real_two_levels_case_identical",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real_20_parameters",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "sandbox_clean",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reject_missing_parameter",
+      "status": "PASS",
+      "detail": "parameter_count_not_20_unique,placeholder_set_mismatch_coarse,placeholder_set_mismatch_fine"
+    },
+    {
+      "name": "reject_status_sourced",
+      "status": "PASS",
+      "detail": "status_not_not_sourced_<REQUIRED_A1_MATERIAL_ID>"
+    },
+    {
+      "name": "reject_topology_clue_downgraded",
+      "status": "PASS",
+      "detail": "topology_clue_downgraded"
+    },
+    {
+      "name": "reject_assumed_value_in_formal_template",
+      "status": "PASS",
+      "detail": "placeholder_set_mismatch_coarse"
+    },
+    {
+      "name": "reject_placeholder_in_drill_case",
+      "status": "PASS",
+      "detail": "drill_case_not_rendered_from_assumed_inputs_coarse,placeholder_in_drill_case_coarse,two_levels_case_diverged"
+    },
+    {
+      "name": "reject_case_value_drift_from_assumed_inputs",
+      "status": "PASS",
+      "detail": "drill_case_not_rendered_from_assumed_inputs_coarse,two_levels_case_diverged"
+    },
+    {
+      "name": "reject_case_marker_stripped",
+      "status": "PASS",
+      "detail": "drill_case_not_rendered_from_assumed_inputs_coarse,drill_case_marker_missing_coarse,two_levels_case_diverged"
+    },
+    {
+      "name": "reject_two_levels_diverged",
+      "status": "PASS",
+      "detail": "drill_case_not_rendered_from_assumed_inputs_fine,two_levels_case_diverged"
+    },
+    {
+      "name": "reject_missing_drill_case",
+      "status": "PASS",
+      "detail": "drill_case_missing_coarse"
+    },
+    {
+      "name": "reject_solve_result_written",
+      "status": "PASS",
+      "detail": "solve_result_written"
+    }
+  ]
+}
