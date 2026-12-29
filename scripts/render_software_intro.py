@@ -83,13 +83,15 @@ CHAPTERS = [
     },
     {
         "tag": "07 / 完成情况",
-        "title": "可复现基线，模型中立",
+        "title": "金标准可判，模型中立",
         "narration": "两百九十三项离线单测、十四条 CI 主检查与独立打包解压全部通过。"
                      "Codex 和 WorkBuddy 分别做过 A 到 E 五套工程："
                      "两者都达到原理图与 PCB DRC 零错误、零飞线，"
                      "但铜线段数、过孔数与布局风格明显不同。"
-                     "输入与计时未对齐，不能给模型排名；"
-                     "能得出的结论是，BoardCraft 把不同模型的结果拉回到同一条可核验基线上。",
+                     "段数差异来自两套布线器与倒角后处理，不是性能评分；"
+                     "按引脚网名、层数、过孔与铜长这些金标准判工程成品，Codex 轮在 B、C、E 更紧凑完整，"
+                     "但非盲测且方法不同，不能给模型能力排名。"
+                     "BoardCraft 把不同模型拉回同一条可核验基线上。",
         "scenes": [("term", 'python -B -m unittest discover -s tests -p "test_*.py"', 0.30),
                    ("card", "cross_model", 0.70)],
     },
@@ -232,10 +234,10 @@ def cross_model_card():
         for (value, (_, x)) in zip(row, headers):
             draw_text(d, x, y, value, 22, INK, mono=(x != 44))
     d.rounded_rectangle((36, 535, 1244, 730), radius=14, fill="#123038", outline="#2c6c66", width=2)
-    draw_text(d, 64, 560, "底线一致", 26, MINT, True)
-    draw_text(d, 64, 602, "六套工程：原理图 0 error / PCB DRC 0 / 飞线 0，两轮均达标", 22, INK)
-    draw_text(d, 64, 646, "边界：输入与计时未对齐、非盲测 → 不排名、不比较效率", 22, AMBER)
-    draw_text(d, 64, 688, "结论：不同模型的设计取舍不同；BoardCraft 提供模型中立的可核验基线", 22, INK)
+    draw_text(d, 64, 560, "金标准判读 · 底线与边界", 26, MINT, True)
+    draw_text(d, 64, 602, "底线一致：六套工程原理图 0 error / PCB DRC 0 / 飞线 0", 22, INK)
+    draw_text(d, 64, 646, "工程成品：B/C/E Codex 胜；铜线段数受布线器与倒角影响，不作评分", 22, AMBER)
+    draw_text(d, 64, 688, "模型能力：非盲测、网表与布线器不同 → 不排名；生产 HOLD", 22, INK)
     return img
 
 
