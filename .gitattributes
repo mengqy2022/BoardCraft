@@ -30,6 +30,7 @@ examples/E_STM32G474RET6/evidence/**/*.json -text whitespace=cr-at-eol
 
 # 开发线离线证据归档：与 runs/ 真源逐字节一致，禁止行尾转换。
 evidence/dev/** -text whitespace=cr-at-eol
+开发线证据/** -text whitespace=cr-at-eol
 
 # P0.3 测试夹具与评审页含原始字节 SHA 绑定：Windows core.autocrlf 会把
 # LF 转成 CRLF，导致 test_p03_gates 19 项报 inner_sha_mismatch；禁止转换。
