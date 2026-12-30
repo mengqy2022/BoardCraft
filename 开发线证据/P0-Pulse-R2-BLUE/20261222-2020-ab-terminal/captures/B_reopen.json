@@ -1,2 +1,0 @@
-
-{"ok":true,"value":{"sch_drc":[],"sch_pin_count":140,"pcb_drc":[],"rat":{"total":0},"pcb_pin_count":140,"pins_match":true,"counts":{"lines":199,"vias":48,"pours":2},"gerber":{"saved":"D:/workplace/workplace_Embedded/runs/P0-Pulse-R2-BLUE/20261222-2020-ab-terminal/B-bottom.GBL","size":11517},"ok":true},"logs":[],"durationMs":3248}

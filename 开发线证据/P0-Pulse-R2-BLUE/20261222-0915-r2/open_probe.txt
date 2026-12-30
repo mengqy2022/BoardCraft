@@ -1,4 +1,0 @@
-
-[1222/091324.063:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
-{"ok":false,"error":{"code":"SPAWN_OWNER_FAILED","message":"Failed to spawn the server copy: spawn EPERM (start the client manually and retry, or run \"doctor\" to diagnose)"}}
-SPAWN_OWNER_FAILED: Failed to spawn the server copy: spawn EPERM (start the client manually and retry, or run "doctor" to diagnose)

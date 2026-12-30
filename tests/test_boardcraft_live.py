@@ -265,5 +265,53 @@ class DerivedStages(unittest.TestCase):
         self.assertFalse(detail["live_eda"])
 
 
+class CliDiscovery(unittest.TestCase):
+    def test_explicit_cli_has_highest_priority(self):
+        explicit = Path("/opt/lceda-pro/lceda-pro")
+        got = boardcraft.resolve_cli(explicit=explicit,
+                                     environ={boardcraft.CLI_ENV: "D:/env/lceda-pro.exe"},
+                                     which=lambda name: "/usr/bin/lceda-pro")
+        self.assertEqual(got, explicit)
+
+    def test_env_wins_over_path(self):
+        env_cli = "D:/env/lceda-pro.exe"
+        got = boardcraft.resolve_cli(environ={boardcraft.CLI_ENV: env_cli},
+                                     which=lambda name: "/usr/bin/lceda-pro")
+        self.assertEqual(got, Path(env_cli))
+
+    def test_path_and_common_install_fallback(self):
+        got = boardcraft.resolve_cli(environ={}, which=lambda name: "/usr/bin/lceda-pro"
+                                      if name == "lceda-pro" else None)
+        self.assertEqual(got, Path("/usr/bin/lceda-pro"))
+        got = boardcraft.resolve_cli(environ={}, which=lambda name: None,
+                                     exists=lambda p: p.name == "lceda-pro.exe")
+        self.assertIsNotNone(got)
+        self.assertEqual(got.name, "lceda-pro.exe")
+        self.assertIsNone(boardcraft.resolve_cli(environ={}, which=lambda name: None,
+                                                 exists=lambda p: False))
+
+    def test_run_live_injects_cli_env_for_lazy_driver_import(self):
+        exe = Path("E:/custom/lceda-pro/lceda-pro.exe")
+        seen = {}
+
+        def stage(args):
+            seen["cli"] = __import__("os").environ.get(boardcraft.CLI_ENV)
+            return "pass", {}
+
+        with patch.dict(__import__("os").environ, {}, clear=False), \
+             patch.dict(boardcraft.STAGES, {"lab": stage}):
+            report = boardcraft.run_live(_args(cli=exe, lab=True, no_rules=True))
+        self.assertEqual(seen["cli"], str(exe))
+        self.assertEqual(report["cli"], str(exe))
+
+    def test_doctor_reports_offline_dependencies(self):
+        result = boardcraft.doctor()
+        for key in ("python", "platform", "dependencies", "cli_env", "cli",
+                    "offline_ready", "live_ready"):
+            self.assertIn(key, result)
+        self.assertTrue(result["offline_ready"])
+        self.assertEqual(result["cli_env"], "LCEDA_PRO_CLI")
+
+
 if __name__ == "__main__":
     unittest.main()

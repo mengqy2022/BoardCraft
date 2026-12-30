@@ -1,9 +1,0 @@
-{
-  "utc": "2026-12-22T12:52:23.739347+00:00",
-  "exit_code": 0,
-  "command": "python engineering/tools/check_pcb_rule_gate.py",
-  "cwd": "contest/BoardCraft",
-  "stdout": "PCB rule gate OK: required rule IDs and source-review entry are present in startup and checklist documents; this is not a PCB geometry or DRC check.",
-  "stderr": "",
-  "scope": "document IDs / rule entry / template and evidence flow; not geometry or EDA DRC"
-}

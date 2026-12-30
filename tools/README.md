@@ -4,7 +4,8 @@
 
 | 目标 | 命令 | 前提 / 说明 |
 | --- | --- | --- |
-| 统一入口总览 | `python tools/boardcraft.py --help` | 中文帮助与示例，包含 `check` / `live` |
+| 统一入口总览 | `python tools/boardcraft.py --help` | 中文帮助与示例，包含 `doctor` / `check` / `live` |
+| 环境自检 | `python tools/boardcraft.py doctor` | 离线；检查 Python 依赖与原生 CLI 发现结果 |
 | 规则映射覆盖校验 | `python tools/boardcraft.py check --coverage` | 离线；校验 86 条规则与源文件 SHA 绑定 |
 | 机械规则清单 | `python tools/boardcraft.py check --list --mechanical` | 离线；列出 9 条可机械判定规则 |
 | 实机全链编排 | `python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate` | 需 `lceda-pro` CLI；`--out` 须新目录且在工程外 |
@@ -12,7 +13,7 @@
 | 单板电气评审 | `python tools/electrical.py <工程.eprj3> --out ../新报告` | 加 `--live` 走临时副本；离线复算用 `--check` |
 | 原创 F 工程门禁 | `python tools/project_gate.py examples/F_Pulse_R2 --recompute` | 离线；需 Pillow / Shapely |
 | 故障实验室 | `python tools/pulse_lab.py --check` | 离线；6 场景 18 状态 |
-| 全量单测 | `python -m unittest discover -s tests -p "test_*.py"` | 293 项；需 Pillow / Shapely / SciPy |
+| 全量单测 | `python -m unittest discover -s tests -p "test_*.py"` | 298 项；需 Pillow / Shapely / SciPy |
 
 **代码分层**（文件保持原路径，以契约分层阅读）：
 
@@ -30,6 +31,14 @@
 ## 通用会话驱动层（F1）
 
 `tools/eda_driver.py` 是与具体工程解耦的嘉立创专业版 CLI 会话驱动，只负责会话生命周期和画布级通用原语，不含 Pulse 位号、网络、板框尺寸或 CAM 步骤。
+
+**原生 CLI 跨环境定位**：`python tools/boardcraft.py doctor` 报告离线依赖（Pillow / Shapely / SciPy）与 CLI 解析结果。`live` 按 `--cli` → 环境变量 `LCEDA_PRO_CLI` → `PATH`（`lceda-pro` / `easyeda-pro`）→ 常见安装目录的顺序定位原生 CLI，并在导入 `eda_driver` 前注入 `LCEDA_PRO_CLI`；离线复现与 CI 完全不需要安装 EDA。示例：
+
+```sh
+LCEDA_PRO_CLI="/path/to/lceda-pro" python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate
+```
+
+`tools/eda_cli.py` 的历史默认路径被冻结证据按 SHA 绑定，未改动；上述解析层使同一套工具可在不同机器上运行而不篡改历史证据。
 
 ```python
 from eda_driver import session
@@ -122,10 +131,10 @@ python tools/boardcraft.py live --project <工程.eprj3> --out ../f5-live-out --
 
 - `python tools/electrical.py --check` 复算[五份电气报告](../review/electrical-suite.html)，需要 Shapely 2.x、SciPy 和 Pillow。使用 `python tools/electrical.py 工程目录 --out ../新报告` 检查自己的工程。[单工程实查、并发负载、有效容量与地铜模型说明](../docs/跨工程电气评审.md)。
 
-- `python tools/b_electrical.py --check` 复核 [B R2 电气模型](../examples/B_STM32_R2/ELECTRICAL.md)，`--write` 仅更新派生数据。真实副本检查用 `python tools/live_transfer.py --b-r2 --out ../B-live.json`。
+- `python tools/b_electrical.py --check` 复核 B R2 电气模型（本地归档：../examples/B_STM32_R2/ELECTRICAL.md），`--write` 仅更新派生数据。真实副本检查用 `python tools/live_transfer.py --b-r2 --out ../B-live.json`。
 
 - `python tools/handoff.py ../Boards.zip` 调用专业版 CLI 核对五份工程，通过后写出 ZIP 和同名 JSON。请为两个输出选用新文件名。
-- `python tools/b_revision.py --check` 从原 B、试布及 R2 复算指定焊盘绕行、晶体参考铜与 [B R2 板级证据](../examples/B_STM32_R2/README.md)。
+- `python tools/b_revision.py --check` 从原 B、试布及 R2 复算指定焊盘绕行、晶体参考铜与 B R2 板级证据（本地归档：../examples/B_STM32_R2/README.md）。
 - `python tools/package_pulse.py --native ../Native.zip` 离线生成五工程包。用 `python tools/live_native.py ../Native.zip --out ../live.json` 核对解压文件并实际打开工程。须安装嘉立创专业版 CLI。
 - `python tools/package_pulse.py --transfer ../Review.zip` 生成 A、B 两版与 Pulse 两版的评审包。用 `python tools/transfer.py --check` 离线复核归档。见[验证范围](../docs/跨板验证.md)。
 
@@ -269,7 +278,7 @@ EDA 实读的设计规则（最小线宽 5mil、默认 10mil、DRC 要求间距 
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3" scipy
-python -m unittest discover -s tests -p "test_*.py"   # 293 项
+python -m unittest discover -s tests -p "test_*.py"   # 298 项
 python tools/boardcraft.py check --coverage
 ```
 

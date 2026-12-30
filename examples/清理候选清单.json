@@ -321,5 +321,24 @@
       "verify_sch2.js"
     ],
     "note": "文件名出现在其他脚本代码或文档中，删除可能破坏可复现性"
+  },
+  "execution_20261230": {
+    "note": "追加执行记录，不改写 2026-12-16 原始只读扫描结果。删除前对 A+B 共 250 个候选逐项做全仓文本名称引用与 64 位 SHA 绑定双重核验；并确认 tools/tests/CI 无引用、stage3 脚本无动态文件名构造、证据包清单无收录。",
+    "deleted_tracked_candidates": 244,
+    "deleted_tracked_miora": 1,
+    "deleted_ignored_regenerable": {
+      "zip": "repro_codex/BoardCraft_Contest_A-E.zip（可由 repro_codex/bundle.py 再生成）",
+      "others": "*.miora 会话录屏、__pycache__ 字节码缓存"
+    },
+    "retained_candidates": [
+      "examples/D_0_20mA/evidence/stage3/conn_comp.py",
+      "examples/D_0_20mA/evidence/stage3/diff_parts.py",
+      "examples/D_0_20mA/evidence/stage3/geo_reconstruct.py",
+      "examples/D_0_20mA/evidence/stage3/orig_comps_probe.py",
+      "examples/D_0_20mA/evidence/stage3/orig_wires_probe.py",
+      "examples/D_0_20mA/evidence/stage3/wire_net_todo.json"
+    ],
+    "retained_reason": "前 5 个被 开发线证据/P0-Pulse-R2-BLUE/20261226-2130-c2-d-auth-check/patch_d_bindings.py 点名；wire_net_todo.json 的 SHA 被仓内证据引用",
+    "scope_guard": "开发线证据/ 下的 Elmer 网格与 fort.58、GIF 源帧及所有 SHA 绑定证据均未删除，保持 844 文件字节一致"
   }
 }

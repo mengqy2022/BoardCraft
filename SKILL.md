@@ -5,9 +5,11 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 # BoardCraft 板匠 · 赛事实战版
 
-打开[离线评审页](review/index.html)，默认显示原创 [Pulse R2](examples/F_Pulse_R2/README.md)。用 `python tools/project_gate.py examples/F_Pulse_R2 --recompute` 重算双层几何和阶段证据，省略工程目录可查 [R1 基线](examples/F_Pulse/README.md)。历史工程用 `python tools/judge_demo.py` 复核六套对照记录。新项目先按下文执行各阶段检查，独立保存布局、首次 DRC、泪滴及重开证据。F 的机械和引脚参数只适用于该板。
+调用前先读[能力边界与功能状态](docs/能力边界与功能状态.md)：区分「已实现 / 实验功能 / 计划功能 / 未验证」，不把本 Skill 当作全自动 AI PCB 设计平台或单纯脚本集合。
 
-本目录是独立的 `boardcraft-contest`。通过嘉立创专业版原生 `lceda-pro` CLI 操作图页与执行 DRC。离线工具只读本地证据。无需另装全局 boardcraft、easyeda-api 或 Bridge。
+打开[离线评审页](review/index.html)，默认显示原创 Pulse R2（本地归档：examples/F_Pulse_R2/README.md）。用 `python tools/project_gate.py examples/F_Pulse_R2 --recompute` 重算双层几何和阶段证据，省略工程目录可查 R1 基线（本地归档：examples/F_Pulse/README.md）。历史工程用 `python tools/judge_demo.py` 复核六套对照记录。新项目先按下文执行各阶段检查，独立保存布局、首次 DRC、泪滴及重开证据。F 的机械和引脚参数只适用于该板。
+
+本目录是独立的 `boardcraft-contest`。通过嘉立创专业版原生 `lceda-pro` CLI 操作图页与执行 DRC；`python tools/boardcraft.py doctor` 可先检查依赖与 CLI，实机入口按 `--cli` → `LCEDA_PRO_CLI` → `PATH` → 常见安装目录定位 CLI，不依赖单机写死路径。离线工具只读本地证据。无需另装全局 boardcraft、easyeda-api 或 Bridge。
 
 ## PCB 布局与布线质量评估
 
@@ -25,11 +27,11 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 用户需要实际工程时，提供完整工程目录、`.eprj3` 入口与适用的专业版版本。保留 `sch`、`pcb` 和配置文件。编辑使用独立副本。用 [原生工程导航](review/projects.html) 定位 A、原 B、B R2 和 Pulse R1 / R2。按[复验说明](docs/跨板验证.md)使用 `python tools/handoff.py ../Boards.zip` 在临时目录逐份重开并导出这五份工程。仅离线打包用 `--native`，单独标注未执行本次 CLI。分列原理图警告、错误、PCB DRC、飞线、工程证据缺口和生产状态。
 
-核对 [B R2](examples/B_STM32_R2/README.md) 时运行 `python tools/b_revision.py --check`。先验证供电可达，再检查指定电容焊盘是否有绕行，另核对时钟参考铜和真实回地。只在已确认供电拓扑和器件要求的支路使用这个判据。电源平面或多个供电点须另行建模，几何通过不能替代 PI 和起振验证。
+核对 B R2（本地归档：examples/B_STM32_R2/README.md） 时运行 `python tools/b_revision.py --check`。先验证供电可达，再检查指定电容焊盘是否有绕行，另核对时钟参考铜和真实回地。只在已确认供电拓扑和器件要求的支路使用这个判据。电源平面或多个供电点须另行建模，几何通过不能替代 PI 和起振验证。
 
 工程含无源晶体、线性稳压器或大电流支路时，先从原生器件、引脚、PCB 和准确料号资料选择适用模型。晶振分开检查负载、标称增益、负阻实测和驱动功率。稳压器分别核查压差、散热、有效电容与 ESR。按焊盘、分支和过孔切分铜路，共用段累加电流，回流另验。缺少偏压曲线、实际负载或制造参数时列出假设和待验证项，不用典型值放行。
 
-[B R2 电气复核](examples/B_STM32_R2/ELECTRICAL.md) 使用 `python tools/b_electrical.py --check`。仅限绑定的 B R2 快照与物料。新的专业版副本核验可运行 `python tools/live_transfer.py --b-r2 --out ../B-live.json`。跨项目重新确认模型和工况，不沿用此例的限制值。
+B R2 电气复核（本地归档：examples/B_STM32_R2/ELECTRICAL.md） 使用 `python tools/b_electrical.py --check`。仅限绑定的 B R2 快照与物料。新的专业版副本核验可运行 `python tools/live_transfer.py --b-r2 --out ../B-live.json`。跨项目重新确认模型和工况，不沿用此例的限制值。
 
 迁移到其他板时先核实层数、网络域、引脚意义、真实 Track 分配及单位。使用 `python tools/transfer.py --check` 回放已归档 A/B 数据，另一个兼容快照可用 `--folder` 单独诊断。对未覆盖的结构和缺失的回流证据标明待核。检查器通过仅表明归档结果可重复，不能将故障回放当作工程的本次 DRC 或生产批准。
 

@@ -1,3 +1,0 @@
-
-[1222/092653.950:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
-{"ok":true,"value":{"sch_drc":[],"sch_pin_count":140,"pcb_drc":[],"rat":{"total":0},"pcb_pin_count":140,"pins_match":true,"counts":{"lines":200,"vias":48,"pours":2},"gerber":{"saved":"D:/workplace/workplace_Embedded/runs/P0-Pulse-R2-BLUE/20261222-0915-r2/A-bottom.GBL","size":11452},"ok":true},"logs":[],"durationMs":3252}

@@ -13,19 +13,66 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rule_map
 
+CLI_ENV = "LCEDA_PRO_CLI"
+
 EPILOG = """常用示例：
+  python tools/boardcraft.py doctor
   python tools/boardcraft.py check --coverage
   python tools/boardcraft.py check --list --mechanical
   python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate
   python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out \\
       --rules CERT-SCH-05,CERT-SCH-07 --evaluate --lab
+  python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --cli <lceda-pro 路径>
 """
+
+
+def common_cli_paths(environ=None):
+    """跨平台常见安装位置；仅作为 PATH 与显式配置之后的回退。"""
+    env = os.environ if environ is None else environ
+    roots = [env.get("ProgramFiles"), env.get("ProgramFiles(x86)"),
+             env.get("LOCALAPPDATA"), str(Path.home() / "AppData" / "Local")]
+    bases = []
+    for root in roots:
+        if not root:
+            continue
+        for sub in ("Programs/JLCEDA Pro", "JLCEDA Pro", "lceda-pro"):
+            bases.append(Path(root) / sub)
+    bases += [Path("C:/Program Files/JLCEDA Pro"), Path("E:/Software/lceda-pro")]
+    names = ("lceda-pro.exe", "lceda-pro", "easyeda-pro.exe", "easyeda-pro")
+    return [base / name for base in bases for name in names]
+
+
+def resolve_cli(explicit=None, environ=None, which=None, exists=None):
+    """解析原生 CLI：显式 --cli > 环境变量 > PATH > 常见安装目录。
+
+    tools/eda_cli.py 的默认路径绑定于冻结证据，因此不修改其字节；
+    这里在导入 eda_driver 之前注入 LCEDA_PRO_CLI，使同一套工具可跨机器运行。
+    """
+    env = os.environ if environ is None else environ
+    finder = shutil.which if which is None else which
+    is_file = (lambda p: p.is_file()) if exists is None else exists
+    explicit = Path(explicit) if explicit else None
+    if explicit:
+        return explicit
+    configured = env.get(CLI_ENV)
+    if configured and configured.strip():
+        return Path(configured.strip())
+    for name in ("lceda-pro", "easyeda-pro"):
+        found = finder(name)
+        if found:
+            return Path(found)
+    for candidate in common_cli_paths(env):
+        if is_file(candidate):
+            return candidate
+    return None
 
 
 def _add_check_parser(sub):
@@ -56,6 +103,8 @@ def _add_live_parser(sub):
     group.add_argument("--transfer", action="store_true", help="与 --package 配合，包含 A/B 对照")
     group.add_argument("--native", action="store_true", help="与 --package 配合，包含原生工程")
     p.add_argument("--lab", action="store_true", help="追加 6 场景 18 状态故障实验室复验")
+    p.add_argument("--cli", type=Path, default=None,
+                   help="原生 CLI 路径（默认按 LCEDA_PRO_CLI → PATH → 常见安装目录查找）")
     return p
 
 
@@ -198,6 +247,9 @@ STAGES = {"rules": _stage_rules, "quality": _stage_quality,
 def run_live(args):
     """Execute the selected live stages serially and return one unified report."""
     stages = _live_plan(args)
+    cli = resolve_cli(getattr(args, "cli", None))
+    if cli is not None:
+        os.environ[CLI_ENV] = str(cli)
     results = []
     for name in stages:
         try:
@@ -212,6 +264,7 @@ def run_live(args):
               "utc": datetime.now(timezone.utc).isoformat(),
               "status": "pass" if not failed else "hold",
               "project": str(args.project) if args.project else None,
+              "cli": str(cli) if cli else None,
               "stages": results, "summary": summary, "failed_stages": failed,
               "session_policy": "isolated origin:cli; serialized; origin:user untouched",
               "production_release": False}
@@ -237,13 +290,34 @@ def _print_live_summary(report, target):
     print(line + " | HOLD（仅设计侧检查，非制造放行）")
 
 
+def doctor():
+    """Report offline dependencies and native CLI discovery without starting EDA."""
+    deps = {}
+    for name in ("PIL", "shapely", "scipy"):
+        try:
+            mod = __import__(name)
+            deps[name] = getattr(mod, "__version__", "present")
+        except ImportError:
+            deps[name] = None
+    cli = resolve_cli()
+    return {"python": sys.version.split()[0], "platform": sys.platform,
+            "dependencies": deps, "cli_env": CLI_ENV,
+            "cli": str(cli) if cli else None,
+            "offline_ready": all(deps.values()), "live_ready": bool(cli)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, epilog=EPILOG,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     _add_check_parser(sub)
     _add_live_parser(sub)
+    sub.add_parser("doctor", help="检查离线依赖与原生 CLI 是否就绪")
     args = ap.parse_args(argv)
+    if args.cmd == "doctor":
+        result = doctor()
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["offline_ready"] else 2
     if args.cmd == "live":
         report = run_live(args)
         target = args.report or (args.out / "live.json" if args.out else None)
