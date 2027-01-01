@@ -6,7 +6,7 @@
 
 - **问题定位**：`cad58ab` 与 `16515ab` 推送后远端干净 clone 自检 8/8 PASS，但 `sha256sum -c docs/audit/sha256-manifest-final.txt` 有 318 条失配：清单混入 127 个 `.gitignore` 忽略文件（clone 后缺失），另有 191 个已跟踪文件行尾漂移（Windows `core.autocrlf=true`）。
 - **可执行修复**：`tools/generate_final_manifest.py` 改为以 `git ls-files -z`（`core.quotepath=false`）已跟踪文件为唯一范围；`.gitattributes` 顶部加 `* text=auto eol=lf`（后续 `-text`/`binary` 例外优先，保护原始证据字节）；恢复 90 处工作区行尾漂移（0 实质内容变化）；重生成清单为 **694 文件 / 43.23 MB**，本地 0 失配。
-- **口径同步**：`docs/audit/final-audit-report.md`、`final-cleanup-report.md` 同步 694 文件、749 链接、340 Skill 引用与已推送状态，并给出 `sha256sum -c` 复验命令。
+- **口径同步**：`docs/audit/final-audit-report.md`、`final-cleanup-report.md` 同步 694 文件、748 链接、340 Skill 引用与已推送状态，并给出 `sha256sum -c` 复验命令。
 
 ## 2027-01-01 10:55 · P1-5/6 赛事合规文档与 Phase 12 最终交付物（检查点 `cad58ab` 之后）
 

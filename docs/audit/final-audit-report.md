@@ -17,11 +17,11 @@
 | 隐私审查 | 内层全 102 次提交历史从不含外层私密目录/密钥/私聊内容 | [git-status-report.md](git-status-report.md) |
 | 现行测试口径 | 公开仓 223/298 单测、6/14 主检查、9/9 已执行集成检查、`tools/selfcheck.py` 8/8 PASS；三最小案例 10/1/4 OK | [验收报告](../contest/acceptance-report.md)、[tests/classification.json](../../tests/classification.json) |
 | 模型兼容性 | 宿主级 Case01–03 3/3 PASS；模型级 `NOT_TESTED`（16 字段 Schema） | [模型兼容性报告](../contest/model-compatibility-report.md) |
-| 链接与行尾 | 749 条 Markdown 链接（含外部 raw URL）0 越界 0 断链；`.gitattributes` 顶部 `* text=auto eol=lf` 保证任意平台 clean clone 均为 LF，694 条 SHA256 零失配 | [tools/selfcheck.py](../../tools/selfcheck.py)、[sha256-manifest-final.txt](sha256-manifest-final.txt) |
+| 链接与行尾 | 748 条 Markdown 链接（含外部 raw URL）0 越界 0 断链；`.gitattributes` 顶部 `* text=auto eol=lf` 保证任意平台 clean clone 均为 LF，694 条 SHA256 零失配 | [tools/selfcheck.py](../../tools/selfcheck.py)、[sha256-manifest-final.txt](sha256-manifest-final.txt) |
 
 ## 3. 测试执行结果摘要
 
-- `python -B tools/selfcheck.py` → **8/8 PASS / 0 FAIL / 0 NOT_EXECUTED**（223/223 单测、9/9 已执行集成、749 链接、108 打包/分类路径、340 Skill 路径引用）。
+- `python -B tools/selfcheck.py` → **8/8 PASS / 0 FAIL / 0 NOT_EXECUTED**（223/223 单测、9/9 已执行集成、748 链接、108 打包/分类路径、340 Skill 路径引用）。
 - 三最小案例：`test_route_rules` 10/10、`test_pcb_stage` 1/1、`test_schematic_drc_evidence` 4/4。
 - 统一条件 E2E：`python -B model-compatibility/run_suite.py` → 宿主级 3/3 PASS，模型级 NOT_TESTED。
 - 全部 298/298 与 14/14 为离线静态回放/模型复算，**不是本次在线 EDA DRC**；在线闭环归 `agent_e2e`。

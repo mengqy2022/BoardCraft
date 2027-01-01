@@ -12,7 +12,7 @@
 | 集成检查 | **9/9 已执行 PASS**，8 条归档依赖 `NOT_EXECUTED` | 自检第 3 项 |
 | JSON 格式 | PASS（548 个 JSON；16 字段 E2E Schema 零缺失；136 个历史 CLI 捕获带 stderr 前缀原样保留） | 自检第 4 项 |
 | 配置文件与分类总数 | PASS（13 个必需配置，223+75=298） | 自检第 5 项 |
-| Markdown 链接 | PASS（749 条，含外部 raw URL，0 越界 0 断链） | 自检第 6 项 |
+| Markdown 链接 | PASS（748 条，含外部 raw URL，0 越界 0 断链） | 自检第 6 项 |
 | 文件路径 | PASS（108 条打包清单/分类路径） | 自检第 7 项 |
 | Skill 引用 | PASS（340 条路径引用） | 自检第 8 项 |
 | 三最小案例 | **10/1/4 OK** | `test_route_rules` / `test_pcb_stage` / `test_schematic_drc_evidence` |
