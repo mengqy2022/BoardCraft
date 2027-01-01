@@ -1,3 +1,5 @@
+* text=auto eol=lf
+# Force LF checkout for all text files on every platform; rules below override for byte-sensitive evidence.
 # Native source and recorded hashes are byte-sensitive, including line endings.
 examples/**/repro_codex/** -text whitespace=cr-at-eol
 examples/B_STM32_R2/** -text whitespace=cr-at-eol

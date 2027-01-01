@@ -1,14 +1,14 @@
 # BoardCraft final file list
-# local_head=cad58ab generated=2027-01-01 10:57:48 +0800
-# scope=working tree excluding .git/ and the two manifest files themselves
-# files=821 bytes=48876464 MB=46.61
+# local_head=16515ab generated=2027-01-01 11:14:25 +0800
+# scope=git-tracked files at HEAD, excluding the two manifest files themselves
+# files=694 bytes=45327782 MB=43.23
 # top-level distribution (files / MB):
-#   examples                       504 files    28.96 MB
+#   examples                       377 files    25.58 MB
 #   model-compatibility             32 files     4.29 MB
 #   evidence                        64 files     3.60 MB
 #   review                          29 files     3.52 MB
 #   tests                           38 files     3.43 MB
-#   docs                            50 files     1.70 MB
+#   docs                            50 files     1.69 MB
 #   tools                           50 files     0.52 MB
 #   (root)                           8 files     0.24 MB
 #   assets                           5 files     0.17 MB
@@ -155,8 +155,6 @@ examples/A_Button_LED/repro_codex/BoardCraft_A_Codex/sch/Main/P1.esch2
 examples/A_Button_LED/repro_codex/evidence/before-reopen.json
 examples/A_Button_LED/repro_codex/evidence/diff.json
 examples/A_Button_LED/repro_codex/evidence/first_pass.json
-examples/A_Button_LED/repro_codex/evidence/format0.json
-examples/A_Button_LED/repro_codex/evidence/format1.json
 examples/A_Button_LED/repro_codex/evidence/gate.json
 examples/A_Button_LED/repro_codex/evidence/geometry.json
 examples/A_Button_LED/repro_codex/evidence/gif-check.json
@@ -200,8 +198,6 @@ examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/sch/Main/P1.esch2
 examples/B_STM32_MinSys/repro_codex/evidence/before-reopen.json
 examples/B_STM32_MinSys/repro_codex/evidence/diff.json
 examples/B_STM32_MinSys/repro_codex/evidence/first_pass.json
-examples/B_STM32_MinSys/repro_codex/evidence/format0.json
-examples/B_STM32_MinSys/repro_codex/evidence/format1.json
 examples/B_STM32_MinSys/repro_codex/evidence/gate.json
 examples/B_STM32_MinSys/repro_codex/evidence/geometry.json
 examples/B_STM32_MinSys/repro_codex/evidence/gif-check.json
@@ -257,8 +253,6 @@ examples/C_GD32_4Layer/evidence/当前会话_四层副本回读.json
 examples/C_GD32_4Layer/repro_codex/evidence/before-reopen.json
 examples/C_GD32_4Layer/repro_codex/evidence/diff.json
 examples/C_GD32_4Layer/repro_codex/evidence/first_pass.json
-examples/C_GD32_4Layer/repro_codex/evidence/format0.json
-examples/C_GD32_4Layer/repro_codex/evidence/format1.json
 examples/C_GD32_4Layer/repro_codex/evidence/gate.json
 examples/C_GD32_4Layer/repro_codex/evidence/geometry.json
 examples/C_GD32_4Layer/repro_codex/evidence/gif-check.json
@@ -328,8 +322,6 @@ examples/D_0_20mA/repro_codex/BoardCraft_D_Codex/sch/Main/P1.esch2
 examples/D_0_20mA/repro_codex/evidence/before-reopen.json
 examples/D_0_20mA/repro_codex/evidence/diff.json
 examples/D_0_20mA/repro_codex/evidence/first_pass.json
-examples/D_0_20mA/repro_codex/evidence/format0.json
-examples/D_0_20mA/repro_codex/evidence/format1.json
 examples/D_0_20mA/repro_codex/evidence/gate.json
 examples/D_0_20mA/repro_codex/evidence/geometry.json
 examples/D_0_20mA/repro_codex/evidence/gif-check.json
@@ -358,8 +350,6 @@ examples/D_0_20mA/repro_codex/U6_GND/BoardCraft_D_U6_GND/sch/Main/P1.esch2
 examples/D_0_20mA/repro_codex/U6_GND/evidence/before-reopen.json
 examples/D_0_20mA/repro_codex/U6_GND/evidence/diff.json
 examples/D_0_20mA/repro_codex/U6_GND/evidence/first_pass.json
-examples/D_0_20mA/repro_codex/U6_GND/evidence/format0.json
-examples/D_0_20mA/repro_codex/U6_GND/evidence/format1.json
 examples/D_0_20mA/repro_codex/U6_GND/evidence/gate.json
 examples/D_0_20mA/repro_codex/U6_GND/evidence/geometry.json
 examples/D_0_20mA/repro_codex/U6_GND/evidence/gif-check.json
@@ -391,132 +381,17 @@ examples/E_STM32G474RET6/evidence/stage3/e_lines_after.json
 examples/E_STM32G474RET6/evidence/stage3/e_process_final_verify.json
 examples/E_STM32G474RET6/evidence/stage3/e_verify_after_process.json
 examples/E_STM32G474RET6/evidence/stage3/probe_e_state.json
-examples/E_STM32G474RET6/evidence/tmp/check_new_attr.json
-examples/E_STM32G474RET6/evidence/tmp/cleanup_tftblk.json
-examples/E_STM32G474RET6/evidence/tmp/close2.json
-examples/E_STM32G474RET6/evidence/tmp/close3.json
-examples/E_STM32G474RET6/evidence/tmp/close4.json
-examples/E_STM32G474RET6/evidence/tmp/close5.json
-examples/E_STM32G474RET6/evidence/tmp/close6.json
-examples/E_STM32G474RET6/evidence/tmp/close_tab.json
-examples/E_STM32G474RET6/evidence/tmp/current_state.json
-examples/E_STM32G474RET6/evidence/tmp/dangling_after_del.json
-examples/E_STM32G474RET6/evidence/tmp/dangling_now.json
-examples/E_STM32G474RET6/evidence/tmp/diag_after_split.json
-examples/E_STM32G474RET6/evidence/tmp/diag_attr_detail.json
-examples/E_STM32G474RET6/evidence/tmp/diag_attr_full.json
-examples/E_STM32G474RET6/evidence/tmp/diag_comp_types.json
-examples/E_STM32G474RET6/evidence/tmp/diag_conn.json
-examples/E_STM32G474RET6/evidence/tmp/diag_labels2.json
-examples/E_STM32G474RET6/evidence/tmp/diag_netnames.json
-examples/E_STM32G474RET6/evidence/tmp/diag_now_pcb.json
-examples/E_STM32G474RET6/evidence/tmp/diag_now_sch.json
-examples/E_STM32G474RET6/evidence/tmp/diag_pcb_errors_geom.json
-examples/E_STM32G474RET6/evidence/tmp/diag_pcb_state.json
-examples/E_STM32G474RET6/evidence/tmp/diag_pcb_state2.json
-examples/E_STM32G474RET6/evidence/tmp/drc_after_persist.json
-examples/E_STM32G474RET6/evidence/tmp/drc_after_slot_gnd_detail.json
-examples/E_STM32G474RET6/evidence/tmp/drc_raw_grid.json
-examples/E_STM32G474RET6/evidence/tmp/drc_rules_now.json
-examples/E_STM32G474RET6/evidence/tmp/dump_all_for_netfix.json
 examples/E_STM32G474RET6/evidence/tmp/dump_device.json
-examples/E_STM32G474RET6/evidence/tmp/experiment_remove_netlabel.json
-examples/E_STM32G474RET6/evidence/tmp/fix_dangling_all.json
-examples/E_STM32G474RET6/evidence/tmp/fix_grid_labels.json
-examples/E_STM32G474RET6/evidence/tmp/fix_grid_labels2.json
-examples/E_STM32G474RET6/evidence/tmp/fix_grid_labels_new.json
-examples/E_STM32G474RET6/evidence/tmp/floatpin_detail.json
 examples/E_STM32G474RET6/evidence/tmp/lcsc_result.json
 examples/E_STM32G474RET6/evidence/tmp/netfix_args.json
-examples/E_STM32G474RET6/evidence/tmp/netfix_batch1.json
-examples/E_STM32G474RET6/evidence/tmp/netfix_batch2.json
-examples/E_STM32G474RET6/evidence/tmp/netfix_batch3.json
-examples/E_STM32G474RET6/evidence/tmp/netfix_batch4.json
-examples/E_STM32G474RET6/evidence/tmp/netfix_batch4b.json
-examples/E_STM32G474RET6/evidence/tmp/netfix_rerun_b1.json
-examples/E_STM32G474RET6/evidence/tmp/netfix_rerun_b2.json
-examples/E_STM32G474RET6/evidence/tmp/netfix_rerun_b3.json
-examples/E_STM32G474RET6/evidence/tmp/normalize_stubs_modify.json
-examples/E_STM32G474RET6/evidence/tmp/pad_geom_probe.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_after_final_import.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_after_slot_test.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_after_slotmask.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_auto_regular.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_clean_baseline.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_clear_ids.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_clear_tracks.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_coords.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_drc_detail.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_drc_detail2.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_final_baseline.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_fine_details.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_hole_null_test.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_import_changes.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_keepout_drc_breakdown.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_keepout_reroute.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_keepout_test.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_keepouts_ready.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_layout_probe.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_manual_clear.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_manual_left.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_manual_route.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_netlist_raw.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_npth_test.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_preview.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_progress.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_reimport_netlist.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_remaining.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_remaining2.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_reroute.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_reroute2.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_reroute3.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_reroute_fine.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_reroute_restore.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_reroute_slotmask.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_restored.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_revert_slot_test.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_rot_drc_detail.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_rot_usb_test.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_rule_adjust.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_shrink_pad.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_slot_gnd.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_slot_parents.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_slot_test1.json
-examples/E_STM32G474RET6/evidence/tmp/pcb_state_after_timeout.json
 examples/E_STM32G474RET6/evidence/tmp/pilot_nets.json
 examples/E_STM32G474RET6/evidence/tmp/pins_result.json
 examples/E_STM32G474RET6/evidence/tmp/pins_result2.json
-examples/E_STM32G474RET6/evidence/tmp/port_pins.json
-examples/E_STM32G474RET6/evidence/tmp/probe_after_b1.json
-examples/E_STM32G474RET6/evidence/tmp/probe_grid_prim.json
-examples/E_STM32G474RET6/evidence/tmp/probe_grid_prim2.json
-examples/E_STM32G474RET6/evidence/tmp/probe_label_diff.json
-examples/E_STM32G474RET6/evidence/tmp/probe_wire_nets_v2.json
-examples/E_STM32G474RET6/evidence/tmp/rebuild_stubs_5grid.json
-examples/E_STM32G474RET6/evidence/tmp/rebuild_stubs_grid.json
-examples/E_STM32G474RET6/evidence/tmp/rebuild_stubs_pin.json
-examples/E_STM32G474RET6/evidence/tmp/reopen_check.json
-examples/E_STM32G474RET6/evidence/tmp/reopen_tab.json
-examples/E_STM32G474RET6/evidence/tmp/restore_tftblk.json
 examples/E_STM32G474RET6/evidence/tmp/rules.json
 examples/E_STM32G474RET6/evidence/tmp/sch2_netlist_fixed.json
 examples/E_STM32G474RET6/evidence/tmp/sch2_netlist_raw.json
-examples/E_STM32G474RET6/evidence/tmp/sch_netlist_pins.json
-examples/E_STM32G474RET6/evidence/tmp/sch_netlist_raw.json
-examples/E_STM32G474RET6/evidence/tmp/sch_netlist_shape.json
-examples/E_STM32G474RET6/evidence/tmp/sch_netlist_summary.json
 examples/E_STM32G474RET6/evidence/tmp/sch_setnetlist_args.json
 examples/E_STM32G474RET6/evidence/tmp/search_screw.json
-examples/E_STM32G474RET6/evidence/tmp/test_dangling_label.json
-examples/E_STM32G474RET6/evidence/tmp/test_delete_wire_label_pin.json
-examples/E_STM32G474RET6/evidence/tmp/test_grid10.json
-examples/E_STM32G474RET6/evidence/tmp/test_label_inside.json
-examples/E_STM32G474RET6/evidence/tmp/test_label_on_pin.json
-examples/E_STM32G474RET6/evidence/tmp/test_netport.json
-examples/E_STM32G474RET6/evidence/tmp/test_noconnect.json
-examples/E_STM32G474RET6/evidence/tmp/test_port_reopen.json
-examples/E_STM32G474RET6/evidence/tmp/test_split_pin.json
-examples/E_STM32G474RET6/evidence/tmp/test_wire_grid.json
 examples/E_STM32G474RET6/evidence/verification-1216.json
 examples/E_STM32G474RET6/evidence/原理图网表_修复后.json
 examples/E_STM32G474RET6/evidence/原理图网表_最终.json
@@ -535,8 +410,6 @@ examples/E_STM32G474RET6/repro_codex/evidence/before-reopen.json
 examples/E_STM32G474RET6/repro_codex/evidence/bom.json
 examples/E_STM32G474RET6/repro_codex/evidence/diff.json
 examples/E_STM32G474RET6/repro_codex/evidence/first_pass.json
-examples/E_STM32G474RET6/repro_codex/evidence/format0.json
-examples/E_STM32G474RET6/repro_codex/evidence/format1.json
 examples/E_STM32G474RET6/repro_codex/evidence/gate.json
 examples/E_STM32G474RET6/repro_codex/evidence/geometry.json
 examples/E_STM32G474RET6/repro_codex/evidence/gif-check.json

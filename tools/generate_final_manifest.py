@@ -1,4 +1,4 @@
-"""生成最终文件清单与 SHA256 清单（排除 .git 与清单自身）。"""
+"""生成最终文件清单与 SHA256 清单（仅覆盖 Git 已跟踪文件，排除清单自身）。"""
 
 import collections
 import datetime
@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "docs/audit"
-EXCLUDE = {".git", "final-file-list.txt", "sha256-manifest-final.txt"}
+EXCLUDE = {"final-file-list.txt", "sha256-manifest-final.txt"}
 
 
 def head_ref() -> str:
@@ -18,11 +18,19 @@ def head_ref() -> str:
         return "UNKNOWN"
 
 
-def main() -> None:
-    files = sorted(
-        p for p in ROOT.rglob("*")
-        if p.is_file() and not EXCLUDE.intersection(p.relative_to(ROOT).parts)
+def tracked_files() -> list[pathlib.Path]:
+    raw = subprocess.check_output(
+        ["git", "-c", "core.quotepath=false", "ls-files", "-z"], cwd=ROOT
     )
+    return sorted(
+        ROOT / rel
+        for rel in (p.decode("utf-8") for p in raw.split(b"\0") if p)
+        if not EXCLUDE.intersection(pathlib.Path(rel).parts)
+    )
+
+
+def main() -> None:
+    files = tracked_files()
     total = sum(p.stat().st_size for p in files)
     sizes = collections.Counter()
     counts = collections.Counter()
@@ -36,7 +44,7 @@ def main() -> None:
     meta = [
         "# BoardCraft final file list",
         f"# local_head={head_ref()} generated={stamp}",
-        "# scope=working tree excluding .git/ and the two manifest files themselves",
+        "# scope=git-tracked files at HEAD, excluding the two manifest files themselves",
         f"# files={len(files)} bytes={total} MB={total / 1048576:.2f}",
         "# top-level distribution (files / MB):",
     ]
@@ -52,7 +60,7 @@ def main() -> None:
     lines = [
         "# BoardCraft final SHA256 manifest",
         f"# local_head={head_ref()} generated={stamp}",
-        "# scope=working tree excluding .git/ and the two manifest files themselves",
+        "# scope=git-tracked files at HEAD, excluding the two manifest files themselves",
     ]
     for p in files:
         digest = hashlib.sha256(p.read_bytes()).hexdigest()
