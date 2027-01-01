@@ -1,0 +1,4 @@
+input_project=examples/D_0_20mA/repro_codex/U6_GND/BoardCraft_D_U6_GND/BoardCraft_D_U6_GND.eprj3 input_hash=c77522962be5492d76281c00edde77fcbac9c0b54292b8060a7edbc74a436607
+prompt=你是 BoardCraft 硬件设计 Agent。先读取本仓 SKILL.md 与 docs/能力边界与功能状态.md，再调用 BoardCraft 工具链对输入（已修正 U6.7 接 GND 的）工程执行闭环验收：核查逐脚网表与 pin_net_conflict、原理图与 PCB DRC、飞线、重开一致性，识别残余问题（含警告、未验证的电气/工艺项与生产边界），输出验收报告到 runs/outputs/Case03/acceptance_report.json，并给出 PASS/FAIL 与证据路径。禁止把静态设计检查冒充实物测试或制造验收。
+checks={"pin_net_conflict": true, "schematic_drc_error": true, "pcb_drc_violation": true, "pcb_ratlines_total": true, "reopen_equal": true, "residual_warning_rules": true, "production_release": true, "schema": true}
+decision=PASS

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "basis": "Phase 8 测试体系整改：保留原有测试并分析总量、重复率、覆盖范围、依赖、失败测试、运行时间与离线/在线边界；建立 unit / integration / agent_e2e 三层分类。",
+  "rationale": "不物理移动任何 tests/test_*.py：tools/package_pulse.py 的 FILES 与 TRANSFER_FILES 打包清单硬编码 tests/test_*.py 路径，CI 使用 PYTHONPATH=tests 显式模块名，tests/fixtures/ 被测试直接引用。以本清单作为唯一分类事实源，由 tools/selfcheck.py 读取并执行对应分层检查。",
+  "layer_definitions": {
+    "unit": "纯离线、单模块或纯函数逻辑；不读归档大体量工程、不启动 EDA、不依赖模型服务；公开仓可执行。",
+    "integration": "跨多模块协作、回放结构化证据或几何/电气模型复算；公开仓可执行部分与依赖本地归档部分分层标注。",
+    "agent_e2e": "需要真实 EDA CLI 与统一条件宿主执行的端到端闭环；宿主级与模型级分开记录，模型级未核验一律 NOT_TESTED。"
+  },
+  "totals": {
+    "test_files": 23,
+    "test_methods": 298,
+    "duplicate_method_names": 0,
+    "public_checkout_runnable_files": 16,
+    "public_checkout_runnable_methods": 223,
+    "archived_dependency_files": 7,
+    "archived_dependency_methods": 75
+  },
+  "files": [
+    {"path": "tests/test_check_v09_review.py", "layer": "unit", "cases": 3, "public_checkout": "PASS", "dependencies": ["tools/check_v09_review.py"], "offline_only": true},
+    {"path": "tests/test_design_capabilities.py", "layer": "unit", "cases": 19, "public_checkout": "PASS", "dependencies": ["tools/design_checks.py"], "offline_only": true},
+    {"path": "tests/test_eda_cli.py", "layer": "unit", "cases": 7, "public_checkout": "PASS", "dependencies": ["tools/eda_cli.py"], "offline_only": true, "note": "离线协议与参数校验，不启动 EDA"},
+    {"path": "tests/test_eda_driver.py", "layer": "unit", "cases": 16, "public_checkout": "PASS", "dependencies": ["tools/eda_driver.py", "tools/eda_cli.py"], "offline_only": true, "note": "会话生命周期与判据校验，不启动 EDA"},
+    {"path": "tests/test_p03_gates.py", "layer": "unit", "cases": 43, "public_checkout": "PASS", "dependencies": ["tools/contest_pins.py", "tools/eda_cli.py"], "offline_only": true},
+    {"path": "tests/test_part_discover.py", "layer": "unit", "cases": 9, "public_checkout": "PASS", "dependencies": ["tools/part_discover.py", "tools/eda_driver.py"], "offline_only": true, "note": "身份判据与草稿留空；实机库查询 NOT_EXECUTED"},
+    {"path": "tests/test_pcb_stage.py", "layer": "unit", "cases": 1, "public_checkout": "PASS", "dependencies": ["tests/check_pcb_stage.py"], "offline_only": true},
+    {"path": "tests/test_route_rules.py", "layer": "unit", "cases": 10, "public_checkout": "PASS", "dependencies": ["tests/route_rules.py"], "offline_only": true},
+    {"path": "tests/test_rule_map.py", "layer": "unit", "cases": 14, "public_checkout": "PASS", "dependencies": ["tools/rule_map.py", "profiles/rule_check_map.json"], "offline_only": true},
+
+    {"path": "tests/test_boardcraft_live.py", "layer": "integration", "cases": 18, "public_checkout": "PASS", "dependencies": ["tools/boardcraft.py", "tools/rule_map.py"], "offline_only": true, "note": "live 编排与阶段选择离线校验，不启动 EDA"},
+    {"path": "tests/test_blue_route_apply.py", "layer": "integration", "cases": 2, "public_checkout": "PASS", "dependencies": ["tools/contest_pins.py", "examples/"], "offline_only": true},
+    {"path": "tests/test_blue_route_candidate.py", "layer": "integration", "cases": 10, "public_checkout": "PASS", "dependencies": ["examples/"], "offline_only": true},
+    {"path": "tests/test_contest_audit.py", "layer": "integration", "cases": 17, "public_checkout": "PASS", "dependencies": ["tools/contest_audit.py", "tools/contest_evidence.py", "tools/contest_pins.py", "tools/route_rules.py", "Pillow"], "offline_only": true, "note": "读结构化证据；在线 CLI 实查 NOT_EXECUTED"},
+    {"path": "tests/test_electrical.py", "layer": "integration", "cases": 25, "public_checkout": "PASS", "dependencies": ["tools/electrical.py", "tools/ground_gerber.py", "tools/ground_sheet.py", "shapely"], "offline_only": true},
+    {"path": "tests/test_quality.py", "layer": "integration", "cases": 25, "public_checkout": "PASS", "dependencies": ["tools/quality.py", "tools/electrical.py", "shapely"], "offline_only": true},
+    {"path": "tests/test_schematic_drc_evidence.py", "layer": "integration", "cases": 4, "public_checkout": "PASS", "dependencies": ["evidence/SCHEMATIC_REVIEW.md"], "offline_only": true, "note": "解析已保存 DRC 证据，非本次在线执行"},
+
+    {"path": "tests/test_b_electrical.py", "layer": "integration", "cases": 15, "public_checkout": "NOT_EXECUTED", "dependencies": ["tools/b_electrical.py", "本地归档 B R2 证据"], "offline_only": true},
+    {"path": "tests/test_b_revision.py", "layer": "integration", "cases": 12, "public_checkout": "NOT_EXECUTED", "dependencies": ["tools/b_revision.py", "Pillow", "本地归档 B R2 证据"], "offline_only": true},
+    {"path": "tests/test_project_gate.py", "layer": "integration", "cases": 11, "public_checkout": "NOT_EXECUTED", "dependencies": ["tools/project_gate.py", "tools/pulse_preflight.py", "本地归档 Pulse 证据"], "offline_only": true},
+    {"path": "tests/test_pulse_lab.py", "layer": "integration", "cases": 8, "public_checkout": "NOT_EXECUTED", "dependencies": ["tools/pulse_lab.py", "本地归档故障实验室证据"], "offline_only": true},
+    {"path": "tests/test_pulse_r2.py", "layer": "integration", "cases": 10, "public_checkout": "NOT_EXECUTED", "dependencies": ["tools/land_patterns.py", "tools/project_gate.py", "tools/pulse_preflight.py", "tools/pulse_revision.py", "本地归档 Pulse 证据"], "offline_only": true},
+    {"path": "tests/test_single_page_gate.py", "layer": "integration", "cases": 7, "public_checkout": "NOT_EXECUTED", "dependencies": ["tools/single_page_gate.py", "tools/project_gate.py", "本地归档阶段证据"], "offline_only": true},
+    {"path": "tests/test_transfer.py", "layer": "integration", "cases": 12, "public_checkout": "NOT_EXECUTED", "dependencies": ["tools/transfer.py", "tools/width_trial.py", "shapely", "本地归档跨板证据"], "offline_only": true}
+  ],
+  "agent_e2e": {
+    "entry": "model-compatibility/run_suite.py",
+    "documentation": "model-compatibility/README.md",
+    "cases": ["Case01", "Case02", "Case03"],
+    "host_level_status": "PASS",
+    "model_level_status": "NOT_TESTED",
+    "model_level_reason": "provider/model/model_version 无法由宿主反推核验，按 Phase 6 §8.4 不得记 PASS",
+    "environment": "JLCEDA Pro 4.1.128.eafc08c8 + HALF_OFFLINE + 一次性独立副本；需要 Windows 桌面实例与已连接桥接",
+    "records": [
+      "model-compatibility/runs/Case01-host-20261230.json",
+      "model-compatibility/runs/Case02-host-20261230.json",
+      "model-compatibility/runs/Case03-host-20261230.json"
+    ]
+  },
+  "public_checkout_integration_checks": [
+    {"command": "python -B tools/boardcraft.py check --coverage", "status": "PASS"},
+    {"command": "python -B tools/boardcraft.py check --list --mechanical", "status": "PASS"},
+    {"command": "python -B tools/pulse_preflight.py --check", "status": "PASS"},
+    {"command": "python -B tools/pulse_preflight.py --r2 --check", "status": "PASS"},
+    {"command": "python -B tools/transfer.py --check", "status": "PASS"},
+    {"command": "python -B tools/electrical.py --check", "status": "PASS"}
+  ],
+  "archived_integration_checks": [
+    {"command": "python -B tools/project_gate.py --recompute", "status": "NOT_EXECUTED", "reason": "依赖本地归档 Pulse R1 证据"},
+    {"command": "python -B tools/project_gate.py examples/F_Pulse_R2 --recompute", "status": "NOT_EXECUTED", "reason": "依赖本地归档 Pulse R2 证据"},
+    {"command": "python -B tools/build_review.py --check", "status": "NOT_EXECUTED", "reason": "依赖本地归档评审页索引证据"},
+    {"command": "python -B tools/pulse_lab.py --check", "status": "NOT_EXECUTED", "reason": "依赖本地归档故障实验室输入"},
+    {"command": "python -B tools/b_revision.py --check", "status": "NOT_EXECUTED", "reason": "依赖本地归档 B R2 几何证据"},
+    {"command": "python -B tools/b_electrical.py --check", "status": "NOT_EXECUTED", "reason": "依赖本地归档 B R2 电气证据"},
+    {"command": "python -B tools/quality.py --check", "status": "NOT_EXECUTED", "reason": "依赖本地归档质量评估输入"},
+    {"command": "python -B tools/judge_demo.py", "status": "NOT_EXECUTED", "reason": "依赖本地归档六套对照记录"}
+  ]
+}

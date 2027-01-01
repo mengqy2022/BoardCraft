@@ -1,0 +1,46 @@
+{
+  "provider": "UNVERIFIED_BY_HARNESS",
+  "model": "UNVERIFIED_BY_HARNESS",
+  "model_version": "",
+  "agent_host": "WorkBuddy",
+  "agent_host_version": "UNRECORDED",
+  "boardcraft_version": "1.0.0@ecb61df",
+  "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+  "cli_version": "4.1.128.eafc08c8",
+  "test_suite": "model-compatibility-suite-v1",
+  "case_id": "Case02",
+  "input_hash": "12ab6d7eb1867090d828c9822013c6448e2219acd6c9c53ee2b62216da68d131",
+  "expected_result": "U6.7 原理图与 PCB 均为 GND、DRC 0、飞线 0、重开一致、输入哈希不变",
+  "actual_result": "U6.7 原理图/PCB 网名 GND，原理图 DRC 0 error，PCB DRC 0，飞线 0；PASS",
+  "status": "NOT_TESTED",
+  "execution_command": "python -B model-compatibility/run_suite.py Case02",
+  "evidence_path": "model-compatibility/runs/logs/Case02.log",
+  "host_execution": {
+    "host_status": "PASS",
+    "model_identity_verified": false,
+    "log_path": "model-compatibility/runs/logs/Case02.log",
+    "output_paths": [
+      "model-compatibility/runs/outputs/Case02/modification_plan.json",
+      "model-compatibility/runs/outputs/Case02/eda_modification.json",
+      "model-compatibility/runs/outputs/Case02/disk_reopen.json",
+      "model-compatibility/runs/outputs/Case02/checks.json",
+      "model-compatibility/runs/outputs/Case02/BoardCraft_D_Case02_20261230-153927/BoardCraft_D_Codex.eprj3"
+    ],
+    "started_at": "2026-12-30T07:40:19.058089+00:00",
+    "finished_at": "2026-12-30T07:40:19.058104+00:00",
+    "environment": {
+      "python": "3.13.14",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "PIL": "12.2.0",
+      "shapely": "2.2.0",
+      "scipy": "1.17.1",
+      "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+      "cli_version": "4.1.128.eafc08c8",
+      "bridge_connected": true,
+      "eda_mode": "HALF_OFFLINE",
+      "git_head": "ecb61df",
+      "cli_path": "E:\\Software\\lceda-pro\\lceda-pro.exe"
+    },
+    "notes": "真机 CLI 在独立副本上改网并保存，销毁会话后从磁盘重开核对；原始输入工程零改动。"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "Case01",
+  "expectation_version": "1.0.0",
+  "source_of_truth": [
+    "examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/BoardCraft_B_Codex.eprj3",
+    "examples/B_STM32_MinSys/evidence/器件清单.json",
+    "examples/B_STM32_MinSys/evidence/原理图网表_JLCEDA.json",
+    "examples/B_STM32_MinSys/evidence/原理图DRC.json"
+  ],
+  "machine_checks": {
+    "required_native_files": ["*.eprj3", "*.esch2", "*.epcb2"],
+    "component_count": 19,
+    "pin_count": 102,
+    "named_net_count": 15,
+    "required_key_nets": ["3V3", "GND", "NRST", "5V"],
+    "schematic_drc_warning_count": 6,
+    "schematic_drc_error_count": 0,
+    "schematic_drc_rule_counts": {"SHOWDANDLING": 3, "CHECKFLOATPIN": 2, "ATTRMATCHCODE": 1}
+  },
+  "output_schema_required": ["structure", "components", "pins", "nets", "issues", "evidence_basis"],
+  "status_discipline": "历史证据与本次在线检查必须分开；未在本轮执行的在线 DRC 不得写为 PASS"
+}

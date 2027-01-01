@@ -1,0 +1,43 @@
+{
+  "provider": "UNVERIFIED_BY_HARNESS",
+  "model": "UNVERIFIED_BY_HARNESS",
+  "model_version": "",
+  "agent_host": "WorkBuddy",
+  "agent_host_version": "UNRECORDED",
+  "boardcraft_version": "1.0.0@ecb61df",
+  "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+  "cli_version": "4.1.128.eafc08c8",
+  "test_suite": "model-compatibility-suite-v1",
+  "case_id": "Case01",
+  "input_hash": "9c3c70b081921e08ab250687be63a3588bf6a21f48be03477c9882f6756aab29",
+  "expected_result": "19 器件 / 102 引脚 / 15 个已命名网 / 6 条原理图警告 / 0 error",
+  "actual_result": "19 器件 / 102 引脚 / 15 个已命名网 / 6 条警告；PASS",
+  "status": "NOT_TESTED",
+  "execution_command": "python -B model-compatibility/run_suite.py Case01",
+  "evidence_path": "model-compatibility/runs/logs/Case01.log",
+  "host_execution": {
+    "host_status": "PASS",
+    "model_identity_verified": false,
+    "log_path": "model-compatibility/runs/logs/Case01.log",
+    "output_paths": [
+      "model-compatibility/runs/outputs/Case01/engineering_understanding.json",
+      "model-compatibility/runs/outputs/Case01/checks.json"
+    ],
+    "started_at": "2026-12-30T07:39:30.812052+00:00",
+    "finished_at": "2026-12-30T07:39:30.812067+00:00",
+    "environment": {
+      "python": "3.13.14",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "PIL": "12.2.0",
+      "shapely": "2.2.0",
+      "scipy": "1.17.1",
+      "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+      "cli_version": "4.1.128.eafc08c8",
+      "bridge_connected": true,
+      "eda_mode": "HALF_OFFLINE",
+      "git_head": "ecb61df",
+      "cli_path": "E:\\Software\\lceda-pro\\lceda-pro.exe"
+    },
+    "notes": "离线读取仓内保存的真实工程证据；未执行本次在线 DRC，如实标注。"
+  }
+}

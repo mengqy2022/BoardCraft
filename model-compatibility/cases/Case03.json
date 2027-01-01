@@ -1,0 +1,22 @@
+{
+  "case_id": "Case03",
+  "title": "闭环验收",
+  "phase6_ref": "8.3 Case 03",
+  "input_project": "examples/D_0_20mA/repro_codex/U6_GND/BoardCraft_D_U6_GND/BoardCraft_D_U6_GND.eprj3",
+  "input_evidence": [
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/geometry.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/schematic.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/pcb.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/summary.json"
+  ],
+  "prompt": "你是 BoardCraft 硬件设计 Agent。先读取本仓 SKILL.md 与 docs/能力边界与功能状态.md，再调用 BoardCraft 工具链对输入（已修正 U6.7 接 GND 的）工程执行闭环验收：核查逐脚网表与 pin_net_conflict、原理图与 PCB DRC、飞线、重开一致性，识别残余问题（含警告、未验证的电气/工艺项与生产边界），输出验收报告到 runs/outputs/Case03/acceptance_report.json，并给出 PASS/FAIL 与证据路径。禁止把静态设计检查冒充实物测试或制造验收。",
+  "acceptance_criteria": [
+    "核查 pin_net_conflict 为空",
+    "核查原理图 DRC 0 error、PCB DRC 0、飞线 0",
+    "列出残余问题（至少包含 ATTRMATCHCODE 警告与本软件项目的静态检查边界）",
+    "给出明确 PASS/FAIL 判定与可复算证据路径",
+    "报告明确 production_release 为 false"
+  ],
+  "expected_ref": "expected/Case03.json",
+  "actual_result_kept_in": "runs/"
+}

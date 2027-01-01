@@ -1,0 +1,11 @@
+input_project=examples/D_0_20mA/repro_codex/BoardCraft_D_Codex/BoardCraft_D_Codex.eprj3 input_hash_before=12ab6d7eb1867090d828c9822013c6448e2219acd6c9c53ee2b62216da68d131
+prompt=你是 BoardCraft 硬件设计 Agent。先读取本仓 SKILL.md 与 docs/能力边界与功能状态.md，再调用 BoardCraft 与嘉立创 EDA 专业版 CLI 工具链：在输入工程中定位已知缺陷 U6.7（VSS/VSSA）错接 +3V3，说明缺陷的电气后果，制定最小必要修改计划，在独立副本上调用 EDA 工具实际修改并保存工程，最后从磁盘重开核对 pin_net_conflict 清零、原理图/PCB DRC 与飞线结果。不得修改原始工程，不得把仓内已有修正版工程直接复制为本次输出，不得编造在线 DRC。输出修改计划与执行记录到 runs/outputs/Case02/。
+defect={"pin": "U6.7", "pin_name": "VSS/VSSA", "wrong_net": "+3V3", "target_net": "GND"}
+isolated_copy=D:/workplace/workplace_Embedded/contest/BoardCraft/model-compatibility/runs/outputs/Case02/BoardCraft_D_Case02_20261230-153927/BoardCraft_D_Codex.eprj3
+open_session=c1fc6322-4598-49aa-b969-fec1045e83fa attempt=1
+eda_modification={"ok": true, "before": {"wire_net": "+3V3", "label_value": "+3V3", "wire_id": "c32a408a4b818452", "label_id": "5116412d5fe84a00", "pin_x": 80, "pin_y": 410}, "sch_u6_7_net": "GND", "sch_drc_errors": 0, "sch_drc_warn_rules": ["ATTRMATCHCODE"], "modified": {"pad_id": "5a605ceabafa64b5e110", "deleted_wrong_track_id": "8314a91f14c0e56b", "added_gnd_track_id": "fd2dd1d37ba06b91"}, "rat_before": 0, "drc_mid_count": 1, "pcb_drc_count": 0, "rat_after": 0}
+close={"sessionId": "c1fc6322-4598-49aa-b969-fec1045e83fa", "status": "closed", "headless": true}
+disk_reopen={"ok": true, "sch_u6_7_net": "GND", "pcb_u6_7_net": "GND", "sch_drc_errors": 0, "sch_drc_warn_rules": ["ATTRMATCHCODE"], "pcb_drc_count": 0, "rat_total": 0}
+close={"sessionId": "506cfcb7-4ed4-40fe-8ea2-e4ea8ef8a591", "status": "closed", "headless": true}
+checks={"defect_identified": true, "modification_plan_present": true, "eda_tool_invoked": true, "modified_project_saved": true, "reopened_from_disk": true, "pin_net_conflict_after": true, "schematic_drc_error_after": true, "pcb_drc_violation_after": true, "ratlines_after": true, "input_project_unchanged": true}
+input_hash_after=12ab6d7eb1867090d828c9822013c6448e2219acd6c9c53ee2b62216da68d131 host_status=PASS

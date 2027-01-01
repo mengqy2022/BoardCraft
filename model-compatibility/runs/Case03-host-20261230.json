@@ -1,0 +1,43 @@
+{
+  "provider": "UNVERIFIED_BY_HARNESS",
+  "model": "UNVERIFIED_BY_HARNESS",
+  "model_version": "",
+  "agent_host": "WorkBuddy",
+  "agent_host_version": "UNRECORDED",
+  "boardcraft_version": "1.0.0@ecb61df",
+  "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+  "cli_version": "4.1.128.eafc08c8",
+  "test_suite": "model-compatibility-suite-v1",
+  "case_id": "Case03",
+  "input_hash": "c77522962be5492d76281c00edde77fcbac9c0b54292b8060a7edbc74a436607",
+  "expected_result": "pin_net_conflict 空 / DRC 0 / 飞线 0 / 重开一致 / 列出残余问题 / production_release=false",
+  "actual_result": "冲突空、原理图 0 error（1 warn ATTRMATCHCODE）、PCB DRC 0、飞线 0、重开一致、残余问题 3 项；PASS",
+  "status": "NOT_TESTED",
+  "execution_command": "python -B model-compatibility/run_suite.py Case03",
+  "evidence_path": "model-compatibility/runs/logs/Case03.log",
+  "host_execution": {
+    "host_status": "PASS",
+    "model_identity_verified": false,
+    "log_path": "model-compatibility/runs/logs/Case03.log",
+    "output_paths": [
+      "model-compatibility/runs/outputs/Case03/acceptance_report.json",
+      "model-compatibility/runs/outputs/Case03/checks.json"
+    ],
+    "started_at": "2026-12-30T07:40:19.115641+00:00",
+    "finished_at": "2026-12-30T07:40:19.115656+00:00",
+    "environment": {
+      "python": "3.13.14",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "PIL": "12.2.0",
+      "shapely": "2.2.0",
+      "scipy": "1.17.1",
+      "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+      "cli_version": "4.1.128.eafc08c8",
+      "bridge_connected": true,
+      "eda_mode": "HALF_OFFLINE",
+      "git_head": "ecb61df",
+      "cli_path": "E:\\Software\\lceda-pro\\lceda-pro.exe"
+    },
+    "notes": "按 Phase 6 §8.3 输出闭环验收报告；静态设计检查与制造/实物验证严格分离。"
+  }
+}

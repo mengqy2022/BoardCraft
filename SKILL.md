@@ -5,9 +5,9 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 # BoardCraft 板匠 · 赛事实战版
 
-调用前先读[能力边界与功能状态](docs/能力边界与功能状态.md)：区分「已实现 / 实验功能 / 计划功能 / 未验证」，不把本 Skill 当作全自动 AI PCB 设计平台或单纯脚本集合。
+调用前先读[能力边界与功能状态](docs/能力边界与功能状态.md)：区分「已实现 / 实验功能 / 计划功能 / 未验证」，不把本 Skill 当作全自动 AI PCB 设计平台或单纯脚本集合。模型兼容性口径见[兼容性矩阵](model-compatibility/reports/compatibility-matrix.md)：模型级 `NOT_TESTED`（底层模型身份未核验），宿主级统一条件 E2E 三案例 PASS，不以宿主轮次推测模型能力。
 
-打开[离线评审页](review/index.html)，默认显示原创 Pulse R2（本地归档：examples/F_Pulse_R2/README.md）。用 `python tools/project_gate.py examples/F_Pulse_R2 --recompute` 重算双层几何和阶段证据，省略工程目录可查 R1 基线（本地归档：examples/F_Pulse/README.md）。历史工程用 `python tools/judge_demo.py` 复核六套对照记录。新项目先按下文执行各阶段检查，独立保存布局、首次 DRC、泪滴及重开证据。F 的机械和引脚参数只适用于该板。
+打开[离线评审页](review/index.html)，默认显示原创 Pulse R2（[案例 README](examples/F_Pulse_R2/README.md)）。用 `python tools/project_gate.py examples/F_Pulse_R2 --recompute` 重算双层几何和阶段证据，省略工程目录可查 R1 基线（本地归档：examples/F_Pulse/README.md）。历史工程用 `python tools/judge_demo.py` 复核六套对照记录。这两条命令在公开仓因归档证据移出返回退出码 1，须恢复本地归档后执行，公开仓记 `NOT_EXECUTED`。新项目先按下文执行各阶段检查，独立保存布局、首次 DRC、泪滴及重开证据。F 的机械和引脚参数只适用于该板。
 
 本目录是独立的 `boardcraft-contest`。通过嘉立创专业版原生 `lceda-pro` CLI 操作图页与执行 DRC；`python tools/boardcraft.py doctor` 可先检查依赖与 CLI，实机入口按 `--cli` → `LCEDA_PRO_CLI` → `PATH` → 常见安装目录定位 CLI，不依赖单机写死路径。离线工具只读本地证据。无需另装全局 boardcraft、easyeda-api 或 Bridge。
 
@@ -49,6 +49,35 @@ B R2 电气复核（本地归档：examples/B_STM32_R2/ELECTRICAL.md） 使用 `
 
 **作品身份**：参赛项目 BoardCraft，以 STM32F103C8T6 实战工程与"纯 CLI 裸画 vs 规则驱动"对比实证为主体的增量作品；规则库与自带测试作为作者自有前期底座 boardcraft v3.0.2 的归因依赖（CC BY-SA 4.0），来源见 `provenance.json`，不宣称为本作品新开发内容。**项目立项日 2026-12-11**（= 报名立项提交日 = 仓库创建日），官方赛事窗口 2026-12-03 至 2027-02-12，立项日在窗口内，满足规则 02-1「赛事期间新立项」；即使按内容最早产生日期 2026-12-08 认定，同样在窗口内。继承内容的原始产生日期如实保留，不改写为立项日。**报名状态为主办方审核中，本项目自 2026-12-11 起开发中。**
 
+## 依赖与多宿主安装
+
+**运行依赖**：Python 3.10+；离线必需 `Pillow`、`shapely>=2,<3`、`scipy`（几何与直流地铜复算）；实机另需嘉立创 EDA 专业版原生 `lceda-pro` CLI（或国际版 `easyeda-pro`），按 `--cli` → `LCEDA_PRO_CLI` → `PATH` → 常见安装目录定位；浏览器录制复核另需 `websockets` 与 Chrome/ffmpeg（可选，不影响离线检查）。无需另装全局 `boardcraft`、`easyeda-api` 或 Bridge。
+
+```sh
+python -m pip install Pillow "shapely>=2,<3" scipy
+python tools/boardcraft.py doctor
+```
+
+**安装**：本仓库根目录即 Skill 目录 `boardcraft-contest`，将根目录复制到宿主技能目录并保留 `SKILL.md` 与 `provenance.json`：
+
+| 宿主 | 用户级目录 | 项目级目录 |
+|---|---|---|
+| WorkBuddy | `~/.workbuddy/skills/boardcraft-contest` | `<workspace>/.workbuddy/skills/boardcraft-contest` |
+| Codex | `~/.codex/skills/boardcraft-contest` | `<project>/.codex/skills/boardcraft-contest` |
+| Claude Code | `~/.claude/skills/boardcraft-contest` | `<project>/.claude/skills/boardcraft-contest` |
+
+以宿主实际技能加载路径为准；目标已存在同名 skill 时先停下询问，不静默覆盖。模型级接入按 [model-compatibility/README.md](model-compatibility/README.md) 复制 `provider-template.json` 并填写可核验的模型标识；未核验一律保留 `NOT_TESTED`。
+
+**公开仓可执行性双口径**（以公开仓实测为准，归档恢复后跑全量）：
+
+| 范围 | 命令 / 检查 | 公开仓状态 |
+|---|---|---|
+| 依赖与环境 | `python tools/boardcraft.py doctor`；`tools/boardcraft.py check --coverage`；`check --list --mechanical` | PASS（rc=0） |
+| 223/298 单测与 6/14 主检查 | CI 显式 16 模块单测 + `electrical.py --check`、`transfer.py --check`、`pulse_preflight.py --check`、`pulse_preflight.py --r2 --check` | PASS（223/298、6/14） |
+| 统一条件 E2E | `python -B tests/agent_e2e/run_agent_e2e.py`（薄入口 → `model-compatibility/run_suite.py`） | 宿主级 3/3 PASS；模型级 `NOT_TESTED` |
+| 修改后 8 项自检 | `python -B tools/selfcheck.py`（`--quick` 仅静态 6 项） | 8/8 PASS；三层分类见 `tests/classification.json` |
+| 需本地归档恢复 | `tools/quality.py --check`、`tools/pulse_lab.py --check`、`tools/b_revision.py --check`、`tools/b_electrical.py --check`、`tools/build_review.py --check`、`tools/judge_demo.py`、`tools/project_gate.py examples/F_Pulse_R2 --recompute`、其余 7 个测试模块与 8 条集成检查 | `NOT_EXECUTED`（公开仓 rc=1，不放宽检查器、不伪造 PASS）；归档恢复后为 298/298 + 14/14 基线 |
+
 ## 开始与声明
 
 每个相关任务开始（含用户要求继续设计时），先读取本入口、当前 `provenance.json` 与本任务适用参考，在首次进度消息写明"正在使用 boardcraft-contest v<实际版本>；本次适用：<规则/阶段>"。同一任务后续进度无需重复整段；简短问答可在回答开头一句说明。文件缺失或未实际读取时如实说明，不宣称已加载。
@@ -64,7 +93,7 @@ B R2 电气复核（本地归档：examples/B_STM32_R2/ELECTRICAL.md） 使用 `
 3. **路由规则**：按 `references/task-routing-lite.md` 从当前工程快照分类任务，生成规则清单。判据：未知项单列，不用网名或频率单值判定高速/RF/FPC；规则清单可逐条追溯。
 4. **CLI 驱动执行**：用 `references/eda-cli-driving.md` 的画布级 API 放置元件、连线、跑 DRC。判据：先 `openDocument` + `activateDocument` 打开目标图页再写入；端点与网名标签落在 EDA 网格（实测 5 源单位，别用 447.5 这类半格坐标）；**每根 WIRE 组写入后必须回读其 `Name` 属性并确认恰好 1 个**（CERT-SCH-07），不可用「同名重复多次」当作无害。
 5. **DRC 门禁**：运行 `sch_Drc.check(strict)`，按 `references/evidence-loop.md` 分类 error / fatal / 短路 / warn。判据：0 error、0 fatal、0 短路、**0 ONENETNAME**；每条 warn 有分类说明，未压到零的如实记录，不用"零错误"代替电气正确性。考证复现实战追加：按 `references/cert-exam-rules.md` 的 CERT-SCH-05 追求 0 warning，按 CERT-PCB-08 跑 `pcb_Drc.check(true,false,true)` + 飞线 0，按 CERT-WORKFLOW-02 录制含布局/布线过程帧的分步 GIF 并在录制后还原成品复核。原理图网名变更后，PCB 必须用 `pcb_Document.importChanges(undefined,true)` 重导并回读网表/铺铜网络（`pcb_Net.setNetlist` 返回 true 不代表已应用）。
-6. **证据归档** 保存原生文件、CLI 导出、阶段快照、实际规则和核验结果。离线测试运行 `python -m unittest discover -s tests -p "test_*.py"`。未执行的工程检查逐项保留。
+6. **证据归档** 保存原生文件、CLI 导出、阶段快照、实际规则和核验结果。离线测试按公开仓口径运行 223 项（`PYTHONPATH=tests python -B -m unittest test_blue_route_apply test_blue_route_candidate test_boardcraft_live test_check_v09_review test_contest_audit test_design_capabilities test_eda_cli test_eda_driver test_electrical test_p03_gates test_part_discover test_pcb_stage test_quality test_route_rules test_rule_map test_schematic_drc_evidence`）；恢复本地归档后才运行全量 `python -m unittest discover -s tests -p "test_*.py"`（298 项）。未执行的工程检查逐项保留。
 
 ## 按阶段执行的检查
 
@@ -84,7 +113,7 @@ B R2 电气复核（本地归档：examples/B_STM32_R2/ELECTRICAL.md） 使用 `
 - **嘉立创EDA 实时自动化**：读 `references/eda-cli-driving.md`，接口查当前已安装 CLI 文档；API 名不靠记忆，用 `doc api` 现查签名。
 - **原理图排版与分区**：读底座归因文档 `references/schematic-style.md`（SCH-01～27、SCH-28～34）。
 - **网名唯一性（每次连线后必查）**：读 `references/cert-exam-rules.md` 的 CERT-SCH-07，跑 `tools/check_sch_netname_uniqueness.js` 回读每根导线的网名属性数量并压到 1；重复网名会让 PCB 网表/铺铜网络错乱。
-- **考证复现实战（例子 E 起）**：读增量规则 `references/cert-exam-rules.md`（CERT-SCH/PCB/WORKFLOW），并按 `examples/E_STM32G474RET6/规则对照报告.md` 核对考试规则与 BoardCraft 规则差异；冲突时采用 CERT 更严口径并在验收记录写明。
+- **考证复现实战（例子 E 起）**：读增量规则 `references/cert-exam-rules.md`（CERT-SCH/PCB/WORKFLOW），并按 `examples/E_STM32G474RET6/规则对照报告.md`（本地归档，不在公开仓）核对考试规则与 BoardCraft 规则差异；冲突时采用 CERT 更严口径并在验收记录写明。
 - **电源、GND、去耦**：读底座归因文档 `references/power-ground.md`。
 - **核验与交付**：读 `references/evidence-loop.md`；DRC 结果、电气审查、未验证项分开记录。
 - **来源与范围** 参赛版规则目录在 `profiles/catalog.json`。上游方法与参赛增量的归属见 `provenance.json`。
@@ -105,4 +134,4 @@ B R2 电气复核（本地归档：examples/B_STM32_R2/ELECTRICAL.md） 使用 `
 
 ## 交付与证据
 
-返回变更摘要、核验结果、未验证项与证据路径。见 `evidence/`、`tests/`、`赛事开发时间线.md` 和 `参赛标的与合规声明.md`。大网表与源文件留本地比较，历史通过结论只对应历史修订。
+返回变更摘要、核验结果、未验证项与证据路径。见 `evidence/`、`tests/`、[赛事开发时间线](docs/赛事/赛事开发时间线.md) 和 [参赛标的与合规声明](docs/赛事/参赛标的与合规声明.md)。大网表与源文件留本地比较，历史通过结论只对应历史修订。

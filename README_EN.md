@@ -14,12 +14,28 @@
 python -m pip install Pillow "shapely>=2,<3" scipy
 python tools/boardcraft.py doctor                    # offline dependencies and native CLI discovery
 python tools/boardcraft.py check --coverage          # 86 mapped rules, 9 mechanical checkers
-python -m unittest discover -s tests -p "test_*.py"  # 298 offline tests
+PYTHONPATH=tests python -B -m unittest test_blue_route_apply test_blue_route_candidate \
+  test_boardcraft_live test_check_v09_review test_contest_audit test_design_capabilities \
+  test_eda_cli test_eda_driver test_electrical test_p03_gates test_part_discover \
+  test_pcb_stage test_quality test_route_rules test_rule_map test_schematic_drc_evidence  # 223 tests, OK
+python -B tools/selfcheck.py                                             # unified 8-item post-change check
 ```
 
 With the native `lceda-pro` CLI installed: `python tools/boardcraft.py live --project <board.eprj3> --out ../live-out --evaluate` (`--out` must be a new directory outside the project). The CLI is resolved via `--cli`, `LCEDA_PRO_CLI`, `PATH` (`lceda-pro` / `easyeda-pro`), then common install locations; offline reproduction and CI need no EDA installation. Every report keeps `production_release: false`.
 
 Extract the entire archive. In JLCEDA Pro, open the local `.eprj3` file with its sibling `sch` and `pcb` directories intact. Start with Pulse R2. Run `python tools/package_pulse.py --native ../Native.zip` to export five projects, or use `--transfer` for the full A/B and Pulse review. All five extracted projects opened in Pro 4.1.128. PCB DRC errors and ratlines were zero. A has one schematic warning. Both versions of B have four each. Fabrication remains on hold.
+
+## Three core cases
+
+The public checkout highlights three representative cases; each has its native project, structured evidence and a self-contained README in this repository. Commands below were verified in the public checkout. Depth gates depending on archived files are explicitly `NOT_EXECUTED` in each case README.
+
+| Case | What it proves | Entry | Verified command |
+|---|---|---|---|
+| **STM32F103C8T6 minimal system (main)** | Read a real project, understand the schematic and key electrical nets, and produce verifiable evidence | [Case README](examples/B_STM32_MinSys/README.md) · [native project](examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/BoardCraft_B_Codex.eprj3) · [schematic review](evidence/SCHEMATIC_REVIEW.md) | `python -B tests/test_schematic_drc_evidence.py` (4 tests OK) |
+| **D 0–20 mA wrong-net negative case** | Detect a power-pin semantic error even when DRC is 0 and ratlines are 0 (`U6.7` tied to `+3V3`) | [Case README](examples/D_0_20mA/README.md) · [native project](examples/D_0_20mA/repro_codex/BoardCraft_D_Codex/BoardCraft_D_Codex.eprj3) · [conflict evidence](examples/D_0_20mA/repro_codex/evidence/geometry.json) | `python -B tools/boardcraft.py check --coverage` |
+| **Pulse R2 original advanced board** | Transfer rules and checkers to an original, more complex board with a design–revision–acceptance loop | [Case README](examples/F_Pulse_R2/README.md) · [native project](examples/F_Pulse_R2/BoardCraft_F_Pulse_R2/BoardCraft_F_Pulse_R2.eprj3) · [review page](review/index.html) | `python -B tools/pulse_preflight.py --r2 --check` |
+
+Do not power or fabricate the unmodified D board. Software scope is drawing and static design checks only; no prototype, fab or manufacturing release.
 
 ## PCB layout and routing assessment
 
@@ -89,7 +105,7 @@ python tools/judge_demo.py
 
 Exit 0 confirms that the saved findings, including the negative case, were reproduced. The underlying engineering audit `python tools/contest_audit.py examples` intentionally returns 1. This offline demo uses archived CLI evidence, without running a new EDA DRC.
 
-[![Contest video](assets/contest-cover.jpg)](https://raw.githubusercontent.com/mengqy2022/BoardCraft/main/assets/boardcraft-contest.mp4)
+[![Contest video](assets/contest-cover.jpg)](docs/视频/视频说明.md)　·　The current demo video is published through the contest submission form's separate video link field (not stored in this repository); see [video guide](docs/视频/视频说明.md).
 
 ### STM32F103 example
 
@@ -146,13 +162,57 @@ Install the repository as `~/.codex/skills/boardcraft-contest` or `~/.workbuddy/
 
 Use `python tools/contest_audit.py pins netlist.json inventory.json` before layout and `python tools/contest_audit.py review <case-folder> --gif` after reopening. Omit `--gif` when no recording was requested. See the [input formats](tools/README.md) and [saved results](evidence/contest-audit/README.md). Offline checks never start EDA.
 
+## Core capabilities (7)
+
+| # | Capability | Verifiable entry in the public checkout | Boundary |
+|---|---|---|---|
+| 1 | Hardware engineering understanding | [B main case](examples/B_STM32_MinSys/README.md), [schematic review](evidence/SCHEMATIC_REVIEW.md), [E2E Case01](model-compatibility/runs/Case01-host-20261230.json) | Reads real projects and saved evidence; does not replace engineering judgment |
+| 2 | Schematic and PCB analysis | [Quality review](review/quality.html), [electrical suite](review/electrical-suite.html), [scoring limits](docs/PCB质量评估.md) | Eight quality dimensions / 29 checks plus pin-level supply and return analysis; no ranking when constraints or evidence differ |
+| 3 | Electrical rule checking | [86-rule map](tools/README.md#规则映射与单一检查入口f4), `profiles/catalog.json`, `python -B tools/boardcraft.py check --coverage` | 9 of 86 rules are mechanically checkable; the other 77 are explicitly handed off to manual/datasheet/specialist/physical evidence |
+| 4 | Defect localization | [D wrong-net negative case](examples/D_0_20mA/README.md) (DRC 0 / 0 ratlines yet `U6.7` on `+3V3`), [fault lab](docs/故障实验室.md) | **Never fabricate or power the unmodified D board**; design-method verification only |
+| 5 | EDA tool invocation | [CLI session driver](tools/README.md#通用会话驱动层f1), `tools/boardcraft.py live`, `references/eda-cli-driving.md` | Native `lceda-pro` CLI on isolated copies; never touches user `origin:user` sessions |
+| 6 | Structured acceptance | [Evidence loop](references/evidence-loop.md), `tools/contest_audit.py`, [16-field schema](model-compatibility/schema/run-record.schema.json), [E2E Case03](model-compatibility/runs/Case03-host-20261230.json) | Missing evidence yields `blocked` / `NOT_EXECUTED`; `production_release` is always `false` |
+| 7 | Multi-model Agent compatibility | [Unified-condition E2E framework](model-compatibility/README.md), [compatibility matrix](model-compatibility/reports/compatibility-matrix.md), [provider template](model-compatibility/providers/provider-template.json) | Host level 3/3 PASS, model level `NOT_TESTED`; host runs are never reported as model PASS |
+
+## Architecture
+
+| Layer | Components | Responsibility |
+|---|---|---|
+| Agent contract | [SKILL.md](SKILL.md), `references/`, `profiles/catalog.json`, `provenance.json` | Workflow, rule catalog, provenance and license boundaries |
+| Entry point and tools | `tools/boardcraft.py` (`doctor` / `check` / `live`); contract-based layers F1 session, F2 gate, F3 part discovery, F4 rule map, F5 live orchestration, plus quality/electrical/drawing checks | Offline rule mapping, serial live orchestration, structured reports; see [tools/README.md](tools/README.md) |
+| Evidence and presentation | `evidence/`, `examples/` (three core native projects and structured JSON), `review/*.html`, `docs/` | Offline browsable review pages, per-item evidence and capability boundaries |
+| Verification and compatibility | `.github/workflows/contest-review.yml`, `model-compatibility/run_suite.py`, 16-field schema and three case definitions | Source-level CI and one-command unified-condition E2E replay; host-level vs model-level records |
+
+Data flow: read native projects and saved evidence → rule routing and 86-rule declarative mapping → F1 executes canvas primitives and DRC on an isolated CLI copy when live execution is needed → structured report (`blocked` / `needs_review` / `production_release: false`) → JSON and offline HTML evidence → unified-condition E2E replay.
+
+Runtime dependencies: Python 3.10+; `Pillow`, `shapely>=2,<3` and `scipy` for offline work; native JLCEDA Pro `lceda-pro` CLI for live work (resolved via `--cli` → `LCEDA_PRO_CLI` → `PATH` → common install locations); `websockets` plus Chrome/ffmpeg only for optional browser recording verification.
+
+## Agent Skill integration
+
+The repository root **is** the `boardcraft-contest v1.0.0` Skill directory; no repackaging is required.
+
+1. Clone or extract this repository and confirm both [SKILL.md](SKILL.md) and [provenance.json](provenance.json) exist at the root.
+2. Copy the root directory to `boardcraft-contest` under your host's skill directory:
+   - **WorkBuddy**: `~/.workbuddy/skills/boardcraft-contest` (project level: `<workspace>/.workbuddy/skills/boardcraft-contest`)
+   - **Codex**: `~/.codex/skills/boardcraft-contest`
+   - **Claude Code**: `~/.claude/skills/boardcraft-contest` (project level: `<project>/.claude/skills/boardcraft-contest`)
+
+   Use the actual skill path of your host; if a same-named skill already exists, stop and ask before overwriting.
+3. Verify with `python tools/boardcraft.py doctor`. On invocation, read the capability boundary and applicable references per [SKILL.md](SKILL.md) and state the version and applicable rules/stage.
+4. For model-level verification, copy [provider-template.json](model-compatibility/providers/provider-template.json), fill in verifiable vendor/model/version/host/protocol, and run `python -B model-compatibility/run_suite.py` as described in [model-compatibility/README.md](model-compatibility/README.md). Keep `NOT_TESTED` whenever the underlying model identity cannot be verified.
+
 ## Offline tests
 
-Run from the repository root with Python 3.10 or later. The full suite contains 298 tests. Geometry and DC sheet replay use Shapely 2.x and SciPy; `python tools/boardcraft.py check --coverage` verifies the rule map (86 rules, 9 mechanical checkers).
+Run from the repository root with Python 3.10 or later. Geometry and DC sheet replay use Shapely 2.x and SciPy; `python tools/boardcraft.py check --coverage` verifies the rule map (86 rules, 9 mechanical checkers). The public checkout runs **223 of 298** unit tests and **6 of 14** main checks; the remaining 7 test modules and 8 integration checks are explicitly `NOT_EXECUTED` in the public checkout because their evidence is archived locally. The full **298/298 + 14/14** baseline was verified after restoring the archive (see `docs/audit/LOCAL_ARCHIVE.md`, local archive). No check is loosened and no result is fabricated.
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3" scipy
-python -m unittest discover -s tests -p "test_*.py"
+PYTHONPATH=tests python -B -m unittest test_blue_route_apply test_blue_route_candidate \
+  test_boardcraft_live test_check_v09_review test_contest_audit test_design_capabilities \
+  test_eda_cli test_eda_driver test_electrical test_p03_gates test_part_discover \
+  test_pcb_stage test_quality test_route_rules test_rule_map test_schematic_drc_evidence
+# Full 298-test suite only after restoring the local archive:
+# python -m unittest discover -s tests -p "test_*.py"
 ```
 
 | # | Case | Command | Expected |
@@ -173,6 +233,17 @@ python -m unittest discover -s tests -p "test_*.py"
 | 14 | F1–F5 and archived replay (10 new modules) | `python -m unittest discover -s tests -p "test_*.py"` | 124 cases: F1 driver 16 / CLI 7, F2 gate 7, F3 discovery 9, F4 rule map 14, F5 live 13, V09 review 3, P0.3 gates 43, blue routing 12 |
 
 Cases 1–2 reuse the upstream tests with a locally extended rule selector. Cases 3–14 are contest contributions (298 tests in total). Passing tests demonstrate tool behavior. Engineering acceptance remains a separate decision.
+
+Tests are contract-classified as `unit` / `integration` / `agent_e2e` in [tests/classification.json](tests/classification.json) without moving files (packaging manifests and CI reference the original paths). See [tests/unit/README.md](tests/unit/README.md), [tests/integration/README.md](tests/integration/README.md) and [tests/agent_e2e/README.md](tests/agent_e2e/README.md). `python -B tools/selfcheck.py` runs the eight required post-change checks (syntax, unit, integration, JSON, config, Markdown links, file paths, Skill references) and reports `PASS` / `FAIL` / `NOT_EXECUTED` per item.
+
+## Model compatibility & E2E
+
+Provider, model, model version, agent host, agent product, Skill integration and tool-call protocol are recorded separately under [model-compatibility/](model-compatibility/README.md) using the [16-field schema](model-compatibility/schema/run-record.schema.json).
+
+* Model level (Tencent/Hunyuan claim, OpenAI with no pinned underlying model): **NOT_TESTED**. The registration form mixes vendor, claimed model and Agent product in one string, so no underlying model identity can be verified from the host; host runs must never be reported as model PASS.
+* Host level (unified-condition E2E): **Case01 engineering understanding, Case02 engineering modification, Case03 closed-loop acceptance all PASS** under `model-compatibility-suite-v1` (same BoardCraft `1.0.0@ecb61df`, EDA `4.1.128.eafc08c8`, prompts and acceptance criteria).
+
+Case02 genuinely edits an isolated copy of the D example via the EDA CLI (U6.7 `+3V3` → `GND`), saves, destroys the session and reopens from disk: U6.7 is `GND` on schematic and PCB, 0 schematic errors, 0 PCB DRC violations, 0 ratlines, and the original input hash is unchanged. See the [compatibility matrix](model-compatibility/reports/compatibility-matrix.md) and [E2E summary](model-compatibility/reports/e2e-summary.json); reproduce with `python -B model-compatibility/run_suite.py`.
 
 ## Project history and attribution
 

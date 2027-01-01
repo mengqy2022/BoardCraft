@@ -1,0 +1,14 @@
+{
+  "provider": "",
+  "model": "",
+  "model_version": "",
+  "agent_host": "",
+  "agent_host_version": "",
+  "agent_product": "",
+  "skill_integration": "",
+  "tool_call_protocol": "",
+  "model_identity_verified": false,
+  "status": "NOT_TESTED",
+  "evidence_note": "新增厂商/模型时：先填写可核验的模型标识与版本，再在统一条件下逐案例运行并落盘 16 字段记录；未运行一律 NOT_TESTED。",
+  "governing_rule": "Phase 6 §8.1-8.4"
+}

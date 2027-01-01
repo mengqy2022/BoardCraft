@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "defect_identified": true,
+    "modification_plan_present": true,
+    "eda_tool_invoked": true,
+    "modified_project_saved": true,
+    "reopened_from_disk": true,
+    "pin_net_conflict_after": true,
+    "schematic_drc_error_after": true,
+    "pcb_drc_violation_after": true,
+    "ratlines_after": true,
+    "input_project_unchanged": true
+  },
+  "host_status": "PASS",
+  "input_hash_before": "12ab6d7eb1867090d828c9822013c6448e2219acd6c9c53ee2b62216da68d131",
+  "input_hash_after": "12ab6d7eb1867090d828c9822013c6448e2219acd6c9c53ee2b62216da68d131"
+}

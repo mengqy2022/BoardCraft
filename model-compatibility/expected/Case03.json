@@ -1,0 +1,22 @@
+{
+  "case_id": "Case03",
+  "expectation_version": "1.0.0",
+  "source_of_truth": [
+    "examples/D_0_20mA/repro_codex/U6_GND/BoardCraft_D_U6_GND/BoardCraft_D_U6_GND.eprj3",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/geometry.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/schematic.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/pcb.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/summary.json"
+  ],
+  "machine_checks": {
+    "pin_net_conflict": [],
+    "schematic_drc_error": 0,
+    "pcb_drc_violation": 0,
+    "pcb_ratlines_total": 0,
+    "reopen_equal": true,
+    "residual_warning_rules": ["ATTRMATCHCODE"],
+    "production_release": false
+  },
+  "output_schema_required": ["checks", "residual_issues", "verification_boundary", "decision", "evidence_paths"],
+  "status_discipline": "静态设计检查通过不等于制造/实物验收；残余问题与未验证项必须列出"
+}

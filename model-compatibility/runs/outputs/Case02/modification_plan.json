@@ -1,0 +1,14 @@
+{
+  "defect": {
+    "pin": "U6.7",
+    "pin_name": "VSS/VSSA",
+    "wrong_net": "+3V3",
+    "target_net": "GND"
+  },
+  "modification_plan": [
+    "在独立副本上通过 EDA API 将 U6.7 原理图导线与网络标签由 +3V3 改为 GND",
+    "删除 PCB 上从 U6.6 连至 U6.7 的 +3V3 错接铜线",
+    "将 PCB U6.7 焊盘网络改为 GND，重铺铜并按飞线补一条 GND 连线",
+    "保存后销毁会话、从磁盘重开核对 U6.7 网名、原理图/PCB DRC 与飞线"
+  ]
+}

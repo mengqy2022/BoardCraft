@@ -2,6 +2,35 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2026-12-30 16:40 · P1-4 测试三层分类与 8 项统一自检（未提交未推送）
+
+- **测试分析**（Phase 8 要求）：23 个 `test_*.py` 共 298 项用例，重复方法名 0，公开仓可执行 16 文件 / 223 项，依赖本地归档 7 文件 / 75 项；运行时间 223 项约 58s、6 条主检查 + 3 最小案例约 14s。离线/在线边界：全部 298 项与 14 条主检查只做静态回放或模型复算，在线 EDA 归 `agent_e2e`。
+- **三层分类（不移动文件）**：`tests/classification.json` 为唯一事实源，逐文件记 `layer` / `cases` / `public_checkout` / `dependencies`；建立 `tests/unit/`、`tests/integration/`、`tests/agent_e2e/` 三层 README 与 `tests/agent_e2e/run_agent_e2e.py` 薄入口（指向 `model-compatibility/run_suite.py`，不复制实现）。不移动原文件的原因：`tools/package_pulse.py` 的 `FILES`/`TRANSFER_FILES` 打包清单硬编码 `tests/test_*.py`，CI 用 `PYTHONPATH=tests` 显式模块名。
+- **统一自检 `tools/selfcheck.py`**：一次跑完 Phase 8 的 8 项检查（Python 语法、单元测试、集成测试、JSON 格式、配置文件、Markdown 链接含外部 raw URL、文件路径含打包清单、Skill 引用），逐项输出 `PASS` / `FAIL` / `NOT_EXECUTED`，`--quick` 仅静态 6 项、`--full` 归档恢复后跑 298 + 14、`--json` 落盘结构化报告。
+- **诚实口径**：136 个历史 CLI 原始输出 JSON 带 Electron `NODE_OPTIONS` stderr 前缀（或尾随单行错误文本），自检识别后原样保留并在摘要中明示，验证剥离前缀后首个 JSON 对象合法；真实坏 JSON、多对象拼接仍报 `FAIL`。8 条归档依赖集成检查保持 `NOT_EXECUTED`。
+- **验证**：`python -B tools/selfcheck.py` → **8/8 PASS / 0 FAIL / 0 NOT_EXECUTED**（223/223 单测、9/9 已执行集成检查、503 链接、108 打包/分类路径、322 Skill 路径引用）；归一化 `model-compatibility/` 下 12 个新增文本文件的行尾为 LF，全部改动/新增文本文件 CRLF=0。中英 README、SKILL.md、`tools/README.md` 已同步自检入口与三层分类。
+
+## 2026-12-30 16:30 · P1-1 / P1-2 文档口径与 Skill 接入完善（未提交未推送）
+
+- **P1-1**：`README.md` 新增「6. 核心能力（7 条）」「7. 技术架构」「8. Agent Skill 接入方式」三节，原 6/7/8 顺延为 9/10/11；能力清单逐条给出公开仓可核验落点与边界（第 7 条明确模型级 NOT_TESTED），架构给出四层组件、数据流与运行依赖，接入节给出 WorkBuddy / Codex / Claude Code 复制目录步骤与同名 skill 不覆盖规则。`README_EN.md` 同步三节与公开仓 223/298 + 6/14 双口径。
+- **P1-2**：`SKILL.md` 新增「依赖与多宿主安装」节（依赖清单、`pip install`、三类宿主安装表、公开仓可执行性双口径表）；核心工作流第 6 步改为 223 项公开仓命令 + 归档恢复后 298 项全量命令；交付与证据节两处裸文件名改为 `docs/赛事/赛事开发时间线.md` 与 `docs/赛事/参赛标的与合规声明.md`；修正 `examples/F_Pulse_R2/README.md` 误标「本地归档」（该文件在公开仓内）；对 `project_gate.py ... --recompute`、`judge_demo.py` 与 `examples/E_STM32G474RET6/规则对照报告.md` 明确归档依赖。`tools/README.md` 同步全量单测双口径与 CI 范围说明。
+- **实测校准**：逐条运行 SKILL.md 中 11 条离线命令，公开仓 rc=0 者为 `boardcraft.py doctor`、`check --coverage`、`check --list --mechanical`、`pulse_preflight.py --check/--r2 --check`、`transfer.py --check`、`electrical.py --check`；`quality.py --check`、`pulse_lab.py --check`、`b_revision.py --check`、`b_electrical.py --check`、`build_review.py --check`、`judge_demo.py`、`project_gate.py examples/F_Pulse_R2 --recompute` 返回 rc=1，均如实标 `NOT_EXECUTED`，不放宽检查器。
+- **验证**：223/223 单测 OK、6/6 主检查 rc=0、三最小案例 10/1/4 OK、487 条 Markdown 链接（含外部 raw URL）0 错误、改动文件全 LF。备份 `E:\Temp\BoardCraft-P1-1-2-backup-20261230-1630\`（4 文件原字节）。
+
+## 2026-12-30 15:45 · P0-2 模型兼容性与统一条件 E2E 落地（未提交未推送）
+
+- 按用户选定路线 A 建立 [model-compatibility/](model-compatibility/README.md)：`schema/run-record.schema.json`（Phase 6 §8.1 的 **16 字段**规范，此前对标报告误计为 17）、`providers/`（腾讯与 OpenAI 独立配置 + 通用模板，厂商/模型/版本/宿主/产品严格分层）、`cases/Case01–03.json`（真实输入工程、统一提示词、验收标准）、`expected/Case01–03.json`（机器可判定预期）、`runs/`（16 字段记录、日志、工程输出）与 `reports/`（兼容性矩阵、E2E 汇总）。
+- 新增一键复跑套件 `model-compatibility/run_suite.py`，在统一条件（`1.0.0@ecb61df`、`JLCEDA Pro 4.1.128.eafc08c8`、Python 3.13.14、`model-compatibility-suite-v1`）下实测三案例宿主级全 PASS：Case01 工程理解 19 器件/102 引脚/15 网/6 警告；Case02 在 D 例独立副本上经 EDA API 把 U6.7 从 `+3V3` 改为 `GND` 并删除错接铜线、重铺铜补 GND 连线，保存后销毁会话从磁盘重开核对 U6.7 原理图/PCB 均 `GND`、原理图 0 error、PCB DRC 0、飞线 0、原始输入哈希不变；Case03 闭环验收列出 3 项残余问题并保持 `production_release=false`。
+- 纪律：`provider`/`model`/`model_version` 无法由宿主反推核验，故模型级状态全部 `NOT_TESTED`，真实宿主级结果隔离在 `host_execution.host_status`；`provenance.json` 保留表单原文并新增 `model_vendors_clarification`；`docs/赛事/目标验收表.md` G-10 诚实降级为「表单字段真实，模型级兼容性未验证」；中英 README 与 SKILL.md 同步模型兼容性口径。
+- 工程发现：`lceda-pro open --path` 须用正斜杠，文档树异步加载需轮询，同一路径重复打开会命中缓存；`ONLINE` 模式首次打开本地工程自动切 `HALF_OFFLINE`。本轮未提交未推送，待授权。
+
+## 2026-12-30 15:10 · Phase 4–12 对标后 P0-1 / P1-3 / P0-3 修复（未提交未推送）
+
+- 依据外层 `deliverables/BoardCraft-Phase4-12-对标检查报告.md` 修复 3 处外部 raw 死链：`README_EN.md`、`docs/评审指南.md`、`docs/视频/视频说明.md` 原指向 Phase 3 已移出公开仓的 `assets/boardcraft-contest.mp4`，改为赛事提交页视频链接单独查看与本地归档说明。此前 336 链接校验只查相对链接，现校验口径补上外部仓库 URL。
+- 同步现行口径至 `ecb61df` 已推送与公开仓 223/298 单测 + 6/14 主检查（完整 298/298 + 14/14 为归档恢复基线）：`docs/能力边界与功能状态.md`、`docs/质检与触发边界.md`；审计报告中 `83392f1` 基线按原日期与历史时点保留。
+- 新增 3 份核心案例公开仓 README（`examples/B_STM32_MinSys/README.md`、`examples/D_0_20mA/README.md`、`examples/F_Pulse_R2/README.md`），只列实测 rc=0 的复现命令，归档依赖的深度门禁如实标 `NOT_EXECUTED`；中英 README 首页收敛为三个代表案例，其余案例归入「扩展案例与历史对照组」，不丢历史记录。
+- 验证：223/223 源码级单测 OK、6/6 主检查 OK、三最小案例 10/1/4 OK、**423 条 Markdown 链接（含外部 raw URL）0 越界 0 断链**。本轮未提交未推送，待授权。
+
 ## 2026-12-30 11:35 · Phase 3 公开仓代码源化与本地证据归档（未提交未推送）
 
 - 按用户新口径与赛事提交表单（GitHub 仓库地址与项目演示视频链接为独立字段）执行「代码源 + 三核心案例 EDA 主工程」：2185 个非代码源文件移出至本地归档 `E:\BoardCraft-Local-Evidence-20261230\`（按原相对路径镜像、零删除），其中 410 个结构化 JSON 证据为通过源码级检查再移回。公开仓工作区由 358.79 MB / 2534 文件降至 **42.17 MB / 759 文件**，本地归档 316.64 MB / 1775 文件，Phase 0 完整备份保留。

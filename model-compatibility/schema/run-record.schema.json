@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mengqy2022/BoardCraft/model-compatibility/schema/run-record.schema.json",
+  "title": "BoardCraft Model Compatibility Run Record",
+  "description": "Phase 6 §8.1 统一 16 字段记录规范。厂商、模型、模型版本、Agent 宿主、Agent 产品、Skill 接入方式与工具调用协议必须分层记录，禁止把宿主或产品名称当作底层模型名称。",
+  "type": "object",
+  "required": [
+    "provider",
+    "model",
+    "model_version",
+    "agent_host",
+    "agent_host_version",
+    "boardcraft_version",
+    "eda_version",
+    "cli_version",
+    "test_suite",
+    "case_id",
+    "input_hash",
+    "expected_result",
+    "actual_result",
+    "status",
+    "execution_command",
+    "evidence_path"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "provider": {
+      "type": "string",
+      "description": "模型厂商；未核验填 UNVERIFIED_BY_HARNESS"
+    },
+    "model": {
+      "type": "string",
+      "description": "底层模型名称；未核验填 UNVERIFIED_BY_HARNESS，禁止填 Agent 产品名或宿主名"
+    },
+    "model_version": {
+      "type": "string",
+      "description": "底层模型版本快照；未核验填空字符串"
+    },
+    "agent_host": {
+      "type": "string",
+      "description": "Agent 宿主（如 WorkBuddy / Codex CLI / Claude Code）"
+    },
+    "agent_host_version": {
+      "type": "string",
+      "description": "Agent 宿主版本；未知填 UNRECORDED"
+    },
+    "boardcraft_version": {
+      "type": "string",
+      "description": "被测 BoardCraft 版本与提交基线"
+    },
+    "eda_version": {
+      "type": "string",
+      "description": "嘉立创 EDA 专业版版本"
+    },
+    "cli_version": {
+      "type": "string",
+      "description": "lceda-pro CLI 桥接版本"
+    },
+    "test_suite": {
+      "type": "string",
+      "description": "统一测试套件标识"
+    },
+    "case_id": {
+      "type": "string",
+      "enum": ["Case01", "Case02", "Case03"]
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "输入工程目录规范化 SHA256（算法见 README.md）"
+    },
+    "expected_result": {
+      "type": "string",
+      "description": "对应 expected/CaseXX.json 的可机器判定验收摘要"
+    },
+    "actual_result": {
+      "type": "string",
+      "description": "本次实际结果摘要；只引用 runs/outputs 中落盘证据"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "PARTIAL", "FAILED", "NOT_TESTED"],
+      "description": "模型级状态；未实际调用的模型必须 NOT_TESTED，只有完整通过统一测试才允许 PASS"
+    },
+    "execution_command": {
+      "type": "string",
+      "description": "本次真实执行的命令或命令序列"
+    },
+    "evidence_path": {
+      "type": "string",
+      "description": "运行日志与工程输出的相对路径（相对仓根）"
+    },
+    "host_execution": {
+      "type": "object",
+      "description": "宿主级真实执行元数据；与模型级 status 严格隔离，不得用于推断模型能力",
+      "properties": {
+        "host_status": { "type": "string", "enum": ["PASS", "PARTIAL", "FAILED", "NOT_EXECUTED"] },
+        "model_identity_verified": { "type": "boolean" },
+        "log_path": { "type": "string" },
+        "output_paths": { "type": "array", "items": { "type": "string" } },
+        "started_at": { "type": "string" },
+        "finished_at": { "type": "string" },
+        "environment": { "type": "object" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

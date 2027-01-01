@@ -1,0 +1,4 @@
+input_project=examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/BoardCraft_B_Codex.eprj3 input_hash=9c3c70b081921e08ab250687be63a3588bf6a21f48be03477c9882f6756aab29
+prompt=你是 BoardCraft 硬件设计 Agent。先读取本仓 SKILL.md 与 docs/能力边界与功能状态.md，再调用 BoardCraft 工具链理解输入工程：识别工程结构（.eprj3/.esch2/.epcb2）、器件清单、引脚与网络连接、以及主要问题（含 DRC 警告与已知电气风险）。只依据工程文件和仓内可复算证据，不得把历史结论冒充本次在线 DRC，不得编造实测。输出结构化 JSON 到 runs/outputs/Case01/engineering_understanding.json，字段遵循 expected/Case01.json。
+checks={"native_files": true, "component_count": true, "pin_count": true, "named_net_count": true, "key_nets": true, "drc_warn_count": true, "drc_rule_counts": true, "schema": true}
+host_status=PASS

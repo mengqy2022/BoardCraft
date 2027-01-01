@@ -1,0 +1,73 @@
+{
+  "case_id": "Case03",
+  "checks": {
+    "input_hash": "c77522962be5492d76281c00edde77fcbac9c0b54292b8060a7edbc74a436607",
+    "pin_net_conflict": [],
+    "schematic_drc_error": 0,
+    "schematic_drc_warn_rules": [
+      "ATTRMATCHCODE"
+    ],
+    "pcb_drc_violation": 0,
+    "pcb_ratlines_total": 0,
+    "reopen_equal": true,
+    "components": 78,
+    "lines": 483,
+    "vias": 75,
+    "summary_current": {
+      "components": 78,
+      "pads": 269,
+      "routed_pads": 232,
+      "layers": 2,
+      "lines": 483,
+      "vias": 75,
+      "pours": 2,
+      "fills": 2,
+      "tears": 110,
+      "nets": 45,
+      "length_mm": 1015.743
+    }
+  },
+  "machine_checks": {
+    "pin_net_conflict": true,
+    "schematic_drc_error": true,
+    "pcb_drc_violation": true,
+    "pcb_ratlines_total": true,
+    "reopen_equal": true,
+    "residual_warning_rules": true,
+    "production_release": true,
+    "schema": true
+  },
+  "residual_issues": [
+    {
+      "id": "R1",
+      "severity": "warn",
+      "detail": "原理图 ATTRMATCHCODE 警告 1 项（见 schematic.json.drc）",
+      "evidence": "examples/D_0_20mA/repro_codex/U6_GND/evidence/schematic.json"
+    },
+    {
+      "id": "R2",
+      "severity": "boundary",
+      "detail": "本软件项目仅提供绘图与静态设计检查，不含投板前实物测试、板厂书面原件、钢网或样件实测；生产状态 HOLD",
+      "evidence": "docs/能力边界与功能状态.md"
+    },
+    {
+      "id": "R3",
+      "severity": "boundary",
+      "detail": "未执行 SI/PI/EMC/载流温升与制造工艺复核，DRC 0 不等于电路正确或可量产",
+      "evidence": "docs/能力边界与功能状态.md"
+    }
+  ],
+  "verification_boundary": {
+    "mode": "offline_saved_evidence",
+    "production_release": false,
+    "live_drc_executed": false,
+    "statement": "当前结论来自仓内保存的 EDA CLI 证据复算，不含本次在线 DRC 与实物验证。"
+  },
+  "decision": "PASS",
+  "evidence_paths": [
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/geometry.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/schematic.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/pcb.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/summary.json"
+  ]
+}

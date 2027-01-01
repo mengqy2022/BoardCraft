@@ -1,0 +1,17 @@
+{
+  "provider": "OpenAI",
+  "provider_label": "OpenAI",
+  "form_claim": "报名表单 submitted_fields.model_vendors 原文：OpenAI（Codex / 本工作区 .codex 配置）",
+  "model_claim_from_form": "（表单未指明具体底层模型版本）",
+  "model": "UNVERIFIED_BY_HARNESS",
+  "model_version": "",
+  "agent_host": "Codex CLI",
+  "agent_host_version": "UNRECORDED",
+  "agent_product": "Codex",
+  "skill_integration": "读取本仓 SKILL.md 并按其工具链调用（宿主级）",
+  "tool_call_protocol": "宿主内置工具调用 + Python 子进程执行 lceda-pro CLI / tools/*.py",
+  "model_identity_verified": false,
+  "status": "NOT_TESTED",
+  "evidence_note": "历史工程轮次中的工程文件与静态证据可复算，但 Codex 为 Agent 产品名而非模型版本；非盲测且输入与目标未对齐，不能据此标记 OpenAI 任何底层模型 PASS。",
+  "governing_rule": "Phase 6 §8.4：禁止根据厂商宣传资料、模型名称或 API 文档推测兼容性"
+}

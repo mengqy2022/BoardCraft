@@ -1,0 +1,249 @@
+{
+  "case_id": "Case01",
+  "structure": {
+    "eprj3": "examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/BoardCraft_B_Codex.eprj3",
+    "esch2": "examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/sch/Main/P1.esch2",
+    "epcb2": "examples/B_STM32_MinSys/repro_codex/BoardCraft_B_Codex/pcb/PCB1.epcb2"
+  },
+  "components": {
+    "count": 19,
+    "refs": [
+      "J1",
+      "C8",
+      "U2",
+      "C9",
+      "C1",
+      "Y1",
+      "C5",
+      "C6",
+      "SW1",
+      "R3",
+      "C7",
+      "R1",
+      "U1",
+      "C2",
+      "C3",
+      "C4",
+      "U3",
+      "R2",
+      "J2"
+    ]
+  },
+  "pins": {
+    "total": 102,
+    "per_component": {
+      "J1": [
+        "1",
+        "2"
+      ],
+      "C8": [
+        "1",
+        "2"
+      ],
+      "U2": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "C9": [
+        "1",
+        "2"
+      ],
+      "C1": [
+        "1",
+        "2"
+      ],
+      "Y1": [
+        "1",
+        "2"
+      ],
+      "C5": [
+        "1",
+        "2"
+      ],
+      "C6": [
+        "1",
+        "2"
+      ],
+      "SW1": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "R3": [
+        "1",
+        "2"
+      ],
+      "C7": [
+        "1",
+        "2"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "U1": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48"
+      ],
+      "C2": [
+        "1",
+        "2"
+      ],
+      "C3": [
+        "1",
+        "2"
+      ],
+      "C4": [
+        "1",
+        "2"
+      ],
+      "U3": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "R2": [
+        "1",
+        "2"
+      ],
+      "J2": [
+        "1",
+        "2"
+      ]
+    }
+  },
+  "nets": {
+    "named_net_count": 15,
+    "names": [
+      "3V3",
+      "5V",
+      "BOOT0",
+      "GND",
+      "NRST",
+      "OSC_IN",
+      "OSC_OUT",
+      "SWCLK",
+      "SWDIO",
+      "UART1_RX",
+      "UART1_TX",
+      "USBFS_DM",
+      "USBFS_DP",
+      "USB_DM",
+      "USB_DP"
+    ],
+    "key_nets": [
+      "3V3",
+      "GND",
+      "NRST",
+      "5V"
+    ]
+  },
+  "issues": {
+    "schematic_drc_warning_count": 6,
+    "schematic_drc_error_count": 0,
+    "rule_counts": {
+      "SHOWDANDLING": 3,
+      "ATTRMATCHCODE": 1,
+      "CHECKFLOATPIN": 2
+    },
+    "items": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING"
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING"
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING"
+      },
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE"
+      },
+      {
+        "type": "warn",
+        "rule": "CHECKFLOATPIN"
+      },
+      {
+        "type": "warn",
+        "rule": "CHECKFLOATPIN"
+      }
+    ],
+    "interpretation": "6 项 warnings（SHOWDANDLING 3 / CHECKFLOATPIN 2 / ATTRMATCHCODE 1），0 error；结论取自仓内历史证据，非本次在线 DRC。"
+  },
+  "evidence_basis": {
+    "mode": "offline_saved_evidence",
+    "sources": [
+      "examples/B_STM32_MinSys/evidence/器件清单.json",
+      "examples/B_STM32_MinSys/evidence/原理图网表_JLCEDA.json",
+      "examples/B_STM32_MinSys/evidence/原理图DRC.json"
+    ],
+    "input_hash": "9c3c70b081921e08ab250687be63a3588bf6a21f48be03477c9882f6756aab29",
+    "live_drc_executed": false
+  }
+}

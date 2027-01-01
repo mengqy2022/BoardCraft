@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 统一入口总览 | `python tools/boardcraft.py --help` | 中文帮助与示例，包含 `doctor` / `check` / `live` |
 | 环境自检 | `python tools/boardcraft.py doctor` | 离线；检查 Python 依赖与原生 CLI 发现结果 |
+| 修改后 8 项自检 | `python -B tools/selfcheck.py` | 离线；语法/单测/集成/JSON/配置/链接/路径/Skill 引用；`--quick` 仅静态 6 项，`--full` 归档恢复后跑 298+14 |
 | 规则映射覆盖校验 | `python tools/boardcraft.py check --coverage` | 离线；校验 86 条规则与源文件 SHA 绑定 |
 | 机械规则清单 | `python tools/boardcraft.py check --list --mechanical` | 离线；列出 9 条可机械判定规则 |
 | 实机全链编排 | `python tools/boardcraft.py live --project <工程.eprj3> --out ../live-out --evaluate` | 需 `lceda-pro` CLI；`--out` 须新目录且在工程外 |
@@ -13,7 +14,7 @@
 | 单板电气评审 | `python tools/electrical.py <工程.eprj3> --out ../新报告` | 加 `--live` 走临时副本；离线复算用 `--check` |
 | 原创 F 工程门禁 | `python tools/project_gate.py examples/F_Pulse_R2 --recompute` | 离线；需 Pillow / Shapely |
 | 故障实验室 | `python tools/pulse_lab.py --check` | 离线；6 场景 18 状态 |
-| 全量单测 | `python -m unittest discover -s tests -p "test_*.py"` | 298 项；需 Pillow / Shapely / SciPy |
+| 单测（公开仓 / 归档恢复） | 公开仓 223 项（显式模块列表见 `.github/workflows/contest-review.yml`）；`python -m unittest discover -s tests -p "test_*.py"` | 公开仓 223/298、6/14 主检查 PASS，其余 `NOT_EXECUTED`；归档恢复后 298/298 + 14/14；需 Pillow / Shapely / SciPy |
 
 **代码分层**（文件保持原路径，以契约分层阅读）：
 
@@ -278,8 +279,14 @@ EDA 实读的设计规则（最小线宽 5mil、默认 10mil、DRC 要求间距 
 
 ```bash
 python -m pip install Pillow "shapely>=2,<3" scipy
-python -m unittest discover -s tests -p "test_*.py"   # 298 项
+# 公开仓可执行 223/298 项（与 CI 一致）：
+PYTHONPATH=tests python -B -m unittest test_blue_route_apply test_blue_route_candidate \
+  test_boardcraft_live test_check_v09_review test_contest_audit test_design_capabilities \
+  test_eda_cli test_eda_driver test_electrical test_p03_gates test_part_discover \
+  test_pcb_stage test_quality test_route_rules test_rule_map test_schematic_drc_evidence
+# 恢复本地归档后跑全量 298 项：
+python -m unittest discover -s tests -p "test_*.py"
 python tools/boardcraft.py check --coverage
 ```
 
-`.github/workflows/contest-review.yml` 在每次 push / PR 时复放单测、规则覆盖、12 项离线证据检查与两个打包解压步骤。新增工具模块时同步更新[命令速查](#命令速查先找入口)与所需打包清单，避免独立评审包缺依赖。
+`.github/workflows/contest-review.yml` 在每次 push / PR 时复跑公开仓 223 项单测与 6 条源码级主检查；依赖本地归档的 7 个测试模块与 8 条集成检查明确 `NOT_EXECUTED`（不伪造 PASS、不放宽检查器）。新增工具模块时同步更新[命令速查](#命令速查先找入口)与所需打包清单，避免独立评审包缺依赖。

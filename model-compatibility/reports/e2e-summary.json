@@ -1,0 +1,51 @@
+{
+  "suite": "model-compatibility-suite-v1",
+  "date": "2026-12-30",
+  "boardcraft_version": "1.0.0@ecb61df",
+  "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+  "cli_version": "4.1.128.eafc08c8",
+  "schema_field_count": 16,
+  "model_level_status": "NOT_TESTED",
+  "model_level_reason": "provider/model/model_version 无法由宿主反推核验，按 Phase 6 §8.4 不得记 PASS",
+  "host_level": {
+    "Case01": {
+      "status": "PASS",
+      "input_hash": "9c3c70b081921e08ab250687be63a3588bf6a21f48be03477c9882f6756aab29",
+      "log_path": "model-compatibility/runs/logs/Case01.log",
+      "output_paths": [
+        "model-compatibility/runs/outputs/Case01/engineering_understanding.json",
+        "model-compatibility/runs/outputs/Case01/checks.json"
+      ],
+      "evidence_path": "model-compatibility/runs/logs/Case01.log"
+    },
+    "Case02": {
+      "status": "PASS",
+      "input_hash": "12ab6d7eb1867090d828c9822013c6448e2219acd6c9c53ee2b62216da68d131",
+      "log_path": "model-compatibility/runs/logs/Case02.log",
+      "output_paths": [
+        "model-compatibility/runs/outputs/Case02/modification_plan.json",
+        "model-compatibility/runs/outputs/Case02/eda_modification.json",
+        "model-compatibility/runs/outputs/Case02/disk_reopen.json",
+        "model-compatibility/runs/outputs/Case02/checks.json",
+        "model-compatibility/runs/outputs/Case02/BoardCraft_D_Case02_20261230-153927/BoardCraft_D_Codex.eprj3"
+      ],
+      "evidence_path": "model-compatibility/runs/logs/Case02.log"
+    },
+    "Case03": {
+      "status": "PASS",
+      "input_hash": "c77522962be5492d76281c00edde77fcbac9c0b54292b8060a7edbc74a436607",
+      "log_path": "model-compatibility/runs/logs/Case03.log",
+      "output_paths": [
+        "model-compatibility/runs/outputs/Case03/acceptance_report.json",
+        "model-compatibility/runs/outputs/Case03/checks.json"
+      ],
+      "evidence_path": "model-compatibility/runs/logs/Case03.log"
+    }
+  },
+  "all_host_cases_pass": true,
+  "reports": [
+    "model-compatibility/reports/compatibility-matrix.md",
+    "model-compatibility/reports/e2e-summary.json"
+  ],
+  "production_release": false
+}

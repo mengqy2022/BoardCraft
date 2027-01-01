@@ -1,0 +1,17 @@
+{
+  "provider": "腾讯",
+  "provider_label": "Tencent",
+  "form_claim": "报名表单 submitted_fields.model_vendors 原文：腾讯（混元 / WorkBuddy）",
+  "model_claim_from_form": "混元",
+  "model": "UNVERIFIED_BY_HARNESS",
+  "model_version": "",
+  "agent_host": "WorkBuddy",
+  "agent_host_version": "UNRECORDED",
+  "agent_product": "WorkBuddy",
+  "skill_integration": "读取本仓 SKILL.md 并按其工具链调用（宿主级）",
+  "tool_call_protocol": "宿主内置工具调用 + Python 子进程执行 lceda-pro CLI / tools/*.py",
+  "model_identity_verified": false,
+  "status": "NOT_TESTED",
+  "evidence_note": "历史工程轮次可证明宿主 WorkBuddy 驱动 BoardCraft 产出可核验工程，但无法从宿主名称反推底层模型标识与版本；因此模型级状态保持 NOT_TESTED，禁止将宿主轮次记为混元模型 PASS。",
+  "governing_rule": "Phase 6 §8.4：禁止根据厂商宣传资料、模型名称或 API 文档推测兼容性"
+}

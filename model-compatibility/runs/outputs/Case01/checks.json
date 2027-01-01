@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "native_files": true,
+    "component_count": true,
+    "pin_count": true,
+    "named_net_count": true,
+    "key_nets": true,
+    "drc_warn_count": true,
+    "drc_rule_counts": true,
+    "schema": true
+  },
+  "host_status": "PASS"
+}
