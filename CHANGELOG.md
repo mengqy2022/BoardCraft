@@ -2,6 +2,13 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 10:55 · P1-5/6 赛事合规文档与 Phase 12 最终交付物（检查点 `cad58ab` 之后）
+
+- **P1-5 `docs/contest/` 7 份 + 官方规则存档口径**：新增 `contest-rules-mapping.md`（13 条核对项逐项映射）、`eligibility-review.md`、`submission-checklist.md`、`acceptance-criteria.md`、`model-compatibility-evidence.md`、`originality-and-provenance.md`、`video-submission-checklist.md`，另补 `official-rules-archive.md` 与 `github-release-checklist.md`。所有条款仅引用工作区已留存的官方摘录，未取得原件不推测；C10 规则 02-1 认定标记 `NEEDS_ORGANIZER_CONFIRMATION`。
+- **P1-6 新旧项目功能差异表**：在 `originality-and-provenance.md` 第三节给出完整四列（功能 / 旧项目已有 / 本次新增 / 实际验证），只把有明确证据支持的项目计入新增；`docs/质检与触发边界.md` 补交叉引用，历史原文不改。
+- **Phase 12 九份规定交付物**：新增 `docs/architecture.md`、`installation.md`、`usage.md`、`limitations.md`、`docs/audit/final-audit-report.md`、`final-cleanup-report.md`、`docs/contest/contest-compliance-report.md`、`model-compatibility-report.md`、`acceptance-report.md`；原有 `docs/SOURCES.md` 与 `CHANGELOG.md` 保留并衔接。另生成整改后最终文件清单 `docs/audit/final-file-list.txt` 与 `sha256-manifest-final.txt`（排除 `.git/` 与清单自身）。
+- **口径衔接**：P0-1～P1-4 已随 `cad58ab` 本地提交；推送因 `schannel` 与代理 504 阻塞，远端仍为 `ecb61df`，网络恢复后直接 `git push origin main`。赛事侧 C10/C11/活动页仍待本人操作（截止 2027-02-12）。
+
 ## 2026-12-30 16:40 · P1-4 测试三层分类与 8 项统一自检（未提交未推送）
 
 - **测试分析**（Phase 8 要求）：23 个 `test_*.py` 共 298 项用例，重复方法名 0，公开仓可执行 16 文件 / 223 项，依赖本地归档 7 文件 / 75 项；运行时间 223 项约 58s、6 条主检查 + 3 最小案例约 14s。离线/在线边界：全部 298 项与 14 条主检查只做静态回放或模型复算，在线 EDA 归 `agent_e2e`。

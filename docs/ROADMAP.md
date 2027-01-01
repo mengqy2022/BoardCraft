@@ -2,6 +2,11 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下条目按时间倒序保留，早期条目中出现的样机实测、投板门禁、生产阻断等均为历史硬件项目口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 10:55 · P1-5/6 完成
+
+- `docs/contest/` 7 份合规文件、官方规则存档口径、GitHub 发布准备检查与 Phase 12 九份最终交付物已全部落盘；完整四列新旧功能差异表见 `docs/contest/originality-and-provenance.md`，整改后文件清单与 SHA256 见 `docs/audit/final-file-list.txt` 与 `sha256-manifest-final.txt`。
+- **下一阶段建议**：① 网络恢复后 `git push origin main` 推送 `cad58ab` 与本轮提交，并跑远端干净 clone 全链复验；② 决定是否将 `python -B tools/selfcheck.py --quick` 或全量 8 项纳入 `.github/workflows/contest-review.yml`；③ 若本人提供官方规则原件，按原字节补存 `docs/contest/official-rules/` 并登记来源与获取日期；④ 若有可核验底层模型标识的宿主，按 `model-compatibility/run_suite.py` 补跑模型级 E2E；⑤ 赛事侧 C10 书面确认函、C11 视频独立链接发布、活动页正式提交（截止 2027-02-12）。
+
 ## 2026-12-30 16:40 · P1-4 完成
 
 - `tests/classification.json` 建立 unit / integration / agent_e2e 契约分类（23 文件 / 298 用例，223 公开仓 + 75 归档依赖，0 重复），三层目录 README 与 `tests/agent_e2e/run_agent_e2e.py` 薄入口已落盘，不移动原测试文件；`tools/selfcheck.py` 一次跑完 Phase 8 的 8 项检查并实测 8/8 PASS。

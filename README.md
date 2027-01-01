@@ -143,6 +143,8 @@ HTML 解压后双击即可离线使用；逐项讲解、数据与离线复核命
 
 | 分类 | 入口 |
 |---|---|
+| 赛事合规与最终交付 | [规则映射](docs/contest/contest-rules-mapping.md) · [资格审查](docs/contest/eligibility-review.md) · [提交清单](docs/contest/submission-checklist.md) · [验收标准](docs/contest/acceptance-criteria.md) · [模型兼容性证据](docs/contest/model-compatibility-evidence.md) · [来源与归属](docs/contest/originality-and-provenance.md) · [视频提交清单](docs/contest/video-submission-checklist.md) · [合规报告](docs/contest/contest-compliance-report.md) · [模型兼容性报告](docs/contest/model-compatibility-report.md) · [验收报告](docs/contest/acceptance-report.md) |
+| 架构与运行 | [技术架构](docs/architecture.md) · [安装与环境](docs/installation.md) · [使用说明](docs/usage.md) · [限制与未验证项](docs/limitations.md) · [最终审计](docs/audit/final-audit-report.md) · [最终清理](docs/audit/final-cleanup-report.md) · [最终文件清单](docs/audit/final-file-list.txt) · [最终 SHA256](docs/audit/sha256-manifest-final.txt) |
 | 赛事交付 | 赛事交付包（本地归档：赛事交付包/README.md）（C11 发布文案/简介/封面、跨模型结论详版（本地归档：赛事交付包/跨模型结论_详版.md）、规则 02-1 脱敏说明（本地归档：赛事交付包/C10_规则02-1认定口径说明.md）） · [目标验收表](docs/赛事/目标验收表.md) · [合规声明](docs/赛事/参赛标的与合规声明.md) · [开发时间线](docs/赛事/赛事开发时间线.md) · [立项文案](docs/赛事/报名立项文案.md) |
 | 演示与视频 | [展示案例详解](docs/展示案例详解.md) · [视频说明与时间轴](docs/视频/视频说明.md) · [视频脚本](docs/视频/视频脚本.md) |
 | 规则与评审 | [能力边界与功能状态](docs/能力边界与功能状态.md) · [评审指南](docs/评审指南.md) · [下一阶段建议](docs/ROADMAP.md) · [质检与触发边界](docs/质检与触发边界.md) · [离线测试案例](docs/离线测试案例.md) · [来源清单](docs/SOURCES.md) |
