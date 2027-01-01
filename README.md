@@ -110,7 +110,7 @@ HTML 解压后双击即可离线使用；逐项讲解、数据与离线复核命
 | 4 | 工程缺陷定位 | [D 错网负例](examples/D_0_20mA/README.md)（DRC 0 / 飞线 0 仍把 U6.7 接 `+3V3`）、[故障实验室](docs/故障实验室.md) | **原样 D 严禁投板或上电**；只用于设计方法核验 |
 | 5 | EDA 工具调用 | [通用会话驱动](tools/README.md#通用会话驱动层f1)、`tools/boardcraft.py live`、`references/eda-cli-driving.md` | 经原生 `lceda-pro` CLI 在独立副本操作；不触碰用户 `origin:user` 会话 |
 | 6 | 结构化验收 | [证据闭环方法](references/evidence-loop.md)、`tools/contest_audit.py`、[16 字段记录 Schema](model-compatibility/schema/run-record.schema.json)、[E2E Case03](model-compatibility/runs/Case03-host-20261230.json) | 缺证据即 `blocked` / `NOT_EXECUTED`；`production_release` 恒为 `false` |
-| 7 | 多模型 Agent 兼容 | [统一条件 E2E 框架](model-compatibility/README.md)、[兼容性矩阵](model-compatibility/reports/compatibility-matrix.md)、[接入模板](model-compatibility/providers/provider-template.json) | 宿主级三案例 PASS、模型级 `NOT_TESTED`；禁止按宿主轮次推测模型能力 |
+| 7 | 多模型 Agent 兼容 | [统一条件 E2E 框架](model-compatibility/README.md)、[兼容性矩阵](model-compatibility/reports/compatibility-matrix.md)、[接入模板](model-compatibility/providers/provider-template.json) | 宿主级三案例 PASS；腾讯 `hy4.1-flash` 模型级 3/3 PASS（宿主注入标识、非第三方盲测）；OpenAI/Codex 与历史混写轮次仍 `NOT_TESTED`；禁止按宿主轮次推测模型能力 |
 
 ## 7. 技术架构
 
@@ -137,7 +137,7 @@ HTML 解压后双击即可离线使用；逐项讲解、数据与离线复核命
 
    具体目录以所用宿主的实际技能加载路径为准；若目标已存在同名 skill，先停下询问，不静默覆盖。
 3. 安装后自检：`python tools/boardcraft.py doctor`（检查 Python 依赖与原生 CLI 发现结果）。调用时按 [SKILL.md](SKILL.md) 的「开始与声明」先读能力边界与适用参考，并声明版本和本次适用规则/阶段。
-4. 模型级验证：复制 [provider-template.json](model-compatibility/providers/provider-template.json) 填写可核验的厂商、模型、版本、宿主与接入协议，再按 [模型兼容性说明](model-compatibility/README.md) 跑 `python -B model-compatibility/run_suite.py`；底层模型身份未核验时保留 `NOT_TESTED`。
+4. 模型级验证：复制 [provider-template.json](model-compatibility/providers/provider-template.json) 填写可核验的厂商、模型、版本、宿主与接入协议，再按 [模型兼容性说明](model-compatibility/README.md) 跑 `python -B model-compatibility/run_suite.py`；底层模型身份未核验时保留 `NOT_TESTED`；已核验模型须附身份来源与非盲测说明。
 
 ## 9. 文档导航
 
@@ -159,7 +159,8 @@ HTML 解压后双击即可离线使用；逐项讲解、数据与离线复核命
 
 | 层次 | 当前状态 |
 |---|---|
-| 模型级（腾讯/混元、OpenAI/未指明底层模型） | **NOT_TESTED**——报名表单原文将厂商/声称模型与 Agent 产品混写，底层模型身份无法由宿主反推核验；禁止按宿主轮次或宣传资料标 PASS |
+| 模型级（腾讯 `hy4.1-flash`，2027-01-01） | **3/3 PASS**——身份来自 `CODEBUDDY_CURRENT_MODEL_ID` 宿主运行时注入，Case01–03 全部机器检查通过；属宿主自证、非第三方盲测，16 字段记录见 [兼容性矩阵](model-compatibility/reports/compatibility-matrix.md) 第 2 节 |
+| 模型级（OpenAI/Codex、历史表单混写轮次） | **NOT_TESTED**——表单原文将厂商/声称模型与 Agent 产品混写，底层模型身份未核验，禁止按宿主轮次或宣传资料标 PASS |
 | 宿主级（统一条件 E2E，WorkBuddy 宿主） | **Case01 工程理解 / Case02 工程修改 / Case03 闭环验收均 PASS**（`model-compatibility-suite-v1`，同一 BoardCraft `1.0.0@ecb61df`、同一 EDA `4.1.128.eafc08c8`、同一组提示词与验收标准） |
 
 宿主级实测包含：在 D 例独立副本上经 EDA CLI 把 U6.7 从 `+3V3` 改为 `GND` 并保存，销毁会话从磁盘重开核对 U6.7 原理图/PCB 均 `GND`、原理图 0 error、PCB DRC 0、飞线 0，原始输入工程哈希零变化。详见 [兼容性矩阵](model-compatibility/reports/compatibility-matrix.md)、[E2E 汇总](model-compatibility/reports/e2e-summary.json) 与运行命令 `python -B model-compatibility/run_suite.py`。

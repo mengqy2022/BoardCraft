@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "sch_u6_7_net": "GND",
+  "pcb_u6_7_net": "GND",
+  "pad_id": "5a605ceabafa64b5e110",
+  "sch_drc_errors": 0,
+  "sch_drc_warn_rules": [
+    "ATTRMATCHCODE"
+  ],
+  "pcb_drc_count": 0,
+  "rat_total": 0
+}

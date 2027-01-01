@@ -6,8 +6,9 @@
 
 | 层次 | 腾讯 / 混元 | OpenAI / 未指明底层模型 | 判定依据 |
 |---|---|---|---|
-| **模型级** | `NOT_TESTED` | `NOT_TESTED` | 报名表单原文将厂商、声称模型与 Agent 产品混写；`provider`/`model`/`model_version` 无法由宿主反推核验，记 `UNVERIFIED_BY_HARNESS`，按 Phase 6 §8.4 不得记 PASS |
-| **宿主级**（WorkBuddy 宿主，统一条件 `model-compatibility-suite-v1`） | Case01 / Case02 / Case03 **PASS** | 同左（同一宿主实跑，不代表另一模型厂商） | 16 字段记录 `status=NOT_TESTED`，真实执行结果隔离在 `host_execution.host_status` |
+| **模型级（腾讯 `hy4.1-flash`，2027-01-01）** | PASS | PASS | 身份来自宿主运行时 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash`，16 字段记录 `status=PASS` 并附 `model_identity_attestation`；属宿主自证、非第三方盲测 |
+| **模型级（历史表单混写轮次、OpenAI/Codex）** | `NOT_TESTED` | `NOT_TESTED` | 报名表单将厂商/声称模型与 Agent 产品混写，底层模型身份未核验，记 `UNVERIFIED_BY_HARNESS`，不得记 PASS |
+| **宿主级**（WorkBuddy 宿主，统一条件 `model-compatibility-suite-v1`） | Case01 / Case02 / Case03 **PASS** | 同左（同一宿主实跑，不代表另一模型厂商） | 2026-12-30 三份 16 字段记录 `status=NOT_TESTED`，真实执行结果隔离在 `host_execution.host_status` |
 
 ## 2. 统一条件与三案例结果
 
@@ -25,10 +26,10 @@
 python -B model-compatibility/run_suite.py
 ```
 
-若后续取得可核验底层模型标识与版本的宿主，复制 `model-compatibility/providers/provider-template.json` 填写真实厂商/模型/版本/宿主/接入协议，按同一套件补跑并以新日期新增 16 字段记录，再更新 [兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md) 与 [e2e-summary.json](../../model-compatibility/reports/e2e-summary.json)；**不得用宿主轮次反推或覆盖模型级 `NOT_TESTED`**。
+若后续取得可核验底层模型标识与版本的宿主，复制 `model-compatibility/providers/provider-template.json` 填写真实厂商/模型/版本/宿主/接入协议，按同一套件补跑并以新日期新增 16 字段记录，再更新 [兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md) 与 [e2e-summary.json](../../model-compatibility/reports/e2e-summary.json)；**不得用宿主轮次反推或覆盖未核验模型的 `NOT_TESTED`**；已核验模型的 PASS 须附 `model_identity_attestation` 并声明非盲测局限。
 
 ## 4. 口径同步
 
 - [provenance.json](../../provenance.json) 保留表单原文并新增 `model_vendors_clarification`。
 - [目标验收表](../赛事/目标验收表.md) G-10 已降级为「表单字段真实，模型级兼容性未验证」。
-- [README.md](../../README.md) 第 10 节与 [README_EN.md](../../README_EN.md) 同步宿主级 PASS / 模型级 NOT_TESTED 双口径。
+- [README.md](../../README.md) 第 10 节与 [README_EN.md](../../README_EN.md) 同步宿主级 PASS / 腾讯 `hy4.1-flash` 模型级 PASS（宿主自证）/ 其余 NOT_TESTED 三层口径。

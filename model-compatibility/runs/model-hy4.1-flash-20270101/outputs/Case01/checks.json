@@ -1,0 +1,14 @@
+{
+  "required_native_files": true,
+  "component_count": true,
+  "pin_count": true,
+  "named_net_count": true,
+  "required_key_nets": true,
+  "schematic_drc_warning_count": true,
+  "schematic_drc_error_count": true,
+  "schematic_drc_rule_counts": true,
+  "output_schema_required": true,
+  "status_discipline": true,
+  "case_id": "Case01",
+  "all_pass": true
+}

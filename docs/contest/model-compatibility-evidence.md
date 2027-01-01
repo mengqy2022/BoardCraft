@@ -19,7 +19,8 @@
 
 | 层次 | 状态 | 说明 |
 |---|---|---|
-| **模型级**（腾讯/混元、OpenAI/未指明底层模型） | **NOT_TESTED** | 报名表单原文将厂商、声称模型与 Agent 产品混写；底层模型身份与版本无法由宿主反推核验，按 Phase 6 §8.4 不得记 PASS。三份 16 字段记录 `status=NOT_TESTED`，`provider`/`model`/`model_version` 记 `UNVERIFIED_BY_HARNESS` |
+| **模型级（腾讯 `hy4.1-flash`，2027-01-01）** | **3/3 PASS** | 身份来自宿主运行时 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash`，三份 16 字段记录 `status=PASS` 并附 `model_identity_attestation`；属宿主自证、非第三方盲测，见 [兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md) 第 2 节 |
+| **模型级（历史表单混写轮次、OpenAI/未指明底层模型）** | **NOT_TESTED** | 报名表单原文将厂商、声称模型与 Agent 产品混写；底层模型身份与版本无法由宿主反推核验，按 Phase 6 §8.4 不得记 PASS。三份 16 字段宿主级记录 `status=NOT_TESTED`，`provider`/`model`/`model_version` 记 `UNVERIFIED_BY_HARNESS` |
 | **宿主级**（统一条件 E2E，WorkBuddy 宿主） | **3/3 PASS** | 真实执行结果隔离在 `host_execution.host_status` 与 `runs/logs/`、`runs/outputs/`，不污染模型级字段 |
 
 ## 3. 三案例实测摘要

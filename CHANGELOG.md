@@ -2,6 +2,13 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 11:40 · 模型级统一条件 E2E（腾讯 `hy4.1-flash` 3/3 PASS）
+
+- **身份证据**：WorkBuddy 宿主运行时注入 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash`，结合系统身份 `Tencent Hunyuan Hy` 确定 `provider=腾讯`；不是从厂商宣传资料、模型名称或 API 文档推测。
+- **模型驱动执行**：同一会话由该底层模型按 `cases/Case01–03.json` 的统一提示词执行；Case01 工程理解 9/9、Case02 工程修改 11/11（模型分析缺陷并编写/执行 `driver_case02.py`，在一次性独立副本上实机改 U6.7 为 GND、保存、销毁会话从磁盘重开核对，输入哈希不变）、Case03 闭环验收 9/9 全部 PASS。
+- **16 字段记录**：新增 `runs/Case01–03-tencent-hy4.1-flash-20270101.json`，`status=PASS`、`host_execution.model_identity_verified=true` 并附 `model_identity_attestation`；证据在 `runs/model-hy4.1-flash-20270101/`（`logs/`、`outputs/Case01–03/` 与实机副本）。
+- **口径分层**：同步 [兼容性矩阵](model-compatibility/reports/compatibility-matrix.md)、`e2e-summary.json`（`model_level_status=PARTIAL`）、`provider-tencent.json` 与各现行文档；明确宿主自证、非第三方盲测、不构成跨会话/跨版本保证；OpenAI/Codex 与历史表单混写轮次保持 `NOT_TESTED`。
+
 ## 2027-01-01 11:25 · 统一自检纳入 CI
 
 - `.github/workflows/contest-review.yml` 改为统一运行 `python -B tools/selfcheck.py --json selfcheck-report.json` 并上传结构化报告，替换原有 223/298 单测与 6 条主检查的重复步骤；8 项自检由 `tests/classification.json` 驱动，避免两处口径漂移。

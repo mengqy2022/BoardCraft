@@ -12,6 +12,19 @@
   "tool_call_protocol": "宿主内置工具调用 + Python 子进程执行 lceda-pro CLI / tools/*.py",
   "model_identity_verified": false,
   "status": "NOT_TESTED",
-  "evidence_note": "历史工程轮次可证明宿主 WorkBuddy 驱动 BoardCraft 产出可核验工程，但无法从宿主名称反推底层模型标识与版本；因此模型级状态保持 NOT_TESTED，禁止将宿主轮次记为混元模型 PASS。",
+  "evidence_note": "历史工程轮次可证明宿主 WorkBuddy 驱动 BoardCraft 产出可核验工程，但无法从宿主名称反推底层模型标识与版本；历史表单轮次保持 NOT_TESTED。",
+  "latest_model_run": {
+    "date": "2027-01-01",
+    "model": "hy4.1-flash",
+    "identity_source": "CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash (WorkBuddy host runtime env)",
+    "status": "PASS",
+    "attestation_level": "host-injected self-report, not third-party blind harness",
+    "records": [
+      "model-compatibility/runs/Case01-tencent-hy4.1-flash-20270101.json",
+      "model-compatibility/runs/Case02-tencent-hy4.1-flash-20270101.json",
+      "model-compatibility/runs/Case03-tencent-hy4.1-flash-20270101.json"
+    ],
+    "matrix": "model-compatibility/reports/compatibility-matrix.md"
+  },
   "governing_rule": "Phase 6 §8.4：禁止根据厂商宣传资料、模型名称或 API 文档推测兼容性"
 }

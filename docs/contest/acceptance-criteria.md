@@ -34,7 +34,7 @@ python -B model-compatibility/run_suite.py       # 宿主级 Case01-03（需 HAL
 |---|---|---|
 | 公开仓现行 | **223/298** 单测、**6/14** 主检查、**8/8** 自检（含 9/9 已执行集成检查） | 当前默认 |
 | 完整归档恢复 | **298/298** 单测、**14/14** 主检查 | 需将 `E:\BoardCraft-Local-Evidence-20261230\` 按原相对路径回仓后执行 `python -B tools/selfcheck.py --full`，当前 `NOT_EXECUTED` |
-| 模型级 E2E | `NOT_TESTED`（3 份 16 字段记录 `status=NOT_TESTED`） | 需可核验底层模型标识的宿主按同一套件补跑 |
+| 模型级 E2E | 腾讯 `hy4.1-flash` 3/3 PASS（宿主注入标识、非第三方盲测，3 份 16 字段记录 `status=PASS`）；OpenAI/Codex 与历史混写轮次 `NOT_TESTED` | 其余需可核验底层模型标识的宿主按同一套件补跑 |
 | 在线 EDA 闭环 | 宿主级 3/3 PASS（`host_execution.host_status`） | 不把宿主轮次当模型 PASS，不把离线单测当在线 DRC |
 
 ## 4. 交付边界（不构成软件交付条件）

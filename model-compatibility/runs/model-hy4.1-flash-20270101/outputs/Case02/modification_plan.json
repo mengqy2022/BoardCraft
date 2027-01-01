@@ -1,0 +1,23 @@
+{
+  "case_id": "Case02",
+  "execution_mode": "model-driven-agent-session",
+  "model": "hy4.1-flash",
+  "defect": {
+    "pin": "U6.7",
+    "pin_name": "VSS/VSSA",
+    "wrong_net": "+3V3",
+    "target_net": "GND",
+    "evidence": [
+      "examples/D_0_20mA/repro_codex/evidence/geometry.json: pin_net_conflict=[[\"U6.7\",\"VSS/VSSA\",\"+3V3\"]]"
+    ],
+    "evidence_note": "cases/Case02.json 列出的 pin-check.json 属于本地归档，公开仓不存在；缺陷定位以公开仓 geometry.json 为准。"
+  },
+  "electrical_consequence": "U6.7 为 VSS/VSSA（数字/模拟地参考），错接 +3V3 会使 VDD/VSS 与 VDDA/VSSA 之间失去正常电位差，内核与 ADC 参考失效；并可能经内部 ESD 结构形成异常电流通路，导致器件损坏风险与 4-20mA 输出基准失真。原样 D 工程严禁上电。",
+  "modification_plan": [
+    "在一次性独立副本上操作，原始输入工程保持字节不变",
+    "原理图：按 U6.7 引脚坐标定位 +3V3 导线与网络标签，改为 GND 并保存，检查原理图 DRC",
+    "PCB：按几何证据定位 U6.7 焊盘（2056.5, 971.9 mil），将焊盘网络改为 GND，删除 +3V3 错接铜线，重铺铜并按飞线补 GND 连线，检查 PCB DRC 与飞线后保存",
+    "销毁会话并从磁盘重开，核对 U6.7 原理图/PCB 均为 GND、DRC 0 错误、飞线 0，复核输入哈希未变化"
+  ],
+  "boundary": "只做设计侧静态检查与 EDA 实机修改核对；不含投板前实物测试、制造验收或 SI/PI/EMC/载流温升验证。"
+}

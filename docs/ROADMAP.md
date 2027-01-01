@@ -2,6 +2,11 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下条目按时间倒序保留，早期条目中出现的样机实测、投板门禁、生产阻断等均为历史硬件项目口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 11:40 · 模型级 E2E 补齐（腾讯 `hy4.1-flash`）
+
+- 宿主运行时 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash` 提供可核验模型标识后，由该模型按统一提示词完成 Case01–03：9/9、11/11、9/9 机器检查全 PASS，三份 16 字段记录 `status=PASS` 并附 `model_identity_attestation`（宿主自证、非第三方盲测）。`e2e-summary.json` 的 `model_level_status=PARTIAL`，OpenAI/Codex 与历史表单混写轮次保持 `NOT_TESTED`。
+- **下一阶段建议**：① OpenAI/Codex 模型级 E2E 待可核验底层模型标识的宿主与第三方盲测 harness；② 若取得官方规则原件，按原字节补存 `docs/contest/official-rules/`；③ 赛事侧 C10/C11/活动页本人操作（截止 2027-02-12）。
+
 ## 2027-01-01 11:25 · 统一自检纳入 CI
 
 - `.github/workflows/contest-review.yml` 改为统一运行 `python -B tools/selfcheck.py --json selfcheck-report.json` 并上传结构化报告，替换原有重复的单测与 6 条主检查步骤；GitHub Actions `#53081564591` 在 Ubuntu 上 `completed / success`，公开仓 8 项自检全绿，归档依赖保持 `NOT_EXECUTED`。

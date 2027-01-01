@@ -6,7 +6,7 @@
   "layer_definitions": {
     "unit": "纯离线、单模块或纯函数逻辑；不读归档大体量工程、不启动 EDA、不依赖模型服务；公开仓可执行。",
     "integration": "跨多模块协作、回放结构化证据或几何/电气模型复算；公开仓可执行部分与依赖本地归档部分分层标注。",
-    "agent_e2e": "需要真实 EDA CLI 与统一条件宿主执行的端到端闭环；宿主级与模型级分开记录，模型级未核验一律 NOT_TESTED。"
+    "agent_e2e": "需要真实 EDA CLI 与统一条件宿主执行的端到端闭环；宿主级与模型级分开记录，模型级未核验一律 NOT_TESTED，宿主注入可核验标识时附 model_identity_attestation 分层记录。"
   },
   "totals": {
     "test_files": 23,
@@ -49,8 +49,8 @@
     "documentation": "model-compatibility/README.md",
     "cases": ["Case01", "Case02", "Case03"],
     "host_level_status": "PASS",
-    "model_level_status": "NOT_TESTED",
-    "model_level_reason": "provider/model/model_version 无法由宿主反推核验，按 Phase 6 §8.4 不得记 PASS",
+    "model_level_status": "PARTIAL",
+    "model_level_reason": "腾讯 hy4.1-flash 在宿主注入 CODEBUDDY_CURRENT_MODEL_ID 下模型级 3/3 PASS（宿主自证、非第三方盲测）；历史表单混写轮次与 OpenAI/Codex 无底层模型标识，仍 NOT_TESTED",
     "environment": "JLCEDA Pro 4.1.128.eafc08c8 + HALF_OFFLINE + 一次性独立副本；需要 Windows 桌面实例与已连接桥接",
     "records": [
       "model-compatibility/runs/Case01-host-20261230.json",

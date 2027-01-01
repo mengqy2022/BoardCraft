@@ -21,7 +21,7 @@ BoardCraft 是面向嘉立创 EDA 的 **AI Agent Skill + 硬件工程工具体�
 2. 按任务路由与 86 条声明式规则映射分类，未知项单列，不以规则门禁通过代替 EDA DRC 或阶段审查。
 3. 需要实机时，由 F1 会话层通过原生 `lceda-pro` CLI 在**一次性独立副本**上激活文档树、执行画布级 API 读写与 DRC，不触碰用户 `origin:user` 会话；操作后销毁会话并从磁盘重开核对一致性。
 4. 输出结构化报告（含 `blocked` / `needs_review` / `NOT_EXECUTED` / `production_release: false`），归档到 `evidence/` 与离线 HTML 评审页。
-5. 统一条件 E2E 与 `tools/selfcheck.py` 复核宿主级闭环和仓内一致性；模型级身份未核验时保留 `NOT_TESTED`。
+5. 统一条件 E2E 与 `tools/selfcheck.py` 复核宿主级闭环和仓内一致性；模型级身份未核验时保留 `NOT_TESTED`，宿主注入可核验标识时附 `model_identity_attestation` 分层记录。
 
 ## 4. 依赖与运行边界
 

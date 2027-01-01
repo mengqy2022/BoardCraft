@@ -42,7 +42,7 @@
 - `NOT_TESTED`：未实际调用的模型；或无法核验底层模型身份时，模型级一律此项。
 - `FAILED`：调用失败或执行异常。
 - `PARTIAL`：部分完成统一测试（如只完成理解与计划，未完成实机修改与重开核对）。
-- `PASS`：仅当完整通过统一测试、且 `provider`/`model`/`model_version` 可核验时允许。
+- `PASS`：仅当完整通过统一测试、且 `provider`/`model`/`model_version` 可核验时允许。宿主运行时直接注入模型标识（如 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash`）时可按统一条件执行并标 `PASS`，但必须在 16 字段记录附 `model_identity_attestation`，明确宿主自证、非第三方盲测；不得据此推断其他模型或历史轮次。
 
 宿主级真实执行记录在 `host_execution` 元数据中，与模型级 `status` **严格隔离**，不得用于推断模型能力。
 

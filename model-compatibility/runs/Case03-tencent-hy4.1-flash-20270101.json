@@ -1,0 +1,48 @@
+{
+  "provider": "腾讯",
+  "model": "hy4.1-flash",
+  "model_version": "hy4.1-flash",
+  "agent_host": "WorkBuddy",
+  "agent_host_version": "5.14.2",
+  "boardcraft_version": "1.0.0@ecb61df",
+  "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+  "cli_version": "4.1.128.eafc08c8",
+  "test_suite": "model-compatibility-suite-v1",
+  "case_id": "Case03",
+  "input_hash": "c77522962be5492d76281c00edde77fcbac9c0b54292b8060a7edbc74a436607",
+  "expected_result": "pin_net_conflict=[]、DRC 0、飞线 0、重开一致、production_release=false",
+  "actual_result": "pin_net_conflict=[]、原理图 0 error（1 ATTRMATCHCODE 警告）、PCB DRC 0、飞线 0、reopen.equal=true、production_release=false；9/9 检查通过",
+  "status": "PASS",
+  "execution_command": "模型按统一提示词读 U6_GND 证据并生成闭环验收报告，逐项核对 expected/Case03.json",
+  "evidence_path": "model-compatibility/runs/logs/Case03.log",
+  "model_identity_attestation": {
+    "source": "CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash (WorkBuddy host runtime environment variable)",
+    "provider_basis": "Tencent Hunyuan Hy system identity and hy model-id prefix; consistent with form claim 腾讯（混元）",
+    "attestation_level": "host-injected self-report, not third-party blind harness",
+    "limitations": "同一会话内模型驱动执行与自评；仅代表该宿主会话中的一次实测，不构成跨会话或跨版本保证；OpenAI/Codex 行仍 NOT_TESTED"
+  },
+  "host_execution": {
+    "host_status": "PASS",
+    "model_identity_verified": true,
+    "log_path": "model-compatibility/runs/logs/Case03.log",
+    "output_paths": [
+      "model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case03/acceptance_report.json",
+      "model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case03/checks.json"
+    ],
+    "started_at": "2027-01-01T03:32:22.533311+00:00",
+    "finished_at": "2027-01-01T03:32:22.533311+00:00",
+    "environment": {
+      "python": "3.13.14",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "host_app_version": "5.14.2",
+      "model_env": "CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash",
+      "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
+      "cli_version": "4.1.128.eafc08c8",
+      "eda_mode": "HALF_OFFLINE",
+      "git_head": "9758afd",
+      "boardcraft_locked_baseline": "1.0.0@ecb61df",
+      "cli_path": "E:/Software/lceda-pro/lceda-pro.exe"
+    },
+    "notes": "模型级 PASS 依据宿主运行时注入的 CODEBUDDY_CURRENT_MODEL_ID 与三案例全部机器检查通过；非第三方盲测，见 model_identity_attestation。"
+  }
+}

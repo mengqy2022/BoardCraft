@@ -18,7 +18,7 @@
 | 负例 · D 系列错网 | [examples/D_0_20mA/README.md](../examples/D_0_20mA/README.md) | 证明工具能发现 DRC 0 / 飞线 0 下的电气语义错误（U6.7 错接 `+3V3`）；**原样 D 严禁上电** |
 | 进阶 · Pulse R2 | [examples/F_Pulse_R2/README.md](../examples/F_Pulse_R2/README.md) | 证明工具与规则可迁移到复杂工程 |
 
-三案例的统一条件 E2E 一键复跑：`python -B model-compatibility/run_suite.py`（宿主级 Case01–03 实测 3/3 PASS；模型级 `NOT_TESTED`）。
+三案例的统一条件 E2E 一键复跑：`python -B model-compatibility/run_suite.py`（宿主级 Case01–03 实测 3/3 PASS；腾讯 `hy4.1-flash` 模型级 3/3 PASS，宿主注入标识、非第三方盲测；OpenAI/Codex 仍 `NOT_TESTED`）。
 
 ## 3. 常用命令
 
@@ -37,5 +37,5 @@ python -B model-compatibility/run_suite.py                 # 统一条件 E2E（
 ## 4. 结果解释
 
 - 检查器输出 `blocked` / `NOT_EXECUTED` 表示缺证据或未执行，**不是通过**；不以 DRC 零错误代替阶段验收或电气语义正确。
-- E2E 记录的 `host_execution.host_status` 仅代表宿主级执行结果；`status=NOT_TESTED` 表示底层模型身份未核验，禁止按宿主轮次改标 PASS。
+- E2E 记录的 `host_execution.host_status` 仅代表宿主级执行结果；模型级 `status=PASS` 仅在宿主注入可核验模型标识、按统一条件完整通过并附 `model_identity_attestation` 时允许；未核验一律 `NOT_TESTED`，禁止按宿主轮次改标 PASS。
 - `production_release` 恒为 `false`；静态设计检查不替代 SI/PI/EMC、载流温升、制造放行或实物测试。

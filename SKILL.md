@@ -5,7 +5,7 @@ description: 赛事期间新立项的硬件设计 Agent Skill，用于嘉立创E
 
 # BoardCraft 板匠 · 赛事实战版
 
-调用前先读[能力边界与功能状态](docs/能力边界与功能状态.md)：区分「已实现 / 实验功能 / 计划功能 / 未验证」，不把本 Skill 当作全自动 AI PCB 设计平台或单纯脚本集合。模型兼容性口径见[兼容性矩阵](model-compatibility/reports/compatibility-matrix.md)：模型级 `NOT_TESTED`（底层模型身份未核验），宿主级统一条件 E2E 三案例 PASS，不以宿主轮次推测模型能力。
+调用前先读[能力边界与功能状态](docs/能力边界与功能状态.md)：区分「已实现 / 实验功能 / 计划功能 / 未验证」，不把本 Skill 当作全自动 AI PCB 设计平台或单纯脚本集合。模型兼容性口径见[兼容性矩阵](model-compatibility/reports/compatibility-matrix.md)：宿主级统一条件 E2E 三案例 PASS；2027-01-01 在宿主注入 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash` 下补跑模型级 Case01–03 3/3 PASS（宿主自证、非第三方盲测），OpenAI/Codex 与历史混写轮次仍 `NOT_TESTED`，不以宿主轮次推测模型能力。
 
 打开[离线评审页](review/index.html)，默认显示原创 Pulse R2（[案例 README](examples/F_Pulse_R2/README.md)）。用 `python tools/project_gate.py examples/F_Pulse_R2 --recompute` 重算双层几何和阶段证据，省略工程目录可查 R1 基线（本地归档：examples/F_Pulse/README.md）。历史工程用 `python tools/judge_demo.py` 复核六套对照记录。这两条命令在公开仓因归档证据移出返回退出码 1，须恢复本地归档后执行，公开仓记 `NOT_EXECUTED`。新项目先按下文执行各阶段检查，独立保存布局、首次 DRC、泪滴及重开证据。F 的机械和引脚参数只适用于该板。
 
@@ -66,7 +66,7 @@ python tools/boardcraft.py doctor
 | Codex | `~/.codex/skills/boardcraft-contest` | `<project>/.codex/skills/boardcraft-contest` |
 | Claude Code | `~/.claude/skills/boardcraft-contest` | `<project>/.claude/skills/boardcraft-contest` |
 
-以宿主实际技能加载路径为准；目标已存在同名 skill 时先停下询问，不静默覆盖。模型级接入按 [model-compatibility/README.md](model-compatibility/README.md) 复制 `provider-template.json` 并填写可核验的模型标识；未核验一律保留 `NOT_TESTED`。
+以宿主实际技能加载路径为准；目标已存在同名 skill 时先停下询问，不静默覆盖。模型级接入按 [model-compatibility/README.md](model-compatibility/README.md) 复制 `provider-template.json` 并填写可核验的模型标识；未核验一律保留 `NOT_TESTED`；已核验模型须附 `model_identity_attestation` 说明身份来源与非盲测局限。
 
 **公开仓可执行性双口径**（以公开仓实测为准，归档恢复后跑全量）：
 
@@ -74,7 +74,7 @@ python tools/boardcraft.py doctor
 |---|---|---|
 | 依赖与环境 | `python tools/boardcraft.py doctor`；`tools/boardcraft.py check --coverage`；`check --list --mechanical` | PASS（rc=0） |
 | 223/298 单测与 6/14 主检查 | CI 显式 16 模块单测 + `electrical.py --check`、`transfer.py --check`、`pulse_preflight.py --check`、`pulse_preflight.py --r2 --check` | PASS（223/298、6/14） |
-| 统一条件 E2E | `python -B tests/agent_e2e/run_agent_e2e.py`（薄入口 → `model-compatibility/run_suite.py`） | 宿主级 3/3 PASS；模型级 `NOT_TESTED` |
+| 统一条件 E2E | `python -B tests/agent_e2e/run_agent_e2e.py`（薄入口 → `model-compatibility/run_suite.py`） | 宿主级 3/3 PASS；腾讯 hy4.1-flash 模型级 3/3 PASS（宿主自证），其余 `NOT_TESTED` |
 | 修改后 8 项自检 | `python -B tools/selfcheck.py`（`--quick` 仅静态 6 项） | 8/8 PASS；三层分类见 `tests/classification.json` |
 | 需本地归档恢复 | `tools/quality.py --check`、`tools/pulse_lab.py --check`、`tools/b_revision.py --check`、`tools/b_electrical.py --check`、`tools/build_review.py --check`、`tools/judge_demo.py`、`tools/project_gate.py examples/F_Pulse_R2 --recompute`、其余 7 个测试模块与 8 条集成检查 | `NOT_EXECUTED`（公开仓 rc=1，不放宽检查器、不伪造 PASS）；归档恢复后为 298/298 + 14/14 基线 |
 

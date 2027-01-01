@@ -14,7 +14,7 @@
 | 项 | 状态 | 恢复条件 |
 |---|---|---|
 | 完整 298/298 单测、14/14 主检查 | `NOT_EXECUTED`（公开仓现行 223/298 + 6/14） | 将 `E:\BoardCraft-Local-Evidence-20261230\` 按原相对路径回仓后执行 `python -B tools/selfcheck.py --full` |
-| 模型级 E2E（腾讯/混元、OpenAI 底层模型） | `NOT_TESTED` | 需可核验底层模型标识与版本的宿主，按 `model-compatibility/run_suite.py` 同条件补跑 |
+| 模型级 E2E（腾讯 `hy4.1-flash`） | 3/3 PASS（宿主注入标识、自证非盲测） | 身份来自 `CODEBUDDY_CURRENT_MODEL_ID`；OpenAI/Codex 与历史表单混写轮次仍 `NOT_TESTED` |
 | GitHub About / Topics / Releases | `NOT_VERIFIED` | 本人在网页端核对，见 [发布准备检查](contest/github-release-checklist.md) |
 | C10 主办方规则 02-1 认定口径 | `NEEDS_ORGANIZER_CONFIRMATION` | 本人发送定稿函并归档书面答复 |
 | C11 视频独立链接发布与活动页正式提交 | `NOT_EXECUTED` | 本人于 2027-02-12 前完成 |

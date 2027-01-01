@@ -1,10 +1,10 @@
 # BoardCraft final file list
-# local_head=b60e0bf generated=2027-01-01 11:24:15 +0800
+# local_head=9758afd generated=2027-01-01 11:37:07 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
-# files=694 bytes=45328105 MB=43.23
+# files=713 bytes=49807253 MB=47.50
 # top-level distribution (files / MB):
 #   examples                       377 files    25.58 MB
-#   model-compatibility             32 files     4.29 MB
+#   model-compatibility             51 files     8.56 MB
 #   evidence                        64 files     3.60 MB
 #   review                          29 files     3.52 MB
 #   tests                           38 files     3.43 MB
@@ -541,11 +541,30 @@ model-compatibility/reports/compatibility-matrix.md
 model-compatibility/reports/e2e-summary.json
 model-compatibility/run_suite.py
 model-compatibility/runs/Case01-host-20261230.json
+model-compatibility/runs/Case01-tencent-hy4.1-flash-20270101.json
 model-compatibility/runs/Case02-host-20261230.json
+model-compatibility/runs/Case02-tencent-hy4.1-flash-20270101.json
 model-compatibility/runs/Case03-host-20261230.json
+model-compatibility/runs/Case03-tencent-hy4.1-flash-20270101.json
 model-compatibility/runs/logs/Case01.log
 model-compatibility/runs/logs/Case02.log
 model-compatibility/runs/logs/Case03.log
+model-compatibility/runs/model-hy4.1-flash-20270101/logs/Case01.log
+model-compatibility/runs/model-hy4.1-flash-20270101/logs/Case02.log
+model-compatibility/runs/model-hy4.1-flash-20270101/logs/Case03.log
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case01/checks.json
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case01/engineering_understanding.json
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/BoardCraft_D_model_hy41flash_20270101-113045/BoardCraft_D_Codex.eprj3
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/BoardCraft_D_model_hy41flash_20270101-113045/pcb/PCB1.epcb2
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/BoardCraft_D_model_hy41flash_20270101-113045/sch/Main/Main.ecfg
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/BoardCraft_D_model_hy41flash_20270101-113045/sch/Main/P1.esch2
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/checks.json
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/disk_reopen.json
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/driver_case02.py
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/eda_modification.json
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case02/modification_plan.json
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case03/acceptance_report.json
+model-compatibility/runs/model-hy4.1-flash-20270101/outputs/Case03/checks.json
 model-compatibility/runs/outputs/Case01/checks.json
 model-compatibility/runs/outputs/Case01/engineering_understanding.json
 model-compatibility/runs/outputs/Case02/BoardCraft_D_Case02_20261230-153927/BoardCraft_D_Codex.eprj3

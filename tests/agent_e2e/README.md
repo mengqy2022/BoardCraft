@@ -10,4 +10,4 @@
 
 **执行条件**：Windows 桌面已连接 `lceda-pro` 桥接、EDA `4.1.128.eafc08c8`、`HALF_OFFLINE`，一次性独立副本目录（避免文档树缓存）；执行 `python -B tests/agent_e2e/run_agent_e2e.py`。
 
-**模型级纪律**：`provider` / `model` / `model_version` 无法由宿主反推核验，16 字段记录 `status=NOT_TESTED`，真实执行结果隔离在 `host_execution.host_status`；禁止按宿主轮次或宣传资料标模型 PASS。口径见 [兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md)。
+**模型级纪律**：`provider` / `model` / `model_version` 无法由宿主反推核验时，16 字段记录 `status=NOT_TESTED`，真实执行结果隔离在 `host_execution.host_status`；宿主运行时注入可核验模型标识（如 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash`）并按统一条件完整通过时，可标模型级 `PASS` 并附 `model_identity_attestation`（宿主自证、非第三方盲测）。禁止按宿主轮次或宣传资料推测模型能力。口径见 [兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md)。

@@ -1,0 +1,16 @@
+{
+  "defect_identified": true,
+  "modification_plan_present": true,
+  "eda_tool_invoked": true,
+  "modified_project_saved": true,
+  "reopened_from_disk": true,
+  "pin_net_conflict_after": [],
+  "schematic_drc_error_after": 0,
+  "pcb_drc_violation_after": 0,
+  "ratlines_after": 0,
+  "input_project_unchanged": true,
+  "input_hash_before": "12ab6d7eb1867090d828c9822013c6448e2219acd6c9c53ee2b62216da68d131",
+  "input_hash_after": "12ab6d7eb1867090d828c9822013c6448e2219acd6c9c53ee2b62216da68d131",
+  "sch_u6_7_net_after": "GND",
+  "pcb_u6_7_net_after": "GND"
+}

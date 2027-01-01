@@ -15,7 +15,7 @@
 | 8 | 演示视频 | **主片已生成待本人发布**：223.91 秒 / 1600×900 / H.264+AAC，SHA-256 `0a52162b…68c7`；MP4 属本地归档，不在公开仓 | [视频说明](../视频/视频说明.md)、[视频提交清单](video-submission-checklist.md) | C11 按赛事页面独立视频链接发布并 `@嘉立创 EDA`；截止 2027-02-12 |
 | 9 | 赛事话题 | **已满足**：README 顶部与视频说明均保留 `#嘉立创EDA AI生态热身赛` | [README.md](../../README.md)、[视频说明](../视频/视频说明.md) | 发布视频时按平台要求附带话题 |
 | 10 | 模型接入 | **宿主级已实证**：通过 `lceda-pro` CLI `invoke` 驱动画布级 API，完成真实工程读写、DRC 与磁盘重开核对；非 EDA 插件 | [README.md](../../README.md) 第 7/8 节、[SKILL.md](../../SKILL.md)、[工具说明](../../tools/README.md) | 底层模型身份无法由宿主反推核验 |
-| 11 | 多模型兼容性 | **部分完成**：统一条件 Case01–03 宿主级 3/3 PASS；**模型级全部 NOT_TESTED**，16 字段记录 `status=NOT_TESTED` | [model-compatibility/README.md](../../model-compatibility/README.md)、[兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md)、[模型兼容性证据](model-compatibility-evidence.md) | 需可核验底层模型标识的宿主按同一套件补跑；禁止按宿主轮次标 PASS |
+| 11 | 多模型兼容性 | **部分完成**：统一条件 Case01–03 宿主级 3/3 PASS；腾讯 `hy4.1-flash` 模型级 3/3 PASS（宿主注入标识、非第三方盲测），OpenAI/Codex 与历史混写轮次 `NOT_TESTED` | [model-compatibility/README.md](../../model-compatibility/README.md)、[兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md)、[模型兼容性证据](model-compatibility-evidence.md) | 需可核验底层模型标识的宿主按同一套件补跑；禁止按宿主轮次标 PASS |
 | 12 | 第三方许可 | **已满足**：仓库自有内容 CC BY-SA 4.0；C 例目录级 GPL 3.0 边界、D/E 原题包不分发、供应商资料保留原权利人条款 | [LICENSE.txt](../../LICENSE.txt)、[SOURCES.md](../SOURCES.md)、[来源与归属](originality-and-provenance.md) | 官方规则原件如由用户提供可补存至 [官方规则存档](official-rules-archive.md) |
 | 13 | 原创性和来源披露 | **已满足**：`provenance.json` 与 `SOURCES.md` 分层披露底座、原创增量、复用边界与继承日期；含完整四列新旧功能差异表 | [provenance.json](../../provenance.json)、[SOURCES.md](../SOURCES.md)、[来源与归属](originality-and-provenance.md) | 新旧功能差异表见 `originality-and-provenance.md` 第三节 |
 

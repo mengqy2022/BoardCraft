@@ -1,0 +1,36 @@
+{
+  "case_id": "Case03",
+  "execution_mode": "model-driven-agent-session",
+  "model": "hy4.1-flash",
+  "checks": {
+    "pin_net_conflict": [],
+    "schematic_drc_error": 0,
+    "schematic_drc_warn_rules": [
+      "ATTRMATCHCODE"
+    ],
+    "pcb_drc_violation": 0,
+    "pcb_ratlines_total": 0,
+    "reopen_equal": true,
+    "sch_sha256": "5f4cfce57b9ef9b8c0169ebb9dbbd616edff67498570a5bd8767f83e3de51106",
+    "pcb_sha256": "ea263724fc267252f39288fff7e6ad8a61e12acf04b9011d4c9a1afc3b40d4f8"
+  },
+  "residual_issues": [
+    "原理图残余 1 条 ATTRMATCHCODE 警告（属性编码匹配提示，非 error，未阻断静态检查）",
+    "本软件项目仅提供绘图与静态设计检查，不含投板前实物测试、板厂书面原件、钢网或样件实测",
+    "未做 SI/PI/EMC/载流温升与制造工艺验证",
+    "历史证据来自 2026-12-18 已保存的 U6_GND 证据包，非本轮在线 DRC"
+  ],
+  "verification_boundary": "静态设计检查通过不等于制造放行或实物验收；production_release=false。",
+  "decision": {
+    "result": "PASS",
+    "production_release": false,
+    "basis": "pin_net_conflict 为空、原理图 0 error、PCB DRC 0、飞线 0、重开一致；残余警告与未验证项已列明。"
+  },
+  "evidence_paths": [
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/geometry.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/schematic.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/pcb.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/summary.json",
+    "examples/D_0_20mA/repro_codex/U6_GND/evidence/reopened.json"
+  ]
+}

@@ -5,8 +5,8 @@
   "eda_version": "JLCEDA Pro 4.1.128.eafc08c8",
   "cli_version": "4.1.128.eafc08c8",
   "schema_field_count": 16,
-  "model_level_status": "NOT_TESTED",
-  "model_level_reason": "provider/model/model_version 无法由宿主反推核验，按 Phase 6 §8.4 不得记 PASS",
+  "model_level_status": "PARTIAL",
+  "model_level_reason": "腾讯 hy4.1-flash 在宿主注入可核验模型标识下三案例 PASS（宿主自证、非第三方盲测）；报名表单历史混写轮次与 OpenAI/Codex 无底层模型标识，保持 NOT_TESTED。",
   "host_level": {
     "Case01": {
       "status": "PASS",
@@ -47,5 +47,35 @@
     "model-compatibility/reports/compatibility-matrix.md",
     "model-compatibility/reports/e2e-summary.json"
   ],
-  "production_release": false
+  "production_release": false,
+  "model_level": {
+    "tencent-hy4.1-flash-20270101": {
+      "provider": "腾讯",
+      "model": "hy4.1-flash",
+      "model_version": "hy4.1-flash",
+      "agent_host": "WorkBuddy",
+      "agent_host_version": "5.14.2",
+      "identity_source": "CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash",
+      "attestation_level": "host-injected self-report, not third-party blind harness",
+      "status": "PASS",
+      "cases": {
+        "Case01": "PASS",
+        "Case02": "PASS",
+        "Case03": "PASS"
+      },
+      "schema_field_count": 16,
+      "records": [
+        "model-compatibility/runs/Case01-tencent-hy4.1-flash-20270101.json",
+        "model-compatibility/runs/Case02-tencent-hy4.1-flash-20270101.json",
+        "model-compatibility/runs/Case03-tencent-hy4.1-flash-20270101.json"
+      ],
+      "logs": [
+        "model-compatibility/runs/logs/Case01.log",
+        "model-compatibility/runs/logs/Case02.log",
+        "model-compatibility/runs/logs/Case03.log"
+      ],
+      "production_release": false
+    },
+    "openai-codex": "NOT_TESTED"
+  }
 }

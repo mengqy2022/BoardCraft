@@ -32,7 +32,7 @@
         "腾讯（混元 / WorkBuddy）",
         "OpenAI（Codex / 本工作区 .codex 配置）"
       ],
-      "model_vendors_clarification": "以上为 2026-12-11 报名表单原文，保留历史实填不改写；其中厂商、声称模型与 Agent 产品/宿主混写。按 Phase 6 分层口径，厂商/模型/模型版本/Agent 宿主/产品须分别记录，当前无底层模型可核验标识，模型级兼容性全部 NOT_TESTED；宿主级统一条件 E2E 见 model-compatibility/reports/compatibility-matrix.md。",
+      "model_vendors_clarification": "以上为 2026-12-11 报名表单原文，保留历史实填不改写；其中厂商、声称模型与 Agent 产品/宿主混写。按 Phase 6 分层口径，厂商/模型/模型版本/Agent 宿主/产品须分别记录，2026-12-30 基线中无底层模型可核验标识，模型级全部 NOT_TESTED；2027-01-01 宿主运行时注入 CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash，按统一条件补跑腾讯 hy4.1-flash 模型级 Case01–03 3/3 PASS（宿主自证、非第三方盲测），历史表单混写轮次与 OpenAI/Codex 仍 NOT_TESTED；详见 model-compatibility/reports/compatibility-matrix.md。",
       "agreement": "已勾选《参赛规则》与《参赛须知》"
     },
     "repository": {

@@ -172,7 +172,7 @@ Use `python tools/contest_audit.py pins netlist.json inventory.json` before layo
 | 4 | Defect localization | [D wrong-net negative case](examples/D_0_20mA/README.md) (DRC 0 / 0 ratlines yet `U6.7` on `+3V3`), [fault lab](docs/故障实验室.md) | **Never fabricate or power the unmodified D board**; design-method verification only |
 | 5 | EDA tool invocation | [CLI session driver](tools/README.md#通用会话驱动层f1), `tools/boardcraft.py live`, `references/eda-cli-driving.md` | Native `lceda-pro` CLI on isolated copies; never touches user `origin:user` sessions |
 | 6 | Structured acceptance | [Evidence loop](references/evidence-loop.md), `tools/contest_audit.py`, [16-field schema](model-compatibility/schema/run-record.schema.json), [E2E Case03](model-compatibility/runs/Case03-host-20261230.json) | Missing evidence yields `blocked` / `NOT_EXECUTED`; `production_release` is always `false` |
-| 7 | Multi-model Agent compatibility | [Unified-condition E2E framework](model-compatibility/README.md), [compatibility matrix](model-compatibility/reports/compatibility-matrix.md), [provider template](model-compatibility/providers/provider-template.json) | Host level 3/3 PASS, model level `NOT_TESTED`; host runs are never reported as model PASS |
+| 7 | Multi-model Agent compatibility | [Unified-condition E2E framework](model-compatibility/README.md), [compatibility matrix](model-compatibility/reports/compatibility-matrix.md), [provider template](model-compatibility/providers/provider-template.json) | Host level 3/3 PASS; Tencent `hy4.1-flash` model level 3/3 PASS (host-injected identity, self-reported not third-party blind), OpenAI/Codex and historical form runs `NOT_TESTED` |
 
 ## Architecture
 
@@ -199,7 +199,7 @@ The repository root **is** the `boardcraft-contest v1.0.0` Skill directory; no r
 
    Use the actual skill path of your host; if a same-named skill already exists, stop and ask before overwriting.
 3. Verify with `python tools/boardcraft.py doctor`. On invocation, read the capability boundary and applicable references per [SKILL.md](SKILL.md) and state the version and applicable rules/stage.
-4. For model-level verification, copy [provider-template.json](model-compatibility/providers/provider-template.json), fill in verifiable vendor/model/version/host/protocol, and run `python -B model-compatibility/run_suite.py` as described in [model-compatibility/README.md](model-compatibility/README.md). Keep `NOT_TESTED` whenever the underlying model identity cannot be verified.
+4. For model-level verification, copy [provider-template.json](model-compatibility/providers/provider-template.json), fill in verifiable vendor/model/version/host/protocol, and run `python -B model-compatibility/run_suite.py` as described in [model-compatibility/README.md](model-compatibility/README.md). Keep `NOT_TESTED` whenever the underlying model identity cannot be verified; verified models must include an `model_identity_attestation` describing the identity source and non-blind limitation.
 
 ## Offline tests
 
@@ -240,7 +240,7 @@ Tests are contract-classified as `unit` / `integration` / `agent_e2e` in [tests/
 
 Provider, model, model version, agent host, agent product, Skill integration and tool-call protocol are recorded separately under [model-compatibility/](model-compatibility/README.md) using the [16-field schema](model-compatibility/schema/run-record.schema.json).
 
-* Model level (Tencent/Hunyuan claim, OpenAI with no pinned underlying model): **NOT_TESTED**. The registration form mixes vendor, claimed model and Agent product in one string, so no underlying model identity can be verified from the host; host runs must never be reported as model PASS.
+* Model level (Tencent `hy4.1-flash`, 2027-01-01): **3/3 PASS** with identity from host-injected `CODEBUDDY_CURRENT_MODEL_ID`, host self-reported rather than third-party blind; see [compatibility matrix](model-compatibility/reports/compatibility-matrix.md) section 2. The registration form mixes vendor, claimed model and Agent product in one string, so historical form runs and OpenAI/Codex remain `NOT_TESTED`.
 * Host level (unified-condition E2E): **Case01 engineering understanding, Case02 engineering modification, Case03 closed-loop acceptance all PASS** under `model-compatibility-suite-v1` (same BoardCraft `1.0.0@ecb61df`, EDA `4.1.128.eafc08c8`, prompts and acceptance criteria).
 
 Case02 genuinely edits an isolated copy of the D example via the EDA CLI (U6.7 `+3V3` → `GND`), saves, destroys the session and reopens from disk: U6.7 is `GND` on schematic and PCB, 0 schematic errors, 0 PCB DRC violations, 0 ratlines, and the original input hash is unchanged. See the [compatibility matrix](model-compatibility/reports/compatibility-matrix.md) and [E2E summary](model-compatibility/reports/e2e-summary.json); reproduce with `python -B model-compatibility/run_suite.py`.

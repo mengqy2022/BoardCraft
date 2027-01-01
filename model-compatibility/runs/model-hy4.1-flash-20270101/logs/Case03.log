@@ -1,0 +1,3 @@
+model=hy4.1-flash
+verified_by=CODEBUDDY_CURRENT_MODEL_ID
+Case03 checks: {"pin_net_conflict": true, "schematic_drc_error": true, "pcb_drc_violation": true, "pcb_ratlines_total": true, "reopen_equal": true, "residual_warning_rules": true, "production_release": true, "output_schema_required": true, "residual_issues_listed": true, "case_id": "Case03", "all_pass": true}
