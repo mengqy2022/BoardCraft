@@ -14,6 +14,12 @@
 
 **解阻条件**：在可核验 `provider`/`model`/`model_version` 的宿主中，以本目录 `cases/` 与 `expected/` 的统一条件逐案例运行并落盘 16 字段记录，再把对应格改为 `PASS`/`PARTIAL`/`FAILED`。
 
+### 1.1 OpenAI/Codex 路径 A 自证现状（2027-01-01 暂缓）
+
+- 已落盘只读身份自证脚本 [attest_model_identity.py](../attest_model_identity.py)，`--self-test` 5/5 PASS，用法见 [README.md](../README.md) 第 5 节；脚本只产 `model_identity_attestation`，不生成 `PASS` 运行记录。
+- 本机 `~/.codex/config.toml` 声明 `model = "gpt-6.3-astra"`、`codex-cli 0.160.1`，但当前运行环境是 WorkBuddy 宿主（`CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash`）；脚本保守判 `UNVERIFIED`，静态配置不能证明 Codex 运行时实际使用的底层模型。
+- **当前结论**：目前尚无法完成 Codex 宿主自证，OpenAI/Codex 模型级维持 `NOT_TESTED`，`e2e-summary.json` 的 `model_level_status=PARTIAL` 不变。**日后具备在 Codex CLI 宿主内实机运行自证脚本与核验版本快照的条件时再补跑**，不推测、不回填。
+
 ## 2. 模型级实测：腾讯 `hy4.1-flash`（2027-01-01）
 
 - **身份证据**：WorkBuddy 运行时环境变量 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash`；结合系统身份 `Tencent Hunyuan Hy` 与 `hy` 前缀确定 `provider=腾讯`。不是从厂商宣传资料、模型名称或 API 文档推测。

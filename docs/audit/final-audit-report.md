@@ -1,7 +1,7 @@
 # 最终审计报告
 
 > **口径时点**：2027-01-01（`cad58ab` 与 `16515ab` 已推送，本地与远端 `origin/main` 一致）。本文由 [Phase 1 审计报告](phase1-audit-report.md)、[Phase 3 报告](phase3-report.md)、[LOCAL_ARCHIVE](LOCAL_ARCHIVE.md) 与工作区外层的 `deliverables/BoardCraft-Phase4-12-对标检查报告.md`（**不在公开仓**）重编，不改写历史记录。
-> **最终清单**：[final-file-list.txt](final-file-list.txt)、[sha256-manifest-final.txt](sha256-manifest-final.txt)（Git 已跟踪文件 713 个 / 47.50 MB，排除两份清单自身）。
+> **最终清单**：[final-file-list.txt](final-file-list.txt)、[sha256-manifest-final.txt](sha256-manifest-final.txt)（Git 已跟踪文件 714 个 / 47.52 MB，排除两份清单自身）。
 
 ## 1. 审计结论
 
@@ -17,11 +17,11 @@
 | 隐私审查 | 内层全 102 次提交历史从不含外层私密目录/密钥/私聊内容 | [git-status-report.md](git-status-report.md) |
 | 现行测试口径 | 公开仓 223/298 单测、6/14 主检查、9/9 已执行集成检查、`tools/selfcheck.py` 8/8 PASS；三最小案例 10/1/4 OK | [验收报告](../contest/acceptance-report.md)、[tests/classification.json](../../tests/classification.json) |
 | 模型兼容性 | 宿主级 Case01–03 3/3 PASS；腾讯 `hy4.1-flash` 模型级 3/3 PASS（宿主注入标识、非第三方盲测）；OpenAI/Codex 与历史表单轮次 `NOT_TESTED`（16 字段 Schema） | [模型兼容性报告](../contest/model-compatibility-report.md) |
-| 链接与行尾 | 756 条 Markdown 链接（含外部 raw URL）0 越界 0 断链；`.gitattributes` 顶部 `* text=auto eol=lf` 保证任意平台 clean clone 均为 LF，713 条 SHA256 零失配 | [tools/selfcheck.py](../../tools/selfcheck.py)、[sha256-manifest-final.txt](sha256-manifest-final.txt) |
+| 链接与行尾 | 763 条 Markdown 链接（含外部 raw URL）0 越界 0 断链；`.gitattributes` 顶部 `* text=auto eol=lf` 保证任意平台 clean clone 均为 LF，714 条 SHA256 零失配 | [tools/selfcheck.py](../../tools/selfcheck.py)、[sha256-manifest-final.txt](sha256-manifest-final.txt) |
 
 ## 3. 测试执行结果摘要
 
-- `python -B tools/selfcheck.py` → **8/8 PASS / 0 FAIL / 0 NOT_EXECUTED**（223/223 单测、9/9 已执行集成、756 链接、108 打包/分类路径、342 Skill 路径引用）。
+- `python -B tools/selfcheck.py` → **8/8 PASS / 0 FAIL / 0 NOT_EXECUTED**（223/223 单测、9/9 已执行集成、763 链接、108 打包/分类路径、345 Skill 路径引用）。
 - 三最小案例：`test_route_rules` 10/10、`test_pcb_stage` 1/1、`test_schematic_drc_evidence` 4/4。
 - 统一条件 E2E：`python -B model-compatibility/run_suite.py` → 宿主级 3/3 PASS；2027-01-01 模型驱动执行 Case01–03 → 腾讯 `hy4.1-flash` 模型级 3/3 PASS（宿主自证、非第三方盲测）。
 - 全部 298/298 与 14/14 为离线静态回放/模型复算，**不是本次在线 EDA DRC**；在线闭环归 `agent_e2e`。

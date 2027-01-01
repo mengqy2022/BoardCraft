@@ -1,10 +1,10 @@
 # BoardCraft final file list
-# local_head=42c48d5 generated=2027-01-01 11:39:45 +0800
+# local_head=91baba5 generated=2027-01-01 11:51:04 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
-# files=713 bytes=49807249 MB=47.50
+# files=714 bytes=49824782 MB=47.52
 # top-level distribution (files / MB):
 #   examples                       377 files    25.58 MB
-#   model-compatibility             51 files     8.56 MB
+#   model-compatibility             52 files     8.57 MB
 #   evidence                        64 files     3.60 MB
 #   review                          29 files     3.52 MB
 #   tests                           38 files     3.43 MB
@@ -527,6 +527,7 @@ handoff/workbuddy-same-project/README.md
 handoff/workbuddy-same-project/result-template.json
 handoff/workbuddy-same-project/selected.json
 LICENSE.txt
+model-compatibility/attest_model_identity.py
 model-compatibility/cases/Case01.json
 model-compatibility/cases/Case02.json
 model-compatibility/cases/Case03.json

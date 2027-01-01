@@ -2,6 +2,12 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 11:48 · 路径 A 模型身份自证脚本落盘（OpenAI/Codex 暂缓）
+
+- 新增 `model-compatibility/attest_model_identity.py`：只读采集环境变量白名单、`~/.codex/config.toml` 与可选调用日志的 `model` 字段，按 `harness-log > runtime-env > config-declared > user-declared > unverified` 输出 `model_identity_attestation`；拒绝产品名/宿主名当模型、不输出密钥类变量、只证明身份而不生成 PASS 运行记录。`--self-test` 5/5 PASS。
+- 同步 `model-compatibility/README.md` 第 5 节、`model-compatibility/reports/compatibility-matrix.md` §1.1、`docs/contest/model-compatibility-report.md`、`docs/ROADMAP.md` 与最终清单。
+- 本机 `~/.codex/config.toml` 声明 `gpt-6.3-astra`、`codex-cli 0.160.1`，但当前环境为 WorkBuddy 宿主，脚本保守判 `UNVERIFIED`；**目前无法完成 Codex 宿主自证，OpenAI/Codex 维持 `NOT_TESTED`，日后有条件再进行**。
+
 ## 2027-01-01 11:40 · 模型级统一条件 E2E（腾讯 `hy4.1-flash` 3/3 PASS）
 
 - **身份证据**：WorkBuddy 宿主运行时注入 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash`，结合系统身份 `Tencent Hunyuan Hy` 确定 `provider=腾讯`；不是从厂商宣传资料、模型名称或 API 文档推测。

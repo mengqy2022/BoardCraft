@@ -26,7 +26,7 @@
 python -B model-compatibility/run_suite.py
 ```
 
-若后续取得可核验底层模型标识与版本的宿主，复制 `model-compatibility/providers/provider-template.json` 填写真实厂商/模型/版本/宿主/接入协议，按同一套件补跑并以新日期新增 16 字段记录，再更新 [兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md) 与 [e2e-summary.json](../../model-compatibility/reports/e2e-summary.json)；**不得用宿主轮次反推或覆盖未核验模型的 `NOT_TESTED`**；已核验模型的 PASS 须附 `model_identity_attestation` 并声明非盲测局限。
+若后续取得可核验底层模型标识与版本的宿主，先用 [attest_model_identity.py](../../model-compatibility/attest_model_identity.py) 采集路径 A 身份自证（见 [README.md](../../model-compatibility/README.md) 第 5 节与 [兼容性矩阵 §1.1](../../model-compatibility/reports/compatibility-matrix.md)），再复制 `model-compatibility/providers/provider-template.json` 填写真实厂商/模型/版本/宿主/接入协议，按同一套件补跑并以新日期新增 16 字段记录，再更新 [兼容性矩阵](../../model-compatibility/reports/compatibility-matrix.md) 与 [e2e-summary.json](../../model-compatibility/reports/e2e-summary.json)；**不得用宿主轮次反推或覆盖未核验模型的 `NOT_TESTED`**；已核验模型的 PASS 须附 `model_identity_attestation` 并声明非盲测局限。**当前 OpenAI/Codex 路径 A 自证暂不可行，维持 `NOT_TESTED`，日后有条件再进行。**
 
 ## 4. 口径同步
 

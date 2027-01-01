@@ -48,10 +48,19 @@
 
 ## 5. 如何新增一次模型运行
 
-1. 在 `providers/` 建立该厂商独立配置，填写可核验的模型标识与版本，将 `model_identity_verified` 置 `true`。
-2. 使用 `cases/` 中完全相同的输入工程与提示词，在锁定环境下逐案例执行。
-3. 按 `schema/run-record.schema.json` 的 16 字段生成 `runs/CaseXX-<provider>-<date>.json`，日志放 `runs/logs/`，工程输出放 `runs/outputs/`。
-4. 更新 `reports/compatibility-matrix.md` 与 `reports/e2e-summary.json`；未跑的格子保持 `NOT_TESTED`。
+1. **先做路径 A 身份自证**：在目标宿主内运行 [attest_model_identity.py](attest_model_identity.py)，只读采集运行时环境变量、`~/.codex/config.toml` 与可选调用日志中的 `model` 字段，按来源强度输出 `model_identity_attestation`（`harness-log` > `runtime-env` > `config-declared` > `user-declared` > `unverified`）。脚本拒绝把 `Codex`/`WorkBuddy` 等产品名当模型，不输出密钥类变量，**只证明身份、不生成 PASS 记录**：
+
+   ```bash
+   python -B model-compatibility/attest_model_identity.py --self-test
+   python -B model-compatibility/attest_model_identity.py --provider OpenAI --model-version <VERSION> --out <path.json>
+   python -B model-compatibility/attest_model_identity.py --provider OpenAI --model-version <VERSION> --evidence-log <harness.log> --out <path.json>
+   ```
+
+   输出 `attestation_status=IDENTITY_VERIFIED` 且 `model_identity_verified=true` 才可继续；静态 `config.toml` 声明可能被 `--model` 覆盖，属 `config-declared self-report`。在 WorkBuddy 宿主下运行时脚本会主动标 `UNVERIFIED`，防止跨宿主误用。
+2. 在 `providers/` 建立该厂商独立配置，填写可核验的模型标识与版本，将 `model_identity_verified` 置 `true`。
+3. 使用 `cases/` 中完全相同的输入工程与提示词，在锁定环境下逐案例执行。
+4. 按 `schema/run-record.schema.json` 的 16 字段生成 `runs/CaseXX-<provider>-<date>.json`，日志放 `runs/logs/`，工程输出放 `runs/outputs/`。
+5. 更新 `reports/compatibility-matrix.md` 与 `reports/e2e-summary.json`；未跑的格子保持 `NOT_TESTED`。
 
 ## 6. 边界
 

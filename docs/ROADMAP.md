@@ -2,6 +2,12 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下条目按时间倒序保留，早期条目中出现的样机实测、投板门禁、生产阻断等均为历史硬件项目口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 11:48 · 路径 A 模型身份自证脚本落盘（OpenAI/Codex 暂缓）
+
+- 新增 `model-compatibility/attest_model_identity.py` 并同步 `model-compatibility/README.md` 第 5 节：只读采集环境变量白名单、Codex `config.toml` 与可选调用日志，按来源强度输出 `model_identity_attestation`；拒绝产品名当模型、不泄露密钥、不生成 PASS 记录。`--self-test` 5/5 PASS。
+- 本机 `~/.codex/config.toml` 声明 `gpt-6.3-astra`、`codex-cli 0.160.1`，但当前运行环境为 WorkBuddy 宿主，脚本保守判 `UNVERIFIED`；**目前无法完成 Codex 宿主自证，OpenAI/Codex 维持 `NOT_TESTED`，日后有条件再进行**。详见 [兼容性矩阵 §1.1](../model-compatibility/reports/compatibility-matrix.md)。
+- **下一阶段建议**：① 日后具备 Codex CLI 宿主内实机自证与版本快照核验条件时，按 README 第 5 节补跑 Case01–03；② 若取得官方规则原件，按原字节补存 `docs/contest/official-rules/`；③ 赛事侧 C10/C11/活动页本人操作（截止 2027-02-12）。
+
 ## 2027-01-01 11:40 · 模型级 E2E 补齐（腾讯 `hy4.1-flash`）
 
 - 宿主运行时 `CODEBUDDY_CURRENT_MODEL_ID=hy4.1-flash` 提供可核验模型标识后，由该模型按统一提示词完成 Case01–03：9/9、11/11、9/9 机器检查全 PASS，三份 16 字段记录 `status=PASS` 并附 `model_identity_attestation`（宿主自证、非第三方盲测）。`e2e-summary.json` 的 `model_level_status=PARTIAL`，OpenAI/Codex 与历史表单混写轮次保持 `NOT_TESTED`。
