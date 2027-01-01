@@ -1,5 +1,5 @@
 # BoardCraft final SHA256 manifest
-# local_head=9758afd generated=2027-01-01 11:37:07 +0800
+# local_head=42c48d5 generated=2027-01-01 11:39:45 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
 04398a7d20362df2c087621b76bb6293c52df3de01d74c396ef92fbd9d670c03  .gitattributes
 36f81493fbf8ce592a90e9402274d6897216fd280363cc744a96a59a4c919843  .github/workflows/contest-review.yml
@@ -16,8 +16,8 @@ d86f5f6ad174e70d04142bc1cc92c7d7717c68d62cf623d8677c1b3459b3fdf9  docs/architect
 32d5de5055ce4c3810149b0ae7041d5c77827c894b94c672aad71f7d4eec8099  docs/audit/directory-size-report.md
 60dd0fe23cb12231376e8999839f1778352e0d15f8ac8adbb345409f30f16489  docs/audit/duplicate-files-report.md
 68d0f3027477f38e309ddebe5e6c5fb3373de98e525d0ac64ae78b4109430e17  docs/audit/file-classification.csv
-ad85d05f64065b08a1562ae249d352822265fbfb42dc892e1d98af7ee3128ed4  docs/audit/final-audit-report.md
-c8526438a925a8159f311747b447958f62e0ed478da889356bcf24a83d72ed7f  docs/audit/final-cleanup-report.md
+ee769987beb3e4ab8142fa01aa5041ab46a53d2aae8849f840cf955c740dd47c  docs/audit/final-audit-report.md
+c4c6beb2311cc5d0d449e02cf509dbf2556fcf64ac741c7077a365b80ae9ddfa  docs/audit/final-cleanup-report.md
 9ba8fb910a3f2e4e677a50227a35c0fc1f4bdd51625fc5673482805b17a1f503  docs/audit/git-status-report.md
 c290728428602d0676888a04c12d3fa58aa485eb378fe6206920b7fc2b146f48  docs/audit/inventory.csv
 f9f1d31196922f8d8846f3fb6da94c68e7446cc9c2ecf4e7b25118b658afb59d  docs/audit/large-files-report.md
@@ -29,7 +29,7 @@ bbab1a4a8aeef44c6383bd2220d27e42d2f355f0d3670c8e194ab0b4bac37345  docs/audit/pha
 514ea66040e4125867f628ff77ec1089c15cf28d7246a0e7aea02dff12e2e8e3  docs/audit/sha256-manifest.txt
 00ea31d326b91c49321221862de45e6f64af8d651a13367e6c9f57f0abadf796  docs/contest/acceptance-criteria.md
 d3753c1913db81d5bf2825e6847908e275864ddc4fec43caab96ab631a43e66f  docs/contest/acceptance-report.md
-2feb70f3e4316809c90e275db239b15f17a0631b6ae43d6815aa77d6e2235b0b  docs/contest/contest-compliance-report.md
+516ea58f4d20918fd25e0ad726c850c30818ea7df9fb3912a86f8b659cd83634  docs/contest/contest-compliance-report.md
 9a3a85d3e1d6d592104b03594202e7f6ce623a763ff14b42fe7a9235efc95e17  docs/contest/contest-rules-mapping.md
 16a9dd5baa5ae83b87cebaabbdcc1ca8692e5614c8ac0ec90e6bfd32b74005fd  docs/contest/eligibility-review.md
 a7fc1373cf818811c5fcc953d0b7abf2f7a6bbc2e4281154bfc913e12bd594db  docs/contest/github-release-checklist.md

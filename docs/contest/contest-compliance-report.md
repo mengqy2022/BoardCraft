@@ -25,7 +25,7 @@
 
 1. **规则 02-1 认定风险（高）**：C10 定稿函未外发，主办方尚未书面确认「前期自有 Skill 作依赖 + 窗口内新立项」口径。缓解：本人发送并归档答复，日期分层不改写。
 2. **提交有效性风险（高）**：C11 视频独立链接发布与活动页正式提交均未执行，截止 **2027-02-12**。缓解：本人按 [视频提交清单](video-submission-checklist.md) 与 [提交清单](submission-checklist.md) 完成；公开展示不替代正式提交。
-3. **远端可见性风险（已解除）**：`cad58ab` 及后续修复/CI 提交已全部推送，远端与本地一致，干净 clone 694 条 SHA256 零失配、Actions 八项自检全绿。
+3. **远端可见性风险（已解除）**：`cad58ab` 及后续修复/CI 提交已全部推送，远端与本地一致，干净 clone 713 条 SHA256 零失配、Actions 八项自检全绿。
 4. **模型字段口径风险（已分层说明）**：报名表单「模型厂商」字段混写厂商/声称模型/Agent 产品，历史轮次与 OpenAI/Codex 保持 `NOT_TESTED`；腾讯 `hy4.1-flash` 在宿主注入标识下模型级 3/3 PASS（宿主自证、非第三方盲测），身份来源与局限见 `model_identity_attestation`、G-10 与 `provenance.json`。
 5. **许可边界风险（中）**：C 例 GPL 3.0 目录级边界、D/E 原题包不分发。缓解：严格按 [SOURCES.md](../SOURCES.md) 与 [来源与归属](originality-and-provenance.md) 执行。
 6. **网页发布核对风险（低）**：About / Topics / Releases 未核对；不得把未实现的 MCP 支持写成已实现。
