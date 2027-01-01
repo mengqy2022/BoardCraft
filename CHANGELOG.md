@@ -2,6 +2,12 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 12:05 · B 站视频发布口径统一（MP4 不进 GitHub）
+
+- 用户明确：主片先上传 Bilibili，视频文件不进 GitHub 公开仓，GitHub 侧只提供说明与 B 站链接（待本人上传后回填）。
+- 同步现行口径：`README.md`（中英两版）、`docs/视频/视频说明.md`、`docs/赛事/目标验收表.md`、`docs/赛事/参赛标的与合规声明.md`、`docs/contest/` 四份清单与映射文件；修正「主片随公开仓库分发 / raw 直链」等过时表述，补齐 B 站标签栏 `#嘉立创EDA AI生态热身赛` 与 `@嘉立创 EDA` 要求，并同步 `cad58ab`→`06c9d8f` 推送状态。
+- 本地归档新增 `发布简介_Bilibili.txt`（含可直接复制简介与投稿栏位，其中 293 单测 / 14 CI 标为录制当时画面并补现行 223/298 + 8 项自检口径）；历史报告与旧版文案不改写。
+
 ## 2027-01-01 11:48 · 路径 A 模型身份自证脚本落盘（OpenAI/Codex 暂缓）
 
 - 新增 `model-compatibility/attest_model_identity.py`：只读采集环境变量白名单、`~/.codex/config.toml` 与可选调用日志的 `model` 字段，按 `harness-log > runtime-env > config-declared > user-declared > unverified` 输出 `model_identity_attestation`；拒绝产品名/宿主名当模型、不输出密钥类变量、只证明身份而不生成 PASS 运行记录。`--self-test` 5/5 PASS。

@@ -1,7 +1,7 @@
 # BoardCraft final file list
-# local_head=91baba5 generated=2027-01-01 11:51:04 +0800
+# local_head=06c9d8f generated=2027-01-01 12:08:30 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
-# files=714 bytes=49824782 MB=47.52
+# files=714 bytes=49827825 MB=47.52
 # top-level distribution (files / MB):
 #   examples                       377 files    25.58 MB
 #   model-compatibility             52 files     8.57 MB

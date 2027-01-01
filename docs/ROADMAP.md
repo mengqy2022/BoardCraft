@@ -2,6 +2,11 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下条目按时间倒序保留，早期条目中出现的样机实测、投板门禁、生产阻断等均为历史硬件项目口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 12:05 · B 站视频发布口径统一（MP4 不进 GitHub）
+
+- 用户确定主片先上传 Bilibili，视频文件不进公开仓；GitHub 侧只保留说明、时间轴与待回填的 B 站链接。已同步 README 中英两版、视频说明、目标验收表、合规声明与 `docs/contest/` 四份文件，B 站专用简介（含标签栏 `#嘉立创EDA AI生态热身赛`）落本地归档。
+- **下一阶段建议**：① 本人上传 Bilibili 后回填 BV 号/链接至 README、视频说明、验收表与赛事活动页独立视频链接字段，并归档截图；② 官方规则原件补存；③ 赛事侧 C10/C11/活动页本人操作（截止 2027-02-12）。
+
 ## 2027-01-01 11:48 · 路径 A 模型身份自证脚本落盘（OpenAI/Codex 暂缓）
 
 - 新增 `model-compatibility/attest_model_identity.py` 并同步 `model-compatibility/README.md` 第 5 节：只读采集环境变量白名单、Codex `config.toml` 与可选调用日志，按来源强度输出 `model_identity_attestation`；拒绝产品名当模型、不泄露密钥、不生成 PASS 记录。`--self-test` 5/5 PASS。

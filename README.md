@@ -4,7 +4,7 @@
 
 **让嘉立创 EDA 的工程检查有据可查**
 
-软件介绍主片按赛事提交页的视频链接单独查看（不在本仓库保存） · [交互评审页](review/index.html) · [故障实验室](review/lab.html) · [English](README_EN.md)
+软件介绍主片发布在 Bilibili（视频链接待本人上传后回填；本仓库仅提供说明与时间轴，不保存 MP4） · [交互评审页](review/index.html) · [故障实验室](review/lab.html) · [English](README_EN.md)
 
 `boardcraft-contest v1.0.0`　·　AI Agent 赛道　·　#嘉立创EDA AI生态热身赛
 
@@ -63,7 +63,7 @@ python -B tools/selfcheck.py                            # 修改后 8 项统一�
 
 ## 3. 功能演示 · 软件介绍主片
 
-主片按赛事提交页面的「项目演示视频」链接单独查看（不在本仓库保存，赛事表单中 GitHub 仓库地址与视频链接为独立字段）。[时间轴与发布简介](docs/视频/视频说明.md) · [复现录制脚本](scripts/render_software_intro.py)
+主片发布在 Bilibili，链接待本人上传后回填；赛事活动页「项目演示视频」独立链接字段与 GitHub 仓库地址为两个独立必填项，本仓库只提供说明与时间轴、不保存 MP4。[时间轴与发布简介](docs/视频/视频说明.md) · [复现录制脚本](scripts/render_software_intro.py)
 
 223.91 秒 / 1600×900 / H.264 + AAC 中文配音与烧录字幕 / 2685 帧 / SHA-256 `0a52162b…68c7`；由真实错网开屏动画、浏览器操作截帧、CLI 实录与实测数据卡合成，完整成片保存在本地归档。
 
