@@ -9,12 +9,13 @@ permissions:
   contents: read
 
 # 公开仓按「仅保存必须代码源 + 三核心案例主工程」口径发布，视频与大体量开发证据存本地归档。
-# 本工作流只运行公开仓内可执行的检查；依赖归档证据的 7 个测试模块与 8 项集成检查
-# 在公开仓明确记为 NOT_EXECUTED（不伪造 PASS，也不放宽任何检查器），
-# 完整 298/298 单测与 14 项主检查须在本地归档恢复后执行，详见 docs/audit/phase3-report.md。
+# 统一由 tools/selfcheck.py 执行 Phase 8 八项检查（含原有 223/298 单测与 6/14 主检查）；
+# 依赖归档证据的 7 个测试模块与 8 项集成检查在公开仓明确记为 NOT_EXECUTED
+# （不伪造 PASS，也不放宽任何检查器），完整 298/298 单测与 14 项主检查须在本地归档恢复后执行。
+# 详见 docs/audit/phase3-report.md、docs/contest/acceptance-report.md。
 jobs:
   verify:
-    name: Source-level checks (full evidence checks NOT_EXECUTED in public checkout)
+    name: Unified 8-item self-check (public checkout scope)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -27,17 +28,12 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install Pillow==12.2.0 shapely==2.2.0 scipy==1.17.1
-      - name: Unit tests runnable in the public source checkout (223/298)
-        run: >-
-          python -B -m unittest
-          test_blue_route_apply test_blue_route_candidate test_boardcraft_live
-          test_check_v09_review test_contest_audit test_design_capabilities
-          test_eda_cli test_eda_driver test_electrical test_p03_gates
-          test_part_discover test_pcb_stage test_quality test_route_rules
-          test_rule_map test_schematic_drc_evidence
-      - run: python -B tools/boardcraft.py check --coverage
-      - run: python -B tools/boardcraft.py check --list --mechanical
-      - run: python -B tools/pulse_preflight.py --check
-      - run: python -B tools/pulse_preflight.py --r2 --check
-      - run: python -B tools/transfer.py --check
-      - run: python -B tools/electrical.py --check
+      - name: Unified 8-item post-change self-check
+        run: python -B tools/selfcheck.py --json selfcheck-report.json
+      - name: Upload structured self-check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selfcheck-report
+          path: selfcheck-report.json
+          if-no-files-found: ignore
