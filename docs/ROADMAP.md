@@ -2,15 +2,20 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下条目按时间倒序保留，早期条目中出现的样机实测、投板门禁、生产阻断等均为历史硬件项目口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 11:25 · 统一自检纳入 CI
+
+- `.github/workflows/contest-review.yml` 改为统一运行 `python -B tools/selfcheck.py --json selfcheck-report.json` 并上传结构化报告，替换原有重复的单测与 6 条主检查步骤；GitHub Actions `#53081564591` 在 Ubuntu 上 `completed / success`，公开仓 8 项自检全绿，归档依赖保持 `NOT_EXECUTED`。
+- **下一阶段建议**：① 若取得官方规则原件，按原字节补存 `docs/contest/official-rules/`；② 若有可核验底层模型标识的宿主，补跑模型级 E2E；③ 赛事侧 C10/C11/活动页本人操作（截止 2027-02-12）。
+
 ## 2027-01-01 11:15 · 最终清单与行尾口径修复
 
 - `cad58ab` 与 `16515ab` 已推送成功，远端干净 clone 自检 8/8 PASS；复验发现清单混入 127 个被忽略文件且 Windows `core.autocrlf=true` 造成行尾漂移，已改为 `git ls-files` 范围 + `.gitattributes` 全局 `* text=auto eol=lf`，重生成 694 文件 / 43.23 MB 清单，SHA256 跨平台零失配。
-- **下一阶段建议**：① 决定是否将 `python -B tools/selfcheck.py` 纳入 `.github/workflows/contest-review.yml`；② 若取得官方规则原件，按原字节补存 `docs/contest/official-rules/`；③ 若有可核验底层模型标识的宿主，补跑模型级 E2E；④ 赛事侧 C10/C11/活动页本人操作（截止 2027-02-12）。
+- **下一阶段建议**：已由 11:25 条目完成 CI 纳入；其余见 11:25 条目。
 
 ## 2027-01-01 10:55 · P1-5/6 完成
 
 - `docs/contest/` 7 份合规文件、官方规则存档口径、GitHub 发布准备检查与 Phase 12 九份最终交付物已全部落盘；完整四列新旧功能差异表见 `docs/contest/originality-and-provenance.md`，整改后文件清单与 SHA256 见 `docs/audit/final-file-list.txt` 与 `sha256-manifest-final.txt`。
-- **下一阶段建议**：① 网络恢复后 `git push origin main` 推送 `cad58ab` 与本轮提交，并跑远端干净 clone 全链复验；② 决定是否将 `python -B tools/selfcheck.py --quick` 或全量 8 项纳入 `.github/workflows/contest-review.yml`；③ 若本人提供官方规则原件，按原字节补存 `docs/contest/official-rules/` 并登记来源与获取日期；④ 若有可核验底层模型标识的宿主，按 `model-compatibility/run_suite.py` 补跑模型级 E2E；⑤ 赛事侧 C10 书面确认函、C11 视频独立链接发布、活动页正式提交（截止 2027-02-12）。
+- **下一阶段建议**：推送与远端复验、CI 纳入均已完成（见 11:15、11:25 条目）；剩余为官方规则原件、模型级 E2E 与赛事侧 C10/C11/活动页本人操作（截止 2027-02-12）。
 
 ## 2026-12-30 16:40 · P1-4 完成
 

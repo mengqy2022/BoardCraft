@@ -2,6 +2,11 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-01 11:25 · 统一自检纳入 CI
+
+- `.github/workflows/contest-review.yml` 改为统一运行 `python -B tools/selfcheck.py --json selfcheck-report.json` 并上传结构化报告，替换原有 223/298 单测与 6 条主检查的重复步骤；8 项自检由 `tests/classification.json` 驱动，避免两处口径漂移。
+- GitHub Actions `#53081564591`（`b60e0bf`，Ubuntu）`completed / success`，全部步骤通过；同步 `tools/README.md` 与 `docs/ROADMAP.md` 的 CI 口径。
+
 ## 2027-01-01 11:15 · 最终清单与行尾口径修复（远端干净 clone 复验后）
 
 - **问题定位**：`cad58ab` 与 `16515ab` 推送后远端干净 clone 自检 8/8 PASS，但 `sha256sum -c docs/audit/sha256-manifest-final.txt` 有 318 条失配：清单混入 127 个 `.gitignore` 忽略文件（clone 后缺失），另有 191 个已跟踪文件行尾漂移（Windows `core.autocrlf=true`）。

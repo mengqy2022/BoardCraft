@@ -14,7 +14,7 @@
 | 单板电气评审 | `python tools/electrical.py <工程.eprj3> --out ../新报告` | 加 `--live` 走临时副本；离线复算用 `--check` |
 | 原创 F 工程门禁 | `python tools/project_gate.py examples/F_Pulse_R2 --recompute` | 离线；需 Pillow / Shapely |
 | 故障实验室 | `python tools/pulse_lab.py --check` | 离线；6 场景 18 状态 |
-| 单测（公开仓 / 归档恢复） | 公开仓 223 项（显式模块列表见 `.github/workflows/contest-review.yml`）；`python -m unittest discover -s tests -p "test_*.py"` | 公开仓 223/298、6/14 主检查 PASS，其余 `NOT_EXECUTED`；归档恢复后 298/298 + 14/14；需 Pillow / Shapely / SciPy |
+| 单测（公开仓 / 归档恢复） | 公开仓 223 项（模块清单见 `tests/classification.json`，由 `tools/selfcheck.py` 驱动）；`python -m unittest discover -s tests -p "test_*.py"` | 公开仓 223/298、9/9 已执行集成检查（含 6/14 主检查）PASS，其余 `NOT_EXECUTED`；归档恢复后 298/298 + 14/14；需 Pillow / Shapely / SciPy |
 
 **代码分层**（文件保持原路径，以契约分层阅读）：
 
@@ -289,4 +289,4 @@ python -m unittest discover -s tests -p "test_*.py"
 python tools/boardcraft.py check --coverage
 ```
 
-`.github/workflows/contest-review.yml` 在每次 push / PR 时复跑公开仓 223 项单测与 6 条源码级主检查；依赖本地归档的 7 个测试模块与 8 条集成检查明确 `NOT_EXECUTED`（不伪造 PASS、不放宽检查器）。新增工具模块时同步更新[命令速查](#命令速查先找入口)与所需打包清单，避免独立评审包缺依赖。
+`.github/workflows/contest-review.yml` 在每次 push / PR 时统一运行 `python -B tools/selfcheck.py --json selfcheck-report.json`（Phase 8 八项自检：语法、223/298 单测、9/9 已执行集成检查、JSON、配置、Markdown 链接、文件路径与 Skill 引用），并上传结构化报告；依赖本地归档的 7 个测试模块与 8 条集成检查明确 `NOT_EXECUTED`（不伪造 PASS、不放宽检查器）。新增工具模块时同步更新[命令速查](#命令速查先找入口)与所需打包清单，避免独立评审包缺依赖。
