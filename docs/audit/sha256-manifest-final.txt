@@ -1,5 +1,5 @@
 # BoardCraft final SHA256 manifest
-# local_head=871f801 generated=2027-01-02 19:03:46 +0800
+# local_head=2fbcbdc generated=2027-01-02 19:04:07 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
 aa4af5bba7c549bab5ec77962f07aa28be66156df4425d47afe576728377ee92  .gitattributes
 36f81493fbf8ce592a90e9402274d6897216fd280363cc744a96a59a4c919843  .github/workflows/contest-review.yml
@@ -793,7 +793,7 @@ e5402a942e77545d99a6c01b9f4f3e62041f97df9c8100620f46e594ffd32cc3  references/pow
 23952246ebb7ff7a7a1d39ee8741fee4313759dd112381f54c268e9f659337cf  references/task-routing-lite.md
 5642e96067ae718a2c926fd2f6369a15e26f6068fa838894f4d2f7510446d5e8  references/task-routing.md
 b2f840eccf7c8c102b08fc5df459b94ce09223852c5fe700b71bc0307d80e331  references/verification.md
-63653997cbafcf8b489d67f260e199a0fe91c67236a352b4f25896b94cb711cb  review/app.js
+62f9a9388ade97686c387114943ad79289c54776de867316fd03a7f261e3c20d  review/app.js
 6b0a31b623d3f5446ac2e58e1adc186fe9c470e2c06c76a974fd650aaea97df7  review/b-electrical-data.js
 eb01f795790e3eaee1d9cc6bc957cf3dec8142aaf9d8eed2f60f49bd12142c2a  review/b-electrical.gif
 9a152e1fd29f52e2a536e9d1ea70a155911e112dc6e2b47e2684835524d4dc96  review/b-electrical.html
@@ -824,7 +824,7 @@ a3c088dc8f3af98ad1cfa11319d8542418157b2445e392bb2e2cf6f5e4f96715  review/transfe
 da8d33bc28e886b1fcfe28b477cb3bbecaa35a0da10cf9c77503f8f3bd1b1a1a  review/transfer.html
 9ff9ced48066f1a1362925a4a226988ed4882fcf2fe21d0be2023b7eff5becad  review/transfer.js
 7b4b22afd176646d6ef9acd04915b8577892251eae3a9ef8279712da8109e6a1  review/transfer.png
-63653997cbafcf8b489d67f260e199a0fe91c67236a352b4f25896b94cb711cb  review_v1.2/app.js
+62f9a9388ade97686c387114943ad79289c54776de867316fd03a7f261e3c20d  review_v1.2/app.js
 6b0a31b623d3f5446ac2e58e1adc186fe9c470e2c06c76a974fd650aaea97df7  review_v1.2/b-electrical-data.js
 eb01f795790e3eaee1d9cc6bc957cf3dec8142aaf9d8eed2f60f49bd12142c2a  review_v1.2/b-electrical.gif
 9a152e1fd29f52e2a536e9d1ea70a155911e112dc6e2b47e2684835524d4dc96  review_v1.2/b-electrical.html
