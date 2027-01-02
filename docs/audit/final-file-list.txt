@@ -1,16 +1,16 @@
 # BoardCraft final file list
-# local_head=be7b012 generated=2027-01-02 18:53:08 +0800
+# local_head=871f801 generated=2027-01-02 19:03:46 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
-# files=948 bytes=162880933 MB=155.34
+# files=951 bytes=162909392 MB=155.36
 # top-level distribution (files / MB):
 #   examples                       579 files   129.31 MB
 #   model-compatibility             52 files     8.57 MB
-#   review                          30 files     3.80 MB
-#   review_v1.2                     30 files     3.80 MB
+#   review                          31 files     3.81 MB
+#   review_v1.2                     31 files     3.81 MB
 #   evidence                        64 files     3.60 MB
 #   tests                           38 files     3.43 MB
 #   docs                            50 files     1.70 MB
-#   tools                           51 files     0.52 MB
+#   tools                           52 files     0.53 MB
 #   (root)                           8 files     0.25 MB
 #   assets                           5 files     0.17 MB
 #   references                      19 files     0.07 MB
@@ -823,6 +823,7 @@ review/b-revision.html
 review/data.js
 review/electrical-suite.gif
 review/electrical-suite.html
+review/flow-data.js
 review/index.html
 review/lab-data.js
 review/lab.css
@@ -853,6 +854,7 @@ review_v1.2/b-revision.html
 review_v1.2/data.js
 review_v1.2/electrical-suite.gif
 review_v1.2/electrical-suite.html
+review_v1.2/flow-data.js
 review_v1.2/index.html
 review_v1.2/lab-data.js
 review_v1.2/lab.css
@@ -923,6 +925,7 @@ tools/blue_route_diff.py
 tools/blue_teardrop_rebuild.py
 tools/boardcraft.py
 tools/build_review.py
+tools/build_review_flow.py
 tools/build_review_v12_scenes.py
 tools/check_sch_netname_uniqueness.js
 tools/check_v09_review.py

@@ -2,6 +2,13 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-02 19:05 · 评审页首屏：可点击检查链路流程图
+
+- 评审页首屏新增「一图看懂 BoardCraft 检查链路」四节点可点击流程图（`review_v1.2` 与公开仓 `review/` 同步）：`① 任务路由 · 86 条规则映射 → ② 9 条机械判据 → ③ 证据阻断 → ④ 可点击验证`，默认收起明细，可整条折叠，不影响原有导览与 `#case-N` / `#compare` hash 路由。
+- 新增 `tools/build_review_flow.py` 从 `profiles/rule_check_map.json` 派生 `review/flow-data.js`（86 条规则 = 目录 68 + 考证 17 + 补充 `PCB-R07`；机械判据 9 条 = offline 6 / live 2 / evidence 1，其余 77 条 manual；附前缀/模块分布与源文件 SHA），杜绝手写示意图数字。
+- 节点明细全部指向真实证据：机械判据列 9 条规则 ID / mode / checker；证据阻断节点动态读取 D 例归档检查（`pcb_drc=0`、`ratlines=0` 但 `pin_roles=failed GROUND_TO_POSITIVE U6.7 VSS/VSSA -> +3V3`、`layout`/`final` `blocked`），按钮直达 D 例门禁、规则映射 JSON、故障实验室与 3 分钟导览。
+- CDP 逐项点击实测 `review_v1.2` 与公开仓 `review/` 均 **23/23 PASS / 0 JS 异常**（含原 14 项导览与 legacy hash 路由）。
+
 ## 2027-01-02 18:55 · P1 先行优化：评委导览、README 门面与高光速览
 
 - 用户确认 P1 软件侧优化可先于 P0 赛事本人操作执行。评审页 `review_v1.2` 新增「评委 3 分钟导览」引导层（`index.html` `#tourBtn`/`#tourBar`、`style.css` `.tour`、`app.js` `TOUR`/`tourGo`/`tourToggle`），默认收起、不干扰原有 hash 路由；展开后依次驱动「① D 例错网（DRC 0/飞线 0 仍检出 U6.7 错接 +3V3）→ ② F R1/R2 焊盘对照 → ③ 去耦铜路追踪 → ④ 故障实验室」。CDP 逐项点击 `review_v1.2` 与公开仓 `review/` 均 **14/14 PASS / 0 JS 异常**，两目录逐文件一致。

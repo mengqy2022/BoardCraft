@@ -421,3 +421,78 @@ function loadHash(){
 }
 window.onhashchange=loadHash
 loadHash()
+// 首屏检查链路：数据由 tools/build_review_flow.py 从 profiles/rule_check_map.json 派生
+const FLOW=window.BOARDCRAFT_FLOW
+if(FLOW){
+  const md=s=>String(s||'').replace(/\*\*/g,'')
+  const tags=obj=>Object.entries(obj).map(([k,v])=>'<i>'+safe(k)+' '+v+'</i>').join('')
+  const link=(label,href,alt)=>'<a class="'+(alt?'alt':'')+'" target="_blank" rel="noopener" href="'+href+'">'+label+' ↗</a>'
+  const flowJump=(i,panel)=>{history.replaceState(null,'','#case-'+i);selectCase(i);if(panel)showPanel(panel)}
+  const m=FLOW.mode_dist,s=FLOW.sources
+  const FLOW_NODES=[
+    {id:'route',k:'① 任务路由 · 规则映射',v:FLOW.total_rules+' 条规则',sub:'目录 '+s.catalog+' + 考证 '+s.cert+' + 补充 '+s.supplemental.length+' · 未知项单列'},
+    {id:'mech',k:'② 机械判据',v:FLOW.mechanical_count+' 条机械',sub:'offline '+(m.offline||0)+' · live '+(m.live||0)+' · evidence '+(m.evidence||0)+' · manual '+(m.manual||0)},
+    {id:'block',k:'③ 证据阻断',v:'blocked / needs_review',sub:'DRC 0 ≠ 合格 · production_release=false'},
+    {id:'verify',k:'④ 可点击验证',v:'7 案例 / 6 场景',sub:'真实证据回放 · 注入-定位-恢复'}
+  ]
+  const flowTrack=$('flowTrack'),flowDetail=$('flowDetail')
+  FLOW_NODES.forEach((n,i)=>{
+    if(i){const a=document.createElement('span');a.className='flow-arrow';a.textContent='→';a.setAttribute('aria-hidden','true');flowTrack.append(a)}
+    const b=document.createElement('button')
+    b.className='flow-node';b.dataset.flow=n.id
+    b.innerHTML='<span class="fn-k">'+safe(n.k)+'</span><span class="fn-v">'+safe(n.v)+'</span><span class="fn-s">'+safe(n.sub)+'</span>'
+    b.onclick=()=>flowShow(n.id)
+    flowTrack.append(b)
+  })
+  function flowShow(id){
+    for(const b of flowTrack.querySelectorAll('.flow-node'))b.classList.toggle('active',b.dataset.flow===id)
+    flowDetail.hidden=false
+    let html='',actions=''
+    if(id==='route'){
+      html='<h3>① 任务路由 · '+FLOW.total_rules+' 条声明式规则映射</h3><div class="fd-grid">'+
+        '<div class="fd-box"><b>规则来源</b><div class="fd-kv"><i>catalog '+s.catalog+'</i><i>cert '+s.cert+'</i><i>补充 '+s.supplemental.map(safe).join('、')+'</i></div>'+
+        '<div class="fd-sha">catalog SHA-256 '+safe(s.catalog_sha256)+'</div><div class="fd-sha">cert SHA-256 '+safe(s.cert_sha256)+'</div></div>'+
+        '<div class="fd-box"><b>判定模式</b><div class="fd-kv">'+tags(m)+'</div></div>'+
+        '<div class="fd-box"><b>规则前缀</b><div class="fd-kv">'+tags(FLOW.prefix_dist)+'</div></div>'+
+        '<div class="fd-box"><b>模块分布（'+Object.keys(FLOW.module_dist).length+' 类）</b><div class="fd-kv">'+tags(FLOW.module_dist)+'</div></div></div>'+
+        '<p>按任务路由分类，未知项单列；'+(m.manual||0)+' 条 manual 规则需人工/专项证据，不由离线门禁冒充通过。</p>'
+      actions=link('查看规则映射 JSON','../profiles/rule_check_map.json')+
+        '<button class="alt" data-jump="4">直达 D 例门禁证据 →</button>'
+    }else if(id==='mech'){
+      html='<h3>② '+FLOW.mechanical_count+' 条机械判据（含 checker 与模式）</h3><table><tr><th>规则 ID</th><th>模式</th><th>checker</th><th>说明</th></tr>'+
+        FLOW.mechanical.map(x=>'<tr><td>'+safe(x.id)+'</td><td>'+safe(x.mode)+'</td><td>'+safe(x.checker)+'</td><td>'+safe(md(x.title)||'见 checker 实现')+'</td></tr>').join('')+'</table>'+
+        '<p>仅上述 9 条有机械判据；其余 '+(FLOW.total_rules-FLOW.mechanical_count)+' 条按人工或专项证据处理，不写「自动通过」。</p>'
+      actions=link('查看统一检查入口','../tools/boardcraft.py')+
+        link('查看能力状态','../docs/能力边界与功能状态.md',true)+
+        '<button class="alt" data-jump="4">实测 D 例错网 →</button>'
+    }else if(id==='block'){
+      const d=CASES[4].checks,err=(d.pin_roles.errors||[])[0]||''
+      html='<h3>③ 证据阻断：为什么 DRC 0 仍不能放行</h3><table><tr><th>D 例真实检查项</th><th>归档证据</th></tr>'+
+        [['重开与 DRC','pcb_drc='+d.reopened.pcb_drc+'，ratlines='+d.reopened.ratlines],
+         ['引脚功能',d.pin_roles.status+' · '+err],
+         ['布线前审查',d.layout.status+' · '+d.layout.reason],
+         ['最终审查',d.final.status+' · '+d.final.issue_count+' 项未关闭']]
+        .map(([k,v])=>'<tr><td>'+safe(k)+'</td><td>'+safe(v)+'</td></tr>').join('')+'</table>'+
+        '<ul><li>缺阶段证据、过期 SHA 或规则门禁缺项 → <code>blocked</code> / <code>needs_review</code>；</li>'+
+        '<li>DRC 零错误只说明设计规则无报错，不等于网表功能正确；</li>'+
+        '<li><code>production_release</code> 恒为 <code>false</code>，不含投板实物测试或制造放行。</li></ul>'
+      actions='<button data-jump="4">直达 D 例门禁证据 →</button>'+link('打开故障实验室','lab.html',true)
+    }else{
+      html='<h3>④ 可点击验证：全部指向离线真实证据</h3><div class="fd-grid">'+
+        '<div class="fd-box"><b>评审案例</b><div class="fd-kv"><i>'+CASES.length+' 个案例</i><i>3 种视图模式</i><i>D / D′ 正反例</i></div></div>'+
+        '<div class="fd-box"><b>故障实验室</b><div class="fd-kv"><i>6 场景</i><i>18 状态</i><i>注入-定位-恢复</i></div></div></div>'+
+        '<p>页面不连接 EDA、不上传文件；修改工程后需重新检查并重建索引。</p>'
+      actions='<button id="flowRunTour">启动评委 3 分钟导览 →</button>'+link('打开故障实验室','lab.html',true)+link('评审指南','../docs/评审指南.md',true)
+    }
+    flowDetail.innerHTML=html+'<div class="flow-actions">'+actions+'</div>'
+    for(const b of flowDetail.querySelectorAll('[data-jump]'))b.onclick=()=>flowJump(Number(b.dataset.jump),'gate')
+    const t=$('flowRunTour');if(t)t.onclick=()=>tourToggle(true)
+  }
+  $('flowToggle').onclick=()=>{
+    const hidden=flowTrack.hidden
+    flowTrack.hidden=!hidden
+    if(!hidden)flowDetail.hidden=true
+    $('flowToggle').textContent=hidden?'收起链路图':'展开链路图'
+    $('flowToggle').setAttribute('aria-expanded',String(hidden))
+  }
+}
