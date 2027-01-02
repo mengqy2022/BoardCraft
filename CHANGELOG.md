@@ -6,7 +6,7 @@
 
 - 承接右侧栏对齐补齐，用户要求历史快照布线图与原创案例 F 同风格、同交互。新增可复现脚本 `tools/build_review_v12_scenes.py`，从各案例原生 `PCB1.epcb2` 抽取 layer 11 板框、PAD_NET、LINE、VIA、STRING/ATTR 写入 `review_v1.2/data.js` 的 `scene` / `scene_meta`（含源文件路径与 SHA-256）。C、E 的原生文件按 Phase 3 归档口径从本地证据目录读取；D、D′ 各 4 个焊盘因封装库缺项按原样跳过并在说明中标注，不伪造几何。
 - `review_v1.2/app.js` 的 `draw()` 改为按每案例真实板框自适应 viewBox、按铜层着色、支持网络高亮与位号点击定位；器件面板 `legacyPartsPanel()` 提供历史快照位号/网络交互查询，并如实标注未提供 F 的器件测量表与邻件净距对照。
-- 验证：`node --check` OK；CDP 逐案例 7/7 矢量 SVG 渲染、网络高亮、位号定位、三模式切换全部正常，0 JS 异常；`tools/selfcheck.py` 8/8 PASS。内层仓本地提交 `f7dfed1`（与 `7b86cb5` 一并待推送）；随后用户确认同步到公开仓 `review/`，`app.js`、`data.js`、`README_升级说明.txt` 已与 `review_v1.2/` 逐文件一致，公开仓页面同口径 CDP 7/7 通过、0 JS 异常。
+- 验证：`node --check` OK；CDP 逐案例 7/7 矢量 SVG 渲染、网络高亮、位号定位、三模式切换全部正常，0 JS 异常；`tools/selfcheck.py` 8/8 PASS。随后用户确认同步到公开仓 `review/`，`app.js`、`data.js`、`README_升级说明.txt` 已与 `review_v1.2/` 逐文件一致，公开仓页面同口径 CDP 7/7 通过、0 JS 异常；连同 `7b86cb5` 一并推送至 `origin/main`（`5153a22..4d41637`），远端干净 clone 948/948 SHA256 0 失配，`.gitattributes` 补锁 `review_v1.2/** -text` 消除 Windows CRLF 漂移。
 
 ## 2027-01-01 12:05 · B 站视频发布口径统一（MP4 不进 GitHub）
 

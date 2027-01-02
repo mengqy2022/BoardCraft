@@ -433,5 +433,5 @@ Phase 3 已按用户口径把公开仓收敛为「代码源 + 三核心案例 ED
 ## 下一阶段建议：review_v1.2 交互对齐已落地，待同步公开仓与赛事发布（2027-01-02 15:30）
 
 `review_v1.2` 已完成右侧栏 7 tab 对齐与历史快照矢量交互布线图统一（全部 6 个历史案例按原生 `PCB1.epcb2` 坐标绘制，来源与 SHA-256 记入 `scene_meta`；D/D′ 各 4 个缺封装库焊盘如实跳过）。下一步建议：
-1. 用户已确认将 `review_v1.2` 的 `app.js` / `data.js` / `README_升级说明.txt` 与 `tools/build_review_v12_scenes.py` 同步到公开仓 `review/`（矢量场景已内联进 `data.js`，公开侧可直接运行，不依赖 C/E 本地归档；`scene_meta.source` 如实标注 `[本地归档]` 来源，回放帧仍作为独立真实证据保留），网络恢复后推送待发提交。
+1. `review_v1.2` 的 `app.js` / `data.js` / `README_升级说明.txt` 与 `tools/build_review_v12_scenes.py` 已同步到公开仓并推送（`4d41637`；矢量场景内联进 `data.js`，公开侧可直接运行，不依赖 C/E 本地归档；`scene_meta.source` 如实标注 `[本地归档]` 来源，回放帧仍作为独立真实证据保留）。
 2. 赛事侧按 v3 发布包完成 B 站上传、活动页单独提交链接与发布信息回填（截止 2027-02-12），详见 `HANDOFF.md` 2027-01-02 13:52 章节。
