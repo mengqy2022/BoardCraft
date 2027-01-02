@@ -38,3 +38,4 @@ evidence/dev/** -text whitespace=cr-at-eol
 # LF 转成 CRLF，导致 test_p03_gates 19 项报 inner_sha_mismatch；禁止转换。
 tests/fixtures/** -text whitespace=cr-at-eol
 review/** -text whitespace=cr-at-eol
+review_v1.2/** -text whitespace=cr-at-eol

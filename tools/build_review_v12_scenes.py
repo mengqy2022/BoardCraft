@@ -148,7 +148,7 @@ def main():
     if args.check:
         require(text == out, "Rebuild review_v1.2/data.js vector scenes")
     else:
-        OUT.write_text(out, encoding="utf-8")
+        OUT.write_text(out, encoding="utf-8", newline="\n")
     for item in changed:
         print("CASE %-4s pads=%-4d lines=%-4d vias=%-4d omitted_pads=%d" % item)
     print("Review v1.2 scenes verified", len(out), "bytes")
