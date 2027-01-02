@@ -1,5 +1,5 @@
 # BoardCraft final SHA256 manifest
-# local_head=2fbcbdc generated=2027-01-02 19:04:07 +0800
+# local_head=f9bb0df generated=2027-01-02 19:04:07 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
 aa4af5bba7c549bab5ec77962f07aa28be66156df4425d47afe576728377ee92  .gitattributes
 36f81493fbf8ce592a90e9402274d6897216fd280363cc744a96a59a4c919843  .github/workflows/contest-review.yml
