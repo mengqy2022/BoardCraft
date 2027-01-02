@@ -55,8 +55,21 @@ function selectCase(index,revision='R2'){
     links.unshift(['采购 BOM','purchase.csv'],['焊盘核对','evidence/patterns.json'])
   }
   $('files').innerHTML=links.map(([text,file])=>'<a target="_blank" rel="noopener" href="'+t.base+file+'">'+text+'</a>').join('')
-  switchMode(f?'map':'PCB')
+  renderReviewSummary();
+  switchMode('map')
   showPanel('gate')
+}
+function showMapFrame(){
+  const pcb=current.frames.filter(v=>v.stage==='PCB');
+  const row=pcb[pcb.length-1];
+  const img=new Image();
+  img.alt='布线图 · 最终 PCB 回放帧';
+  img.draggable=false;
+  img.onerror=()=>{if(!$('sheet').contains(img))return;const note=document.createElement('div');note.className='missing-frame';note.textContent='布线图素材未随评审快照提供';$('sheet').replaceChildren(note)};
+  img.src=current.base+'gif_frames/'+row.file;
+  $('sheet').replaceChildren(img);
+  $('focus').textContent='最终布线帧 · '+row.lines+' 段 / '+row.vias+' 孔';
+  $('caption').textContent='布线图 · 最终 PCB 回放帧（历史快照真实证据，未提供矢量布线数据）';
 }
 function switchMode(next){
   exitCompare()
@@ -64,15 +77,17 @@ function switchMode(next){
   mode=next
   reset()
   const f=current.key==='F', map=next==='map'
-  tabset('modes',[...(f?[['map','布线图']]:[]),['SCH','原理图'],['PCB','PCB 回放']],mode,switchMode)
-  $('boardTools').hidden=!map
+  tabset('modes',[['map','布线图'],['SCH','原理图'],['PCB','PCB 回放']],mode,switchMode)
+  $('boardTools').hidden=!map||!current.scene
   $('player').hidden=map
   $('download').hidden=map
   $('viewport').className=next==='SCH'?'light':''
   if(map){
-    $('nets').replaceChildren(new Option('全部网络',''),...[...new Set(current.scene.lines.map(r=>r[0]))].sort().map(n=>new Option(n,n)))
-    $('nets').value=net
-    draw()
+    if(current.scene){
+      $('nets').replaceChildren(new Option('全部网络',''),...[...new Set(current.scene.lines.map(r=>r[0]))].sort().map(n=>new Option(n,n)))
+      $('nets').value=net
+      draw()
+    }else showMapFrame()
   }else{
     batch=current.frames.filter(v=>v.stage===mode)
     $('download').href=current.base+current.gif+'_'+mode+'.gif'
@@ -120,6 +135,7 @@ function seek(value){
   const row=batch[frame], img=new Image()
   img.alt=row.action
   img.draggable=false
+  img.onerror=()=>{if(!$('sheet').contains(img))return;const note=document.createElement('div');note.className='missing-frame';note.textContent='回放素材未随评审快照提供 · '+row.action;$('sheet').replaceChildren(note);pause();};
   img.src=current.base+'gif_frames/'+row.file
   $('sheet').replaceChildren(img)
   $('range').value=frame
@@ -137,21 +153,30 @@ $('prev').onclick=()=>{pause();seek(frame-1)}
 $('next').onclick=()=>{pause();seek(frame+1)}
 $('range').oninput=e=>{pause();seek(e.target.value)}
 $('nets').onchange=e=>{net=e.target.value;selected=branch=pattern='';reset();draw();showPanel('bom')}
-function update(){ $('sheet').style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')' }
-function reset(){zoom=1;dx=dy=0;update()}
-function magnify(scale){
-  const next=Math.min(6,Math.max(.7,zoom*scale))
-  dx*=next/zoom;dy*=next/zoom;zoom=next;update()
+let viewLocked=true;
+function update(animate=true){
+  if(viewLocked){zoom=1;dx=dy=0;animate=false;}
+  const sheet=$('sheet');
+  sheet.classList.toggle('instant',!animate);
+  sheet.style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')';
+  $('zoomLevel').textContent=Math.round(zoom*100)+'%';
 }
-$('plus').onclick=()=>magnify(1.3)
-$('minus').onclick=()=>magnify(1/1.3)
+function reset(){zoom=1;dx=dy=0;update(false)}
+function magnify(scale,anchorX=0,anchorY=0){
+  if(viewLocked)return;
+  const next=Math.min(6,Math.max(0.7,zoom*scale)), ratio=next/zoom;
+  dx=anchorX+(dx-anchorX)*ratio;dy=anchorY+(dy-anchorY)*ratio;
+  zoom=next;update();
+}
+$('plus').onclick=()=>magnify(1.15)
+$('minus').onclick=()=>magnify(1/1.15)
 $('fit').onclick=reset
-$('viewport').onwheel=e=>{if(e.ctrlKey)return;e.preventDefault();magnify(e.deltaY<0?1.13:1/1.13)}
+$('viewport').onwheel=e=>{if(e.ctrlKey||viewLocked)return;e.preventDefault();const r=$('viewport').getBoundingClientRect();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);magnify(Math.exp(-Math.max(-120,Math.min(120,delta))*.0017),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)}
 $('viewport').onpointerdown=e=>{
   dragging=[e.clientX,e.clientY,dx,dy,e.target.closest('[data-ref]')?.dataset.ref]
   $('viewport').setPointerCapture(e.pointerId)
 }
-$('viewport').onpointermove=e=>{if(dragging){dx=dragging[2]+e.clientX-dragging[0];dy=dragging[3]+e.clientY-dragging[1];update()}}
+$('viewport').onpointermove=e=>{if(dragging&&!viewLocked){dx=dragging[2]+e.clientX-dragging[0];dy=dragging[3]+e.clientY-dragging[1];update(false)}}
 $('viewport').onpointercancel=()=>dragging=null
 $('viewport').onpointerup=e=>{
   if(dragging&&Math.hypot(e.clientX-dragging[0],e.clientY-dragging[1])<5&&dragging[4])choosePart(dragging[4])
@@ -170,7 +195,7 @@ function showPanel(next){
   exitCompare()
   if((pattern&&next!=='pre')||(branch&&next!=='loops')){
     branch=pattern=selected=''
-    if(mode==='map'){reset();draw()}
+    if(mode==='map'){reset();if(current.scene)draw();else showMapFrame()}
   }
   panel=next
   const f=current.key==='F', c=current.checks, d=$('detail')
@@ -237,6 +262,49 @@ function showPanel(next){
     Object.entries({layers:'板层',components:'器件',nets:'网络',lines:'线段',vias:'过孔',tears:'泪滴',length_mm:'线长 mm'}).map(([k,n])=>'<tr><td>'+n+'</td><td>'+a.workbuddy[k]+'</td><td>'+a.codex[k]+'</td></tr>').join('')+'</table>'
   }
 }
+function renderReviewSummary(){
+  const target=$('reviewSummary'), checks=Object.values(current.checks);
+  const passed=checks.filter(x=>['ok','pass'].includes(x.status)).length;
+  const failed=checks.filter(x=>['failed','blocked'].includes(x.status)).length;
+  target.replaceChildren();
+  for(const [label,value] of [['证据组通过',passed+' / '+checks.length],['错误或阻断',String(failed)],['其余待核或其他',String(checks.length-passed-failed)],['生产放行','未授权']]){
+    const item=document.createElement('div');const small=document.createElement('span');small.textContent=label;
+    const strong=document.createElement('strong');strong.textContent=value;item.append(small,strong);target.append(item);
+  }
+}
+$('presentation').onclick=()=>{
+  const enabled=document.body.classList.toggle('presentation');
+  if(enabled){setViewLock(true);pause();}
+  $('presentation').setAttribute('aria-pressed',String(enabled));
+  $('presentation').textContent=enabled?'退出演示':'演示模式';
+};
+$('exportReview').onclick=()=>{
+  const data={title:current.title,case:current.key,revision:current.preflight?.revision||current.rev||null,digest:current.digest,state:current.state,production_release:'未授权（评审快照，不构成生产放行）',checks:current.checks,preflight:current.preflight?.issues||[],exported_at:new Date().toISOString()};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='BoardCraft-review-'+current.key+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('presentation'))$('presentation').click();});
+function setViewLock(locked){
+  viewLocked=locked;dragging=null;reset();
+  document.body.classList.toggle('view-locked',locked);
+  $('lockView').setAttribute('aria-pressed',String(locked));
+  $('lockView').textContent=locked?'视图已锁定':'自由视图';
+  $('viewHint').textContent=locked?'固定视图 · 解锁后可缩放':'自由视图 · 滚轮缩放 / 拖动';
+  for(const id of ['plus','minus'])$(id).disabled=locked;
+}
+$('lockView').onclick=()=>setViewLock(!viewLocked);
+function filterReview(){
+  const filter=$('reviewFilter').value;
+  const entries=$('detail').querySelectorAll('details');
+  for(const item of entries){
+    const pill=item.querySelector('.pill');
+    if(!pill)continue;
+    const attention=pill.classList.contains('warn')||pill.classList.contains('bad');
+    item.hidden=filter==='attention'?!attention:filter==='pass'?attention:false;
+  }
+}
+$('reviewFilter').onchange=filterReview;
+new MutationObserver(filterReview).observe($('detail'),{childList:true,subtree:true});
+setViewLock(true);
 function loadHash(){
   const i=Number(location.hash.split('-')[1])
   selectCase(Number.isInteger(i)&&CASES[i]?i:0,location.hash==='#r1'?'R1':'R2')

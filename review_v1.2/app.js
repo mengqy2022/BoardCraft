@@ -1,0 +1,314 @@
+'use strict'
+const $ = id => document.getElementById(id)
+const safe = x => String(x).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
+const titles = {routing:'规则分类',pin_roles:'引脚功能',pin_parity:'逐脚网表',reopened:'重开与完整 DRC',track_classes:'线宽规则',gif:'回放完整性',rule_gate:'工作区规则',layout:'布线前审查',final:'最终审查',engineering:'工程证据链'}
+const labels = {ok:'通过',pass:'通过',failed:'错误',blocked:'阻断',needs_review:'待核',not_specified:'未指定',not_applicable:'不适用'}
+let current, mode, panel, batch=[], frame=0, timer, zoom=1, dx=0, dy=0, dragging, selected='', net='', branch='', pattern=''
+const tabset = (container,items,value,fn) => {
+  $(container).replaceChildren(...items.map(([key,title])=>{
+    const b=document.createElement('button')
+    b.className=value===key?'active':''
+    b.setAttribute('aria-pressed',value===key)
+    b.textContent=title
+    b.onclick=()=>fn(key)
+    return b
+  }))
+}
+function selectCase(index,revision='R2'){
+  current=index===0&&revision==='R2'?CASES[0].r2:CASES[index]
+  exitCompare()
+  $('versions').hidden=index!==0
+  if(!index){
+    tabset('versions',[['R1','R1 初版'],['R2','R2 修订'],['diff','对比 ↔']],revision,value=>{
+      if(value==='diff'){compareRevisions();return}
+      selectCase(0,value)
+    })
+  }
+  const t=current, c=t.checks, f=t.key==='F', result=c.reopened, parity=c.pin_parity
+  selected=net=branch=pattern=''
+  document.title=t.title+' · BoardCraft'
+  $('cases').innerHTML='<h3>原创案例</h3>'+CASES.map((q,i)=>(i===1?'<hr><h3>历史快照</h3>':'')+
+    '<button class="'+(index===i?'active':'')+'" aria-pressed="'+(index===i)+'"><b>'+q.key+'</b><div>'+safe(q.title)+
+    '<span class="'+(q.state==='failed'?'risk':'')+'">'+q.checks.reopened.layers+' 层　'+(q.state==='ok'?'设计通过':q.state==='failed'?'禁止上电':'资料待补')+'</span></div></button>').join('')
+  $('cases').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(location.hash==='#case-'+i)selectCase(i);else location.hash='case-'+i})
+  $('name').textContent=t.title
+  $('rev').textContent='CASE '+t.key+'   /   '+(f?t.preflight.revision+' · 55.88 × 45.72 mm':t.name)
+  const bad=t.state==='failed', ok=t.state==='ok'
+  $('state').className='badge '+(bad?'bad':ok?'':'warn')
+  $('state').textContent=bad?'禁止投板与上电':ok?'设计证据通过 · 样机未测':'阶段资料不完整'
+  $('alert').className=bad?'bad':'warn'
+  $('alert').textContent=bad?'U6.7 是 VSS/VSSA 地脚，原图接到了 +3V3。切换到 D′ 查看修正后的复核结果。':
+   (f?'':t.key==='D′'?'U6.7 已修正为 GND。仍缺独立布局阶段证据，未放行生产。':'保存的 PCB DRC 为零。缺少完整布局阶段证据，请查看审查项。')
+  if(f){
+    $('alert').innerHTML='<b>投板前待核 · '+t.preflight.issues.length+' 组</b><span>USB-C、RGB、按键与稳压电容尚未确认，暂不放行生产。</span><button>逐项查看 →</button>'
+    if(t.preflight.revision==='R2')$('alert').querySelector('span').textContent='24 个目标焊盘匹配标称图。插合、亮度、装配与有效电容仍待核。'
+    $('alert').querySelector('button').onclick=()=>{showPanel('pre');if(innerWidth<=850)$('viewport').scrollIntoView()}
+  }
+  $('stats').innerHTML=[['器件',parity.references],['网络',t.nets],['有网引脚',parity.connected_pins],['PCB 错误',result.pcb_drc],['未连飞线',result.ratlines]].map(([s,v])=>'<div><strong class="'+(v===0?'zero':'')+'">'+(v??'—')+'</strong>'+s+'</div>').join('')
+  $('hash').textContent='PCB SHA-256  '+t.digest.slice(0,14)+'…'
+  let links=[['原生工程',t.name+'/'+t.name+'.eprj3'],['原理图 DRC','evidence/schematic.json'],['PCB DRC','evidence/pcb.json'],['重开记录','evidence/reopened.json'],['完整回放',t.gif+'_ALL.gif']]
+  if(f)links.unshift(['使用说明','README.md'],['设计说明','DESIGN.md'],['工程审查','REVIEW.md'],['完整门禁',t.report],['布局快照','evidence/stage-layout.json'],['终检明细','evidence/stage-final.json'],['铜路','evidence/copper.json'],['固件源码','firmware/pulse.c'],['Gerber 评审包','Pulse_R1_Review.zip'])
+  else links.push(['基线比较','evidence/workbuddy.json'])
+  if(f)links.splice(1,0,['复查记录','evidence/live-cli.json'],['投板前说明','PREFLIGHT.md'],['尺寸对照','evidence/preflight.json'])
+  if(f&&t.preflight.revision==='R2'){
+    links=links.map(([label,href])=>[label,href.replace('Pulse_R1_','Pulse_R2_').replace('firmware/','../F_Pulse/firmware/')])
+    links.unshift(['采购 BOM','purchase.csv'],['焊盘核对','evidence/patterns.json'])
+  }
+  $('files').innerHTML=links.map(([text,file])=>'<a target="_blank" rel="noopener" href="'+t.base+file+'">'+text+'</a>').join('')
+  renderReviewSummary();
+  switchMode('map')
+  showPanel('gate')
+}
+function showMapFrame(){
+  const pcb=current.frames.filter(v=>v.stage==='PCB');
+  const row=pcb[pcb.length-1];
+  const img=new Image();
+  img.alt='布线图 · 最终 PCB 回放帧';
+  img.draggable=false;
+  img.onerror=()=>{if(!$('sheet').contains(img))return;const note=document.createElement('div');note.className='missing-frame';note.textContent='布线图素材未随评审快照提供';$('sheet').replaceChildren(note)};
+  img.src=current.base+'gif_frames/'+row.file;
+  $('sheet').replaceChildren(img);
+  $('focus').textContent='最终布线帧 · '+row.lines+' 段 / '+row.vias+' 孔';
+  $('caption').textContent='布线图 · 最终 PCB 回放帧（历史快照真实证据，未提供矢量布线数据）';
+}
+function switchMode(next){
+  exitCompare()
+  pause()
+  mode=next
+  reset()
+  const f=current.key==='F', map=next==='map'
+  tabset('modes',[['map','布线图'],['SCH','原理图'],['PCB','PCB 回放']],mode,switchMode)
+  $('boardTools').hidden=!map||!current.scene
+  $('player').hidden=map
+  $('download').hidden=map
+  $('viewport').className=next==='SCH'?'light':''
+  if(map){
+    if(current.scene){
+      $('nets').replaceChildren(new Option('全部网络',''),...[...new Set(current.scene.lines.map(r=>r[0]))].sort().map(n=>new Option(n,n)))
+      $('nets').value=net
+      draw()
+    }else showMapFrame()
+  }else{
+    batch=current.frames.filter(v=>v.stage===mode)
+    $('download').href=current.base+current.gif+'_'+mode+'.gif'
+    $('range').max=batch.length-1
+    seek(batch.length-1)
+  }
+}
+function draw(){
+  const s=current.scene, loop=current.loops[branch], lit = n => (net && net!==n) ? .16 : 1
+  const ground=new Set(Object.keys(loop?.return_vias||{}))
+  const vias=s.vias.filter(v=>loop?.ground_via_pair.includes(v[5]))
+  let body='<rect x="100" y="100" width="2200" height="1800" rx="1" fill="#105d50" stroke="#99ddaf" stroke-width="7"/>'
+  for(const layer of [2,1])for(const [n,l,x,y,u,v,w,id] of s.lines)if(l===layer){
+    const ret=n==='GND'&&vias.some(([,a,b])=>(Math.hypot(a-x,b-y)<.01||Math.hypot(a-u,b-v)<.01))
+    const hl=loop?loop.supply.includes(id)||ret:n===net
+    body+='<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="'+(ret?'#63ecff':hl?'#ffcc55':l===1?'#39c69a':'#6d9df7')+'" opacity="'+(loop&&!hl ? .15 : lit(n))+'" stroke-width="'+(hl&&!loop?w+7:w)+'" stroke-linecap="round"/>'
+  }
+  for(const [r,m] of Object.entries(current.measure)){
+    if(r.startsWith('NPTH'))continue
+    const [a,b,c,d]=m.box_mil, active=r===selected&&!pattern&&!branch
+    body+='<rect data-ref="'+r+'" x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'" rx="5" stroke="'+(active?'#ffdf70':'#a2e8cb')+'" stroke-width="'+(active?10:3)+'" fill="'+(active?'#ffe790':'#0c352f')+'" fill-opacity="'+(active?.24:.33)+'"><title>'+r+' · '+safe(current.bom[r].part)+'</title></rect>'
+  }
+  for(const [n,x,y,d,h,id] of s.vias)body+='<circle cx="'+x+'" cy="'+y+'" r="'+d/2+'" fill="'+(loop?.ground_via_pair.includes(id)?'#63ecff':net===n?'#ffce65':'#70ad87')+'" stroke="#154539" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+h/2+'" fill="#082924"/>'
+  for(const [pin,n,x,y,a,u,v,ang,w,h,shape,d,e,rot,ox,oy] of s.pads){
+    const r=pin.split('.')[0], hl=loop?loop.supply.includes(pin):n===net&&net||selected===r
+    const color=ground.has(pin)?'#63ecff':hl?'#ffe75a':'#e6ba6c'
+    body+='<g data-ref="'+r+'" opacity="'+(loop&&!hl&&!ground.has(pin)?.34:lit(n))+'" transform="translate('+x+' '+y+') rotate('+a+') translate('+u+' '+v+') rotate('+ang+')"><title>'+pin+' · '+safe(n||'NC')+'</title><rect x="'+(ox-w/2)+'" y="'+(oy-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(shape==='RECT'?1:Math.min(w,h)/2)+'" fill="'+color+'"/>'
+    if(d)body+='<rect transform="rotate('+rot+')" x="'+(-d/2)+'" y="'+(-e/2)+'" width="'+d+'" height="'+e+'" rx="'+(Math.min(d,e)/2)+'" fill="#0a2625"/>'
+    body+='</g>'
+  }
+  for(const [x,y,d] of s.holes)body+='<circle cx="'+x+'" cy="'+y+'" r="'+d/2+'" fill="#102728" stroke="#b2cebb" stroke-width="3"/>'
+  for(const [str,x,y,size] of s.labels)body+='<text transform="translate('+x+' '+y+') scale(1 -1)" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial" style="pointer-events:none" font-size="'+size+'">'+safe(str)+'</text>'
+  if(pattern)body+=drawingOverlay(pattern)
+  $('sheet').innerHTML='<svg viewBox="36 32 2328 1950" role="img" aria-label="Pulse 双层布线，点选器件查看详情"><g transform="translate(0,2000) scale(1,-1)">'+body+'</g></svg>'
+  $('focus').textContent=net?net+' · '+s.pads.filter(p=>p[1]===net).length+' 焊盘':selected?selected+' · '+current.bom[selected].value:'点击器件定位'
+  $('caption').textContent='按原生坐标绘制，省略铺铜与泪滴。拖动平移，滚轮缩放。'
+  if(pattern)$('caption').textContent='黄色实心为 '+current.preflight.revision+' 铜垫，白色虚线为推荐图尺寸。省略阻焊与钢网。'
+  if(loop){
+    $('caption').textContent='黄色为供电，青色为地焊盘、短线与过孔。未绘制平面中的电流分布。'
+    $('focus').textContent=loop.cap+' → '+branch
+  }
+}
+function seek(value){
+  frame=Math.max(0,Math.min(batch.length-1,Number(value)))
+  const row=batch[frame], img=new Image()
+  img.alt=row.action
+  img.draggable=false
+  img.onerror=()=>{if(!$('sheet').contains(img))return;const note=document.createElement('div');note.className='missing-frame';note.textContent='回放素材未随评审快照提供 · '+row.action;$('sheet').replaceChildren(note);pause();};
+  img.src=current.base+'gif_frames/'+row.file
+  $('sheet').replaceChildren(img)
+  $('range').value=frame
+  $('page').textContent=(frame+1)+' / '+batch.length
+  $('caption').textContent='分步回放 · '+row.action+'　'+(mode==='PCB'?row.lines+' 段 / '+row.vias+' 孔':row.wires+' 组导线')
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+$('play').onclick=()=>{
+  if(timer)return pause()
+  if(frame===batch.length-1)seek(0)
+  $('play').textContent='暂停'
+  timer=setInterval(()=>{seek(frame+1);if(frame===batch.length-1)pause()},1000)
+}
+$('prev').onclick=()=>{pause();seek(frame-1)}
+$('next').onclick=()=>{pause();seek(frame+1)}
+$('range').oninput=e=>{pause();seek(e.target.value)}
+$('nets').onchange=e=>{net=e.target.value;selected=branch=pattern='';reset();draw();showPanel('bom')}
+let viewLocked=true;
+function update(animate=true){
+  if(viewLocked){zoom=1;dx=dy=0;animate=false;}
+  const sheet=$('sheet');
+  sheet.classList.toggle('instant',!animate);
+  sheet.style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')';
+  $('zoomLevel').textContent=Math.round(zoom*100)+'%';
+}
+function reset(){zoom=1;dx=dy=0;update(false)}
+function magnify(scale,anchorX=0,anchorY=0){
+  if(viewLocked)return;
+  const next=Math.min(6,Math.max(0.7,zoom*scale)), ratio=next/zoom;
+  dx=anchorX+(dx-anchorX)*ratio;dy=anchorY+(dy-anchorY)*ratio;
+  zoom=next;update();
+}
+$('plus').onclick=()=>magnify(1.15)
+$('minus').onclick=()=>magnify(1/1.15)
+$('fit').onclick=reset
+$('viewport').onwheel=e=>{if(e.ctrlKey||viewLocked)return;e.preventDefault();const r=$('viewport').getBoundingClientRect();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);magnify(Math.exp(-Math.max(-120,Math.min(120,delta))*.0017),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)}
+$('viewport').onpointerdown=e=>{
+  dragging=[e.clientX,e.clientY,dx,dy,e.target.closest('[data-ref]')?.dataset.ref]
+  $('viewport').setPointerCapture(e.pointerId)
+}
+$('viewport').onpointermove=e=>{if(dragging&&!viewLocked){dx=dragging[2]+e.clientX-dragging[0];dy=dragging[3]+e.clientY-dragging[1];update(false)}}
+$('viewport').onpointercancel=()=>dragging=null
+$('viewport').onpointerup=e=>{
+  if(dragging&&Math.hypot(e.clientX-dragging[0],e.clientY-dragging[1])<5&&dragging[4])choosePart(dragging[4])
+  dragging=null
+}
+function choosePart(r){
+  selected=r;net=branch=pattern=''
+  if(mode!=='map')switchMode('map')
+  $('nets').value='';draw();showPanel('bom')
+}
+function entry(name,state,desc){
+  const color=['ok','pass'].includes(state)?'':state==='failed'?'bad':'warn'
+  return '<details><summary>'+safe(name)+'<span class="pill '+color+'">'+safe(labels[state]||state)+'</span></summary><p>'+safe(desc)+'</p></details>'
+}
+function showPanel(next){
+  exitCompare()
+  if((pattern&&next!=='pre')||(branch&&next!=='loops')){
+    branch=pattern=selected=''
+    if(mode==='map'){reset();if(current.scene)draw();else showMapFrame()}
+  }
+  panel=next
+  const f=current.key==='F', c=current.checks, d=$('detail')
+  tabset('panels',[['gate','门禁'],...(f?[['pre','投板前'],['loops','去耦'],['stage','分项'],['bom','器件'],['simulate','体验']]:[['compare','基线对比']])],panel,showPanel)
+  d.scrollTop=0
+  if(panel==='pre')return preflightPanel(d)
+  if(panel==='loops')return loopPanel(d)
+  if(panel==='gate'){
+    const ok=Object.values(c).filter(x=>x.status==='ok').length
+    const info={routing:c.routing.modules?.join(' / '),pin_roles:'按符号脚名及指定端点检查，命名脚 '+c.pin_roles.named_pins+' 个。',pin_parity:'原理图与 PCB 有网脚一致，另有 '+c.pin_parity.unassigned_schematic_pins+' 个未分配网络的脚。',reopened:'原理图警告 '+c.reopened.schematic_warnings?.length+' 条，泪滴 '+c.reopened.teardrops+' 个。'+c.reopened.tool,track_classes:c.track_classes.checked?.map(x=>x.class+' · '+x.nets.join(', ')).join(' / ')||'档案没有指定网络类。',gif:'原理图 '+c.gif.SCH+' 帧，PCB '+c.gif.PCB+' 帧。逐帧核验文件摘要。',rule_gate:'规则文档检查仅覆盖归档版本。',layout:'独立布线前快照，11 项检查。',final:'26 项设计审查，含不适用项说明。',engineering:'40 个装配对象，67 个电源及地端点，7 个旁路，117 个有网焊盘。'}
+    if(f){
+      const e=c.engineering
+      info.engineering=e.bom_parts+' 个物料位号，'+e.wire_groups+' 组网名，'+e.assembly_objects+' 个装配对象，'+e.power_pins+' 个电源地端点，'+e.loops+' 条去耦支路，'+e.physical_paths+' 个有网焊盘。'
+      info.layout='独立布线前快照，'+e.layout_checks+' 项检查。'
+      info.final=e.final_checks+' 项设计审查，含不适用项说明。'
+    }
+    d.innerHTML='<div class="mini"><strong>'+ok+' / '+Object.keys(c).length+' 组通过</strong><p>'+(f?safe(current.live.tool)+' · '+current.live.pins+' 脚一致<br>CLI 副本复查 '+current.live.utc.slice(0,16).replace('T',' ')+' UTC':'历史快照 · 未按新门禁补填记录。')+'</p></div>'+
+    Object.entries(c).map(([k,x])=>entry(titles[k]||k,x.status,[...(x.errors||[]),...(x.review||[]),...(x.issues||[]),x.reason].filter(Boolean).join(' · ')||info[k]||'见工程证据')).join('')
+    if(current.state==='failed')d.querySelectorAll('details')[1].open=true
+  }else if(panel==='simulate'){
+    d.innerHTML='<h2>温度指示 · 理想模型</h2><p>拖动温度，按 UP 或 DOWN 改变阈值。按 10 kΩ NTC、B = 3380 K 和 12 位 ADC 计算。</p>'+
+      '<div class="mini"><strong id="lamp"></strong><p id="sample"></p></div>'+
+      '<select aria-label="传感器状态" id="sensor"><option value="normal">RT1 正常</option><option value="open">模拟 RT1 开路</option><option value="short">模拟 RT1 短路</option></select>'+
+      '<label for="temperature">温度 <b id="degree"></b></label><input type="range" min="0" max="50" value="25" id="temperature">'+
+      '<div class="controls"><button id="down">− DOWN</button><span class="push" id="setpoint"></span><button id="up">UP ＋</button></div>'+
+      '<code id="uart"></code><p>±1 °C 内亮绿灯，偏冷蓝、偏热红。ADC 小于 16 或大于 4079 时红蓝同亮，串口输出 FAULT。</p><p>串口文本为计算预览。未连接实板，未计入阻值公差、板温及亮度。</p>'
+    let limit=25
+    const simulate=()=>{
+      const t=Number($('temperature').value),ratio=Math.exp(3380*(1/(273.15+t)-1/298.15))
+      const state=$('sensor').value
+      const adc=state==='open'?4095:state==='short'?0:Math.round(4095*ratio/(1+ratio))
+      const fault=adc<16||adc>4079
+      $('temperature').disabled=fault
+      $('uart').textContent='ADC='+adc+' T='+(fault?'FAULT':t)+' SET='+limit
+      const diff=t-limit, color=fault?'#aa267d':diff>1?'#c24126':diff<-1?'#2366cd':'#097650'
+      $('lamp').style.color=color
+      $('lamp').textContent='●  LED1  ·  '+(diff>1?'红灯   偏热':diff<-1?'蓝灯   偏冷':'绿灯   在范围内')
+      if(fault)$('lamp').textContent='●  LED1  ·  红蓝同亮  FAULT'
+      $('degree').textContent=fault?'不可用':t+' °C'
+      $('setpoint').textContent=limit+' °C'
+      $('sample').textContent='RT1  '+(fault?(adc?'开路':'短路'):(ratio*10).toFixed(2)+' kΩ')+'   ·   PA0  '+(fault?adc?3.3:0:3.3*ratio/(1+ratio)).toFixed(3)+' V   ·   ADC  '+adc
+    }
+    $('sensor').onchange=simulate
+    $('temperature').oninput=simulate
+    $('down').onclick=()=>{limit=Math.max(0,limit-1);simulate()}
+    $('up').onclick=()=>{limit=Math.min(50,limit+1);simulate()}
+    simulate()
+  }else if(panel==='stage'){
+    d.innerHTML='<select aria-label="检查阶段" id="stage"><option value="final">终检 · '+c.engineering.final_checks+' 项</option><option value="layout">布局 · '+c.engineering.layout_checks+' 项</option></select><div id="checks"></div>'
+    const render=()=>$('checks').innerHTML=Object.entries(current.stages[$('stage').value]).map(([n,v])=>entry(n,v.status,v.rationale)).join('')
+    $('stage').onchange=render;render()
+  }else if(panel==='bom'){
+    const item=current.bom[selected], m=current.measure[selected]
+    d.innerHTML=(item?'<div class="mini"><strong>'+selected+'　'+safe(item.value)+'</strong><p>'+safe(item.part)+' · '+item.lcsc+'<br>与 '+m.neighbor+' 净距 '+m.tool_gap_mm+' mm<br>'+safe([...new Set(current.scene.pads.filter(p=>p[0].split('.')[0]===selected).map(p=>p[1]).filter(Boolean))].join(' / '))+'</p></div>':'')+
+      '<input type="search" id="query" placeholder="搜位号、型号、容值" aria-label="查找器件"><div id="parts"></div>'
+    const render=()=>{
+      $('parts').innerHTML=Object.entries(current.bom).filter(([k,v])=>(k+' '+v.part+' '+v.value+' '+v.lcsc).toLowerCase().includes($('query').value.toLowerCase())).map(([k,v])=>'<button data-part="'+k+'" class="part '+(selected===k?'active':'')+'"><b>'+k+'</b>'+safe(v.value)+'<span>'+v.lcsc+'</span></button>').join('')||'<p>未找到匹配器件</p>'
+      $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>choosePart(b.dataset.part))
+    }
+    $('query').oninput=render;render()
+  }else{
+    const a=current.comparison
+    d.innerHTML='<h2>WorkBuddy 与复现版</h2><p>同一工具读取的保存快照。线长为各层铜线段总长，不含铺铜与孔壁。</p><table><tr><th>指标</th><th>WorkBuddy</th><th>复现版</th></tr>'+
+    Object.entries({layers:'板层',components:'器件',nets:'网络',lines:'线段',vias:'过孔',tears:'泪滴',length_mm:'线长 mm'}).map(([k,n])=>'<tr><td>'+n+'</td><td>'+a.workbuddy[k]+'</td><td>'+a.codex[k]+'</td></tr>').join('')+'</table>'
+  }
+}
+function renderReviewSummary(){
+  const target=$('reviewSummary'), checks=Object.values(current.checks);
+  const passed=checks.filter(x=>['ok','pass'].includes(x.status)).length;
+  const failed=checks.filter(x=>['failed','blocked'].includes(x.status)).length;
+  target.replaceChildren();
+  for(const [label,value] of [['证据组通过',passed+' / '+checks.length],['错误或阻断',String(failed)],['其余待核或其他',String(checks.length-passed-failed)],['生产放行','未授权']]){
+    const item=document.createElement('div');const small=document.createElement('span');small.textContent=label;
+    const strong=document.createElement('strong');strong.textContent=value;item.append(small,strong);target.append(item);
+  }
+}
+$('presentation').onclick=()=>{
+  const enabled=document.body.classList.toggle('presentation');
+  if(enabled){setViewLock(true);pause();}
+  $('presentation').setAttribute('aria-pressed',String(enabled));
+  $('presentation').textContent=enabled?'退出演示':'演示模式';
+};
+$('exportReview').onclick=()=>{
+  const data={title:current.title,case:current.key,revision:current.preflight?.revision||current.rev||null,digest:current.digest,state:current.state,production_release:'未授权（评审快照，不构成生产放行）',checks:current.checks,preflight:current.preflight?.issues||[],exported_at:new Date().toISOString()};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='BoardCraft-review-'+current.key+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('presentation'))$('presentation').click();});
+function setViewLock(locked){
+  viewLocked=locked;dragging=null;reset();
+  document.body.classList.toggle('view-locked',locked);
+  $('lockView').setAttribute('aria-pressed',String(locked));
+  $('lockView').textContent=locked?'视图已锁定':'自由视图';
+  $('viewHint').textContent=locked?'固定视图 · 解锁后可缩放':'自由视图 · 滚轮缩放 / 拖动';
+  for(const id of ['plus','minus'])$(id).disabled=locked;
+}
+$('lockView').onclick=()=>setViewLock(!viewLocked);
+function filterReview(){
+  const filter=$('reviewFilter').value;
+  const entries=$('detail').querySelectorAll('details');
+  for(const item of entries){
+    const pill=item.querySelector('.pill');
+    if(!pill)continue;
+    const attention=pill.classList.contains('warn')||pill.classList.contains('bad');
+    item.hidden=filter==='attention'?!attention:filter==='pass'?attention:false;
+  }
+}
+$('reviewFilter').onchange=filterReview;
+new MutationObserver(filterReview).observe($('detail'),{childList:true,subtree:true});
+setViewLock(true);
+function loadHash(){
+  const i=Number(location.hash.split('-')[1])
+  selectCase(Number.isInteger(i)&&CASES[i]?i:0,location.hash==='#r1'?'R1':'R2')
+  if(location.hash==='#compare')compareRevisions()
+}
+window.onhashchange=loadHash
+loadHash()

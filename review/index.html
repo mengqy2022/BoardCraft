@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07695c"/><g fill="none" stroke="#ecfff5" stroke-width="2.4"><path d="M10 10h10a5 5 0 0 1 0 10H10m4-4h9a5 5 0 0 1 0 10H10"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="26" r="2"/></g></svg>BoardCraft</div><span class="slash">/</span>工程评审<span class="push"></span><span class="version">参赛版　v1.0.0</span><span id="transfer-link" hidden></span><a class="lab-link" href="lab.html">故障实验室 ↗</a><a class="repo-link" href="../README.md">项目说明 ↗</a></header>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07695c"/><g fill="none" stroke="#ecfff5" stroke-width="2.4"><path d="M10 10h10a5 5 0 0 1 0 10H10m4-4h9a5 5 0 0 1 0 10H10"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="26" r="2"/></g></svg>BoardCraft</div><span class="slash">/</span>工程评审<span class="push"></span><span class="version">评审体验版　v1.2</span><button id="lockView" aria-pressed="true">视图已锁定</button><button id="presentation" aria-pressed="false">演示模式</button><button id="exportReview">导出评审</button><span id="transfer-link" hidden></span><a class="lab-link" href="lab.html">故障实验室 ↗</a><a class="repo-link" href="../README.md">项目说明 ↗</a></header>
 <main>
 <nav id="cases" aria-label="选择工程"></nav>
 <section class="workspace">
 <div class="intro"><div><small id="rev"></small><h1 id="name"></h1></div><div class="status"><div id="versions" aria-label="Pulse 版本"></div><div class="badge" id="state"></div></div></div>
 <div id="alert" role="status"></div>
-<div class="metrics" id="stats"></div>
+<div class="metrics" id="stats"></div><section id="reviewSummary" aria-label="评审结论"></section><p class="snapshot-note">离线快照 · 原理图、PCB 回放帧与 GIF 已随完整 examples 目录补齐；设计检查通过不代表生产放行。</p>
 <section class="card review-diff" id="comparison" hidden>
 <div class="diff-title"><div><small>REVISION REVIEW　/　F</small><h2>封装修订对比</h2></div><div class="push"></div><button id="leave">返回布线图 ↗</button></div>
 <div class="diff-nav"><div id="targets" class="tabs"></div><label><input id="guide" type="checkbox" checked> 推荐图轮廓</label></div>
@@ -21,13 +21,13 @@
 </section>
 <div class="grid">
 <div class="viewer card">
-<div class="bar"><div id="modes" class="tabs"></div><div class="push"></div><button id="minus" aria-label="缩小">−</button><button id="fit">适配</button><button id="plus" aria-label="放大">＋</button></div>
-<div id="viewport"><div id="sheet"></div></div>
+<div class="bar"><div id="modes" class="tabs"></div><div class="push"></div><button id="minus" aria-label="缩小">−</button><button id="fit">适配</button><span id="zoomLevel" aria-live="off">100%</span><button id="plus" aria-label="放大">＋</button></div>
+<div class="canvas-heading"><span>工程证据 / VIEWPORT</span><span id="viewHint">固定视图 · 解锁后可缩放</span></div><div id="viewport"><div id="sheet"></div></div>
 <div class="controls" id="boardTools"><select id="nets" aria-label="高亮网络"></select><span class="legend"><i></i>顶层<i></i>底层</span><span class="push"></span><span id="focus"></span></div>
 <div class="controls" id="player"><button id="play">播放</button><button id="prev" aria-label="上一帧">‹</button><input type="range" id="range" min="0" value="0" aria-label="设计步骤"><button id="next" aria-label="下一帧">›</button><span id="page"></span></div>
 <div class="caption"><span id="caption"></span><a id="download" download>下载 GIF ↓</a></div>
 </div>
-<aside class="card"><div id="panels" class="tabs"></div><div id="detail"></div></aside>
+<aside class="card"><div id="panels" class="tabs"></div><div class="review-filter"><label for="reviewFilter">筛选检查项</label><select id="reviewFilter"><option value="all">全部</option><option value="attention">仅待核 / 异常</option><option value="pass">仅通过</option></select></div><div id="detail"></div></aside>
 </div>
 <section class="card files"><h2>工程与证据</h2><div id="files"></div></section>
 <footer>离线证据快照 · 页面不连接 EDA。修改工程后需重新检查和生成索引。<span id="hash"></span></footer>
