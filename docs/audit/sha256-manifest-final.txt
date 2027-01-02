@@ -1,5 +1,5 @@
 # BoardCraft final SHA256 manifest
-# local_head=e87dc99 generated=2027-01-02 21:33:42 +0800
+# local_head=f589060 generated=2027-01-02 21:36:37 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
 04398a7d20362df2c087621b76bb6293c52df3de01d74c396ef92fbd9d670c03  .gitattributes
 36f81493fbf8ce592a90e9402274d6897216fd280363cc744a96a59a4c919843  .github/workflows/contest-review.yml
@@ -876,7 +876,7 @@ bd953bb8bcc5f1b2092f54dee3c63d9fcc14cc15c108679883224d2b30f9ff53  tools/b_electr
 177da8214e7d30d5b7b4aa2286a337a74110b35a16211421f97b4e3fa70af6c3  tools/boardcraft.py
 79f1b821dbb766b17176ebc234917a8f60f55111e50b04cbfcdc105a2d543f0a  tools/build_review.py
 c0a28249e03f3be781385e757975a86a88555cba9b34b3088d8e8960c507cb38  tools/build_review_flow.py
-f49aea7c8b056fe2f1d39772ac392f757923a2717a663b937cbcfba732077851  tools/build_review_v12_scenes.py
+012b59465e412cfc852170cce9a2c3254c014f840582531ce4ab651432ae49bb  tools/build_review_v12_scenes.py
 646595f7e97078d9eb4f9ee3095ca27a76290895353435cf6b45d38c2972c249  tools/check_sch_netname_uniqueness.js
 6dc546379e6c354ed682d2b5c0e20d628614b172f84e3935309eae8a3b673c19  tools/check_v09_review.py
 a80bbe3fb435ed6f94dc4e63672ce2a35ee7071309b8840701727a78edf14bc0  tools/contest_audit.py
