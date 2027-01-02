@@ -1,5 +1,5 @@
 # BoardCraft final SHA256 manifest
-# local_head=6e96981 generated=2027-01-02 15:37:18 +0800
+# local_head=7367765 generated=2027-01-02 15:46:11 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
 aa4af5bba7c549bab5ec77962f07aa28be66156df4425d47afe576728377ee92  .gitattributes
 36f81493fbf8ce592a90e9402274d6897216fd280363cc744a96a59a4c919843  .github/workflows/contest-review.yml
@@ -9,7 +9,7 @@ e00eff5baf854d8cffe59489bdf671e93a640ad5199bcb032214be1072569655  assets/commit-
 1ab90b71a744e688aa37cfc939b623304b0f4334a5a330b9e1f4d32ff2779acc  assets/DESIGN_EVIDENCE.md
 5402988bdd44fbb88d2e7d491a584ec559f55fc5f2e84b4a87f5527a68b6bce4  assets/drc-convergence.svg
 737a00fab2eee19286e32f2b55d65e4ac9eb133e868e006fc2a20c7ebe7b6e00  assets/SCHEMATIC_REVIEW.md
-7dc554e3686dc984b5c31f858cc63281f7fd11a727d80841bedc4bc0374ae2d0  CHANGELOG.md
+d4a5e03e2f1d16c878f80d09beadbba664488650f0dd2d8431f357b873019fac  CHANGELOG.md
 d86f5f6ad174e70d04142bc1cc92c7d7717c68d62cf623d8677c1b3459b3fdf9  docs/architecture.md
 136e0808b8b86c0f5980f86235210dd14499a4841c74683ebd4e816808be7e55  docs/audit/cleanup-recommendations.md
 145b16613c2bc679be753b0b7eded38106fe0c88ab78bc5f1dfbb6f59890703d  docs/audit/dependency-map.md
@@ -42,7 +42,7 @@ cff851e15817c2ac91317d58e2182643b751c1d6e2653f2d58c391705fb4f506  docs/contest/o
 be96f3a0363e0a8615ddea707ded1419a954211f22563c1e853c51411624fe8f  docs/installation.md
 8a47eb00bf82f665fe0617c52de3f76a3faaf352dabb3b2e2d2b2b98046cc3c4  docs/limitations.md
 cef2beddfed2a79f71fa8d4584767d2f756a1dcb2324f4d1b6460f2d804bf215  docs/PCB质量评估.md
-60052995777380bd9db68205ed63320e488aa9a5d1d0bc9d1585d98f9dc36d29  docs/ROADMAP.md
+3e05fe5bb97db8ff353ca3192ef2322b66f969084ce0176c705bca1de0b5e543  docs/ROADMAP.md
 e601c0081c5fa5c340b9f4be234e0cada0482047bb149490e450ab9affa163d4  docs/SOURCES.md
 dc353f8be96aa6138158e2b11a28f27936c025cfca84bb798e600e5c142c94fe  docs/usage.md
 8ff948b35ada3e6143ca5748cf37d8e6c6bad8508ca1b4528f1958318f151755  docs/封装图纸核对.md
