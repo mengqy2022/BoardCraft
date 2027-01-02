@@ -59,6 +59,14 @@ function selectCase(index,revision='R2'){
   switchMode('map')
   showPanel('gate')
 }
+const LAYER_COLORS={1:'#39c69a',2:'#6d9df7',3:'#c58af9',4:'#f08a5d',11:'#99ddaf',12:'#99ddaf'};
+function sceneView(s){
+  const pts=[...(s.outline||[]),...s.lines.filter(l=>l[1]<=4).flatMap(l=>[[l[2],l[3]],[l[4],l[5]]]),...s.vias.map(v=>[v[1],v[2]]),...s.pads.map(p=>[p[2],p[3]])];
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const pad=Math.max(48,Math.round(Math.max(maxX-minX,maxY-minY)*.025));
+  return {minX,maxX,minY,maxY,flip:minY+maxY,box:[minX-pad,minY-pad,(maxX-minX)+pad*2,(maxY-minY)+pad*2]};
+}
 function showMapFrame(){
   const pcb=current.frames.filter(v=>v.stage==='PCB');
   const row=pcb[pcb.length-1];
@@ -69,7 +77,7 @@ function showMapFrame(){
   img.src=current.base+'gif_frames/'+row.file;
   $('sheet').replaceChildren(img);
   $('focus').textContent='最终布线帧 · '+row.lines+' 段 / '+row.vias+' 孔';
-  $('caption').textContent='布线图 · 最终 PCB 回放帧（历史快照真实证据，未提供矢量布线数据）';
+  $('caption').textContent='布线图 · 最终 PCB 回放帧（该案例未提供矢量布线坐标）';
 }
 function switchMode(next){
   exitCompare()
@@ -84,7 +92,7 @@ function switchMode(next){
   $('viewport').className=next==='SCH'?'light':''
   if(map){
     if(current.scene){
-      $('nets').replaceChildren(new Option('全部网络',''),...[...new Set(current.scene.lines.map(r=>r[0]))].sort().map(n=>new Option(n,n)))
+      $('nets').replaceChildren(new Option('全部网络',''),...[...new Set(current.scene.lines.filter(r=>r[1]>=1&&r[1]<=4&&r[0]).map(r=>r[0]))].sort().map(n=>new Option(n,n)))
       $('nets').value=net
       draw()
     }else showMapFrame()
@@ -96,19 +104,33 @@ function switchMode(next){
   }
 }
 function draw(){
-  const s=current.scene, loop=current.loops[branch], lit = n => (net && net!==n) ? .16 : 1
+  const s=current.scene, loop=current.loops?.[branch], lit = n => (net && net!==n) ? .16 : 1
+  const view=sceneView(s), meta=current.scene_meta;
   const ground=new Set(Object.keys(loop?.return_vias||{}))
   const vias=s.vias.filter(v=>loop?.ground_via_pair.includes(v[5]))
-  let body='<rect x="100" y="100" width="2200" height="1800" rx="1" fill="#105d50" stroke="#99ddaf" stroke-width="7"/>'
-  for(const layer of [2,1])for(const [n,l,x,y,u,v,w,id] of s.lines)if(l===layer){
+  const outline=s.outline&&s.outline.length
+    ? '<polygon points="'+s.outline.map(p=>p[0]+','+p[1]).join(' ')+'" fill="#105d50" stroke="#99ddaf" stroke-width="7"/>'
+    : '<rect x="'+view.minX+'" y="'+view.minY+'" width="'+(view.maxX-view.minX)+'" height="'+(view.maxY-view.minY)+'" rx="1" fill="#105d50" stroke="#99ddaf" stroke-width="7"/>'
+  let body=outline
+  const copperLayers=[...new Set(s.lines.filter(l=>l[1]>=1&&l[1]<=4).map(l=>l[1]))].sort((a,b)=>b-a)
+  for(const layer of copperLayers)for(const [n,l,x,y,u,v,w,id] of s.lines)if(l===layer){
     const ret=n==='GND'&&vias.some(([,a,b])=>(Math.hypot(a-x,b-y)<.01||Math.hypot(a-u,b-v)<.01))
     const hl=loop?loop.supply.includes(id)||ret:n===net
-    body+='<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="'+(ret?'#63ecff':hl?'#ffcc55':l===1?'#39c69a':'#6d9df7')+'" opacity="'+(loop&&!hl ? .15 : lit(n))+'" stroke-width="'+(hl&&!loop?w+7:w)+'" stroke-linecap="round"/>'
+    body+='<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="'+(ret?'#63ecff':hl?'#ffcc55':LAYER_COLORS[l]||'#8ab4f8')+'" opacity="'+(loop&&!hl ? .15 : lit(n))+'" stroke-width="'+(hl&&!loop?w+7:w)+'" stroke-linecap="round"/>'
   }
-  for(const [r,m] of Object.entries(current.measure)){
-    if(r.startsWith('NPTH'))continue
-    const [a,b,c,d]=m.box_mil, active=r===selected&&!pattern&&!branch
-    body+='<rect data-ref="'+r+'" x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'" rx="5" stroke="'+(active?'#ffdf70':'#a2e8cb')+'" stroke-width="'+(active?10:3)+'" fill="'+(active?'#ffe790':'#0c352f')+'" fill-opacity="'+(active?.24:.33)+'"><title>'+r+' · '+safe(current.bom[r].part)+'</title></rect>'
+  if(current.measure){
+    for(const [r,m] of Object.entries(current.measure)){
+      if(r.startsWith('NPTH'))continue
+      const [a,b,c,d]=m.box_mil, active=r===selected&&!pattern&&!branch
+      body+='<rect data-ref="'+r+'" x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'" rx="5" stroke="'+(active?'#ffdf70':'#a2e8cb')+'" stroke-width="'+(active?10:3)+'" fill="'+(active?'#ffe790':'#0c352f')+'" fill-opacity="'+(active?.24:.33)+'"><title>'+r+' · '+safe(current.bom[r].part)+'</title></rect>'
+    }
+  }else if(selected){
+    const pads=s.pads.filter(p=>p[0].split('.')[0]===selected);
+    if(pads.length){
+      const xs=pads.map(p=>p[2]),ys=pads.map(p=>p[3]),m=40;
+      const a=Math.min(...xs)-m,b=Math.min(...ys)-m,c=Math.max(...xs)+m,d=Math.max(...ys)+m;
+      body+='<rect data-ref="'+selected+'" x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'" rx="5" stroke="#ffdf70" stroke-width="10" fill="#ffe790" fill-opacity=".12"><title>'+selected+' · 焊盘包络</title></rect>';
+    }
   }
   for(const [n,x,y,d,h,id] of s.vias)body+='<circle cx="'+x+'" cy="'+y+'" r="'+d/2+'" fill="'+(loop?.ground_via_pair.includes(id)?'#63ecff':net===n?'#ffce65':'#70ad87')+'" stroke="#154539" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+h/2+'" fill="#082924"/>'
   for(const [pin,n,x,y,a,u,v,ang,w,h,shape,d,e,rot,ox,oy] of s.pads){
@@ -121,9 +143,10 @@ function draw(){
   for(const [x,y,d] of s.holes)body+='<circle cx="'+x+'" cy="'+y+'" r="'+d/2+'" fill="#102728" stroke="#b2cebb" stroke-width="3"/>'
   for(const [str,x,y,size] of s.labels)body+='<text transform="translate('+x+' '+y+') scale(1 -1)" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial" style="pointer-events:none" font-size="'+size+'">'+safe(str)+'</text>'
   if(pattern)body+=drawingOverlay(pattern)
-  $('sheet').innerHTML='<svg viewBox="36 32 2328 1950" role="img" aria-label="Pulse 双层布线，点选器件查看详情"><g transform="translate(0,2000) scale(1,-1)">'+body+'</g></svg>'
-  $('focus').textContent=net?net+' · '+s.pads.filter(p=>p[1]===net).length+' 焊盘':selected?selected+' · '+current.bom[selected].value:'点击器件定位'
+  $('sheet').innerHTML='<svg viewBox="'+view.box.join(' ')+'" role="img" aria-label="'+safe(current.title)+' 原生坐标布线，点选器件查看详情"><g transform="translate(0,'+view.flip+') scale(1,-1)">'+body+'</g></svg>'
+  $('focus').textContent=net?net+' · '+s.pads.filter(p=>p[1]===net).length+' 焊盘':selected?selected+' · '+(current.bom?.[selected]?.value||'原生焊盘定位'):'点击器件定位'
   $('caption').textContent='按原生坐标绘制，省略铺铜与泪滴。拖动平移，滚轮缩放。'
+  if(meta)$('caption').textContent+='来源 '+meta.source+' · '+meta.pads+' 焊盘 / '+meta.lines+' 段 / '+meta.vias+' 孔'+(meta.omitted_pads?' · '+meta.omitted_pads+' 个焊盘因封装库缺项未绘制':'')
   if(pattern)$('caption').textContent='黄色实心为 '+current.preflight.revision+' 铜垫，白色虚线为推荐图尺寸。省略阻焊与钢网。'
   if(loop){
     $('caption').textContent='黄色为供电，青色为地焊盘、短线与过孔。未绘制平面中的电流分布。'
@@ -191,6 +214,51 @@ function entry(name,state,desc){
   const color=['ok','pass'].includes(state)?'':state==='failed'?'bad':'warn'
   return '<details><summary>'+safe(name)+'<span class="pill '+color+'">'+safe(labels[state]||state)+'</span></summary><p>'+safe(desc)+'</p></details>'
 }
+function legacyPanel(d,kind){
+  const t=current, c=t.checks;
+  const st=x=>labels[x]||x||'—';
+  const links=[...$('files').querySelectorAll('a')].map(a=>'<a target="_blank" rel="noopener" href="'+a.getAttribute('href')+'">'+a.textContent+'</a>').join(' · ');
+  const frame=t.frames.filter(v=>v.stage==='PCB').slice(-1)[0];
+  const info={
+    pre:['投板前核对 · 历史快照',
+      '该案例为历史快照，未提供原创案例 F 那样的 4 组投板前待核清单（USB-C 插合、RGB 亮度、按键装配与 MLCC 有效容量），未做投板前逐项确认，不放行生产。',
+      '真实可核证据：PCB 错误 '+(c.reopened?.pcb_drc??'—')+'、未连飞线 '+(c.reopened?.ratlines??'—')+'；完整证据见下方同案例入口。'],
+    loops:['去耦与回流 · 历史快照',
+      '未提供原创案例 F 那样的逐电源脚→回地孔结构化支路与铜路连通性叠加图；回路电感、噪声与实际电流分布未做定量验证。布线图已支持按原生坐标高亮网络与定位器件。',
+      '原生坐标布线：'+(t.scene_meta?.lines??'—')+' 段 / '+(t.scene_meta?.vias??'—')+' 孔；最终 PCB 回放帧 '+frame?.lines+' 段 / '+frame?.vias+' 孔，回放完整性 '+st(c.gif?.status)+'。'],
+    stage:['分项审查 · 历史快照',
+      '未提供原创案例 F 那样的独立 layout / final 分项检查表；门禁中 layout 与 final 组状态分别为「'+st(c.layout?.status)+'」「'+st(c.final?.status)+'」。',
+      '原因见「门禁」面板对应项：'+[c.layout,c.final].map(x=>[x?.reason,x?.blocked,x?.issues].flat().filter(Boolean).join(' · ')).filter(Boolean).join('；')+'。'],
+    bom:['器件与网络 · 历史快照',
+      '布线图按原生 PCB1.epcb2 坐标绘制，支持网络高亮、点击焊盘或位号定位；未提供原创案例 F 那样的矢量器件测量表（邻件净距与立创 C 编号逐项对照），不伪造通过。',
+      '引脚功能 '+st(c.pin_roles?.status)+'、逐脚网表 '+st(c.pin_parity?.status)+'；器件与布局证据见下方入口。'],
+    simulate:['交互体验 · 历史快照',
+      '该案例未提供固件级交互模拟；仅原创案例 F「Pulse 温度交互板」提供温度指示理想模型（含 RT1 开路 / 短路故障模拟）。',
+      '串口文本为计算预览，未连接实板。']
+  }[kind]||['历史快照','未提供对应结构化数据。',''];
+  let html='<div class="mini"><strong>'+info[0]+'</strong><p>CASE '+safe(t.key)+' · '+safe(t.title)+' · 历史快照证据口径</p></div>'+
+    '<p>'+safe(info[1])+'</p>'+(info[2]?'<p>'+safe(info[2])+'</p>':'');
+  if(kind==='simulate')html+='<button id="goPulse">查看原创案例 F 的温度交互体验 →</button>';
+  html+='<h2>同案例真实证据入口</h2><p class="source">'+links+'</p>';
+  d.innerHTML=html;
+  if(kind==='simulate')$('goPulse').onclick=()=>{location.hash='case-0'};
+}
+function legacyPartsPanel(d){
+  const t=current,s=t.scene,refs=[...new Set(s.pads.map(p=>p[0].split('.')[0]))].sort();
+  const info=selected?['<strong>'+selected+'</strong>','<p>'+s.pads.filter(p=>p[0].split('.')[0]===selected).length+' 个焊盘 · 网络 '+[...new Set(s.pads.filter(p=>p[0].split('.')[0]===selected).map(p=>p[1]).filter(Boolean))].join(' / ')+'</p>']
+    :net?['<strong>'+net+'</strong>','<p>'+s.pads.filter(p=>p[1]===net).length+' 个焊盘 · '+s.lines.filter(l=>l[0]===net&&l[1]<=4).length+' 段走线 · '+s.vias.filter(v=>v[0]===net).length+' 个过孔</p>']
+    :['<strong>原生坐标布线 · 矢量交互</strong><p>CASE '+safe(t.key)+' · '+safe(t.title)+' · '+refs.length+' 个位号 / '+s.lines.filter(l=>l[1]<=4).length+' 段走线 / '+s.vias.length+' 个过孔</p>'];
+  const links=[...$('files').querySelectorAll('a')].map(a=>'<a target="_blank" rel="noopener" href="'+a.getAttribute('href')+'">'+a.textContent+'</a>').join(' · ');
+  d.innerHTML='<div class="mini">'+info[0]+info[1]+'</div>'+
+    '<p>点选下方器位号或画布焊盘高亮定位；顶部网络下拉可按网名高亮。未提供 F 的邻件净距与 C 编号逐项对照，不伪造通过。</p>'+
+    '<input type="search" id="query" placeholder="搜位号" aria-label="查找位号"><div id="parts"></div>'+
+    '<h2>同案例真实证据入口</h2><p class="source">'+links+'</p>';
+  const render=()=>{
+    $('parts').innerHTML=refs.filter(r=>r.toLowerCase().includes($('query').value.toLowerCase())).map(r=>'<button data-part="'+r+'" class="part '+(selected===r?'active':'')+'"><b>'+r+'</b>'+s.pads.filter(p=>p[0].split('.')[0]===r).length+' 焊盘</button>').join('')||'<p>未找到匹配位号</p>';
+    $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>choosePart(b.dataset.part))
+  };
+  $('query').oninput=render;render();
+}
 function showPanel(next){
   exitCompare()
   if((pattern&&next!=='pre')||(branch&&next!=='loops')){
@@ -199,10 +267,10 @@ function showPanel(next){
   }
   panel=next
   const f=current.key==='F', c=current.checks, d=$('detail')
-  tabset('panels',[['gate','门禁'],...(f?[['pre','投板前'],['loops','去耦'],['stage','分项'],['bom','器件'],['simulate','体验']]:[['compare','基线对比']])],panel,showPanel)
+  tabset('panels',[['gate','门禁'],['pre','投板前'],['loops','去耦'],['stage','分项'],['bom','器件'],['simulate','体验'],...(f?[]:[['compare','基线对比']])],panel,showPanel)
   d.scrollTop=0
-  if(panel==='pre')return preflightPanel(d)
-  if(panel==='loops')return loopPanel(d)
+  if(panel==='pre')return f?preflightPanel(d):legacyPanel(d,'pre')
+  if(panel==='loops')return f?loopPanel(d):legacyPanel(d,'loops')
   if(panel==='gate'){
     const ok=Object.values(c).filter(x=>x.status==='ok').length
     const info={routing:c.routing.modules?.join(' / '),pin_roles:'按符号脚名及指定端点检查，命名脚 '+c.pin_roles.named_pins+' 个。',pin_parity:'原理图与 PCB 有网脚一致，另有 '+c.pin_parity.unassigned_schematic_pins+' 个未分配网络的脚。',reopened:'原理图警告 '+c.reopened.schematic_warnings?.length+' 条，泪滴 '+c.reopened.teardrops+' 个。'+c.reopened.tool,track_classes:c.track_classes.checked?.map(x=>x.class+' · '+x.nets.join(', ')).join(' / ')||'档案没有指定网络类。',gif:'原理图 '+c.gif.SCH+' 帧，PCB '+c.gif.PCB+' 帧。逐帧核验文件摘要。',rule_gate:'规则文档检查仅覆盖归档版本。',layout:'独立布线前快照，11 项检查。',final:'26 项设计审查，含不适用项说明。',engineering:'40 个装配对象，67 个电源及地端点，7 个旁路，117 个有网焊盘。'}
@@ -212,10 +280,13 @@ function showPanel(next){
       info.layout='独立布线前快照，'+e.layout_checks+' 项检查。'
       info.final=e.final_checks+' 项设计审查，含不适用项说明。'
     }
-    d.innerHTML='<div class="mini"><strong>'+ok+' / '+Object.keys(c).length+' 组通过</strong><p>'+(f?safe(current.live.tool)+' · '+current.live.pins+' 脚一致<br>CLI 副本复查 '+current.live.utc.slice(0,16).replace('T',' ')+' UTC':'历史快照 · 未按新门禁补填记录。')+'</p></div>'+
+    const gateNote=f?safe(current.live.tool)+' · '+current.live.pins+' 脚一致<br>CLI 副本复查 '+current.live.utc.slice(0,16).replace('T',' ')+' UTC'
+      :'历史快照 · '+Object.keys(c).length+' 组门禁（不含 F 的「工程证据链」组）<br>CLI 副本复查：未提供 · 生产放行：未授权'
+    d.innerHTML='<div class="mini"><strong>'+ok+' / '+Object.keys(c).length+' 组通过</strong><p>'+gateNote+'</p></div>'+
     Object.entries(c).map(([k,x])=>entry(titles[k]||k,x.status,[...(x.errors||[]),...(x.review||[]),...(x.issues||[]),x.reason].filter(Boolean).join(' · ')||info[k]||'见工程证据')).join('')
     if(current.state==='failed')d.querySelectorAll('details')[1].open=true
   }else if(panel==='simulate'){
+    if(!f)return legacyPanel(d,'simulate')
     d.innerHTML='<h2>温度指示 · 理想模型</h2><p>拖动温度，按 UP 或 DOWN 改变阈值。按 10 kΩ NTC、B = 3380 K 和 12 位 ADC 计算。</p>'+
       '<div class="mini"><strong id="lamp"></strong><p id="sample"></p></div>'+
       '<select aria-label="传感器状态" id="sensor"><option value="normal">RT1 正常</option><option value="open">模拟 RT1 开路</option><option value="short">模拟 RT1 短路</option></select>'+
@@ -244,10 +315,12 @@ function showPanel(next){
     $('up').onclick=()=>{limit=Math.min(50,limit+1);simulate()}
     simulate()
   }else if(panel==='stage'){
+    if(!f)return legacyPanel(d,'stage')
     d.innerHTML='<select aria-label="检查阶段" id="stage"><option value="final">终检 · '+c.engineering.final_checks+' 项</option><option value="layout">布局 · '+c.engineering.layout_checks+' 项</option></select><div id="checks"></div>'
     const render=()=>$('checks').innerHTML=Object.entries(current.stages[$('stage').value]).map(([n,v])=>entry(n,v.status,v.rationale)).join('')
     $('stage').onchange=render;render()
   }else if(panel==='bom'){
+    if(!f)return legacyPartsPanel(d)
     const item=current.bom[selected], m=current.measure[selected]
     d.innerHTML=(item?'<div class="mini"><strong>'+selected+'　'+safe(item.value)+'</strong><p>'+safe(item.part)+' · '+item.lcsc+'<br>与 '+m.neighbor+' 净距 '+m.tool_gap_mm+' mm<br>'+safe([...new Set(current.scene.pads.filter(p=>p[0].split('.')[0]===selected).map(p=>p[1]).filter(Boolean))].join(' / '))+'</p></div>':'')+
       '<input type="search" id="query" placeholder="搜位号、型号、容值" aria-label="查找器件"><div id="parts"></div>'
