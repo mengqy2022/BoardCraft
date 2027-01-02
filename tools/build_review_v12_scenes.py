@@ -1,8 +1,7 @@
-"""Attach real native-coordinate vector scenes to historical cases in review_v1.2/data.js.
+"""Attach real native-coordinate vector scenes to historical cases in review/data.js.
 
-The public review/data.js intentionally keeps historical cases at count-level evidence.
-The local v1.2 review page can additionally draw true vector routing from the archived
-native PCB1.epcb2 files (same coordinates as the recorded PCB replay frames).
+The review page draws true vector routing from archived native PCB1.epcb2 files
+(same coordinates as the recorded PCB replay frames).
 Never fabricate geometry: footprints missing from the library are omitted and counted.
 """
 import argparse
@@ -16,7 +15,7 @@ from contest_pins import attrs, native, records, require
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = Path("E:/BoardCraft-Local-Evidence-20261230")
-OUT = ROOT / "review_v1.2" / "data.js"
+OUT = ROOT / "review" / "data.js"
 
 SOURCES = {
     "F": [
@@ -146,7 +145,7 @@ def main():
             changed.append((key, len(scene["pads"]), len(scene["lines"]), len(scene["vias"]), scene["omitted_pads"]))
     out = payload(cases)
     if args.check:
-        require(text == out, "Rebuild review_v1.2/data.js vector scenes")
+        require(text == out, "Rebuild review/data.js vector scenes")
     else:
         OUT.write_text(out, encoding="utf-8", newline="\n")
     for item in changed:

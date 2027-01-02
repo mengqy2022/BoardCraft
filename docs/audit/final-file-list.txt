@@ -1,12 +1,11 @@
 # BoardCraft final file list
-# local_head=f9bb0df generated=2027-01-02 19:04:07 +0800
+# local_head=e3ba469 generated=2027-01-02 21:33:42 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
-# files=951 bytes=162908396 MB=155.36
+# files=920 bytes=158917269 MB=151.56
 # top-level distribution (files / MB):
 #   examples                       579 files   129.31 MB
 #   model-compatibility             52 files     8.57 MB
 #   review                          31 files     3.81 MB
-#   review_v1.2                     31 files     3.81 MB
 #   evidence                        64 files     3.60 MB
 #   tests                           38 files     3.43 MB
 #   docs                            50 files     1.70 MB
@@ -843,37 +842,6 @@ review/transfer.css
 review/transfer.html
 review/transfer.js
 review/transfer.png
-review_v1.2/app.js
-review_v1.2/b-electrical-data.js
-review_v1.2/b-electrical.gif
-review_v1.2/b-electrical.html
-review_v1.2/b-electrical.js
-review_v1.2/b-electrical.png
-review_v1.2/b-return-neck.png
-review_v1.2/b-revision.html
-review_v1.2/data.js
-review_v1.2/electrical-suite.gif
-review_v1.2/electrical-suite.html
-review_v1.2/flow-data.js
-review_v1.2/index.html
-review_v1.2/lab-data.js
-review_v1.2/lab.css
-review_v1.2/lab.html
-review_v1.2/lab.js
-review_v1.2/lab.png
-review_v1.2/preview.png
-review_v1.2/projects.html
-review_v1.2/pulse.js
-review_v1.2/quality.gif
-review_v1.2/quality.html
-review_v1.2/README_升级说明.txt
-review_v1.2/revisions.png
-review_v1.2/style.css
-review_v1.2/transfer-data.js
-review_v1.2/transfer.css
-review_v1.2/transfer.html
-review_v1.2/transfer.js
-review_v1.2/transfer.png
 scripts/legacy/update_g18.py
 scripts/README.md
 scripts/render_contest_demo.py

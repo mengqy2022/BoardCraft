@@ -44,7 +44,7 @@ assert sum(data["sources"][k] if isinstance(data["sources"][k], int) else len(da
 assert len(mechanical) == data["mechanical_count"]
 
 out = "window.BOARDCRAFT_FLOW=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
-for rel in ("review/flow-data.js", "review_v1.2/flow-data.js"):
+for rel in ("review/flow-data.js",):
     p = ROOT / rel
     p.write_text(out, encoding="utf-8")
     print(rel, len(out.encode("utf-8")), "bytes")
