@@ -97,3 +97,21 @@ aside{height:calc(clamp(340px,46vh,560px) + 210px)}
 .presentation #sheet svg,.presentation #sheet img{max-height:100%}
 .presentation aside{height:calc(clamp(340px,46vh,560px) + 210px)}
 @media(max-width:850px){header{min-height:0}.grid{display:block}aside,.presentation aside{height:auto;max-height:650px}#viewport,.presentation #viewport{height:clamp(290px,66vw,490px)}#sheet svg,#sheet img{height:82%;width:82%}.canvas-heading{font-size:10px}}
+
+/* V1.2 — 评委导览 */
+header #tourBtn{background:#254651;color:#e1f4f0;border:1px solid #48646c;font-weight:600}
+header #tourBtn[aria-pressed=true]{background:#08796c;border-color:#4c9c8b}
+.tour{grid-column:1/-1;background:#fff;border:1px solid #c8dadc;border-top:3px solid #08796c;border-radius:10px;padding:14px 18px}
+.tour-head{display:flex;align-items:center;gap:12px;font-size:14px}
+.tour-head strong{color:#0d5c53}
+.tour-head span:not(.push){font-size:12px;color:#516671}
+.tour-head button{background:#eef5f4;color:#0d5c53;font-weight:600}
+.tour-steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 9px}
+.tour-steps button{background:#f0f5f6;border:1px solid #d5e0e3;color:#35535c;font-size:13px;font-weight:600;padding:8px 13px}
+.tour-steps button.active{background:#08796c;border-color:#08796c;color:#fff}
+.tour-desc{margin:0;color:#35535c;font-size:13px;line-height:1.6}
+.tour-foot{display:flex;align-items:center;gap:12px;margin-top:10px}
+.tour-foot button{background:#e7f2ef;color:#0d5c53;font-weight:600;font-size:13px}
+.tour-foot button:disabled{opacity:.42;cursor:not-allowed}
+#tourPos{font:12px Consolas,monospace;color:#516671}
+@media(max-width:850px){.tour{margin-bottom:4px}.tour-head span:not(.push){display:none}.tour-steps button{font-size:12px;padding:7px 9px}}

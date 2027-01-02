@@ -4,7 +4,9 @@
 
 [![BoardCraft offline evidence](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml/badge.svg)](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml)
 
-▶ 3m44s software intro — current release baseline is the static-background v3 build (`E:/BoardCraft-Local-Evidence-20261230/BoardCraft_v3_视觉整改交付包/BoardCraft_v3_static_background.mp4`, SHA-256 `e41ed54ee7ee4a424cfe3c4b851aa9e69a9e6854bef73dfe96ada92360c78e9e`; published on Bilibili: https://www.bilibili.com/video/BV17RmMzsEWs/ (BV17RmMzsEWs, 2027-01-02 17:09:21; no MP4 in this repository)) · [Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
+▶ [Watch the 3m44s software intro on Bilibili (BV17RmMzsEWs)](https://www.bilibili.com/video/BV17RmMzsEWs/) · [Interactive review · 3-minute tour](review/index.html) · [Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
+
+> Current release baseline is the static-background v3 build; full SHA-256 and local archive details are recorded under "Run the demo". No MP4 is stored in this repository.
 
 ## Quick start for code
 
@@ -106,6 +108,10 @@ python tools/judge_demo.py
 Exit 0 confirms that the saved findings, including the negative case, were reproduced. The underlying engineering audit `python tools/contest_audit.py examples` intentionally returns 1. This offline demo uses archived CLI evidence, without running a new EDA DRC.
 
 [![Contest video](assets/contest-cover.jpg)](docs/视频/视频说明.md)　·　The current demo video is published on Bilibili: https://www.bilibili.com/video/BV17RmMzsEWs/ (BV17RmMzsEWs, 2027-01-02 17:09:21); the separate video link still needs to be submitted on the contest activity page (no MP4 stored in this repository); see [video guide](docs/视频/视频说明.md).
+
+Current release baseline: static-background v3 build at `E:/BoardCraft-Local-Evidence-20261230/BoardCraft_v3_视觉整改交付包/BoardCraft_v3_static_background.mp4`, SHA-256 `e41ed54ee7ee4a424cfe3c4b851aa9e69a9e6854bef73dfe96ada92360c78e9e`; full 8-file SHA-256 record in `现行发布基线_SHA登记.md` in the same local directory.
+
+Quick jump to highlights on Bilibili: [00:00 real D-case wrong net](https://www.bilibili.com/video/BV17RmMzsEWs/?t=0) · [01:30 fault-lab injection and U2.47 diagnosis](https://www.bilibili.com/video/BV17RmMzsEWs/?t=90) · [02:50 one-command install and three minimal cases](https://www.bilibili.com/video/BV17RmMzsEWs/?t=170).
 
 ### STM32F103 example
 

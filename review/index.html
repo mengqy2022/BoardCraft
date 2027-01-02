@@ -7,8 +7,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07695c"/><g fill="none" stroke="#ecfff5" stroke-width="2.4"><path d="M10 10h10a5 5 0 0 1 0 10H10m4-4h9a5 5 0 0 1 0 10H10"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="26" r="2"/></g></svg>BoardCraft</div><span class="slash">/</span>工程评审<span class="push"></span><span class="version">评审体验版　v1.2</span><button id="lockView" aria-pressed="true">视图已锁定</button><button id="presentation" aria-pressed="false">演示模式</button><button id="exportReview">导出评审</button><span id="transfer-link" hidden></span><a class="lab-link" href="lab.html">故障实验室 ↗</a><a class="repo-link" href="../README.md">项目说明 ↗</a></header>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07695c"/><g fill="none" stroke="#ecfff5" stroke-width="2.4"><path d="M10 10h10a5 5 0 0 1 0 10H10m4-4h9a5 5 0 0 1 0 10H10"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="26" r="2"/></g></svg>BoardCraft</div><span class="slash">/</span>工程评审<span class="push"></span><span class="version">评审体验版　v1.2</span><button id="tourBtn" aria-pressed="false">3 分钟导览</button><button id="lockView" aria-pressed="true">视图已锁定</button><button id="presentation" aria-pressed="false">演示模式</button><button id="exportReview">导出评审</button><span id="transfer-link" hidden></span><a class="lab-link" href="lab.html">故障实验室 ↗</a><a class="repo-link" href="../README.md">项目说明 ↗</a></header>
 <main>
+<section id="tourBar" class="tour" hidden aria-label="评委导览">
+<div class="tour-head"><strong>评委 3 分钟导览</strong><span>按真实证据依次查看 · 不连接 EDA</span><span class="push"></span><button id="tourClose">关闭</button></div>
+<div class="tour-steps" id="tourSteps"></div>
+<p class="tour-desc" id="tourDesc"></p>
+<div class="tour-foot"><button id="tourPrev">上一步</button><span id="tourPos"></span><button id="tourNext">下一步 →</button></div>
+</section>
 <nav id="cases" aria-label="选择工程"></nav>
 <section class="workspace">
 <div class="intro"><div><small id="rev"></small><h1 id="name"></h1></div><div class="status"><div id="versions" aria-label="Pulse 版本"></div><div class="badge" id="state"></div></div></div>

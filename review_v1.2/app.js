@@ -378,6 +378,42 @@ function filterReview(){
 $('reviewFilter').onchange=filterReview;
 new MutationObserver(filterReview).observe($('detail'),{childList:true,subtree:true});
 setViewLock(true);
+const TOUR=[
+  {label:'① D 例错网',desc:'PCB DRC 0 错误、0 飞线，仍检出 U6.7（VSS/VSSA 地脚）错接 +3V3；右侧「门禁」自动展开逐脚网表证据。',hash:'#case-4',run:()=>{selectCase(4);showPanel('gate')}},
+  {label:'② R1/R2 焊盘对照',desc:'同一工程修订前后对照厂家推荐图：24/24 目标焊盘匹配，未覆盖器件如实标注，插合与装配仍待核。',hash:'#compare',run:()=>{selectCase(0,'R2');compareRevisions()}},
+  {label:'③ 去耦铜路追踪',desc:'选择电源支路，从供电脚追到回地孔并叠加原生铜线；仅验证铜路连通性，不冒充回路电感或实测。',hash:'#case-0',run:()=>{selectCase(0,'R2');showPanel('loops')}},
+  {label:'④ 故障实验室',desc:'注入 / 恢复 6 类真实故障场景并导出 JSON 记录，在新页打开。',href:'lab.html'}
+];
+let tourStep=0;
+function tourGo(i){
+  tourStep=Math.max(0,Math.min(TOUR.length-1,i))
+  const s=TOUR[tourStep]
+  $('tourSteps').replaceChildren(...TOUR.map((t,k)=>{
+    const b=document.createElement('button')
+    b.textContent=t.label
+    b.className=k===tourStep?'active':''
+    b.setAttribute('aria-pressed',String(k===tourStep))
+    b.onclick=()=>tourGo(k)
+    return b
+  }))
+  $('tourDesc').textContent=s.desc
+  $('tourPos').textContent=(tourStep+1)+' / '+TOUR.length
+  $('tourPrev').disabled=tourStep===0
+  $('tourNext').textContent=tourStep===TOUR.length-1?'进入实验室 ↗':'下一步 →'
+  if(s.href)return
+  history.replaceState(null,'',s.hash)
+  s.run()
+}
+function tourToggle(on){
+  $('tourBar').hidden=!on
+  $('tourBtn').setAttribute('aria-pressed',String(on))
+  $('tourBtn').textContent=on?'退出导览':'3 分钟导览'
+  if(on)tourGo(0)
+}
+$('tourBtn').onclick=()=>tourToggle($('tourBar').hidden)
+$('tourClose').onclick=()=>tourToggle(false)
+$('tourPrev').onclick=()=>tourGo(tourStep-1)
+$('tourNext').onclick=()=>{if(tourStep===TOUR.length-1)location.href=TOUR[tourStep].href;else tourGo(tourStep+1)}
 function loadHash(){
   const i=Number(location.hash.split('-')[1])
   selectCase(Number.isInteger(i)&&CASES[i]?i:0,location.hash==='#r1'?'R1':'R2')
