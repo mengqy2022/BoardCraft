@@ -4,7 +4,7 @@
 
 **让嘉立创 EDA 的工程检查有据可查**
 
-软件介绍主片发布在 Bilibili（视频链接待本人上传后回填；本仓库仅提供说明与时间轴，不保存 MP4） · [交互评审页](review/index.html) · [故障实验室](review/lab.html) · [English](README_EN.md)
+软件介绍主片现行基线为「静态背景版 v3」（本地归档：`E:/BoardCraft-Local-Evidence-20261230/BoardCraft_v3_视觉整改交付包/BoardCraft_v3_static_background.mp4`，SHA-256 `e41ed54ee7ee4a424cfe3c4b851aa9e69a9e6854bef73dfe96ada92360c78e9e`），发布在 Bilibili（视频链接待本人上传后回填；本仓库仅提供说明与时间轴，不保存 MP4） · [交互评审页](review/index.html) · [故障实验室](review/lab.html) · [English](README_EN.md)
 
 `boardcraft-contest v1.0.0`　·　AI Agent 赛道　·　#嘉立创EDA AI生态热身赛
 
@@ -63,7 +63,7 @@ python -B tools/selfcheck.py                            # 修改后 8 项统一�
 
 ## 3. 功能演示 · 软件介绍主片
 
-主片发布在 Bilibili，链接待本人上传后回填；赛事活动页「项目演示视频」独立链接字段与 GitHub 仓库地址为两个独立必填项，本仓库只提供说明与时间轴、不保存 MP4。[时间轴与发布简介](docs/视频/视频说明.md) · [复现录制脚本](scripts/render_software_intro.py)
+现行发布主片为静态背景版 v3（223.916667 秒 / 1920×1080 / 24 fps / 5374 帧 / H.264 + AAC 48 kHz stereo，82,978,967 B，SHA-256 `e41ed54ee7ee4a424cfe3c4b851aa9e69a9e6854bef73dfe96ada92360c78e9e`；封面 `BoardCraft_v3_clean_cover.png`，SHA-256 `a4eaeb60875cf526ac2eff3ad44212296d5ae8c970187a9e20520acd6d8426dd`），位于本地归档 `E:/BoardCraft-Local-Evidence-20261230/BoardCraft_v3_视觉整改交付包/`，8 文件完整 SHA 登记见同目录 `现行发布基线_SHA登记.md`。该版为初版 v3 的视觉包装修订（封面重排 + 静态深蓝渐变背景，AAC 音轨流复制、旁白字幕时间轴未改），仅提供绘图与静态设计检查，不含实物测试与制造放行。主片发布在 Bilibili，链接待本人上传后回填；赛事活动页「项目演示视频」独立链接字段与 GitHub 仓库地址为两个独立必填项，本仓库只提供说明与时间轴、不保存 MP4。[时间轴与发布简介](docs/视频/视频说明.md) · [复现录制脚本](scripts/render_software_intro.py)
 
 223.91 秒 / 1600×900 / H.264 + AAC 中文配音与烧录字幕 / 2685 帧 / SHA-256 `0a52162b…68c7`；由真实错网开屏动画、浏览器操作截帧、CLI 实录与实测数据卡合成，完整成片保存在本地归档。
 

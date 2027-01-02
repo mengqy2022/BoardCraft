@@ -4,7 +4,7 @@
 
 [![BoardCraft offline evidence](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml/badge.svg)](https://github.com/mengqy2022/BoardCraft/actions/workflows/contest-review.yml)
 
-▶ 3m44s software intro (to be published on Bilibili; link filled after upload, no MP4 in this repository) · [Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
+▶ 3m44s software intro — current release baseline is the static-background v3 build (`E:/BoardCraft-Local-Evidence-20261230/BoardCraft_v3_视觉整改交付包/BoardCraft_v3_static_background.mp4`, SHA-256 `e41ed54ee7ee4a424cfe3c4b851aa9e69a9e6854bef73dfe96ada92360c78e9e`; to be published on Bilibili, link filled after upload, no MP4 in this repository) · [Open the editable projects](review/projects.html) · [Replay the A/B experiment](review/transfer.html) · [CLI evidence](evidence/transfer-width.json)
 
 ## Quick start for code
 

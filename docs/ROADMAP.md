@@ -434,4 +434,4 @@ Phase 3 已按用户口径把公开仓收敛为「代码源 + 三核心案例 ED
 
 `review_v1.2` 已完成右侧栏 7 tab 对齐与历史快照矢量交互布线图统一（全部 6 个历史案例按原生 `PCB1.epcb2` 坐标绘制，来源与 SHA-256 记入 `scene_meta`；D/D′ 各 4 个缺封装库焊盘如实跳过）。下一步建议：
 1. `review_v1.2` 的 `app.js` / `data.js` / `README_升级说明.txt` 与 `tools/build_review_v12_scenes.py` 已同步到公开仓并推送（`4d41637`；矢量场景内联进 `data.js`，公开侧可直接运行，不依赖 C/E 本地归档；`scene_meta.source` 如实标注 `[本地归档]` 来源，回放帧仍作为独立真实证据保留）。
-2. 赛事侧按 v3 发布包完成 B 站上传、活动页单独提交链接与发布信息回填（截止 2027-02-12），详见 `HANDOFF.md` 2027-01-02 13:52 章节。
+2. 赛事侧按**现行发布基线（静态背景版 v3 + 重排封面）**完成 B 站上传、活动页单独提交链接与发布信息回填（截止 2027-02-12）：主片 `BoardCraft_v3_视觉整改交付包/BoardCraft_v3_static_background.mp4`（SHA `e41ed54e…78e9e`）、封面 `BoardCraft_v3_clean_cover.png`（SHA `a4eaeb60…426dd`），8 文件完整 SHA 见同目录 `现行发布基线_SHA登记.md`；B 站投稿栏位见 `v3/发布简介_Bilibili_v3.txt` 与 `v3/发布文案_v3.md`。详见 `HANDOFF.md` 2027-01-02 16:10 章节。

@@ -35,7 +35,7 @@
 | 统一条件 E2E 与模型兼容性分层框架 | 无 | **新增** `model-compatibility/`（16 字段 Schema、providers/cases/expected/runs/reports、`run_suite.py`） | 宿主级 Case01–03 3/3 PASS；腾讯 `hy4.1-flash` 模型级 3/3 PASS（宿主注入标识、非第三方盲测），其余 `NOT_TESTED`（不按宿主反推模型） |
 | 八项统一自检与测试三层分类 | 无 | **新增** [tools/selfcheck.py](../../tools/selfcheck.py) 与 [tests/classification.json](../../tests/classification.json)（契约分层，不移动被引用文件） | `python -B tools/selfcheck.py` → 8/8 PASS / 0 FAIL / 0 NOT_EXECUTED（223/223 单测、503 链接、108 路径、322 Skill 引用） |
 | 多宿主 Skill 接入与安装指引 | 底座仅单宿主 | **新增** [SKILL.md](../../SKILL.md) 依赖与 WorkBuddy / Codex / Claude Code 安装表、公开仓命令双口径 | 逐条实测 11 条离线命令，7 条归档依赖标 `NOT_EXECUTED`，未放宽检查器 |
-| 演示主片与发布材料 | 55 秒历史演示 | **新增** 223.91 秒软件介绍主片（SHA-256 `0a52162b…68c7`）与 [视频说明](../视频/视频说明.md)、[视频提交清单](video-submission-checklist.md) | 抽帧/音轨核验完成；**发布待本人完成（C11）** |
+| 演示主片与发布材料 | 55 秒历史演示 | **新增** 223.916667 秒静态背景版 v3 软件介绍主片（SHA-256 `e41ed54ee7ee4a424cfe3c4b851aa9e69a9e6854bef73dfe96ada92360c78e9e`，封面 `a4eaeb60875cf526ac2eff3ad44212296d5ae8c970187a9e20520acd6d8426dd`，8 文件登记见本地归档 `现行发布基线_SHA登记.md`）与 [视频说明](../视频/视频说明.md)、[视频提交清单](video-submission-checklist.md) | 初版 v3 抽帧/音轨核验完成，视觉整改实测参数、8 文件 SHA 与 AAC 音轨流复制一致；**发布待本人完成（C11）** |
 
 ## 4. 原创性声明
 

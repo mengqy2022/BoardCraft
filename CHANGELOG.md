@@ -2,6 +2,12 @@
 
 > **历史轨迹说明（2026-12-27 C8）**　以下按时间倒序保留，早期变更中涉及的硬件实测、投板门禁与生产阻断措辞仅反映当时历史口径；软件侧现行范围仅为 PCB 绘图与静态设计检查，详见 README 许可表与 `docs/SOURCES.md`。
 
+## 2027-01-02 16:10 · 现行发布基线切换为静态背景版 v3 并登记全量 SHA
+
+- 用户确认以 `E:/BoardCraft-Local-Evidence-20261230/BoardCraft_v3_视觉整改交付包/` 为现行参赛发布基线（封面重排 + 静态深蓝渐变背景版 v3）。实测 ffprobe：1920×1080 / 24 fps / 5374 帧 / 223.916667 s / H.264 + AAC 48 kHz stereo / 82,978,967 B；AAC 流复制 MD5 `417e4b364a0e02002edaf93d43e208e3` 与初版 v3 一致，旁白/字幕/时间轴未改。
+- 新增 `现行发布基线_SHA登记.md` 登记 8 文件 SHA-256：主片 `e41ed54ee7ee4a424cfe3c4b851aa9e69a9e6854bef73dfe96ada92360c78e9e`、高清封面 `a4eaeb60875cf526ac2eff3ad44212296d5ae8c970187a9e20520acd6d8426dd`、通用 JPG 副本 `e2559eff280ead441ed44901cadc21c67b8bdb9f4d3afc62fed3cc2378ad49e5` 等；初版 v3 目录新增 `基线变更说明.md`，历史 QA 报告与字幕表不改写。
+- 同步回填本地发布物料（`发布简介_Bilibili_v3.txt`、`发布文案_v3.md`、`包装授权与披露.md` 新增第 0 节）与公开仓现行口径（`README.md`、`README_EN.md`、`docs/视频/视频说明.md`、`docs/赛事/目标验收表.md` G-07/G-08、`docs/赛事/参赛标的与合规声明.md`、`docs/contest/` 四份清单与映射、`docs/评审指南.md`）。如实标注为已合成 MP4 的视觉包装修订、未逐帧逐字重新听审；历史 v1 与初版 v3 保留归档，不用于投稿。
+
 ## 2027-01-02 15:30 · review_v1.2 历史快照布线图统一为原生坐标矢量交互视图
 
 - 承接右侧栏对齐补齐，用户要求历史快照布线图与原创案例 F 同风格、同交互。新增可复现脚本 `tools/build_review_v12_scenes.py`，从各案例原生 `PCB1.epcb2` 抽取 layer 11 板框、PAD_NET、LINE、VIA、STRING/ATTR 写入 `review_v1.2/data.js` 的 `scene` / `scene_meta`（含源文件路径与 SHA-256）。C、E 的原生文件按 Phase 3 归档口径从本地证据目录读取；D、D′ 各 4 个焊盘因封装库缺项按原样跳过并在说明中标注，不伪造几何。
