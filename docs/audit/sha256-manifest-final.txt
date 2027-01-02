@@ -1,5 +1,5 @@
 # BoardCraft final SHA256 manifest
-# local_head=5f83b20 generated=2027-01-02 16:14:04 +0800
+# local_head=11449e9 generated=2027-01-02 16:14:54 +0800
 # scope=git-tracked files at HEAD, excluding the two manifest files themselves
 aa4af5bba7c549bab5ec77962f07aa28be66156df4425d47afe576728377ee92  .gitattributes
 36f81493fbf8ce592a90e9402274d6897216fd280363cc744a96a59a4c919843  .github/workflows/contest-review.yml
@@ -772,7 +772,7 @@ c09faebaac48cb8d9799154bb8f9a68c44ea09ec4a34ece2a7335d640ca55c84  profiles/elect
 ca9b770b8049078a3a7d069704a51e0f591c1d66ffb615b2088876473c605f8c  profiles/pulse-land-patterns.json
 425ceeb4b5cf119f1a058e31826676b52fa40bae9fb7d85ac4f71559b82c604e  profiles/rule_check_map.json
 e49adb7d3daa47073d658b14ee1933254ed56627a770afd87aa0067bbf7b4b4d  provenance.json
-470778d7144eba7f12de829e7d708fa60fb4704a684ac59e8a7fb1560394f4b7  README.md
+45ec21472eba95879bb3a3e894f9ad46ef79f18743557bb1d04a29f72a9c9e72  README.md
 aebc59a37f01c439ba78c5bc125ccedf81a4f3c3ce424bc66121935f5d030813  README_EN.md
 b83cfc911cff040396460845dc4670f5bbf0803d028ea3064063f9b4212ccdd7  references/cert-exam-rules.md
 e6691db08803c96af338dad19cdf0bf325cb6cb7de1d42db34e2ebd234d02d8c  references/design-workflow.md
